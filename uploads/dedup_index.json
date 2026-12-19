@@ -1,0 +1,81 @@
+{
+  "lastScanned": "2026-12-19T13:19:23.286Z",
+  "totalFiles": 15,
+  "totalSizeBytes": 3997631,
+  "totalSizeFormatted": "3.81 MB",
+  "uniqueMasterFiles": 9,
+  "uniqueSizeBytes": 3155909,
+  "uniqueSizeFormatted": "3.01 MB",
+  "duplicateCount": 6,
+  "potentialSavedSpaceBytes": 841722,
+  "potentialSavedSpaceFormatted": "821.99 KB",
+  "pointerCount": 0,
+  "autoDedupOnUpload": true,
+  "groups": [
+    {
+      "hash": "0ae981dc81e28f4f3bf64b70cf14d82d2c63a34c773c27138a36f2539705c66a",
+      "fileSize": 140287,
+      "fileSizeFormatted": "137 KB",
+      "masterFile": {
+        "url": "/uploads/system/logo.svg",
+        "filename": "logo.svg",
+        "path": "/app/applet/uploads/system/logo.svg",
+        "ino": 58,
+        "referencedDocs": []
+      },
+      "duplicatesCount": 6,
+      "duplicates": [
+        {
+          "url": "/uploads/system/logo_1.png",
+          "filename": "logo_1.png",
+          "path": "/app/applet/uploads/system/logo_1.png",
+          "ino": 97,
+          "isHardLinked": false,
+          "referencedDocs": []
+        },
+        {
+          "url": "/uploads/system/1788856957187-24817750-logo.webp",
+          "filename": "1788856957187-24817750-logo.webp",
+          "path": "/app/applet/uploads/system/1788856957187-24817750-logo.webp",
+          "ino": 115,
+          "isHardLinked": false,
+          "referencedDocs": []
+        },
+        {
+          "url": "/uploads/system/ddpm-logo.svg",
+          "filename": "ddpm-logo.svg",
+          "path": "/app/applet/uploads/system/ddpm-logo.svg",
+          "ino": 182,
+          "isHardLinked": false,
+          "referencedDocs": []
+        },
+        {
+          "url": "/uploads/pointers/0ae981dc81e28f4f_1788856957187-24817750-logo.webp",
+          "filename": "0ae981dc81e28f4f_1788856957187-24817750-logo.webp",
+          "path": "/app/applet/uploads/pointers/0ae981dc81e28f4f_1788856957187-24817750-logo.webp",
+          "ino": 187,
+          "isHardLinked": false,
+          "referencedDocs": []
+        },
+        {
+          "url": "/uploads/system/logo.webp",
+          "filename": "logo.webp",
+          "path": "/app/applet/uploads/system/logo.webp",
+          "ino": 191,
+          "isHardLinked": false,
+          "referencedDocs": []
+        },
+        {
+          "url": "/uploads/system/logo.png",
+          "filename": "logo.png",
+          "path": "/app/applet/uploads/system/logo.png",
+          "ino": 216,
+          "isHardLinked": false,
+          "referencedDocs": []
+        }
+      ],
+      "savedSpaceBytes": 841722,
+      "savedSpaceFormatted": "821.99 KB"
+    }
+  ]
+}

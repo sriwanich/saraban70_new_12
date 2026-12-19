@@ -1,0 +1,11 @@
+{
+  "autoCheckEnabled": true,
+  "autoApplyStatic": false,
+  "checkIntervalMinutes": 60,
+  "maintenanceMode": false,
+  "maintenanceMessage": "ระบบสารบรรณกำลังอัปเดตเวอร์ชันใหม่ กรุณารอสักครู่",
+  "lastCheckedAt": "2026-12-19 21:33:49",
+  "latestAvailableVersion": "3.3.1",
+  "latestAvailableReleaseId": "rel-3.3.1-mxuipd5g",
+  "manifestFeedUrl": ""
+}

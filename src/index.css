@@ -1,0 +1,409 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Standard Thai Government Official Sarabun Fonts (SIPA TH Sarabun New / SarabunPSK) */
+@font-face {
+  font-family: 'TH Sarabun New';
+  src: local('TH Sarabun New'), local('THSarabunNew'),
+       url('/fonts/THSarabunNew.woff2') format('woff2'),
+       url('/fonts/THSarabunNew.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/Phonbopit/sarabun-webfont/fonts/thsarabunnew-webfont.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TH Sarabun New';
+  src: local('TH Sarabun New Bold'), local('THSarabunNew-Bold'),
+       url('/fonts/THSarabunNew-Bold.woff2') format('woff2'),
+       url('/fonts/THSarabunNew-Bold.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/Phonbopit/sarabun-webfont/fonts/thsarabunnew_bold-webfont.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TH SarabunPSK';
+  src: local('TH SarabunPSK'), local('THSarabunPSK'), local('TH Sarabun New'),
+       url('/fonts/THSarabunNew.woff2') format('woff2'),
+       url('/fonts/THSarabunNew.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/Phonbopit/sarabun-webfont/fonts/thsarabunnew-webfont.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TH SarabunPSK';
+  src: local('TH SarabunPSK Bold'), local('THSarabunPSK-Bold'), local('TH Sarabun New Bold'),
+       url('/fonts/THSarabunNew-Bold.woff2') format('woff2'),
+       url('/fonts/THSarabunNew-Bold.woff') format('woff'),
+       url('https://cdn.jsdelivr.net/gh/Phonbopit/sarabun-webfont/fonts/thsarabunnew_bold-webfont.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Official Government Announcement Typography Standard (หนังสือราชการระยอง) */
+.official-thai-doc {
+  font-family: "TH Sarabun New", "TH SarabunPSK", "Sarabun", sans-serif;
+  font-size: 16pt;
+  line-height: 1.2;
+  color: #000000;
+  font-feature-settings: "liga" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.official-paragraph {
+  text-indent: 2.5cm;
+  text-align: justify;
+  text-justify: inter-character;
+  word-break: normal;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0 !important;
+  }
+  html, body {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
+  }
+  .no-print, header, aside, nav, .custom-scrollbar::-webkit-scrollbar {
+    display: none !important;
+  }
+  main, div:has(> .official-a4-sheet), .w-full.flex.flex-col.items-center {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .official-a4-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    transform: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+  .official-signature-block {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
+/* =====================================================================
+   VERCEL × OBSIDIAN DESIGN SYSTEM — CENTRALIZED DESIGN TOKENS
+   ===================================================================== */
+@layer base {
+  :root {
+    /* Surfaces — Light Mode (Vercel Minimal) */
+    --bg-base: #FFFFFF;
+    --bg-secondary: #FAFAFA;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-elevated: #F5F5F5;
+    --bg-canvas: #FAFAFA;
+    --bg-overlay: rgba(255, 255, 255, 0.94);
+
+    /* Typography — Light Mode */
+    --text-primary: #171717;
+    --text-secondary: #737373;
+    --text-muted: #737373;
+
+    /* Borders — Hairline sharp precision */
+    --border-light: #E5E5E5;
+    --border-lighter: #F0F0F0;
+    --border-medium: #D4D4D4;
+
+    /* Primary Monochrome Action Tokens */
+    --primary-color: #171717;
+    --primary-foreground: #FFFFFF;
+    --primary-dark: #0A0A0A;
+    --primary-hover: #262626;
+    --primary-glow: rgba(23, 23, 23, 0.06);
+    --hud-border: #D4D4D4;
+
+    /* Government / Semantic Accents (used strictly where meaning requires) */
+    --gov-navy: #171717;
+    --gov-blue: #2563EB;
+    --gov-gold: #B45309;
+    --gov-gold-light: #D97706;
+
+    --success: #16A34A;
+    --warning: #D97706;
+    --danger: #DC2626;
+    --info: #2563EB;
+
+    --glass-border: #E5E5E5;
+    --glass-bg: rgba(255, 255, 255, 0.90);
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 12px;
+  }
+
+  .dark {
+    /* Surfaces — Dark Mode (Obsidian) */
+    --bg-base: #09090B;
+    --bg-secondary: #0F0F12;
+    --bg-surface: #111113;
+    --bg-card: #111113;
+    --bg-elevated: #18181B;
+    --bg-canvas: #09090B;
+    --bg-overlay: rgba(17, 17, 19, 0.94);
+
+    /* Typography — Dark Mode */
+    --text-primary: #FAFAFA;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+
+    /* Borders — Obsidian hairline */
+    --border-light: #27272A;
+    --border-lighter: #18181B;
+    --border-medium: #3F3F46;
+
+    /* Primary Monochrome Action Tokens */
+    --primary-color: #FAFAFA;
+    --primary-foreground: #09090B;
+    --primary-dark: #E4E4E7;
+    --primary-hover: #E4E4E7;
+    --primary-glow: rgba(250, 250, 250, 0.06);
+    --hud-border: #3F3F46;
+
+    /* Semantic Accents */
+    --gov-navy: #18181B;
+    --gov-blue: #3B82F6;
+    --gov-gold: #F59E0B;
+    --gov-gold-light: #FBBF24;
+
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --info: #60A5FA;
+
+    --glass-border: #27272A;
+    --glass-bg: rgba(17, 17, 19, 0.90);
+  }
+
+  /* Touch target & mobile input optimization */
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+  .touch-target-min {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  body {
+    @apply font-sans text-[var(--text-primary)] bg-[var(--bg-base)] min-h-screen relative overflow-x-hidden transition-colors duration-200 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  /* Accessible visible focus rings */
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+
+  /* Tabular numerals helper for KPIs and tables */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Override Webkit Autofill styling */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px var(--bg-surface) inset !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@layer utilities {
+  /* Subtle Vercel precision grid */
+  .cyber-grid-bg {
+    background-size: 36px 36px;
+    background-image:
+      linear-gradient(to right, rgba(23, 23, 23, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 23, 23, 0.03) 1px, transparent 1px);
+  }
+
+  .dark .cyber-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  }
+
+  .shadow-card {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .dark .shadow-card {
+    box-shadow: none;
+  }
+
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .cyber-card,
+  .ds-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cyber-card:hover,
+  .ds-card-interactive:hover {
+    border-color: var(--border-medium);
+  }
+
+  .ds-btn-primary {
+    background: var(--primary-color);
+    color: var(--primary-foreground);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: opacity 150ms ease, background-color 150ms ease;
+  }
+  .ds-btn-primary:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  .ds-btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    font-weight: 500;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .ds-btn-secondary:hover:not(:disabled) {
+    background: var(--bg-elevated);
+    border-color: var(--border-medium);
+  }
+
+  .shadow-glow {
+    box-shadow: none;
+  }
+  .dark .shadow-glow {
+    box-shadow: none;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--border-medium);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-slide-up {
+    animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-pulse-slow {
+    animation: pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulseSlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.75; }
+}
+@keyframes indeterminate {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(30%); }
+  100% { transform: translateX(200%); }
+}
+@keyframes progressStripeMove {
+  from { background-position: 0 0; }
+  to { background-position: 28px 0; }
+}
+.progress-stripes {
+  background-image: linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.22) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.22) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 28px 28px;
+  animation: progressStripeMove 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

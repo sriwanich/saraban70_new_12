@@ -1,0 +1,8 @@
+{
+  "name": "ระบบแบบสำรวจและประเมินผลอัจฉริยะ (Smart Survey & Analytics)",
+  "description": "ระบบบริหารจัดการแบบสำรวจ สถิติ และรายงานผล สำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
