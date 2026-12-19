@@ -290,8 +290,8 @@ ${agendas.map(ag => `<div style="margin-[12pt 0 6pt];">
       )}
 
       {activeTab === 'list' && (
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-xl p-6 shadow-sm space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-lighter)] pb-3">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-light)] pb-3">
             <h3 className="text-base font-bold text-[var(--text-primary)]">รายการรายงานการประชุมในระบบ</h3>
             <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-2.5 text-[var(--text-muted)]" />
@@ -300,7 +300,7 @@ ${agendas.map(ag => `<div style="margin-[12pt 0 6pt];">
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="ค้นชื่อการประชุม/ครั้งที่..."
-                className="pl-9 pr-3 py-1.5 bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg text-xs text-[var(--text-primary)] outline-none"
+                className="pl-9 pr-3 py-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-medium)]"
               />
             </div>
           </div>
@@ -313,7 +313,7 @@ ${agendas.map(ag => `<div style="margin-[12pt 0 6pt];">
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-left text-sm border-collapse">
                 <thead>
-                  <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-lighter)] text-xs font-semibold text-[var(--text-secondary)]">
+                  <tr className="bg-[var(--bg-secondary)] border-b border-[var(--border-light)] text-xs font-semibold text-[var(--text-secondary)]">
                     <th className="p-3 w-12 text-center">ลำดับ</th>
                     <th className="p-3 w-28">ครั้งที่</th>
                     <th className="p-3 w-32">วันที่ประชุม</th>
@@ -322,12 +322,12 @@ ${agendas.map(ag => `<div style="margin-[12pt 0 6pt];">
                     <th className="p-3 w-28 text-right">การจัดการ</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--border-lighter)]">
+                <tbody className="divide-y divide-[var(--border-light)]">
                   {meetingsHistory.filter(m => m.title.includes(searchQuery) || m.no.includes(searchQuery)).map((item, idx) => (
-                    <tr key={item.id} className="hover:bg-[var(--border-lighter)]/30 transition-colors">
-                      <td className="p-3 text-center text-xs text-[var(--text-muted)]">{idx + 1}</td>
-                      <td className="p-3 font-mono font-medium text-xs text-[var(--text-primary)]">{item.no}</td>
-                      <td className="p-3 text-xs text-[var(--text-secondary)]">{thDateFull(item.date)}</td>
+                    <tr key={item.id} className="hover:bg-[var(--bg-secondary)]/60 transition-colors">
+                      <td className="p-3 text-center text-xs font-mono tabular-nums text-[var(--text-muted)]">{idx + 1}</td>
+                      <td className="p-3 font-mono tabular-nums font-medium text-xs text-[var(--text-primary)]">{item.no}</td>
+                      <td className="p-3 text-xs font-mono tabular-nums text-[var(--text-secondary)]">{thDateFull(item.date)}</td>
                       <td className="p-3 font-medium text-[var(--text-primary)]">{item.title}</td>
                       <td className="p-3 text-xs text-[var(--text-secondary)]">{item.recorder || '-'}</td>
                       <td className="p-3 text-right">
@@ -337,21 +337,21 @@ ${agendas.map(ag => `<div style="margin-[12pt 0 6pt];">
                               // preview
                               setPreviewHtml(buildMeetingHTML());
                             }}
-                            className="p-1.5 text-blue-400 hover:bg-blue-400/10 rounded"
+                            className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg cursor-pointer"
                             title="ดูตัวอย่าง"
                           >
                             <Eye className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => downloadAsDoc(buildMeetingHTML(), `รายงานการประชุม_${item.title}`)}
-                            className="p-1.5 text-emerald-400 hover:bg-emerald-400/10 rounded"
+                            className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg cursor-pointer"
                             title="ส่งออก Word"
                           >
                             <FileDown className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => handleDelete(item.id)}
-                            className="p-1.5 text-red-400 hover:bg-red-400/10 rounded"
+                            className="p-1.5 text-rose-500 hover:bg-rose-500/10 rounded-lg cursor-pointer"
                             title="ลบ"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -368,10 +368,10 @@ ${agendas.map(ag => `<div style="margin-[12pt 0 6pt];">
       )}
 
       {activeTab === 'form' && (
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-xl p-6 shadow-sm space-y-6">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 space-y-6">
           {/* Part 1: Basic Info */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-[var(--primary-color)] border-b border-[var(--border-lighter)] pb-2 flex items-center gap-2">
+            <h3 className="text-sm font-bold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-2 flex items-center gap-2">
               <Calendar className="w-4 h-4" /> ส่วนที่ ๑ : ข้อมูลพื้นฐานการประชุม
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -672,10 +672,10 @@ ${agendas.map(ag => `<div style="margin-[12pt 0 6pt];">
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border-lighter)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border-light)]">
               <button
                 onClick={() => setPreviewHtml(buildMeetingHTML())}
-                className="px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-bold rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-semibold rounded-lg hover:bg-[var(--bg-elevated)] transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <Eye className="w-4 h-4" /> แสดงตัวอย่างรายงานการประชุม
               </button>
@@ -683,15 +683,15 @@ ${agendas.map(ag => `<div style="margin-[12pt 0 6pt];">
               <div className="flex gap-2">
                 <button
                   onClick={handleSave}
-                  className="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-lg hover:bg-emerald-500 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save className="w-4 h-4" /> บันทึกรายงานการประชุม
                 </button>
                 <button
                   onClick={() => downloadAsDoc(buildMeetingHTML(), `รายงานการประชุม_${title}`)}
-                  className="px-3.5 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] flex items-center gap-1.5 cursor-pointer"
                 >
-                  <FileDown className="w-4 h-4 text-blue-400" /> ส่งออก Word
+                  <FileDown className="w-4 h-4 text-[var(--text-secondary)]" /> ส่งออก Word
                 </button>
               </div>
             </div>
@@ -702,16 +702,16 @@ ${agendas.map(ag => `<div style="margin-[12pt 0 6pt];">
       {/* Preview Modal */}
       {previewHtml && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
-            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-elevated)]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] max-w-5xl w-full max-h-[95vh] flex flex-col overflow-hidden animate-fade-in">
+            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
               <h3 className="font-bold text-sm text-[var(--text-primary)] flex items-center gap-2">
-                <Eye className="w-4 h-4 text-[var(--primary-color)]" /> ตัวอย่างรายงานการประชุม (A4 Official Preview)
+                <Eye className="w-4 h-4 text-[var(--text-primary)]" /> ตัวอย่างรายงานการประชุม (A4 Official Preview)
               </h3>
-              <button onClick={() => setPreviewHtml(null)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 rounded-lg">
+              <button onClick={() => setPreviewHtml(null)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 rounded-lg cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-3 sm:p-6 overflow-y-auto flex-1 bg-slate-100 dark:bg-slate-900/60 custom-scrollbar">
+            <div className="p-3 sm:p-6 overflow-y-auto flex-1 bg-[var(--bg-secondary)] custom-scrollbar">
               <A4PaperPreview
                 title={`รายงานการประชุม: ครั้งที่ ${meetingNo} - ${title}`}
                 subtitle="แบบรายงานการประชุม ๖ ส่วน ตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ"
@@ -719,17 +719,17 @@ ${agendas.map(ag => `<div style="margin-[12pt 0 6pt];">
                 extraActions={
                   <button
                     onClick={() => downloadAsDoc(previewHtml, `รายงานการประชุม_${title}`)}
-                    className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                    className="px-3 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-opacity cursor-pointer"
                   >
                     <FileDown className="w-3.5 h-3.5" /> ดาวน์โหลด Word
                   </button>
                 }
               />
             </div>
-            <div className="p-3 border-t border-[var(--border-light)] flex justify-end gap-2 bg-[var(--bg-elevated)]">
+            <div className="p-3 border-t border-[var(--border-light)] flex justify-end gap-2 bg-[var(--bg-secondary)]">
               <button
                 onClick={() => setPreviewHtml(null)}
-                className="px-4 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--border-lighter)] cursor-pointer"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer"
               >
                 ปิดหน้าต่าง
               </button>

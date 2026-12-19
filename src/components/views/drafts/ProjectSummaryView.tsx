@@ -684,7 +684,7 @@ export default function ProjectSummaryView({ user }: Props) {
             <select
               value={selectedTemplate}
               onChange={(e) => handleApplyTemplate(e.target.value)}
-              className="mt-3 w-full px-3.5 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-lg text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--primary-color)] cursor-pointer"
+              className="mt-3 w-full px-3.5 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)] cursor-pointer"
             >
               <option value="">-- เลือกประเภทโครงการแล้วกรอกข้อมูลอัตโนมัติ --</option>
               {PROJECT_TEMPLATES.map((group, idx) => (
@@ -701,28 +701,28 @@ export default function ProjectSummaryView({ user }: Props) {
 
           {/* Form Card */}
           <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 space-y-6">
-            <h3 className="text-base font-bold text-[var(--text-primary)] border-b border-[var(--border-lighter)] pb-3 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-[var(--primary-color)]" />
+            <h3 className="text-base font-semibold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-3 flex items-center gap-2">
+              <FileText className="w-4 h-4 text-[var(--text-secondary)]" />
               <span>กรอกข้อมูลรายละเอียดโครงการ</span>
             </h3>
 
             {/* Section 1 */}
-            <div className="bg-[var(--bg-elevated)] p-4 rounded-xl border border-[var(--border-lighter)] space-y-4">
-              <div className="text-xs font-bold text-[var(--primary-color)] flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[var(--primary-color)]"></span>
+            <div className="bg-[var(--bg-secondary)] p-4 rounded-lg border border-[var(--border-light)] space-y-4">
+              <div className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-primary)]"></span>
                 <span>ส่วนที่ ๑ — ข้อมูลพื้นฐานโครงการ</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
-                    ชื่อโครงการ <span className="text-red-500">*</span>
+                    ชื่อโครงการ <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="เช่น โครงการฝึกอบรมเตรียมพร้อมรับมือภัยพิบัติ"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -731,7 +731,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     type="text"
                     value={year}
                     onChange={(e) => setYear(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs font-mono tabular-nums text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -739,7 +739,7 @@ export default function ProjectSummaryView({ user }: Props) {
                   <select
                     value={type}
                     onChange={(e) => setType(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   >
                     <option value="การป้องกันและบรรเทาสาธารณภัย">การป้องกันและบรรเทาสาธารณภัย</option>
                     <option value="ความปลอดภัยทางถนน (ศปถ.จ.)">ความปลอดภัยทางถนน (ศปถ.จ.)</option>
@@ -757,7 +757,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     value={owner}
                     onChange={(e) => setOwner(e.target.value)}
                     placeholder="ชื่อ-นามสกุล / ตำแหน่ง"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -767,7 +767,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     value={principal}
                     onChange={(e) => setPrincipal(e.target.value)}
                     placeholder="ชื่อ-นามสกุล / ตำแหน่งผู้รับทราบ"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -776,7 +776,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     type="text"
                     value={venue}
                     onChange={(e) => setVenue(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -785,7 +785,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     type="date"
                     value={dateStart}
                     onChange={(e) => setDateStart(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -794,7 +794,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     type="date"
                     value={dateEnd}
                     onChange={(e) => setDateEnd(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -803,7 +803,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     type="number"
                     value={budgetPlan}
                     onChange={(e) => setBudgetPlan(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs font-mono tabular-nums text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -812,7 +812,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     type="number"
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs font-mono tabular-nums text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -821,16 +821,16 @@ export default function ProjectSummaryView({ user }: Props) {
                     type="text"
                     value={policy}
                     onChange={(e) => setPolicy(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Section 2 */}
-            <div className="bg-[var(--bg-elevated)] p-4 rounded-xl border border-[var(--border-lighter)] space-y-4">
-              <div className="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+            <div className="bg-[var(--bg-secondary)] p-4 rounded-lg border border-[var(--border-light)] space-y-4">
+              <div className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                 <span>ส่วนที่ ๒ — กลุ่มเป้าหมายและผู้เข้าร่วม</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
@@ -839,7 +839,7 @@ export default function ProjectSummaryView({ user }: Props) {
                   <select
                     value={target}
                     onChange={(e) => setTarget(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   >
                     <option value="ประชาชน">ประชาชน</option>
                     <option value="เจ้าหน้าที่/บุคลากร">เจ้าหน้าที่/บุคลากร</option>
@@ -855,7 +855,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     type="number"
                     value={participants}
                     onChange={(e) => setParticipants(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs font-mono tabular-nums text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -865,7 +865,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     value={grade}
                     onChange={(e) => setGrade(e.target.value)}
                     placeholder="เช่น อำเภอเมืองระยอง"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -874,16 +874,16 @@ export default function ProjectSummaryView({ user }: Props) {
                     type="text"
                     value={speaker}
                     onChange={(e) => setSpeaker(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Section 3 */}
-            <div className="bg-[var(--bg-elevated)] p-4 rounded-xl border border-[var(--border-lighter)] space-y-4">
-              <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <div className="bg-[var(--bg-secondary)] p-4 rounded-lg border border-[var(--border-light)] space-y-4">
+              <div className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                 <span>ส่วนที่ ๓ — วัตถุประสงค์และกิจกรรมที่ดำเนินการ</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -894,7 +894,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     value={objectives}
                     onChange={(e) => setObjectives(e.target.value)}
                     placeholder="๑. เพื่อ...\n๒. เพื่อ..."
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -904,16 +904,16 @@ export default function ProjectSummaryView({ user }: Props) {
                     value={activities}
                     onChange={(e) => setActivities(e.target.value)}
                     placeholder="- จัดการอบรมเชิงปฏิบัติการ\n- ทดสอบประเมินผล"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Section 4 */}
-            <div className="bg-[var(--bg-elevated)] p-4 rounded-xl border border-[var(--border-lighter)] space-y-4">
-              <div className="text-xs font-bold text-violet-600 dark:text-violet-400 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-violet-500"></span>
+            <div className="bg-[var(--bg-secondary)] p-4 rounded-lg border border-[var(--border-light)] space-y-4">
+              <div className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-secondary)]"></span>
                 <span>ส่วนที่ ๔ — ผลการดำเนินงาน ปัญหา และข้อเสนอแนะ</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -924,7 +924,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     value={resultQty}
                     onChange={(e) => setResultQty(e.target.value)}
                     placeholder="- มีผู้เข้าร่วม 100 คน"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -934,7 +934,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     value={resultQl}
                     onChange={(e) => setResultQl(e.target.value)}
                     placeholder="- ประชาชนมีความพึงพอใจอย่างยิ่ง"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -943,7 +943,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     rows={2}
                     value={problems}
                     onChange={(e) => setProblems(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
                 <div>
@@ -952,16 +952,16 @@ export default function ProjectSummaryView({ user }: Props) {
                     rows={2}
                     value={suggestions}
                     onChange={(e) => setSuggestions(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Section 5 */}
-            <div className="bg-[var(--bg-elevated)] p-4 rounded-xl border border-[var(--border-lighter)] space-y-4">
-              <div className="text-xs font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-rose-500"></span>
+            <div className="bg-[var(--bg-secondary)] p-4 rounded-lg border border-[var(--border-light)] space-y-4">
+              <div className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                 <span>ส่วนที่ ๕ — ระดับความสำเร็จและความพึงพอใจ</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -970,7 +970,7 @@ export default function ProjectSummaryView({ user }: Props) {
                   <select
                     value={success}
                     onChange={(e) => setSuccess(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   >
                     <option value="สูงมาก (90-100%)">⭐⭐⭐⭐⭐ สูงมาก (90-100%)</option>
                     <option value="สูง (75-89%)">⭐⭐⭐⭐ สูง (75-89%)</option>
@@ -985,7 +985,7 @@ export default function ProjectSummaryView({ user }: Props) {
                     value={satisfaction}
                     onChange={(e) => setSatisfaction(e.target.value)}
                     placeholder="เช่น 4.85 / 5.00 (97.0%)"
-                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                    className="w-full px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs font-mono tabular-nums text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
               </div>
@@ -1013,7 +1013,7 @@ export default function ProjectSummaryView({ user }: Props) {
 
               <button
                 onClick={generateManualSummary}
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[var(--bg-elevated)] hover:bg-[var(--border-lighter)] text-[var(--text-primary)] border border-[var(--border-lighter)] font-semibold text-xs rounded-xl transition-all duration-150 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span>สร้างแบบมาตรฐาน</span>
@@ -1021,7 +1021,7 @@ export default function ProjectSummaryView({ user }: Props) {
 
               <button
                 onClick={handleClearForm}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer ml-auto"
+                className="inline-flex items-center gap-2 px-3 py-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] whitespace-nowrap shrink-0 cursor-pointer ml-auto"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>รีเซ็ต</span>
@@ -1031,16 +1031,16 @@ export default function ProjectSummaryView({ user }: Props) {
 
           {/* Generated Result Preview Card */}
           {generatedHtml && (
-            <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-2xl p-4 sm:p-6 shadow-md space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-lighter)] pb-3">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-light)] pb-3">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                  <span className="text-sm font-bold text-[var(--text-primary)]">ผลลัพธ์รายงานสรุปโครงการ (A4 Official Preview)</span>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                  <span className="text-sm font-semibold text-[var(--text-primary)]">ผลลัพธ์รายงานสรุปโครงการ (A4 Official Preview)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleSaveSummary}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-sm cursor-pointer transition-all"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-opacity"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>บันทึกสรุปโครงการ</span>
@@ -1048,7 +1048,7 @@ export default function ProjectSummaryView({ user }: Props) {
                 </div>
               </div>
 
-              <div className="bg-slate-100 dark:bg-slate-900/60 p-2 sm:p-4 rounded-xl border border-[var(--border-lighter)]">
+              <div className="bg-[var(--bg-secondary)] p-2 sm:p-4 rounded-lg border border-[var(--border-light)]">
                 <A4PaperPreview
                   title={`รายงานสรุปผลการดำเนินงานโครงการ: ${name || 'โครงการ'}`}
                   subtitle={`แบบประเมินและสรุปโครงการตามกรอบยุทธศาสตร์ ประจำปีงบประมาณ พ.ศ. ${year}`}
@@ -1058,7 +1058,7 @@ export default function ProjectSummaryView({ user }: Props) {
                   extraActions={
                     <button
                       onClick={handleExportWord}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-sm cursor-pointer transition-all"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                     >
                       <FileDown className="w-3.5 h-3.5" />
                       <span>ส่งออก Word (.docx)</span>
@@ -1071,33 +1071,33 @@ export default function ProjectSummaryView({ user }: Props) {
         </div>
       ) : (
         /* Saved Summaries List View */
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-2xl p-6 shadow-sm space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--border-lighter)] pb-3 gap-3">
-            <h3 className="text-base font-bold text-[var(--text-primary)] flex items-center gap-2">
-              <FolderOpen className="w-5 h-5 text-amber-500" />
+        <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--border-light)] pb-3 gap-3">
+            <h3 className="text-base font-semibold text-[var(--text-primary)] flex items-center gap-2">
+              <FolderOpen className="w-4 h-4 text-[var(--text-secondary)]" />
               <span>รายการรายงานสรุปโครงการที่บันทึกไว้</span>
             </h3>
-            <span className="text-xs text-[var(--text-secondary)] font-medium">
+            <span className="text-xs font-mono tabular-nums text-[var(--text-secondary)] font-medium">
               ทั้งหมด {filteredSummaries.length} จาก {savedSummaries.length} รายการ
             </span>
           </div>
 
           {savedSummaries.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-[var(--bg-elevated)]/50 p-3.5 rounded-xl border border-[var(--border-lighter)]">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-[var(--bg-secondary)] p-3.5 rounded-lg border border-[var(--border-light)]">
               <div className="md:col-span-2 relative">
                 <input
                   type="text"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="ค้นหาชื่อโครงการ, ผู้รับผิดชอบ, สถานที่..."
-                  className="w-full pl-3 pr-3 py-1.5 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
+                  className="w-full pl-3 pr-3 py-1.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                 />
               </div>
               <div>
                 <select
                   value={filterType}
                   onChange={(e) => setFilterType(e.target.value)}
-                  className="w-full px-2 py-1.5 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
+                  className="w-full px-2 py-1.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                 >
                   <option value="">ทุกประเภทโครงการ</option>
                   {uniqueTypes.map((t) => (
@@ -1109,7 +1109,7 @@ export default function ProjectSummaryView({ user }: Props) {
                 <select
                   value={filterYear}
                   onChange={(e) => setFilterYear(e.target.value)}
-                  className="flex-1 px-2 py-1.5 rounded-lg border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-xs text-[var(--text-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
+                  className="flex-1 px-2 py-1.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs font-mono tabular-nums text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)]"
                 >
                   <option value="">ทุกปีงบประมาณ</option>
                   {uniqueYears.map((y) => (
@@ -1123,7 +1123,7 @@ export default function ProjectSummaryView({ user }: Props) {
                       setFilterType('');
                       setFilterYear('');
                     }}
-                    className="px-2.5 py-1.5 bg-[var(--bg-surface)] hover:bg-[var(--border-lighter)] text-rose-500 hover:text-rose-600 rounded-lg border border-[var(--border-lighter)] text-xs font-semibold cursor-pointer transition-colors"
+                    className="px-2.5 py-1.5 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-rose-500 rounded-lg border border-[var(--border-light)] text-xs font-semibold cursor-pointer transition-colors"
                     title="ล้างตัวกรอง"
                   >
                     ล้าง
@@ -1135,13 +1135,13 @@ export default function ProjectSummaryView({ user }: Props) {
 
           {loading ? (
             <div className="py-12 text-center text-xs text-[var(--text-secondary)] flex items-center justify-center gap-2">
-              <Loader2 className="w-4 h-4 animate-spin text-[var(--primary-color)]" />
+              <Loader2 className="w-4 h-4 animate-spin text-[var(--text-primary)]" />
               <span>กำลังโหลดข้อมูล...</span>
             </div>
           ) : savedSummaries.length === 0 ? (
             <div className="py-16 text-center space-y-3">
-              <div className="w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-lighter)] flex items-center justify-center mx-auto text-[var(--text-muted)]">
-                <BarChart3 className="w-6 h-6" />
+              <div className="w-12 h-12 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] flex items-center justify-center mx-auto text-[var(--text-muted)]">
+                <BarChart3 className="w-5 h-5" />
               </div>
               <p className="text-xs text-[var(--text-secondary)] font-medium">
                 ยังไม่มีรายงานสรุปโครงการที่บันทึกไว้
@@ -1151,14 +1151,14 @@ export default function ProjectSummaryView({ user }: Props) {
                   handleClearForm();
                   setShowForm(true);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold text-xs rounded-lg hover:opacity-90 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold text-xs rounded-lg hover:opacity-90 transition-opacity cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>เริ่มสร้างรายงานสรุปโครงการ</span>
               </button>
             </div>
           ) : filteredSummaries.length === 0 ? (
-            <div className="py-12 text-center space-y-3 border border-dashed border-[var(--border-lighter)] rounded-xl bg-[var(--bg-elevated)]/20">
+            <div className="py-12 text-center space-y-3 border border-dashed border-[var(--border-light)] rounded-lg bg-[var(--bg-secondary)]">
               <p className="text-xs text-[var(--text-secondary)] font-medium">
                 ไม่พบข้อมูลที่ตรงกับการค้นหาและตัวกรองของคุณ
               </p>
@@ -1168,7 +1168,7 @@ export default function ProjectSummaryView({ user }: Props) {
                   setFilterType('');
                   setFilterYear('');
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-lighter)] text-[11px] font-semibold rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-light)] text-[11px] font-semibold rounded-lg transition-colors cursor-pointer"
               >
                 ล้างข้อมูลการค้นหา
               </button>
@@ -1177,52 +1177,52 @@ export default function ProjectSummaryView({ user }: Props) {
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
-                  <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-lighter)] text-[var(--text-secondary)]">
-                    <th className="py-3 px-3 w-10 text-center font-bold">#</th>
-                    <th className="py-3 px-3 font-bold">ชื่อโครงการ</th>
-                    <th className="py-3 px-3 font-bold">ประเภท</th>
-                    <th className="py-3 px-3 text-center font-bold">ปีงบฯ</th>
-                    <th className="py-3 px-3 font-bold">ผู้รับผิดชอบ</th>
-                    <th className="py-3 px-3 text-center font-bold">ผู้เข้าร่วม</th>
-                    <th className="py-3 px-3 text-center font-bold">ระดับสำเร็จ</th>
-                    <th className="py-3 px-3 text-center font-bold">จัดการ</th>
+                  <tr className="bg-[var(--bg-secondary)] border-b border-[var(--border-light)] text-[var(--text-secondary)]">
+                    <th className="py-3 px-3 w-10 text-center font-semibold">#</th>
+                    <th className="py-3 px-3 font-semibold">ชื่อโครงการ</th>
+                    <th className="py-3 px-3 font-semibold">ประเภท</th>
+                    <th className="py-3 px-3 text-right font-semibold">ปีงบฯ</th>
+                    <th className="py-3 px-3 font-semibold">ผู้รับผิดชอบ</th>
+                    <th className="py-3 px-3 text-right font-semibold">ผู้เข้าร่วม</th>
+                    <th className="py-3 px-3 text-center font-semibold">ระดับสำเร็จ</th>
+                    <th className="py-3 px-3 text-right font-semibold">จัดการ</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--border-lighter)]">
+                <tbody className="divide-y divide-[var(--border-light)]">
                   {filteredSummaries.map((item, idx) => (
-                    <tr key={item.id || idx} className="hover:bg-[var(--bg-elevated)]/50 transition-colors">
-                      <td className="py-3 px-3 text-center font-mono tabular-nums font-semibold text-[var(--text-muted)]">{idx + 1}</td>
-                      <td className="py-3 px-3 font-bold text-[var(--text-primary)] max-w-[220px] truncate" title={item.name}>
+                    <tr key={item.id || idx} className="hover:bg-[var(--bg-secondary)]/60 transition-colors">
+                      <td className="py-3 px-3 text-center font-mono tabular-nums font-medium text-[var(--text-muted)]">{idx + 1}</td>
+                      <td className="py-3 px-3 font-semibold text-[var(--text-primary)] max-w-[220px] truncate" title={item.name}>
                         {item.name}
                       </td>
                       <td className="py-3 px-3">
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)]">
                           {item.type || 'วิชาการ'}
                         </span>
                       </td>
-                      <td className="py-3 px-3 text-center font-mono tabular-nums font-medium">{item.year}</td>
+                      <td className="py-3 px-3 text-right font-mono tabular-nums font-medium">{item.year}</td>
                       <td className="py-3 px-3 text-[var(--text-secondary)]">{item.owner || '-'}</td>
-                      <td className="py-3 px-3 text-center font-mono tabular-nums font-semibold text-emerald-600 dark:text-emerald-400">
+                      <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-[var(--text-primary)]">
                         {Number(item.participants || 0).toLocaleString()} คน
                       </td>
                       <td className="py-3 px-3 text-center">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400">
                           {(item.success || 'สูงมาก').split('(')[0].trim()}
                         </span>
                       </td>
-                      <td className="py-3 px-3 text-center">
-                        <div className="flex items-center justify-center gap-1">
+                      <td className="py-3 px-3 text-right">
+                        <div className="flex items-center justify-end gap-1">
                           <button
                             onClick={() => handleEditSaved(item)}
                             title="ดู/แก้ไข"
-                            className="p-1.5 hover:bg-blue-500/10 text-blue-600 rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg transition-colors cursor-pointer"
                           >
                             <Eye className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => handleDeleteSaved(item.id)}
                             title="ลบ"
-                            className="p-1.5 hover:bg-rose-500/10 text-rose-600 rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 hover:bg-rose-500/10 text-rose-500 rounded-lg transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>

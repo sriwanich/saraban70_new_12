@@ -67,19 +67,19 @@ export const SurveyCard: React.FC<SurveyCardProps> = ({
 
   return (
     <div 
-      className="group relative bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] border border-[var(--border-lighter)] hover:border-[var(--primary-color)]/40 rounded-[10px] p-5 transition-colors duration-150 flex flex-col justify-between"
+      className="group relative bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] hover:border-[var(--border-medium)] rounded-[10px] p-5 transition-colors duration-150 flex flex-col justify-between"
       style={{ borderTopWidth: '3px', borderTopColor: survey.settings.themeColor || '#2563eb' }}
     >
       <div className="space-y-3.5">
         {/* Header Badges */}
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${catBadge.bg}`}>
+            <span className={`px-2 py-0.5 rounded-md text-[11px] font-medium border ${catBadge.bg}`}>
               {catBadge.label}
             </span>
             {survey.settings.linkedDocNumber && (
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-[var(--border-lighter)] flex items-center gap-1">
-                <FileText className="w-3 h-3 text-blue-500" />
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-medium font-mono tabular-nums bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-light)] flex items-center gap-1">
+                <FileText className="w-3 h-3 text-[var(--text-muted)]" />
                 <span>{survey.settings.linkedDocNumber}</span>
               </span>
             )}
@@ -88,19 +88,19 @@ export const SurveyCard: React.FC<SurveyCardProps> = ({
           {/* Status Dropdown / Badge */}
           <div className="flex items-center gap-1.5">
             {isPublished && (
-              <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 กำลังเปิดรับคำตอบ
               </span>
             )}
             {isPaused && (
-              <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
                 <PauseCircle className="w-3 h-3" />
                 หยุดรับคำตอบชั่วคราว
               </span>
             )}
             {isDraft && (
-              <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-500/15 text-slate-600 dark:text-slate-400 border border-slate-500/30">
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-light)]">
                 ร่างแบบสำรวจ
               </span>
             )}
@@ -121,7 +121,7 @@ export const SurveyCard: React.FC<SurveyCardProps> = ({
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-3 gap-2 py-2 px-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-lighter)] text-center">
+        <div className="grid grid-cols-3 gap-2 py-2 px-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-center">
           <div>
             <span className="text-[10px] text-[var(--text-muted)] block font-medium">คำถาม</span>
             <span className="text-xs sm:text-sm font-mono tabular-nums font-bold text-[var(--text-primary)]">
@@ -153,12 +153,12 @@ export const SurveyCard: React.FC<SurveyCardProps> = ({
       </div>
 
       {/* Action Buttons Toolbar */}
-      <div className="mt-4 pt-3.5 border-t border-[var(--border-lighter)] flex items-center justify-between gap-1.5">
+      <div className="mt-4 pt-3.5 border-t border-[var(--border-light)] flex items-center justify-between gap-1.5">
         <div className="flex items-center gap-1">
           {canEdit && (
             <button
               onClick={() => onEdit(survey)}
-              className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-blue-600 hover:bg-blue-500/10 transition-colors"
+              className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
               title="แก้ไขแบบสำรวจ (Form Builder)"
             >
               <Edit3 className="w-4 h-4" />
@@ -167,18 +167,18 @@ export const SurveyCard: React.FC<SurveyCardProps> = ({
 
           <button
             onClick={() => onAnalytics(survey)}
-            className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-indigo-600 hover:bg-indigo-500/10 transition-colors relative"
+            className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors relative cursor-pointer"
             title="ดูสถิติและรายงานผล (Analytics & Responses)"
           >
             <BarChart3 className="w-4 h-4" />
             {(survey.responseCount || 0) > 0 && (
-              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500" />
             )}
           </button>
 
           <button
             onClick={() => onShare(survey)}
-            className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-emerald-600 hover:bg-emerald-500/10 transition-colors"
+            className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
             title="แชร์ลิงก์และ QR Code"
           >
             <Share2 className="w-4 h-4" />
@@ -187,7 +187,7 @@ export const SurveyCard: React.FC<SurveyCardProps> = ({
           {canEdit && (
             <button
               onClick={() => onDuplicate(survey)}
-              className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-purple-600 hover:bg-purple-500/10 transition-colors"
+              className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
               title="คัดลอกแบบสำรวจ (Duplicate)"
             >
               <Copy className="w-4 h-4" />
@@ -197,7 +197,7 @@ export const SurveyCard: React.FC<SurveyCardProps> = ({
           {canEdit && (
             <button
               onClick={() => onDelete(survey)}
-              className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-red-600 hover:bg-red-500/10 transition-colors"
+              className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
               title="ลบแบบสำรวจ"
             >
               <Trash2 className="w-4 h-4" />
@@ -207,7 +207,7 @@ export const SurveyCard: React.FC<SurveyCardProps> = ({
 
         <button
           onClick={() => onPreview(survey)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary-color)]/10 hover:bg-[var(--primary-color)] text-[var(--primary-color)] hover:text-[var(--primary-foreground)] text-xs font-semibold transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-medium transition-opacity cursor-pointer whitespace-nowrap shrink-0"
         >
           <span>ตอบแบบสำรวจ</span>
           <ArrowRight className="w-3.5 h-3.5" />

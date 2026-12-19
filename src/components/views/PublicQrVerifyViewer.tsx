@@ -428,12 +428,12 @@ export function PublicQrVerifyViewer() {
     };
 
     return (
-      <div className="min-h-screen bg-slate-50/70 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased py-6 sm:py-10 px-3 sm:px-6">
+      <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans antialiased py-6 sm:py-10 px-3 sm:px-6">
         <div className="max-w-3xl mx-auto space-y-5 sm:space-y-6 animate-in fade-in duration-300">
 
           {/* Official Agency Header */}
-          <div className="flex flex-col items-center text-center space-y-3 pb-5 border-b border-slate-200 dark:border-slate-800">
-            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 p-2 flex items-center justify-center shadow-md overflow-hidden">
+          <div className="flex flex-col items-center text-center space-y-3 pb-5 border-b border-[var(--border-light)]">
+            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] p-2 flex items-center justify-center overflow-hidden">
               <img 
                 src={getLogoSrc(orgLogo)} 
                 className="w-14 h-14 sm:w-16 sm:h-16 object-contain" 
@@ -448,11 +448,11 @@ export function PublicQrVerifyViewer() {
               />
             </div>
             <div className="space-y-1">
-              <h1 className="text-lg sm:text-xl md:text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+              <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-[var(--text-primary)] tracking-tight">
                 ระบบตรวจสอบความถูกต้องเอกสารอิเล็กทรอนิกส์
               </h1>
-              <p className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
-                {orgName} • EDMS Verification
+              <p className="text-xs sm:text-sm font-medium text-[var(--text-secondary)]">
+                {orgName} · EDMS Verification
               </p>
             </div>
           </div>
@@ -525,30 +525,30 @@ export function PublicQrVerifyViewer() {
                 </span>
               </div>
 
-              <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-800 space-y-1">
-                <span className="text-slate-400 font-bold block text-[11px]">ลงวันที่</span>
-                <span className="text-sm font-bold text-slate-800 dark:text-slate-200">
+              <div className="p-3 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)] space-y-1">
+                <span className="text-[var(--text-muted)] font-semibold block text-[11px]">ลงวันที่</span>
+                <span className="text-sm font-mono tabular-nums font-bold text-[var(--text-primary)]">
                   {docDetails?.date || '-'}
                 </span>
               </div>
 
-              <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-800 space-y-1">
-                <span className="text-slate-400 font-bold block text-[11px]">ฝ่ายงานผู้ปฏิบัติ</span>
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <div className="p-3 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)] space-y-1">
+                <span className="text-[var(--text-muted)] font-semibold block text-[11px]">ฝ่ายงานผู้ปฏิบัติ</span>
+                <span className="text-xs font-semibold text-[var(--text-primary)]">
                   {docDetails?.department || orgName}
                 </span>
               </div>
 
-              <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-800 space-y-1 sm:col-span-2 md:col-span-1">
-                <span className="text-slate-400 font-bold block text-[11px]">จาก (ต้นทาง)</span>
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <div className="p-3 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)] space-y-1 sm:col-span-2 md:col-span-1">
+                <span className="text-[var(--text-muted)] font-semibold block text-[11px]">จาก (ต้นทาง)</span>
+                <span className="text-xs font-semibold text-[var(--text-primary)]">
                   {docDetails?.from || '-'}
                 </span>
               </div>
 
-              <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/60 dark:border-slate-800 space-y-1 sm:col-span-2 md:col-span-2">
-                <span className="text-slate-400 font-bold block text-[11px]">ถึง (ปลายทาง)</span>
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <div className="p-3 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)] space-y-1 sm:col-span-2 md:col-span-2">
+                <span className="text-[var(--text-muted)] font-semibold block text-[11px]">ถึง (ปลายทาง)</span>
+                <span className="text-xs font-semibold text-[var(--text-primary)]">
                   {docDetails?.to || '-'}
                 </span>
               </div>
@@ -557,11 +557,11 @@ export function PublicQrVerifyViewer() {
 
             {/* Content / Summary (if available) */}
             {docDetails?.content && (
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              <div className="pt-2 border-t border-[var(--border-light)] space-y-1.5">
+                <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider block">
                   สรุปเนื้อหา / สาระสำคัญ
                 </span>
-                <div className="p-4 bg-slate-50 dark:bg-slate-950/50 rounded-2xl text-xs text-slate-700 dark:text-slate-300 leading-relaxed max-h-48 overflow-y-auto whitespace-pre-wrap">
+                <div className="p-4 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)] text-xs text-[var(--text-secondary)] leading-relaxed max-h-48 overflow-y-auto whitespace-pre-wrap">
                   {docDetails.content}
                 </div>
               </div>
@@ -574,7 +574,7 @@ export function PublicQrVerifyViewer() {
             <div className="space-y-3">
               <div className="flex items-center gap-2 px-1">
                 <Award className="w-5 h-5 text-emerald-500" />
-                <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-200">
+                <h3 className="font-bold text-sm sm:text-base text-[var(--text-primary)] tabular-nums">
                   ลายมือชื่อดิจิทัลที่ตรวจพบ ({signatures.length} รายการ)
                 </h3>
               </div>
@@ -583,19 +583,19 @@ export function PublicQrVerifyViewer() {
                 {signatures.map((sig, idx) => (
                   <div 
                     key={sig.id || idx}
-                    className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500/20 dark:border-emerald-900/40 shadow-xs space-y-3"
+                    className="p-4 sm:p-5 rounded-[10px] bg-[var(--bg-card)] border border-emerald-500/25 space-y-3"
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-light)] pb-2.5">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-xs">
+                        <span className="w-6 h-6 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-mono tabular-nums font-bold text-xs">
                           {idx + 1}
                         </span>
-                        <span className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+                        <span className="font-bold text-xs sm:text-sm text-[var(--text-primary)]">
                           ผู้ลงนามลำดับที่ {idx + 1} (Digital Signature Valid)
                         </span>
                       </div>
                       {sig.certificateSerial && (
-                        <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                        <span className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)]">
                           SN: {sig.certificateSerial.substring(0, 16)}...
                         </span>
                       )}
@@ -603,31 +603,31 @@ export function PublicQrVerifyViewer() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                       <div className="space-y-0.5">
-                        <p className="text-slate-400 font-bold text-[11px]">ผู้รับรองเอกสาร</p>
-                        <p className="font-bold text-slate-900 dark:text-slate-100 text-sm">{sig.signerName}</p>
-                        <p className="text-slate-500 dark:text-slate-400 text-xs">{sig.signerPosition} / {sig.signerDepartment}</p>
+                        <p className="text-[var(--text-muted)] font-semibold text-[11px]">ผู้รับรองเอกสาร</p>
+                        <p className="font-bold text-[var(--text-primary)] text-sm">{sig.signerName}</p>
+                        <p className="text-[var(--text-secondary)] text-xs">{sig.signerPosition} / {sig.signerDepartment}</p>
                       </div>
 
                       <div className="space-y-0.5 font-mono text-[11px]">
-                        <p className="text-slate-400 font-sans font-bold text-[11px]">เวลาประทับตราดิจิทัล (TSA Timestamp)</p>
-                        <p className="font-semibold text-slate-800 dark:text-slate-200">
+                        <p className="text-[var(--text-muted)] font-sans font-semibold text-[11px]">เวลาประทับตราดิจิทัล (TSA Timestamp)</p>
+                        <p className="font-semibold tabular-nums text-[var(--text-primary)]">
                           {sig.timestampFormatted || sig.timestampIso || '-'}
                         </p>
                         {sig.documentHash && (
-                          <p className="text-[10px] text-slate-400 truncate">
+                          <p className="text-[10px] text-[var(--text-muted)] truncate">
                             SHA-256: <span className="text-emerald-600 dark:text-emerald-400">{sig.documentHash.substring(0, 24)}...</span>
                           </p>
                         )}
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
-                      <span className="text-slate-400">CA: {sig.certificateIssuer || 'Electronic Transactions Development Agency (ETDA)'}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-light)] text-[11px]">
+                      <span className="text-[var(--text-muted)]">CA: {sig.certificateIssuer || 'Electronic Transactions Development Agency (ETDA)'}</span>
                       <a
                         href={`/api/digital-signatures/download-pdf/${sig.id}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 font-bold rounded-lg transition"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-emerald-700 dark:text-emerald-300 font-semibold rounded-lg transition-colors whitespace-nowrap"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>ดาวน์โหลดไฟล์ลงนามสมบูรณ์</span>
@@ -644,7 +644,7 @@ export function PublicQrVerifyViewer() {
             <button
               type="button"
               onClick={() => copyToClipboard(window.location.href)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-xs cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors whitespace-nowrap cursor-pointer"
             >
               {copied ? (
                 <>
@@ -653,7 +653,7 @@ export function PublicQrVerifyViewer() {
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4 text-slate-400" />
+                  <Copy className="w-4 h-4 text-[var(--text-muted)]" />
                   <span>คัดลอกลิงก์หน้าตรวจสอบ</span>
                 </>
               )}
@@ -661,7 +661,7 @@ export function PublicQrVerifyViewer() {
 
             <a
               href="/"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-black dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-bold transition shadow-md"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold transition-opacity whitespace-nowrap"
             >
               <span>เข้าสู่ระบบสารบรรณอิเล็กทรอนิกส์</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -669,8 +669,8 @@ export function PublicQrVerifyViewer() {
           </div>
 
           {/* Legal Notice Footer */}
-          <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed text-center space-y-1">
-            <p className="font-bold text-slate-700 dark:text-slate-300">
+          <div className="p-4 rounded-[10px] bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[11px] text-[var(--text-secondary)] leading-relaxed text-center space-y-1">
+            <p className="font-bold text-[var(--text-primary)]">
               ข้อควรทราบเกี่ยวกับการตรวจสอบความถูกต้อง:
             </p>
             <p>
@@ -680,9 +680,9 @@ export function PublicQrVerifyViewer() {
           </div>
 
           {/* Agency Footer */}
-          <div className="flex items-center justify-center gap-2 text-slate-400 dark:text-slate-500 text-[10px] sm:text-xs font-bold tracking-wider uppercase text-center pt-2">
+          <div className="flex items-center justify-center gap-2 text-[var(--text-muted)] text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-center pt-2">
             <Landmark className="w-3.5 h-3.5 shrink-0" />
-            <span>{orgName} • EDMS VERIFY</span>
+            <span>{orgName} · EDMS VERIFY</span>
           </div>
 
         </div>
@@ -804,10 +804,10 @@ export function PublicQrVerifyViewer() {
                 <button
                   type="button"
                   onClick={() => setIsPaused(!isPaused)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg sm:rounded-xl text-xs font-bold transition-all shadow-2xs active:scale-95 shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
                     isPaused 
-                      ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20' 
-                      : 'bg-white hover:bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
+                      ? 'bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)]' 
+                      : 'bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)]'
                   }`}
                   title={isPaused ? 'เริ่มนับถอยหลังต่อ' : 'หยุดนับถอยหลังชั่วคราว'}
                 >
@@ -826,7 +826,7 @@ export function PublicQrVerifyViewer() {
               </div>
 
               {/* Visual Progress Bar */}
-              <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 sm:h-2 overflow-hidden">
+              <div className="w-full bg-[var(--border-light)] rounded-full h-1.5 overflow-hidden">
                 <div 
                   className={`h-full transition-all duration-1000 ${isPaused ? 'bg-amber-500' : 'bg-emerald-500'}`}
                   style={{ width: `${(countdown / 5) * 100}%` }}
@@ -839,9 +839,9 @@ export function PublicQrVerifyViewer() {
         </div>
 
         {/* Agency Footer */}
-        <div className="flex items-center justify-center gap-2 text-slate-400 dark:text-slate-500 text-[10px] sm:text-xs font-bold tracking-wider uppercase text-center px-2">
+        <div className="flex items-center justify-center gap-2 text-[var(--text-muted)] text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-center px-2">
           <Landmark className="w-3.5 h-3.5 shrink-0" />
-          <span>{orgName} • EDMS VERIFY</span>
+          <span>{orgName} · EDMS VERIFY</span>
         </div>
 
       </div>

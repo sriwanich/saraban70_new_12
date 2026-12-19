@@ -251,7 +251,7 @@ export default function TorGeneratorView({ user, onSendToSignQueue }: { user: an
                     </button>
                     <button
                       onClick={handleDownload}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm transition-colors cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                       ส่งออก Word

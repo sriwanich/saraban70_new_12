@@ -968,7 +968,7 @@ export default function ActiveUsersRealtimeView({
               if (e.target === e.currentTarget) setInspectUser(null);
             }}
           >
-            <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-xl max-w-2xl w-full shadow-2xl relative overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[88vh] animate-scale-in opacity-100 z-10">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] max-w-2xl w-full relative overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[88vh] animate-scale-in opacity-100 z-10">
               {/* Modal Header */}
               <div className="px-5 py-4 border-b border-[var(--border-light)] flex items-center justify-between gap-3 shrink-0 bg-[var(--bg-elevated)]">
                 <div className="flex items-center gap-3 min-w-0">
@@ -1249,7 +1249,7 @@ export default function ActiveUsersRealtimeView({
             if (e.target === e.currentTarget) setMessageTarget(null);
           }}
         >
-          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-xl max-w-md w-full p-5 shadow-2xl space-y-4 relative overflow-hidden animate-scale-in opacity-100 z-10">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] max-w-md w-full p-5 space-y-4 relative overflow-hidden animate-scale-in opacity-100 z-10">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border-light)]">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] flex items-center justify-center">

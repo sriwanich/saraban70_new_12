@@ -44,12 +44,12 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="min-h-[400px] w-full flex items-center justify-center p-6 bg-[var(--bg-base)]">
-          <div className="max-w-md w-full bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-6 shadow-xl text-center">
-            <div className="w-14 h-14 mx-auto mb-4 bg-amber-500/10 text-amber-500 rounded-2xl flex items-center justify-center">
-              <AlertTriangle className="w-7 h-7" />
+          <div className="max-w-md w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 text-center">
+            <div className="w-12 h-12 mx-auto mb-4 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-lg flex items-center justify-center">
+              <AlertTriangle className="w-6 h-6" />
             </div>
             
-            <h2 className="text-xl font-bold text-[var(--text-primary)] mb-2">
+            <h2 className="text-lg font-semibold tracking-tight text-[var(--text-primary)] mb-2">
               {this.props.fallbackTitle || 'เกิดข้อผิดพลาดในการแสดงผล'}
             </h2>
             
@@ -61,16 +61,16 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleReset}
-                className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl transition flex items-center justify-center gap-2"
+                className="px-4 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-medium rounded-lg transition-opacity flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
-                <RefreshCw className="w-4 h-4" />
+                <RefreshCw className="w-3.5 h-3.5" />
                 ลองใหม่อีกครั้ง
               </button>
               
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="px-4 py-2.5 bg-[var(--bg-hover)] hover:bg-[var(--border-color)] text-[var(--text-primary)] border border-[var(--border-color)] text-sm font-medium rounded-xl transition flex items-center justify-center gap-2"
+                className="px-4 py-2 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] text-xs font-medium rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 รีเฟรชหน้าต่าง
               </button>
@@ -78,9 +78,9 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleGoHome}
-                className="px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-medium rounded-xl transition flex items-center justify-center gap-2"
+                className="px-4 py-2 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] text-xs font-medium rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
-                <Home className="w-4 h-4" />
+                <Home className="w-3.5 h-3.5" />
                 หน้าหลัก
               </button>
             </div>

@@ -1716,7 +1716,7 @@ export default function Dashboard({ onLogout, theme, setTheme, user, isSystemDar
                       className="fixed inset-0 z-40" 
                       onClick={() => setIsNotificationOpen(false)}
                     />
-                    <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] shadow-xl z-50 overflow-hidden transform origin-top-right animate-scale-in">
+                    <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] z-50 overflow-hidden transform origin-top-right animate-scale-in">
                       
                       {/* Header with Sub-tabs and Actions */}
                       <div className="p-2.5 border-b border-[var(--border-light)] bg-[var(--bg-secondary)] flex items-center justify-between gap-2">
@@ -1906,7 +1906,7 @@ export default function Dashboard({ onLogout, theme, setTheme, user, isSystemDar
                {isProfileDropdownOpen && (
                  <>
                    <div className="fixed inset-0 z-40" onClick={() => setIsProfileDropdownOpen(false)} />
-                   <div className="absolute right-0 mt-2 w-60 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] shadow-xl z-50 py-1.5 animate-scale-in origin-top-right">
+                   <div className="absolute right-0 mt-2 w-60 bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] z-50 py-1.5 animate-scale-in origin-top-right">
                      <div className="px-4 py-3 border-b border-[var(--border-light)] lg:hidden bg-[var(--bg-secondary)]">
                        <div className="font-medium text-sm text-[var(--text-primary)]">{currentUser?.firstName} {currentUser?.lastName}</div>
                        <div className="text-xs text-[var(--text-secondary)] mt-0.5">{currentUser?.position || currentUser?.role || 'User'}</div>
@@ -2029,7 +2029,7 @@ export default function Dashboard({ onLogout, theme, setTheme, user, isSystemDar
       {/* Profile Modal */}
       {isProfileModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-lg shadow-2xl overflow-hidden">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-lg overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-light)] bg-[var(--bg-secondary)]">
               <h3 className="font-sans font-semibold text-base text-[var(--text-primary)] flex items-center gap-2">
                 <User className="w-4 h-4 text-[var(--text-primary)]" /> จัดการโปรไฟล์ส่วนตัว
@@ -2238,7 +2238,7 @@ export default function Dashboard({ onLogout, theme, setTheme, user, isSystemDar
       {/* Delete Document Confirmation Modal */}
       {deletingDocId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-md shadow-2xl overflow-hidden">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-md overflow-hidden">
             <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-light)] bg-red-500/[0.04]">
               <h3 className="font-sans font-semibold text-base text-red-500 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-red-500" /> ยืนยันการลบหนังสือราชการ
@@ -2296,7 +2296,7 @@ export default function Dashboard({ onLogout, theme, setTheme, user, isSystemDar
       />
 
       {dashboardToast && (
-        <div className={`fixed bottom-4 right-4 z-[9999] max-w-sm bg-[var(--bg-card)] border rounded-xl shadow-xl px-4 py-3 flex items-center justify-between gap-3 animate-fade-in ${
+        <div className={`fixed bottom-4 right-4 z-[9999] max-w-sm bg-[var(--bg-card)] border rounded-[10px] px-4 py-3 flex items-center justify-between gap-3 animate-fade-in ${
           dashboardToast.type === 'error'
             ? 'border-red-500/30 text-red-500 dark:text-red-400'
             : dashboardToast.type === 'success'

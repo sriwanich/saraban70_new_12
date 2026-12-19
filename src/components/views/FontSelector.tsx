@@ -350,7 +350,7 @@ export function FontSelector({ currentFont, onSelectFont }: FontSelectorProps) {
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
           <div 
-            className="w-full max-w-2xl bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+            className="w-full max-w-2xl bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] overflow-hidden flex flex-col max-h-[85vh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -501,7 +501,7 @@ export function FontSelector({ currentFont, onSelectFont }: FontSelectorProps) {
                   placeholder="ค้นหาชื่อฟอนต์..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-light)] rounded-xl pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
+                  className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none"
                 />
                 {searchTerm && (
                   <button
@@ -534,10 +534,10 @@ export function FontSelector({ currentFont, onSelectFont }: FontSelectorProps) {
                       <div
                         key={font.name}
                         onClick={() => handleSelectFont(font.name)}
-                        className={`p-3 rounded-2xl border transition-all cursor-pointer relative flex flex-col justify-between gap-2 group ${
+                        className={`p-3 rounded-[10px] border transition-colors cursor-pointer relative flex flex-col justify-between gap-2 group ${
                           isSelected
-                            ? 'bg-indigo-500/10 border-indigo-500 text-indigo-900 dark:text-indigo-200 ring-2 ring-indigo-500/30'
-                            : 'bg-[var(--bg-canvas)] border-[var(--border-lighter)] hover:border-indigo-400 hover:bg-[var(--bg-elevated)]'
+                            ? 'bg-[var(--bg-elevated)] border-[var(--primary-color)] text-[var(--text-primary)]'
+                            : 'bg-[var(--bg-card)] border-[var(--border-light)] hover:border-[var(--border-medium)] hover:bg-[var(--bg-secondary)]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -579,7 +579,7 @@ export function FontSelector({ currentFont, onSelectFont }: FontSelectorProps) {
                               </button>
                             )}
                             {isSelected && (
-                              <span className="p-1 rounded-full bg-indigo-600 text-white">
+                              <span className="p-1 rounded-md bg-[var(--primary-color)] text-[var(--primary-foreground)]">
                                 <Check className="w-3 h-3" />
                               </span>
                             )}
@@ -601,15 +601,15 @@ export function FontSelector({ currentFont, onSelectFont }: FontSelectorProps) {
             </div>
 
             {/* Modal Footer */}
-            <div className="p-3 bg-[var(--bg-elevated)] border-t border-[var(--border-lighter)] text-xs text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2 shrink-0">
+            <div className="p-3 bg-[var(--bg-secondary)] border-t border-[var(--border-light)] text-xs text-[var(--text-muted)] flex flex-col sm:flex-row items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-1.5">
-                <Globe className="w-3.5 h-3.5 text-indigo-500" />
+                <Globe className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                 <span>รองรับ Google Fonts และฟอนต์ภาษาไทยมาตรฐานทั้งหมด</span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="px-4 py-1.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-medium)] hover:bg-[var(--border-light)] text-[var(--text-primary)] font-semibold transition-colors"
+                className="px-4 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] font-medium transition-colors cursor-pointer"
               >
                 ปิดหน้าต่าง
               </button>

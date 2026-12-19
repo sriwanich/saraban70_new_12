@@ -219,11 +219,11 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
   if (viewMode === 'preview' && selectedAnnouncement) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="no-print flex items-center justify-between bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+        <div className="no-print flex items-center justify-between bg-[var(--bg-card)] border border-[var(--border-light)] p-3.5 rounded-[10px]">
           <button
             type="button"
             onClick={() => setViewMode('list')}
-            className="flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xs font-semibold px-3 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>กลับหน้ารายการประกาศ</span>
@@ -233,7 +233,7 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
             <button
               type="button"
               onClick={() => handleEdit(selectedAnnouncement)}
-              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium rounded-xl flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Edit className="w-3.5 h-3.5" />
               <span>แก้ไขร่างนี้</span>
@@ -327,17 +327,17 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-sm flex flex-col gap-3">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-light)] p-4 rounded-[10px] flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-3">
           {/* Search Box */}
           <div className="relative flex-1 min-w-[240px]">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ค้นหาชื่อประกาศ, ประเภทภัย, อำเภอ, สาเหตุ..."
-              className="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-medium)]"
             />
           </div>
 
@@ -345,7 +345,7 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="text-xs py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300"
+            className="text-xs py-2 px-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] outline-none"
           >
             <option value="all">ทุกประเภทประกาศ</option>
             <option value="disaster_area">เขตพื้นที่ประสบสาธารณภัย</option>
@@ -359,7 +359,7 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
           <select
             value={disasterFilter}
             onChange={(e) => setDisasterFilter(e.target.value)}
-            className="text-xs py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300"
+            className="text-xs py-2 px-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] outline-none"
           >
             <option value="all">ทุกประเภทภัยพิบัติ</option>
             {DISASTER_TYPES.map(dt => (
@@ -371,7 +371,7 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
           <select
             value={amphoeFilter}
             onChange={(e) => setAmphoeFilter(e.target.value)}
-            className="text-xs py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300"
+            className="text-xs py-2 px-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] outline-none"
           >
             <option value="all">ทุกอำเภอในระยอง</option>
             {RAYONG_DISTRICTS.map(d => (
@@ -382,7 +382,7 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
           <button
             type="button"
             onClick={fetchAnnouncements}
-            className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl transition-colors"
+            className="p-2 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg transition-colors cursor-pointer"
             title="รีเฟรชข้อมูล"
           >
             <RefreshCw className="w-4 h-4" />
@@ -392,23 +392,23 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
 
       {/* Announcements List Cards */}
       {loading ? (
-        <div className="py-20 text-center flex flex-col items-center justify-center gap-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-          <RefreshCw className="w-6 h-6 animate-spin text-blue-600" />
-          <span className="text-xs text-slate-500 font-medium">กำลังโหลดประกาศเขตสาธารณภัย...</span>
+        <div className="py-20 text-center flex flex-col items-center justify-center gap-3 bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-light)]">
+          <RefreshCw className="w-6 h-6 animate-spin text-[var(--text-primary)]" />
+          <span className="text-xs text-[var(--text-muted)] font-medium">กำลังโหลดประกาศเขตสาธารณภัย...</span>
         </div>
       ) : filteredList.length === 0 ? (
-        <div className="py-20 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8">
-          <ShieldAlert className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-          <h3 className="text-base font-bold text-slate-700 dark:text-slate-300 mb-1">
+        <div className="py-20 text-center bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-light)] p-8">
+          <ShieldAlert className="w-10 h-10 text-[var(--text-muted)] mx-auto mb-3 opacity-50" />
+          <h3 className="text-base font-bold text-[var(--text-primary)] mb-1">
             ไม่พบประกาศตามเงื่อนไขที่ค้นหา
           </h3>
-          <p className="text-xs text-slate-500 mb-4">
+          <p className="text-xs text-[var(--text-muted)] mb-4">
             ลองปรับเปลี่ยนคำค้นหา หรือออกประกาศเขตพื้นที่ประสบภัยฉบับใหม่
           </p>
           <button
             type="button"
             onClick={handleCreateNew}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold inline-flex items-center gap-1.5"
+            className="px-4 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-opacity"
           >
             <Plus className="w-4 h-4" />
             ออกประกาศใหม่
@@ -425,42 +425,42 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
             return (
               <div
                 key={ann.id}
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 p-5 rounded-2xl shadow-xs hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="bg-[var(--bg-card)] border border-[var(--border-light)] hover:border-[var(--border-medium)] p-5 rounded-[10px] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="flex-1 space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${meta.badgeBg}`}>
+                    <span className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${meta.badgeBg}`}>
                       {meta.label}
                     </span>
-                    <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)]">
                       {ann.disasterType}
                     </span>
                     {ann.status === 'terminated' && (
-                      <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                      <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                         ยุติสถานการณ์แล้ว
                       </span>
                     )}
                     {ann.status === 'active' && (
-                      <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                      <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-light)]">
                         มีผลบังคับใช้
                       </span>
                     )}
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-[var(--text-muted)]">
                       ประกาศ ณ วันที่ {ann.announcementDay} {ann.announcementMonth} {ann.announcementYear}
                     </span>
                   </div>
 
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white line-clamp-1">
+                  <h3 className="text-sm font-bold text-[var(--text-primary)] line-clamp-1">
                     {ann.title}
                   </h3>
 
-                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
                     {ann.incidentCause}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-500">
-                    <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
-                      <MapPin className="w-3.5 h-3.5 text-blue-600" />
+                  <div className="flex flex-wrap items-center gap-4 text-[11px] text-[var(--text-muted)]">
+                    <span className="flex items-center gap-1 text-[var(--text-secondary)]">
+                      <MapPin className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                       พื้นที่: {amphoeSummary}
                     </span>
                     {ann.signerName && (
@@ -469,7 +469,7 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
                       </span>
                     )}
                     {ann.signedPdfUrl && (
-                      <span className="flex items-center gap-1 text-emerald-600 font-semibold">
+                      <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
                         <FileCheck className="w-3.5 h-3.5" />
                         มีไฟล์ PDF ลงนามแล้ว
                       </span>
@@ -484,7 +484,7 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
                       href={ann.signedPdfUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="p-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl transition-colors"
+                      className="p-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-lg transition-colors"
                       title="ดูไฟล์ PDF ลงนามจริง"
                     >
                       <Download className="w-4 h-4" />
@@ -494,7 +494,7 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
                   <button
                     type="button"
                     onClick={() => handlePreview(ann)}
-                    className="px-3 py-2 bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/40 dark:hover:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                    className="px-3 py-2 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <Eye className="w-4 h-4" />
                     <span>ตัวอย่าง A4</span>
@@ -503,7 +503,7 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
                   <button
                     type="button"
                     onClick={() => handleEdit(ann)}
-                    className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl transition-colors"
+                    className="p-2 hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent hover:border-[var(--border-light)] rounded-lg transition-colors cursor-pointer"
                     title="แก้ไขประกาศ"
                   >
                     <Edit className="w-4 h-4" />
@@ -512,7 +512,7 @@ export const DisasterAnnouncementView: React.FC<DisasterAnnouncementViewProps> =
                   <button
                     type="button"
                     onClick={() => handleDelete(ann)}
-                    className="p-2 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 rounded-xl transition-colors"
+                    className="p-2 hover:bg-rose-500/10 text-rose-500 rounded-lg transition-colors cursor-pointer"
                     title="ลบประกาศ"
                   >
                     <Trash2 className="w-4 h-4" />

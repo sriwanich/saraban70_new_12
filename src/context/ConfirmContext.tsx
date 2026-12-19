@@ -78,7 +78,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
           bg: 'bg-amber-500/[0.06] border-[var(--border-light)]',
           titleColor: 'text-amber-600 dark:text-amber-400',
           icon: <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />,
-          btnClass: 'bg-amber-600 hover:bg-amber-500 text-white',
+          btnClass: 'bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)]',
           btnIcon: <Check className="w-3.5 h-3.5 shrink-0" />,
           defaultConfirmText: 'ยืนยัน'
         };
@@ -103,7 +103,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
       {isOpen && options && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
           <div 
-            className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-xl w-full max-w-md shadow-2xl overflow-hidden animate-scale-up"
+            className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-md overflow-hidden animate-scale-up"
             role="dialog"
             aria-modal="true"
           >

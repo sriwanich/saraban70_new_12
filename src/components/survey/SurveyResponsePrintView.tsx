@@ -166,14 +166,14 @@ export const SurveyResponsePrintView: React.FC<SurveyResponsePrintViewProps> = (
       `}</style>
 
       {/* Floating Action Bar (Screen Only) */}
-      <div className="no-print w-full max-w-[210mm] flex items-center justify-between mb-3 px-3 py-2 bg-slate-800/90 backdrop-blur-md rounded-2xl border border-slate-700/80 text-white shadow-xl z-50 shrink-0">
-        <div className="flex items-center gap-2">
-          <span className="text-xs sm:text-sm font-bold text-blue-400 pl-2">ภาพรวมแบบตอบรับ A4 ราชการ</span>
-          <div className="flex items-center bg-slate-900/80 rounded-xl p-1 border border-slate-700 text-xs">
+      <div className="no-print w-full max-w-[210mm] flex items-center justify-between gap-3 mb-3 px-3 py-2 bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-medium)] text-[var(--text-primary)] z-50 shrink-0">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] pl-1">ภาพรวมแบบตอบรับ A4 ราชการ</span>
+          <div className="flex items-center bg-[var(--bg-secondary)] rounded-lg p-1 border border-[var(--border-light)] text-xs gap-1">
             <button
               type="button"
               onClick={() => setScaleMode('fit')}
-              className={`px-3 py-1 rounded-lg font-bold transition ${scaleMode === 'fit' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'}`}
+              className={`px-3 py-1 rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${scaleMode === 'fit' ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
             >
               <Maximize2 className="w-3.5 h-3.5 inline mr-1" />
               ย่อให้เห็นทั้งหน้า (Fit Page)
@@ -181,7 +181,7 @@ export const SurveyResponsePrintView: React.FC<SurveyResponsePrintViewProps> = (
             <button
               type="button"
               onClick={() => setScaleMode('full')}
-              className={`px-3 py-1 rounded-lg font-bold transition ${scaleMode === 'full' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-400 hover:text-white'}`}
+              className={`px-3 py-1 rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${scaleMode === 'full' ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
             >
               <ZoomIn className="w-3.5 h-3.5 inline mr-1" />
               ขนาดจริง 100%
@@ -189,11 +189,11 @@ export const SurveyResponsePrintView: React.FC<SurveyResponsePrintViewProps> = (
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={handlePrint}
-            className="flex items-center gap-2 px-4 py-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl font-bold shadow-md transition-all active:scale-95 cursor-pointer text-xs sm:text-sm"
+            className="flex items-center gap-2 px-4 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg font-semibold transition-opacity cursor-pointer text-xs sm:text-sm whitespace-nowrap shrink-0"
           >
             <Printer className="w-4 h-4" />
             <span>พิมพ์เอกสาร (Print A4)</span>
@@ -201,7 +201,7 @@ export const SurveyResponsePrintView: React.FC<SurveyResponsePrintViewProps> = (
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl transition-all cursor-pointer"
+            className="p-1.5 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg transition-colors cursor-pointer"
             title="ปิดหน้าต่าง"
           >
             <X className="w-4 h-4" />

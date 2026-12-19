@@ -353,7 +353,7 @@ ${committeeHTML}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Category & Template Selector with Search & Filter */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-xl p-5 shadow-sm space-y-4">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 space-y-4">
             
             {/* Search and Type Filter */}
             <div className="space-y-2">
@@ -364,7 +364,7 @@ ${committeeHTML}
                   placeholder="ค้นหาชื่อคำสั่ง/ประกาศ..."
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
+                  className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none"
                 />
                 {searchQuery && (
                   <button onClick={() => setSearchQuery('')} className="absolute right-2.5 top-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]">
@@ -373,27 +373,27 @@ ${committeeHTML}
                 )}
               </div>
 
-              <div className="flex gap-1.5 bg-[var(--bg-overlay)] p-1 rounded-lg border border-[var(--border-lighter)] text-[11px]">
+              <div className="flex gap-1 bg-[var(--bg-secondary)] p-1 rounded-lg border border-[var(--border-light)] text-[11px]">
                 <button
                   onClick={() => setFilterType('all')}
-                  className={`flex-1 py-1 rounded font-medium text-center transition-all cursor-pointer ${
-                    filterType === 'all' ? 'bg-[var(--bg-surface)] text-[var(--primary-color)] shadow-xs font-bold' : 'text-[var(--text-muted)]'
+                  className={`flex-1 py-1 rounded-md font-medium text-center transition-colors cursor-pointer ${
+                    filterType === 'all' ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   ทั้งหมด
                 </button>
                 <button
                   onClick={() => setFilterType('order')}
-                  className={`flex-1 py-1 rounded font-medium text-center transition-all cursor-pointer ${
-                    filterType === 'order' ? 'bg-[var(--bg-surface)] text-[var(--primary-color)] shadow-xs font-bold' : 'text-[var(--text-muted)]'
+                  className={`flex-1 py-1 rounded-md font-medium text-center transition-colors cursor-pointer ${
+                    filterType === 'order' ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   คำสั่ง
                 </button>
                 <button
                   onClick={() => setFilterType('announce')}
-                  className={`flex-1 py-1 rounded font-medium text-center transition-all cursor-pointer ${
-                    filterType === 'announce' ? 'bg-[var(--bg-surface)] text-[var(--primary-color)] shadow-xs font-bold' : 'text-[var(--text-muted)]'
+                  className={`flex-1 py-1 rounded-md font-medium text-center transition-colors cursor-pointer ${
+                    filterType === 'announce' ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   ประกาศ
@@ -486,10 +486,10 @@ ${committeeHTML}
 
         {/* Form Details */}
         <div className="lg:col-span-8 space-y-5">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-xl p-6 shadow-sm space-y-5">
-            <div className="border-b border-[var(--border-lighter)] pb-3 flex items-center justify-between">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 space-y-5">
+            <div className="border-b border-[var(--border-light)] pb-3 flex items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-semibold text-[var(--primary-color)] uppercase tracking-wider block">
+                <span className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider block">
                   {selectedCategory}
                 </span>
                 <h3 className="text-lg font-bold text-[var(--text-primary)] mt-0.5">
@@ -688,25 +688,25 @@ ${committeeHTML}
             </div>
 
             {/* Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border-lighter)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border-light)]">
               <button
                 onClick={handlePreview}
-                className="px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-bold rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-semibold rounded-lg hover:bg-[var(--bg-elevated)] transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <Eye className="w-4 h-4" /> แสดงตัวอย่างคำสั่ง
               </button>
               <div className="flex gap-2">
                 <button
                   onClick={handleSave}
-                  className="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-lg hover:bg-emerald-500 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save className="w-4 h-4" /> บันทึกเข้าคลังคำสั่ง
                 </button>
                 <button
                   onClick={() => downloadAsDoc(buildOrderHTML(), subject)}
-                  className="px-3.5 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] flex items-center gap-1.5 cursor-pointer"
                 >
-                  <FileDown className="w-4 h-4 text-blue-400" /> ส่งออก Word
+                  <FileDown className="w-4 h-4 text-[var(--text-secondary)]" /> ส่งออก Word
                 </button>
               </div>
             </div>
@@ -717,11 +717,11 @@ ${committeeHTML}
       {/* AI Smart Order Assistant Modal */}
       {showAiOrderModal && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fade-in">
-          <div className="bg-[var(--bg-surface)] border border-amber-500/40 rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden">
             {/* Modal Header */}
             <div className="p-4 bg-[var(--bg-secondary)] border-b border-[var(--border-light)] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 rounded-lg">
+                <div className="p-2 bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] rounded-lg">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
@@ -832,16 +832,16 @@ ${committeeHTML}
               <button
                 onClick={handleGenerateAiOrder}
                 disabled={isGeneratingAi || !aiTopic.trim()}
-                className="w-full py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-2.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] font-semibold text-xs rounded-lg transition-opacity flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isGeneratingAi ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
+                    <Loader2 className="w-4 h-4 animate-spin" />
                     AI กำลังค้นหาข้อกฎหมายและยกร่างเนื้อหาอย่างเป็นทางการ...
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4 text-amber-200" />
+                    <Sparkles className="w-4 h-4" />
                     ประมวลผลและยกร่างคำสั่งด้วย AI
                   </>
                 )}
@@ -849,14 +849,14 @@ ${committeeHTML}
 
               {/* AI Generated Result Preview */}
               {aiOrderResult && (
-                <div className="mt-4 p-4 bg-amber-50/50 dark:bg-amber-950/20 border border-amber-300 dark:border-amber-800 rounded-xl space-y-3 animate-fade-in">
-                  <div className="flex items-center justify-between border-b border-amber-200 dark:border-amber-800 pb-2">
-                    <span className="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                <div className="mt-4 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-lg space-y-3 animate-fade-in">
+                  <div className="flex items-center justify-between border-b border-emerald-500/20 pb-2">
+                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500" /> ผลการยกร่างด้วย AI เรียบร้อย
                     </span>
                     <button
                       onClick={handleApplyAiOrderResult}
-                      className="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-xs flex items-center gap-1 transition-all cursor-pointer"
+                      className="px-3 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg flex items-center gap-1 transition-opacity cursor-pointer"
                     >
                       <ArrowRight className="w-3.5 h-3.5" /> นำข้อมูลลงแบบฟอร์ม
                     </button>
@@ -874,7 +874,7 @@ ${committeeHTML}
                     </div>
                     <div>
                       <span className="font-bold text-[var(--text-secondary)]">อำนาจหน้าที่:</span>
-                      <p className="mt-0.5 whitespace-pre-line text-[var(--text-secondary)] pl-2 border-l-2 border-amber-400">
+                      <p className="mt-0.5 whitespace-pre-line text-[var(--text-secondary)] pl-2 border-l-2 border-[var(--border-medium)]">
                         {aiOrderResult.duties}
                       </p>
                     </div>
@@ -884,17 +884,17 @@ ${committeeHTML}
             </div>
 
             {/* Modal Footer */}
-            <div className="p-3 border-t border-[var(--border-lighter)] bg-[var(--bg-elevated)] flex justify-end gap-2">
+            <div className="p-3 border-t border-[var(--border-light)] bg-[var(--bg-secondary)] flex justify-end gap-2">
               <button
                 onClick={() => setShowAiOrderModal(false)}
-                className="px-4 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-xl hover:bg-[var(--border-lighter)] cursor-pointer"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer"
               >
                 ยกเลิก
               </button>
               {aiOrderResult && (
                 <button
                   onClick={handleApplyAiOrderResult}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg cursor-pointer flex items-center gap-1.5"
                 >
                   <CheckCircle2 className="w-4 h-4" /> ใช้แบบร่าง AI นี้
                 </button>
@@ -907,16 +907,16 @@ ${committeeHTML}
       {/* Preview Modal */}
       {previewHtml && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
-            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-elevated)]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] max-w-5xl w-full max-h-[95vh] flex flex-col overflow-hidden animate-fade-in">
+            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
               <h3 className="font-bold text-sm text-[var(--text-primary)] flex items-center gap-2">
-                <Eye className="w-4 h-4 text-[var(--primary-color)]" /> ตัวอย่างคำสั่ง / ประกาศ (A4 Official Preview)
+                <Eye className="w-4 h-4 text-[var(--text-primary)]" /> ตัวอย่างคำสั่ง / ประกาศ (A4 Official Preview)
               </h3>
-              <button onClick={() => setPreviewHtml(null)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 rounded-lg">
+              <button onClick={() => setPreviewHtml(null)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 rounded-lg cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-3 sm:p-6 overflow-y-auto flex-1 bg-slate-100 dark:bg-slate-900/60 custom-scrollbar">
+            <div className="p-3 sm:p-6 overflow-y-auto flex-1 bg-[var(--bg-secondary)] custom-scrollbar">
               <A4PaperPreview
                 title={`ตัวอย่างเอกสารคำสั่ง/ประกาศ: ${subject || selectedTemplateTitle}`}
                 subtitle={`จัดวางรูปแบบขนาดกระดาษมาตรฐาน A4 ตามระเบียบสำนักนายกรัฐมนตรี`}
@@ -924,17 +924,17 @@ ${committeeHTML}
                 extraActions={
                   <button
                     onClick={() => downloadAsDoc(previewHtml, subject)}
-                    className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                    className="px-3 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-opacity cursor-pointer"
                   >
                     <FileDown className="w-3.5 h-3.5" /> ดาวน์โหลด Word
                   </button>
                 }
               />
             </div>
-            <div className="p-3 border-t border-[var(--border-light)] flex justify-end gap-2 bg-[var(--bg-elevated)]">
+            <div className="p-3 border-t border-[var(--border-light)] flex justify-end gap-2 bg-[var(--bg-secondary)]">
               <button
                 onClick={() => setPreviewHtml(null)}
-                className="px-4 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--border-lighter)] cursor-pointer"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer"
               >
                 ปิดหน้าต่าง
               </button>

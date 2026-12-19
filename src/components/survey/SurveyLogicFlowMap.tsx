@@ -42,17 +42,17 @@ export const SurveyLogicFlowMap: React.FC<SurveyLogicFlowMapProps> = ({
   });
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col bg-[var(--bg-canvas)] overflow-hidden text-left">
+    <div className="flex-1 min-h-0 flex flex-col bg-[var(--bg-base)] overflow-hidden text-left">
       {/* Header Bar */}
-      <div className="p-4 bg-[var(--bg-surface)] border-b border-[var(--border-lighter)] flex items-center justify-between flex-wrap gap-3">
+      <div className="p-4 bg-[var(--bg-card)] border-b border-[var(--border-light)] flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-            <GitBranch className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] flex items-center justify-center shrink-0">
+            <GitBranch className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-              <span>แผนผังเส้นทางตรรกะ & การแตกกิ่งคำถาม (Logic Flow Map)</span>
-              <span className="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 text-xs font-mono font-bold">
+            <h3 className="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2 flex-wrap">
+              <span>แผนผังเส้นทางตรรกะ &amp; การแตกกิ่งคำถาม (Logic Flow Map)</span>
+              <span className="px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] text-xs font-mono tabular-nums font-medium">
                 {totalRulesCount} กฎเงื่อนไข
               </span>
             </h3>
@@ -63,12 +63,12 @@ export const SurveyLogicFlowMap: React.FC<SurveyLogicFlowMapProps> = ({
         </div>
 
         {/* Filter buttons */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)]">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
           <button
             onClick={() => setFilterType('all')}
-            className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 font-mono tabular-nums ${
               filterType === 'all'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -76,9 +76,9 @@ export const SurveyLogicFlowMap: React.FC<SurveyLogicFlowMapProps> = ({
           </button>
           <button
             onClick={() => setFilterType('has_logic')}
-            className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 font-mono tabular-nums ${
               filterType === 'has_logic'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -86,9 +86,9 @@ export const SurveyLogicFlowMap: React.FC<SurveyLogicFlowMapProps> = ({
           </button>
           <button
             onClick={() => setFilterType('no_logic')}
-            className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 font-mono tabular-nums ${
               filterType === 'no_logic'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -110,38 +110,38 @@ export const SurveyLogicFlowMap: React.FC<SurveyLogicFlowMapProps> = ({
               <div key={q.id} className="relative">
                 {/* Connecting Line */}
                 {idx < displayedQuestions.length - 1 && (
-                  <div className="absolute left-7 top-full h-4 w-0.5 bg-slate-300 dark:bg-slate-700 -z-0" />
+                  <div className="absolute left-7 top-full h-4 w-px bg-[var(--border-medium)] -z-0" />
                 )}
 
                 <div
-                  className={`p-4 sm:p-5 rounded-[10px] border transition-colors ${
+                  className={`p-4 sm:p-5 rounded-[10px] border transition-colors bg-[var(--bg-card)] ${
                     hasRules
-                      ? 'bg-[var(--bg-surface)] border-blue-500/50 ring-1 ring-blue-500/20'
-                      : 'bg-[var(--bg-surface)] border-[var(--border-lighter)] hover:border-slate-300 dark:hover:border-slate-700'
+                      ? 'border-[var(--border-strong)]'
+                      : 'border-[var(--border-light)] hover:border-[var(--border-medium)]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     
                     {/* Left: Question Badge & Title */}
                     <div className="flex items-start gap-3">
-                      <div className={`w-8 h-8 rounded-2xl flex items-center justify-center font-bold text-xs shrink-0 ${
+                      <div className={`w-8 h-8 rounded-md flex items-center justify-center font-mono tabular-nums font-semibold text-xs shrink-0 ${
                         hasRules
-                          ? 'bg-blue-600 text-white shadow-xs'
-                          : 'bg-slate-200 dark:bg-slate-800 text-[var(--text-secondary)]'
+                          ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                          : 'bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)]'
                       }`}>
                         {originalIndex + 1}
                       </div>
 
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-xs font-bold text-[var(--text-primary)]">
+                          <span className="text-xs font-semibold text-[var(--text-primary)]">
                             {q.title}
                           </span>
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[var(--bg-canvas)] text-[var(--text-secondary)] border border-[var(--border-lighter)]">
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-light)]">
                             {q.type}
                           </span>
                           {q.required && (
-                            <span className="text-xs font-bold text-rose-500">*จำเป็น</span>
+                            <span className="text-xs font-semibold text-rose-500">*จำเป็น</span>
                           )}
                         </div>
 
@@ -157,10 +157,10 @@ export const SurveyLogicFlowMap: React.FC<SurveyLogicFlowMapProps> = ({
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         onClick={() => onOpenLogicModal(q)}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                           hasRules
-                            ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 hover:bg-blue-500/25 border border-blue-500/30'
-                            : 'bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-blue-600 hover:bg-blue-500/10 border border-[var(--border-lighter)]'
+                            ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90'
+                            : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)]'
                         }`}
                       >
                         <GitBranch className="w-3.5 h-3.5" />
@@ -171,8 +171,8 @@ export const SurveyLogicFlowMap: React.FC<SurveyLogicFlowMapProps> = ({
 
                   {/* Logic Rules Detail Card */}
                   {hasRules && (
-                    <div className="mt-4 pt-3 border-t border-[var(--border-lighter)] space-y-2">
-                      <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider block">
+                    <div className="mt-4 pt-3 border-t border-[var(--border-light)] space-y-2">
+                      <span className="text-[10px] font-semibold text-[var(--text-muted)] uppercase tracking-wider block">
                         เงื่อนไขที่ทำงานกับข้อนี้ ({rules.length} กฎ):
                       </span>
 
@@ -180,21 +180,21 @@ export const SurveyLogicFlowMap: React.FC<SurveyLogicFlowMapProps> = ({
                         {rules.map((rule, rIdx) => (
                           <div
                             key={rule.id || rIdx}
-                            className="p-2.5 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] text-xs flex items-start justify-between gap-2"
+                            className="p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs flex items-start justify-between gap-2"
                           >
                             <div className="flex items-start gap-2">
-                              {rule.action === 'show' && <Eye className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />}
+                              {rule.action === 'show' && <Eye className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />}
                               {rule.action === 'hide' && <EyeOff className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />}
                               {rule.action === 'jump_to_question' && <FastForward className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />}
                               {rule.action === 'jump_to_end' && <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />}
-                              {rule.action === 'require' && <AlertCircle className="w-4 h-4 text-purple-500 shrink-0 mt-0.5" />}
+                              {rule.action === 'require' && <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />}
 
                               <span className="text-[var(--text-secondary)] leading-relaxed font-medium">
                                 {getReadableRuleDescription(rule, questions)}
                               </span>
                             </div>
 
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-blue-500/10 text-blue-600 shrink-0">
+                            <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] shrink-0">
                               {rule.conditionMatch === 'all' ? 'AND (ทุกข้อ)' : 'OR (ข้อใดข้อหนึ่ง)'}
                             </span>
                           </div>

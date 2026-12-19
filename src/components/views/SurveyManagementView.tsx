@@ -710,29 +710,29 @@ export const SurveyManagementView: React.FC<SurveyManagementViewProps> = ({
         </div>
       ) : (
         /* Table / List View */
-        <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs overflow-hidden">
+        <div className="rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[var(--bg-canvas)] border-b border-[var(--border-lighter)] text-[var(--text-muted)] uppercase tracking-wider font-semibold">
+              <thead className="bg-[var(--bg-secondary)] border-b border-[var(--border-light)] text-[var(--text-muted)] uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3 px-4">ชื่อแบบสำรวจ</th>
                   <th className="py-3 px-4">หมวดหมู่</th>
                   <th className="py-3 px-4">สถานะ</th>
-                  <th className="py-3 px-4 text-center">คำถาม</th>
-                  <th className="py-3 px-4 text-center">ผู้ตอบ</th>
+                  <th className="py-3 px-4 text-right">คำถาม</th>
+                  <th className="py-3 px-4 text-right">ผู้ตอบ</th>
                   <th className="py-3 px-4">วันที่สร้าง</th>
                   <th className="py-3 px-4 text-right">การจัดการ</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border-lighter)]">
+              <tbody className="divide-y divide-[var(--border-light)]">
                 {filteredSurveys.map(survey => {
                   const isPublished = survey.settings.status === 'published';
                   const isPaused = survey.settings.status === 'paused';
 
                   return (
-                    <tr key={survey.id} className="hover:bg-[var(--bg-elevated)] transition-colors">
+                    <tr key={survey.id} className="hover:bg-[var(--bg-elevated)]/60 transition-colors">
                       <td className="py-3.5 px-4 max-w-xs">
-                        <div className="font-bold text-[var(--text-primary)] hover:text-blue-600 transition-colors cursor-pointer" onClick={() => {
+                        <div className="font-semibold text-[var(--text-primary)] hover:underline transition-colors cursor-pointer" onClick={() => {
                           setSelectedSurvey(survey);
                           setCurrentView('respondent');
                         }}>
@@ -743,36 +743,36 @@ export const SurveyManagementView: React.FC<SurveyManagementViewProps> = ({
                         </div>
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-600 border border-blue-500/20">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-light)]">
                           {survey.categoryLabel || 'ทั่วไป'}
                         </span>
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {isPublished ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                             เปิดรับคำตอบ
                           </span>
                         ) : isPaused ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                             พักรับคำตอบ
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/15 text-slate-600 dark:text-slate-400">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--bg-secondary)] text-[var(--text-muted)] border border-[var(--border-light)]">
                             แบบร่าง
                           </span>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-center font-semibold text-[var(--text-primary)]">
+                      <td className="py-3.5 px-4 text-right font-mono tabular-nums font-semibold text-[var(--text-primary)] whitespace-nowrap">
                         {survey.questions?.length || 0} ข้อ
                       </td>
-                      <td className="py-3.5 px-4 text-center">
-                        <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                      <td className="py-3.5 px-4 text-right font-mono tabular-nums whitespace-nowrap">
+                        <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                           {survey.responseCount || 0}
                         </span>
-                        <span className="text-[10px] text-[var(--text-muted)] ml-0.5">ชุด</span>
+                        <span className="text-[10px] text-[var(--text-muted)] ml-1 font-sans">ชุด</span>
                       </td>
-                      <td className="py-3.5 px-4 whitespace-nowrap text-[11px] text-[var(--text-muted)]">
+                      <td className="py-3.5 px-4 whitespace-nowrap text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
                         {formatThaiDateShort(survey.createdAt)}
                       </td>
                       <td className="py-3.5 px-4 text-right whitespace-nowrap">
@@ -855,7 +855,7 @@ export const SurveyManagementView: React.FC<SurveyManagementViewProps> = ({
       {/* Template Library Modal */}
       {showTemplateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-3xl shadow-xl overflow-hidden flex flex-col max-h-[85vh]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-3xl overflow-hidden flex flex-col max-h-[85vh]">
             <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-light)] bg-[var(--bg-secondary)]">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)]">

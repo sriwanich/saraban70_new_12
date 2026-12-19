@@ -1879,7 +1879,7 @@ html, body {
             <select
               value={yearFilter}
               onChange={e => setYearFilter(e.target.value)}
-              className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--primary-color)] outline-none transition-all cursor-pointer shadow-sm"
+              className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors cursor-pointer"
             >
               <option value="all">แสดงทั้งหมด (ทุกปี)</option>
               {availableYears.map(year => (
@@ -1910,9 +1910,9 @@ html, body {
               type="button"
               onClick={handleViewDashboard}
               title="แดชบอร์ดสรุปผลเหตุด่วน"
-              className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] hover:text-indigo-600 hover:border-indigo-500/40 rounded-xl transition-all shadow-xs hover:shadow-md cursor-pointer text-xs font-bold group"
+              className="flex items-center justify-center gap-2 px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg transition-colors cursor-pointer text-xs font-semibold whitespace-nowrap shrink-0"
             >
-              <BarChart2 className="w-4 h-4 text-indigo-500 group-hover:scale-110 transition-transform" />
+              <BarChart2 className="w-4 h-4 text-[var(--text-secondary)]" />
               <span>แดชบอร์ดสรุปผล</span>
             </button>
             {canEdit && (
@@ -1920,17 +1920,17 @@ html, body {
                 type="button"
                 onClick={handleAddNew}
                 title="สร้างแบบรายงานเหตุด่วนสาธารณภัย / รายงานใหม่"
-                className="flex items-center justify-center gap-2 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl transition-all shadow-md shadow-red-600/20 hover:shadow-lg active:scale-[0.98] cursor-pointer text-xs font-bold group"
+                className="flex items-center justify-center gap-2 px-4 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg transition-opacity cursor-pointer text-xs font-semibold whitespace-nowrap shrink-0"
               >
-                <Plus className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                <Plus className="w-4 h-4" />
                 <span>สร้างแบบรายงานเหตุด่วนสาธารณภัย</span>
               </button>
             )}
           </div>
         </div>
 
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl overflow-hidden shadow-sm">
-          <div className="p-4 border-b border-[var(--border-light)] flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] overflow-hidden">
+          <div className="p-4 border-b border-[var(--border-light)] flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -1938,7 +1938,7 @@ html, body {
                 placeholder="ค้นหาสถานที่เกิดภัย, เลขที่เอกสาร, ผู้รายงาน..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] text-[var(--text-primary)] text-sm rounded-lg pl-9 pr-4 py-2 focus:outline-none focus:border-[var(--primary-color)] transition-colors"
+                className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] text-sm rounded-lg pl-9 pr-4 py-2 focus:outline-none focus:border-[var(--border-medium)] transition-colors"
               />
             </div>
 
@@ -1947,7 +1947,7 @@ html, body {
               <select
                 value={yearFilter}
                 onChange={e => setYearFilter(e.target.value)}
-                className="bg-[var(--bg-overlay)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-[var(--primary-color)] transition-colors cursor-pointer w-full"
+                className="bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-[var(--border-medium)] transition-colors cursor-pointer w-full"
               >
                 <option value="all">แสดงทั้งหมด (ทุกปี)</option>
                 {availableYears.map(year => (
@@ -1961,7 +1961,7 @@ html, body {
             {/* Desktop Table View */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-sm whitespace-nowrap min-w-[800px]">
-                <thead className="bg-[var(--bg-elevated)] text-[var(--text-secondary)] font-medium">
+                <thead className="bg-[var(--bg-secondary)] text-[var(--text-secondary)] text-xs font-semibold">
                   <tr>
                     <th className="px-4 py-3 border-b border-[var(--border-light)]">เลขที่/วันที่</th>
                     <th className="px-4 py-3 border-b border-[var(--border-light)]">สถานที่เกิดภัย</th>
@@ -1978,65 +1978,64 @@ html, body {
                     <tr><td colSpan={6} className="text-center py-10 text-[var(--text-muted)]">ไม่พบข้อมูลรายงานเหตุด่วน</td></tr>
                   ) : (
                     paginatedReports.map(report => (
-                      <tr key={report.id} className="hover:bg-[var(--bg-elevated)]/50 transition-colors group">
-                        <td className="px-4 py-4 align-top">
-                          <div className="font-semibold text-[var(--text-primary)] mb-0.5">{report.docNumber || '-'}</div>
-                          <div className="text-xs text-[var(--text-muted)] flex items-center gap-1.5">
+                      <tr key={report.id} className="hover:bg-[var(--bg-secondary)]/70 transition-colors group">
+                        <td className="px-4 py-3.5 align-top">
+                          <div className="font-mono font-semibold text-[var(--text-primary)] mb-0.5 tabular-nums">{report.docNumber || '-'}</div>
+                          <div className="text-xs text-[var(--text-muted)] flex items-center gap-1.5 font-mono tabular-nums">
                             <FileText className="w-3 h-3" />
                             {report.docDate || '-'}
                           </div>
                         </td>
-                        <td className="px-4 py-4 align-top">
+                        <td className="px-4 py-3.5 align-top">
                           <div className="text-[var(--text-primary)] font-medium max-w-[220px] truncate leading-snug" title={report.location}>{report.location}</div>
-                          <div className="text-[11px] text-[var(--text-secondary)] mt-1 flex items-center gap-1">
-                             <span className="w-1.5 h-1.5 rounded-full bg-blue-500/50"></span>
+                          <div className="text-[11px] text-[var(--text-muted)] mt-1">
                              {report.amphoe && report.amphoe !== 'ไม่ระบุอำเภอ' ? report.amphoe : 'ไม่ระบุพื้นที่'}
                           </div>
                         </td>
-                        <td className="px-4 py-4 align-top">
+                        <td className="px-4 py-3.5 align-top">
                           <div className="flex flex-wrap gap-1">
                             {report.incidentTypes.slice(0, 2).map((t, idx) => (
-                              <span key={idx} className="bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded border border-amber-200/50 dark:border-amber-800/30">{t}</span>
+                              <span key={idx} className="bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-semibold px-2 py-0.5 rounded-md border border-amber-500/20">{t}</span>
                             ))}
                             {report.incidentTypes.length > 2 && (
-                              <span className="bg-slate-50 text-slate-600 dark:bg-slate-800 dark:text-slate-400 text-[10px] font-bold px-2 py-0.5 rounded border border-slate-200/50 dark:border-slate-700/50">+{report.incidentTypes.length - 2}</span>
+                              <span className="bg-[var(--bg-secondary)] text-[var(--text-secondary)] text-[10px] font-mono tabular-nums font-semibold px-2 py-0.5 rounded-md border border-[var(--border-light)]">+{report.incidentTypes.length - 2}</span>
                             )}
                           </div>
                         </td>
-                        <td className="px-4 py-4 align-top">
+                        <td className="px-4 py-3.5 align-top">
                           {report.severity === 'รุนแรง' ? (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-400 border border-red-200 dark:border-red-900/30">รุนแรง</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">รุนแรง</span>
                           ) : report.severity === 'ปานกลาง' ? (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-700 dark:bg-orange-950/30 dark:text-orange-400 border border-orange-200 dark:border-orange-900/30">ปานกลาง</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">ปานกลาง</span>
                           ) : (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/30">เล็กน้อย</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">เล็กน้อย</span>
                           )}
                         </td>
-                        <td className="px-4 py-4 align-top">
-                          <div className="text-sm font-semibold text-[var(--text-primary)]">{report.reporterName || '-'}</div>
-                          <div className="text-[11px] text-[var(--text-muted)] truncate max-w-[150px] italic">{report.reporterPosition || '-'}</div>
+                        <td className="px-4 py-3.5 align-top">
+                          <div className="text-sm font-medium text-[var(--text-primary)]">{report.reporterName || '-'}</div>
+                          <div className="text-[11px] text-[var(--text-muted)] truncate max-w-[150px]">{report.reporterPosition || '-'}</div>
                         </td>
-                        <td className="px-4 py-4 align-top text-right">
-                          <div className="flex items-center justify-end gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
+                        <td className="px-4 py-3.5 align-top text-right">
+                          <div className="flex items-center justify-end gap-1.5">
                             {onNavigateToAnnouncement && (
                               <button 
                                 onClick={() => onNavigateToAnnouncement(report)} 
-                                className="px-2.5 py-1.5 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 rounded-lg transition-all flex items-center gap-1 shadow-xs" 
+                                className="px-2.5 py-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 rounded-lg transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer" 
                                 title="ออกประกาศเขตประสบสาธารณภัยจากรายงานนี้"
                               >
-                                <ShieldAlert className="w-3.5 h-3.5 text-rose-600" />
+                                <ShieldAlert className="w-3.5 h-3.5" />
                                 <span className="hidden xl:inline">ออกประกาศ</span>
                               </button>
                             )}
-                            <button onClick={() => { handleViewPreview(report, 'list'); }} className="p-2 text-indigo-600 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-900/20 dark:hover:bg-indigo-900/40 rounded-lg transition-all" title="ดูตัวอย่างก่อนพิมพ์">
+                            <button onClick={() => { handleViewPreview(report, 'list'); }} className="p-2 text-[var(--text-secondary)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] border border-[var(--border-light)] rounded-lg transition-colors cursor-pointer" title="ดูตัวอย่างก่อนพิมพ์">
                               <FileText className="w-4 h-4" />
                             </button>
                             {canEdit && (
                               <>
-                                <button onClick={() => handleEdit(report)} className="p-2 text-blue-600 bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/20 dark:hover:bg-blue-900/40 rounded-lg transition-all" title="แก้ไข">
+                                <button onClick={() => handleEdit(report)} className="p-2 text-[var(--text-secondary)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] border border-[var(--border-light)] rounded-lg transition-colors cursor-pointer" title="แก้ไข">
                                   <Edit className="w-4 h-4" />
                                 </button>
-                                <button onClick={() => handleDelete(report.id)} className="p-2 text-red-600 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:hover:bg-red-900/40 rounded-lg transition-all" title="ลบ">
+                                <button onClick={() => handleDelete(report.id)} className="p-2 text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 rounded-lg transition-colors cursor-pointer" title="ลบ">
                                   <Trash2 className="w-4 h-4" />
                                 </button>
                               </>
@@ -2058,71 +2057,71 @@ html, body {
                   <div className="text-center py-10 text-[var(--text-muted)]">ไม่พบข้อมูลรายงานเหตุด่วน</div>
                 ) : (
                   paginatedReports.map(report => (
-                    <div key={report.id} className="p-4 hover:bg-[var(--bg-elevated)]/50 transition-colors group">
+                    <div key={report.id} className="p-4 hover:bg-[var(--bg-secondary)]/60 transition-colors group">
                       <div className="flex justify-between items-start mb-3 gap-3">
                         <div className="flex-1">
-                           <div className="font-bold text-[var(--text-primary)] text-sm line-clamp-2 leading-relaxed">
+                           <div className="font-semibold text-[var(--text-primary)] text-sm line-clamp-2 leading-relaxed">
                              {report.location}
                            </div>
-                           <div className="text-[10px] text-[var(--text-secondary)] mt-2 flex flex-wrap gap-2 items-center">
-                             <span className="font-bold text-[var(--primary-color)] bg-blue-50 dark:bg-blue-900/20 px-1.5 py-0.5 rounded border border-blue-100 dark:border-blue-800/30">{report.docNumber || '-'}</span>
-                             <span className="flex items-center gap-1">
-                               <FileText className="w-3 h-3 text-[var(--text-muted)]" />
+                           <div className="text-[11px] text-[var(--text-secondary)] mt-2 flex flex-wrap gap-2 items-center font-mono tabular-nums">
+                             <span className="font-semibold text-[var(--text-primary)] bg-[var(--bg-secondary)] px-1.5 py-0.5 rounded-md border border-[var(--border-light)]">{report.docNumber || '-'}</span>
+                             <span className="flex items-center gap-1 text-[var(--text-muted)]">
+                               <FileText className="w-3 h-3" />
                                {report.docDate || '-'}
                              </span>
                            </div>
                         </div>
-                        <div className="flex flex-col items-end gap-2 flex-shrink-0">
+                        <div className="flex flex-col items-end gap-2 shrink-0">
                            {report.severity === 'รุนแรง' ? (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300 border border-red-200 dark:border-red-800/50">รุนแรง</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">รุนแรง</span>
                           ) : report.severity === 'ปานกลาง' ? (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-300 border border-orange-200 dark:border-orange-800/50">ปานกลาง</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">ปานกลาง</span>
                           ) : (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300 border border-green-200 dark:border-green-800/50">เล็กน้อย</span>
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">เล็กน้อย</span>
                           )}
                         </div>
                       </div>
                       
                       <div className="flex flex-wrap gap-1 mb-4">
                          {report.incidentTypes.slice(0, 3).map((t, idx) => (
-                            <span key={idx} className="bg-[var(--bg-canvas)] border border-[var(--border-light)] text-[var(--text-secondary)] text-[10px] px-2 py-0.5 rounded-md font-medium">{t}</span>
+                            <span key={idx} className="bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] text-[10px] px-2 py-0.5 rounded-md font-medium">{t}</span>
                          ))}
                          {report.incidentTypes.length > 3 && (
-                            <span className="bg-[var(--bg-canvas)] border border-[var(--border-light)] text-[var(--text-secondary)] text-[10px] px-2 py-0.5 rounded-md font-medium">+{report.incidentTypes.length - 3}</span>
+                            <span className="bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] text-[10px] px-2 py-0.5 rounded-md font-mono tabular-nums font-medium">+{report.incidentTypes.length - 3}</span>
                          )}
                       </div>
 
-                      <div className="flex items-center justify-between mt-3 pt-3 border-t border-[var(--border-lighter)]">
+                      <div className="flex items-center justify-between mt-3 pt-3 border-t border-[var(--border-light)]">
                         <div className="flex items-center gap-2 max-w-[65%]">
-                           <div className="w-7 h-7 rounded-lg bg-[var(--bg-overlay)] flex items-center justify-center text-[var(--text-secondary)] border border-[var(--border-light)] flex-shrink-0">
+                           <div className="w-7 h-7 rounded-lg bg-[var(--bg-secondary)] flex items-center justify-center text-[var(--text-secondary)] border border-[var(--border-light)] shrink-0">
                               <span className="text-[10px] font-bold">{report.reporterName ? report.reporterName.charAt(0) : '?'}</span>
                            </div>
                            <div className="truncate">
-                             <div className="text-[11px] font-bold text-[var(--text-primary)] truncate">{report.reporterName || '-'}</div>
-                             <div className="text-[9px] text-[var(--text-muted)] truncate italic">{report.reporterPosition || '-'}</div>
+                             <div className="text-[11px] font-semibold text-[var(--text-primary)] truncate">{report.reporterName || '-'}</div>
+                             <div className="text-[10px] text-[var(--text-muted)] truncate">{report.reporterPosition || '-'}</div>
                            </div>
                         </div>
 
-                        <div className="flex items-center gap-1 flex-shrink-0">
+                        <div className="flex items-center gap-1 shrink-0">
                           {onNavigateToAnnouncement && (
                             <button 
                               onClick={() => onNavigateToAnnouncement(report)} 
-                              className="px-2 py-1.5 text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg transition-all flex items-center gap-1" 
+                              className="px-2 py-1.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 rounded-lg transition-colors flex items-center gap-1" 
                               title="ออกประกาศเขตประสบสาธารณภัยจากรายงานนี้"
                             >
-                              <ShieldAlert className="w-3.5 h-3.5 text-rose-600" />
+                              <ShieldAlert className="w-3.5 h-3.5" />
                               <span>ออกประกาศ</span>
                             </button>
                           )}
-                          <button onClick={() => { handleViewPreview(report, 'list'); }} className="p-2 text-indigo-600 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-900/20 dark:hover:bg-indigo-900/40 rounded-lg transition-all" title="ดูตัวอย่างก่อนพิมพ์">
+                          <button onClick={() => { handleViewPreview(report, 'list'); }} className="p-2 text-[var(--text-secondary)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] rounded-lg transition-colors" title="ดูตัวอย่างก่อนพิมพ์">
                             <FileText className="w-4 h-4" />
                           </button>
                           {canEdit && (
                             <>
-                              <button onClick={() => handleEdit(report)} className="p-2 text-blue-600 bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/20 dark:hover:bg-blue-900/40 rounded-lg transition-all" title="แก้ไข">
+                              <button onClick={() => handleEdit(report)} className="p-2 text-[var(--text-secondary)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] rounded-lg transition-colors" title="แก้ไข">
                                 <Edit className="w-4 h-4" />
                               </button>
-                              <button onClick={() => handleDelete(report.id)} className="p-2 text-red-600 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:hover:bg-red-900/40 rounded-lg transition-all" title="ลบ">
+                              <button onClick={() => handleDelete(report.id)} className="p-2 text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 rounded-lg transition-colors" title="ลบ">
                                 <Trash2 className="w-4 h-4" />
                               </button>
                             </>
@@ -2136,15 +2135,15 @@ html, body {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="px-4 py-4 border-t border-[var(--border-light)] flex flex-col sm:flex-row items-center justify-between gap-4 bg-[var(--bg-elevated)]/30">
-                <div className="text-xs text-[var(--text-secondary)] font-medium order-2 sm:order-1">
+              <div className="px-4 py-3.5 border-t border-[var(--border-light)] flex flex-col sm:flex-row items-center justify-between gap-4 bg-[var(--bg-secondary)]/40">
+                <div className="text-xs text-[var(--text-secondary)] font-medium order-2 sm:order-1 font-mono tabular-nums">
                   แสดงรายการที่ <span className="text-[var(--text-primary)] font-bold">{(currentPage - 1) * itemsPerPage + 1}</span> ถึง <span className="text-[var(--text-primary)] font-bold">{Math.min(currentPage * itemsPerPage, filteredReports.length)}</span> จากทั้งหมด <span className="text-[var(--text-primary)] font-bold">{filteredReports.length}</span> รายการ
                 </div>
                 <div className="flex items-center gap-1 order-1 sm:order-2">
                   <button
                     onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
                     disabled={currentPage === 1}
-                    className="p-1.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                    className="p-1.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -2159,10 +2158,10 @@ html, body {
                           )}
                           <button
                             onClick={() => setCurrentPage(p)}
-                            className={`min-w-[32px] h-8 flex items-center justify-center rounded-lg text-xs font-mono font-bold tabular-nums transition-all ${
+                            className={`min-w-[32px] h-8 flex items-center justify-center rounded-lg text-xs font-mono font-bold tabular-nums transition-colors cursor-pointer ${
                               currentPage === p
                                 ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
-                                : 'border border-[var(--border-light)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
+                                : 'border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                             }`}
                           >
                             {p}
@@ -2174,7 +2173,7 @@ html, body {
                   <button
                     onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
                     disabled={currentPage === totalPages}
-                    className="p-1.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                    className="p-1.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
                     <ArrowRight className="w-4 h-4" />
                   </button>
@@ -2194,9 +2193,9 @@ html, body {
           <button 
             onClick={() => setViewMode('list')}
             title="ย้อนกลับ"
-            className="p-3 hover:bg-[var(--bg-surface)] border border-transparent hover:border-[var(--border-light)] rounded-xl text-[var(--text-secondary)] transition-all"
+            className="p-2.5 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] rounded-lg text-[var(--text-secondary)] transition-colors cursor-pointer"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
           <div>
             <h1 className="text-2xl font-bold text-[var(--text-primary)]">
@@ -2206,7 +2205,7 @@ html, body {
           </div>
         </div>
 
-        <div className="grid grid-flow-col gap-3">
+        <div className="grid grid-flow-col gap-2">
           <input 
             type="file" 
             ref={fileInputRef} 
@@ -2218,9 +2217,9 @@ html, body {
             onClick={() => fileInputRef.current?.click()}
             disabled={isScanning}
             title="สแกนเอกสารด้วย AI"
-            className="p-3 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-purple-600 hover:border-purple-400 dark:hover:border-purple-600 dark:hover:bg-purple-900/20 rounded-xl transition-all hover:shadow-md group flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+            className="p-2.5 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg transition-colors flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
-            {isScanning ? <Loader2 className="w-6 h-6 animate-spin" /> : <Scan className="w-6 h-6 group-hover:scale-110 transition-transform" />}
+            {isScanning ? <Loader2 className="w-5 h-5 animate-spin" /> : <Scan className="w-5 h-5" />}
           </button>
           
           <button 
@@ -2240,9 +2239,9 @@ html, body {
               setFormData(convertedData);
             }}
             title="แปลงเลขอารบิกในฟอร์มเป็นเลขไทยทั้งหมด"
-            className="p-3 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-blue-600 hover:border-blue-400 dark:hover:border-blue-600 dark:hover:bg-blue-900/20 rounded-xl transition-all hover:shadow-md group flex items-center justify-center"
+            className="p-2.5 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg transition-colors flex items-center justify-center cursor-pointer"
           >
-            <svg className="w-6 h-6 group-hover:scale-110 transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/>
               <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
               <path d="m3 15 2 2 4-4"/>
@@ -2252,18 +2251,18 @@ html, body {
           <button 
             onClick={() => { handleViewPreview(formData as UrgentIncident, 'form'); }}
             title="ดูตัวอย่างก่อนพิมพ์"
-            className="p-3 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-indigo-600 hover:border-indigo-400 dark:hover:border-indigo-600 dark:hover:bg-indigo-900/20 rounded-xl transition-all hover:shadow-md group flex items-center justify-center"
+            className="p-2.5 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg transition-colors flex items-center justify-center cursor-pointer"
           >
-            <FileText className="w-6 h-6 group-hover:scale-110 transition-transform" />
+            <FileText className="w-5 h-5" />
           </button>
 
           <button 
             onClick={handleSave}
             disabled={isSaving}
             title="บันทึกข้อมูล"
-            className="p-3 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-emerald-600 hover:border-emerald-400 dark:hover:border-emerald-600 dark:hover:bg-emerald-900/20 rounded-xl transition-all hover:shadow-md group flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+            className="p-2.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg transition-opacity flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
-            {isSaving ? <Loader2 className="w-6 h-6 animate-spin" /> : <Save className="w-6 h-6 group-hover:scale-110 transition-transform" />}
+            {isSaving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
           </button>
         </div>
       </div>
@@ -2271,15 +2270,15 @@ html, body {
       <div className="space-y-6">
         {/* Banner แจ้งเตือน validationError */}
         {validationError && (
-          <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-xl p-4 flex items-start gap-3 text-amber-900 dark:text-amber-200 shadow-sm">
-            <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+          <div className="bg-amber-500/10 border border-amber-500/30 rounded-[10px] p-4 flex items-start gap-3 text-amber-700 dark:text-amber-200">
+            <AlertCircle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
             <div className="flex-1 text-sm font-medium">
-              <p className="font-bold text-amber-950 dark:text-amber-100">ข้อมูลยังไม่สมบูรณ์</p>
-              <p className="mt-0.5 text-amber-800 dark:text-amber-300">{validationError}</p>
+              <p className="font-semibold">ข้อมูลยังไม่สมบูรณ์</p>
+              <p className="mt-0.5 opacity-90">{validationError}</p>
             </div>
             <button 
               onClick={() => setValidationError(null)} 
-              className="text-amber-600 hover:text-amber-800 p-1 rounded-lg"
+              className="opacity-70 hover:opacity-100 p-1 rounded-lg cursor-pointer"
             >
               <XCircle className="w-5 h-5" />
             </button>
@@ -2288,78 +2287,78 @@ html, body {
 
         {/* Status Notification Box หลังจากกดบันทึกข้อมูล */}
         {saveFeedback && saveFeedback.show && (
-          <div className={`rounded-2xl border p-5 sm:p-6 shadow-md transition-all ${
+          <div className={`rounded-[10px] border p-5 transition-colors ${
             saveFeedback.status === 'success' 
-              ? 'bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800/80 text-emerald-950 dark:text-emerald-100' 
-              : 'bg-red-50/90 dark:bg-red-950/40 border-red-300 dark:border-red-800/80 text-red-950 dark:text-red-100'
+              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-100' 
+              : 'bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-100'
           }`}>
             <div className="flex items-start gap-4">
-              <div className={`p-3 rounded-2xl flex-shrink-0 ${
+              <div className={`p-2.5 rounded-lg shrink-0 ${
                 saveFeedback.status === 'success' 
-                  ? 'bg-emerald-600 text-white shadow-sm' 
-                  : 'bg-red-600 text-white shadow-sm'
+                  ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' 
+                  : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20'
               }`}>
                 {saveFeedback.status === 'success' ? (
-                  <CheckCircle2 className="w-8 h-8" />
+                  <CheckCircle2 className="w-6 h-6" />
                 ) : (
-                  <AlertCircle className="w-8 h-8" />
+                  <AlertCircle className="w-6 h-6" />
                 )}
               </div>
 
               <div className="flex-1 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide uppercase ${
+                    <span className={`px-2 py-0.5 rounded-md text-[11px] font-semibold tracking-wide uppercase ${
                       saveFeedback.status === 'success' 
-                        ? 'bg-emerald-200/80 text-emerald-900 dark:bg-emerald-800 dark:text-emerald-100' 
-                        : 'bg-red-200/80 text-red-900 dark:bg-red-800 dark:text-red-100'
+                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25' 
+                        : 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/25'
                     }`}>
-                      {saveFeedback.status === 'success' ? 'บันทึกสำเร็จ (SUCCESS)' : 'บันทึกไม่สำเร็จ (FAILED)'}
+                      {saveFeedback.status === 'success' ? 'บันทึกสำเร็จ' : 'บันทึกไม่สำเร็จ'}
                     </span>
                     {saveFeedback.timestamp && (
-                      <span className="text-xs text-[var(--text-muted)] flex items-center gap-1">
+                      <span className="text-xs text-[var(--text-muted)] font-mono tabular-nums">
                         เวลา {saveFeedback.timestamp} น.
                       </span>
                     )}
                   </div>
                   <button 
                     onClick={() => setSaveFeedback(null)} 
-                    className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-lg transition-colors"
+                    className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded-lg transition-colors cursor-pointer"
                   >
                     <XCircle className="w-5 h-5" />
                   </button>
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-bold tracking-tight">
+                  <h3 className="text-base font-bold tracking-tight text-[var(--text-primary)]">
                     {saveFeedback.message}
                   </h3>
                   {saveFeedback.status === 'success' && saveFeedback.report && (
-                    <p className="text-sm opacity-90 mt-1">
+                    <p className="text-xs text-[var(--text-secondary)] mt-1">
                       ระบบได้ทำการจัดเก็บและบันทึกข้อมูลแบบรายงานเหตุด่วนสาธารณภัยเข้าสู่ระบบเรียบร้อยแล้ว
                     </p>
                   )}
                 </div>
 
                 {saveFeedback.status === 'success' && saveFeedback.report && (
-                  <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded-xl p-4 border border-emerald-200/60 dark:border-emerald-800/50 text-xs sm:text-sm space-y-2 text-slate-800 dark:text-slate-200 shadow-inner">
+                  <div className="bg-[var(--bg-card)] rounded-lg p-3.5 border border-[var(--border-light)] text-xs sm:text-sm space-y-2 text-[var(--text-primary)]">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <div>
-                        <span className="font-semibold text-slate-500 dark:text-slate-400">เลขที่หนังสือ:</span>{' '}
-                        <span className="font-bold text-emerald-700 dark:text-emerald-400">{saveFeedback.report.docNumber || 'ไม่ระบุ'}</span>
+                        <span className="font-medium text-[var(--text-secondary)]">เลขที่หนังสือ:</span>{' '}
+                        <span className="font-mono font-semibold text-[var(--text-primary)] tabular-nums">{saveFeedback.report.docNumber || 'ไม่ระบุ'}</span>
                       </div>
                       <div>
-                        <span className="font-semibold text-slate-500 dark:text-slate-400">วันที่รายงาน:</span>{' '}
-                        <span>{saveFeedback.report.docDate || 'ไม่ระบุ'}</span>
+                        <span className="font-medium text-[var(--text-secondary)]">วันที่รายงาน:</span>{' '}
+                        <span className="font-mono tabular-nums">{saveFeedback.report.docDate || 'ไม่ระบุ'}</span>
                       </div>
                       <div className="sm:col-span-2">
-                        <span className="font-semibold text-slate-500 dark:text-slate-400">ชนิดของภัย:</span>{' '}
-                        <span className="font-medium bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
+                        <span className="font-medium text-[var(--text-secondary)]">ชนิดของภัย:</span>{' '}
+                        <span className="font-medium bg-[var(--bg-secondary)] text-[var(--text-primary)] px-2 py-0.5 rounded-md border border-[var(--border-light)]">
                           {saveFeedback.report.incidentTypes?.join(', ') || 'ไม่ระบุ'}
                         </span>
                       </div>
                       <div className="sm:col-span-2">
-                        <span className="font-semibold text-slate-500 dark:text-slate-400">สถานที่เกิดภัย:</span>{' '}
+                        <span className="font-medium text-[var(--text-secondary)]">สถานที่เกิดภัย:</span>{' '}
                         <span>{saveFeedback.report.location || 'ไม่ระบุ'}</span>
                       </div>
                     </div>
@@ -2372,7 +2371,7 @@ html, body {
                     <>
                       <button
                         onClick={() => { handleViewPreview(saveFeedback.report!, 'form'); }}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm transition-all"
+                        className="bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-opacity cursor-pointer"
                       >
                         <Printer className="w-4 h-4" /> ดูตัวอย่าง/พิมพ์เอกสาร (A4)
                       </button>
@@ -2381,7 +2380,7 @@ html, body {
                           setSaveFeedback(null);
                           setViewMode('list');
                         }}
-                        className="bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 hover:bg-emerald-50 dark:hover:bg-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm transition-all"
+                        className="bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer"
                       >
                         <ArrowRight className="w-4 h-4" /> ดูรายการรายงานทั้งหมด
                       </button>
@@ -2391,7 +2390,7 @@ html, body {
                           setEditingId(null);
                           setFormData(initialFormState);
                         }}
-                        className="bg-emerald-100 dark:bg-emerald-900/50 hover:bg-emerald-200 text-emerald-900 dark:text-emerald-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-all"
+                        className="bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] px-3.5 py-2 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <Plus className="w-4 h-4" /> กรอกรายงานฉบับใหม่
                       </button>
@@ -2401,13 +2400,13 @@ html, body {
                       <button
                         onClick={handleSave}
                         disabled={isSaving}
-                        className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm transition-all"
+                        className="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer"
                       >
                         <RefreshCw className={`w-4 h-4 ${isSaving ? 'animate-spin' : ''}`} /> ลองบันทึกใหม่อีกครั้ง
                       </button>
                       <button
                         onClick={() => setSaveFeedback(null)}
-                        className="bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 text-slate-800 dark:text-slate-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all"
+                        className="bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer"
                       >
                         กลับไปแก้ไขแบบฟอร์ม
                       </button>
@@ -2420,12 +2419,12 @@ html, body {
         )}
 
         {scanErrorMsg && (
-          <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-amber-900 dark:text-amber-200">
+          <div className="bg-amber-500/10 border border-amber-500/30 rounded-[10px] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-amber-700 dark:text-amber-200">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+              <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
               <div className="text-sm">
                 <p className="font-semibold">ข้อความจากระบบ AI</p>
-                <p className="text-amber-800 dark:text-amber-300 mt-0.5">{scanErrorMsg}</p>
+                <p className="opacity-90 mt-0.5">{scanErrorMsg}</p>
                 {scanErrorMsg && (scanErrorMsg.includes('API Key') || scanErrorMsg.includes('คีย์')) && (
                   <button 
                     onClick={() => {
@@ -2442,7 +2441,7 @@ html, body {
                         });
                       }
                     }}
-                    className="text-amber-700 dark:text-amber-400 underline font-semibold mt-2 block"
+                    className="text-amber-600 dark:text-amber-400 underline font-semibold mt-2 block cursor-pointer"
                   >
                     ไปที่เมนูตั้งค่าระบบ
                   </button>
@@ -2454,7 +2453,7 @@ html, body {
                 type="button"
                 onClick={() => executeScan(lastScanDataRef.current!.fileBase64, lastScanDataRef.current!.mimeType)}
                 disabled={isScanning}
-                className="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shadow-sm self-end sm:self-center"
+                className="px-3.5 py-1.5 bg-[var(--primary-color)] hover:opacity-90 disabled:opacity-50 text-[var(--primary-foreground)] rounded-lg text-xs font-medium flex items-center gap-1.5 transition-opacity whitespace-nowrap self-end sm:self-center cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isScanning ? 'animate-spin' : ''}`} />
                 ลองสแกนใหม่อีกครั้ง
@@ -2464,47 +2463,47 @@ html, body {
         )}
         
         {/* ส่วนหัวกระดาษ */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
-          <h2 className="text-lg font-bold text-red-600 border-b border-red-200 pb-2 flex justify-between">
+        <section className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-6 space-y-4 sm:space-y-5">
+          <h2 className="text-base font-bold text-rose-600 dark:text-rose-400 border-b border-[var(--border-light)] pb-3 flex justify-between">
             <span>ด่วนที่ (กรณี อำเภอ)</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">ที่ สส</label>
-              <input type="text" value={formData.docNumber} onChange={e => setFormData({...formData, docNumber: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" placeholder="เช่น ๐๐๒๑/๑๒๓" />
+              <input type="text" value={formData.docNumber} onChange={e => setFormData({...formData, docNumber: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors font-mono" placeholder="เช่น ๐๐๒๑/๑๒๓" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">วันที่</label>
-              <input type="text" value={formData.docDate} onChange={e => setFormData({...formData, docDate: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" placeholder="เช่น ๑ ตุลาคม ๒๕๖๖" />
+              <input type="text" value={formData.docDate} onChange={e => setFormData({...formData, docDate: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" placeholder="เช่น ๑ ตุลาคม ๒๕๖๖" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">จาก</label>
-              <input type="text" value={formData.fromPerson} onChange={e => setFormData({...formData, fromPerson: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" placeholder="เช่น นายอำเภอเมือง" />
+              <input type="text" value={formData.fromPerson} onChange={e => setFormData({...formData, fromPerson: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" placeholder="เช่น นายอำเภอเมือง" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">ถึง</label>
-              <input type="text" value={formData.toPerson} onChange={e => setFormData({...formData, toPerson: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" placeholder="เช่น ผู้ว่าราชการจังหวัด/ผู้อำนวยการจังหวัด" />
+              <input type="text" value={formData.toPerson} onChange={e => setFormData({...formData, toPerson: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" placeholder="เช่น ผู้ว่าราชการจังหวัด/ผู้อำนวยการจังหวัด" />
             </div>
           </div>
         </section>
 
         {/* 1. ชนิดของภัย */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <section className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <h2 className="text-base font-bold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-3">๑. ชนิดของภัย</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             {INCIDENT_TYPES.map(type => (
-              <label key={type} className="flex items-center gap-2 text-sm text-[var(--text-primary)]">
-                <input type="checkbox" checked={formData.incidentTypes.includes(type)} onChange={() => handleCheckboxChange('incidentTypes', type)} className="w-4 h-4 rounded border-[var(--border-light)] text-red-600 focus:ring-red-500 bg-[var(--bg-overlay)]" />
+              <label key={type} className="flex items-center gap-2 text-sm text-[var(--text-primary)] cursor-pointer">
+                <input type="checkbox" checked={formData.incidentTypes.includes(type)} onChange={() => handleCheckboxChange('incidentTypes', type)} className="w-4 h-4 rounded border-[var(--border-light)] accent-[var(--primary-color)]" />
                 {type}
               </label>
             ))}
-            <label className="flex items-center gap-2 text-sm text-[var(--text-primary)]">
-              <input type="checkbox" checked={formData.incidentTypes.includes('อื่นๆ')} onChange={() => handleCheckboxChange('incidentTypes', 'อื่นๆ')} className="w-4 h-4 rounded border-[var(--border-light)] text-red-600 focus:ring-red-500 bg-[var(--bg-overlay)]" />
+            <label className="flex items-center gap-2 text-sm text-[var(--text-primary)] cursor-pointer">
+              <input type="checkbox" checked={formData.incidentTypes.includes('อื่นๆ')} onChange={() => handleCheckboxChange('incidentTypes', 'อื่นๆ')} className="w-4 h-4 rounded border-[var(--border-light)] accent-[var(--primary-color)]" />
               อื่นๆ
             </label>
           </div>
           {formData.incidentTypes.includes('อื่นๆ') && (
-            <input type="text" value={formData.incidentTypeOther} onChange={e => setFormData({...formData, incidentTypeOther: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded px-3 py-2 text-sm focus:border-[var(--primary-color)] outline-none mt-2" placeholder="ระบุชนิดภัยอื่นๆ..." />
+            <input type="text" value={formData.incidentTypeOther} onChange={e => setFormData({...formData, incidentTypeOther: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none mt-2" placeholder="ระบุชนิดภัยอื่นๆ..." />
           )}
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
@@ -2512,8 +2511,8 @@ html, body {
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-2">ความรุนแรงของภัย</label>
               <div className="flex flex-row gap-3 sm:gap-6 py-2">
                 {['เล็กน้อย', 'ปานกลาง', 'รุนแรง'].map(level => (
-                  <label key={level} className="flex items-center gap-2 text-sm text-[var(--text-primary)]">
-                    <input type="radio" name="severity" checked={formData.severity === level} onChange={() => setFormData({...formData, severity: level})} className="w-4 h-4 border-[var(--border-light)] text-red-600 focus:ring-red-500 bg-[var(--bg-overlay)]" />
+                  <label key={level} className="flex items-center gap-2 text-sm text-[var(--text-primary)] cursor-pointer">
+                    <input type="radio" name="severity" checked={formData.severity === level} onChange={() => setFormData({...formData, severity: level})} className="w-4 h-4 accent-[var(--primary-color)]" />
                     {level}
                   </label>
                 ))}
@@ -2525,7 +2524,7 @@ html, body {
                 type="text" 
                 value={formData.incidentAppearance} 
                 onChange={e => setFormData({...formData, incidentAppearance: e.target.value})} 
-                className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" 
+                className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" 
                 placeholder="ระบุลักษณะของภัย เช่น ฝนทิ้งช่วง ขาดแคลนน้ำอุปโภคบริโภค..." 
               />
             </div>
@@ -2533,31 +2532,31 @@ html, body {
         </section>
 
         {/* 2. วันเวลาที่เกิดภัย */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <section className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <h2 className="text-base font-bold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-3">๒. วันเวลาที่เกิดภัย</h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">ภัยเกิดวันที่</label>
-              <input type="text" value={formData.startDate} onChange={e => setFormData({...formData, startDate: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" />
+              <input type="text" value={formData.startDate} onChange={e => setFormData({...formData, startDate: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">เวลา (น.)</label>
-              <input type="text" value={formData.startTime} onChange={e => setFormData({...formData, startTime: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" />
+              <input type="text" value={formData.startTime} onChange={e => setFormData({...formData, startTime: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors font-mono" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">ภัยสิ้นสุดวันที่</label>
-              <input type="text" value={formData.endDate} onChange={e => setFormData({...formData, endDate: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" />
+              <input type="text" value={formData.endDate} onChange={e => setFormData({...formData, endDate: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">เวลา (น.)</label>
-              <input type="text" value={formData.endTime} onChange={e => setFormData({...formData, endTime: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" />
+              <input type="text" value={formData.endTime} onChange={e => setFormData({...formData, endTime: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors font-mono" />
             </div>
           </div>
         </section>
 
         {/* 3. สถานที่เกิดภัย */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
-          <h2 className="text-base font-bold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-3">๓. สถานที่เกิดภัย <span className="text-red-500">*</span></h2>
+        <section className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-6 space-y-4 sm:space-y-5">
+          <h2 className="text-base font-bold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-3">๓. สถานที่เกิดภัย <span className="text-rose-500">*</span></h2>
           
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
@@ -2575,7 +2574,7 @@ html, body {
                     return updated;
                   });
                 }}
-                className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all"
+                className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors"
               >
                 <option value="">-- เลือกอำเภอ --</option>
                 {EEC_PROVINCES.find(p => p.id === 'rayong')?.districts.map(d => (
@@ -2585,7 +2584,7 @@ html, body {
             </div>
 
             <div>
-              <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">ตำบล <span className="text-red-500">*</span></label>
+              <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">ตำบล <span className="text-rose-500">*</span></label>
               <select
                 value={formData.tambon || ''}
                 disabled={!formData.amphoe}
@@ -2600,7 +2599,7 @@ html, body {
                     return updated;
                   });
                 }}
-                className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all disabled:opacity-50"
+                className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors disabled:opacity-50"
               >
                 <option value="">-- เลือกตำบล --</option>
                 {EEC_PROVINCES.find(p => p.id === 'rayong')?.districts
@@ -2627,7 +2626,7 @@ html, body {
                     return updated;
                   });
                 }}
-                className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all"
+                className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors"
               />
             </div>
           </div>
@@ -2638,96 +2637,97 @@ html, body {
               value={formData.location}
               onChange={e => setFormData({ ...formData, location: e.target.value })}
               rows={2}
-              className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-3 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none resize-none transition-all"
+              className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none resize-none transition-colors"
               placeholder="หมู่ที่ ตำบล อำเภอ จังหวัด..."
             />
           </div>
         </section>
 
         {/* 4. ราษฎรที่ประสบภัย */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <section className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <h2 className="text-base font-bold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-3">๔. ราษฎรที่ประสบภัย</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">ได้รับความเดือดร้อน (คน)</label>
-              <input type="text" value={formData.affectedPeople} onChange={e => setFormData({...formData, affectedPeople: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" />
+              <input type="text" value={formData.affectedPeople} onChange={e => setFormData({...formData, affectedPeople: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">ได้รับความเดือดร้อน (ครัวเรือน)</label>
-              <input type="text" value={formData.affectedHouseholds} onChange={e => setFormData({...formData, affectedHouseholds: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" />
+              <input type="text" value={formData.affectedHouseholds} onChange={e => setFormData({...formData, affectedHouseholds: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">บาดเจ็บ (คน)</label>
-              <input type="text" value={formData.injured} onChange={e => setFormData({...formData, injured: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" />
+              <input type="text" value={formData.injured} onChange={e => setFormData({...formData, injured: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">เสียชีวิต (คน)</label>
-              <input type="text" value={formData.dead} onChange={e => setFormData({...formData, dead: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" />
+              <input type="text" value={formData.dead} onChange={e => setFormData({...formData, dead: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">สูญหาย (คน)</label>
-              <input type="text" value={formData.missing} onChange={e => setFormData({...formData, missing: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" />
+              <input type="text" value={formData.missing} onChange={e => setFormData({...formData, missing: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">อพยพที่ปลอดภัย (คน)</label>
-              <input type="text" value={formData.evacuatedPeople} onChange={e => setFormData({...formData, evacuatedPeople: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" />
+              <input type="text" value={formData.evacuatedPeople} onChange={e => setFormData({...formData, evacuatedPeople: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">อพยพที่ปลอดภัย (ครัวเรือน)</label>
-              <input type="text" value={formData.evacuatedHouseholds} onChange={e => setFormData({...formData, evacuatedHouseholds: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" />
+              <input type="text" value={formData.evacuatedHouseholds} onChange={e => setFormData({...formData, evacuatedHouseholds: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" />
             </div>
           </div>
         </section>
 
         {/* 5. พื้นที่ประสบภัยและความเสียหาย */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <section className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <h2 className="text-base font-bold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-3">๕. พื้นที่ประสบภัยและความเสียหาย</h2>
           
-          <div className="bg-[var(--bg-overlay)] p-4 rounded-lg border border-[var(--border-light)] space-y-3">
+          <div className="bg-[var(--bg-secondary)] p-4 rounded-lg border border-[var(--border-light)] space-y-3">
             <h3 className="text-xs font-bold text-[var(--text-secondary)]">๕.๑ อาคารสิ่งก่อสร้าง</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              <div><label className="text-xs mb-1 block">บ้านพักอาศัย (หลัง)</label><input type="text" value={formData.damageHouses} onChange={e => setFormData({...formData, damageHouses: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">อาคารโรงงาน (แห่ง)</label><input type="text" value={formData.damageFactories} onChange={e => setFormData({...formData, damageFactories: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">วัด (แห่ง)</label><input type="text" value={formData.damageTemples} onChange={e => setFormData({...formData, damageTemples: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">สถานที่ราชการ (แห่ง)</label><input type="text" value={formData.damageGovBuildings} onChange={e => setFormData({...formData, damageGovBuildings: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">อื่นๆ</label><input type="text" value={formData.damageOtherBuildings} onChange={e => setFormData({...formData, damageOtherBuildings: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block font-bold text-red-600">ความเสียหายประมาณ (บาท)</label><input type="text" value={formData.damageBuildingCost} onChange={e => setFormData({...formData, damageBuildingCost: e.target.value})} className="w-full rounded px-2 py-1 text-sm border border-[var(--border-light)] outline-none bg-red-50 dark:bg-red-900/10" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">บ้านพักอาศัย (หลัง)</label><input type="text" value={formData.damageHouses} onChange={e => setFormData({...formData, damageHouses: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">อาคารโรงงาน (แห่ง)</label><input type="text" value={formData.damageFactories} onChange={e => setFormData({...formData, damageFactories: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">วัด (แห่ง)</label><input type="text" value={formData.damageTemples} onChange={e => setFormData({...formData, damageTemples: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">สถานที่ราชการ (แห่ง)</label><input type="text" value={formData.damageGovBuildings} onChange={e => setFormData({...formData, damageGovBuildings: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">อื่นๆ</label><input type="text" value={formData.damageOtherBuildings} onChange={e => setFormData({...formData, damageOtherBuildings: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block font-semibold text-rose-600 dark:text-rose-400">ความเสียหายประมาณ (บาท)</label><input type="text" value={formData.damageBuildingCost} onChange={e => setFormData({...formData, damageBuildingCost: e.target.value})} className="w-full rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums border border-rose-500/30 outline-none bg-rose-500/5 text-[var(--text-primary)]" /></div>
             </div>
           </div>
 
-          <div className="bg-[var(--bg-overlay)] p-4 rounded-lg border border-[var(--border-light)] space-y-3">
+          <div className="bg-[var(--bg-secondary)] p-4 rounded-lg border border-[var(--border-light)] space-y-3">
             <h3 className="text-xs font-bold text-[var(--text-secondary)]">๕.๒ พื้นที่และทรัพย์สินทางการเกษตร</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              <div><label className="text-xs mb-1 block">พืชไร่ (ไร่)</label><input type="text" value={formData.damageAgricultureCrops} onChange={e => setFormData({...formData, damageAgricultureCrops: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">นา (ไร่)</label><input type="text" value={formData.damageAgricultureRice} onChange={e => setFormData({...formData, damageAgricultureRice: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">สวน (ไร่)</label><input type="text" value={formData.damageAgricultureOrchard} onChange={e => setFormData({...formData, damageAgricultureOrchard: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">บ่อปลา (ไร่)</label><input type="text" value={formData.damageAgricultureFish} onChange={e => setFormData({...formData, damageAgricultureFish: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">บ่อกุ้ง (ไร่)</label><input type="text" value={formData.damageAgricultureShrimp} onChange={e => setFormData({...formData, damageAgricultureShrimp: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">โค/กระบือ (ตัว)</label><input type="text" value={formData.damageLivestockCow} onChange={e => setFormData({...formData, damageLivestockCow: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">สุกร (ตัว)</label><input type="text" value={formData.damageLivestockPig} onChange={e => setFormData({...formData, damageLivestockPig: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">เป็ด/ไก่ (ตัว)</label><input type="text" value={formData.damageLivestockPoultry} onChange={e => setFormData({...formData, damageLivestockPoultry: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">อื่นๆ (ปศุสัตว์)</label><input type="text" value={formData.damageLivestockOther} onChange={e => setFormData({...formData, damageLivestockOther: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block font-bold text-red-600">ความเสียหายประมาณ (บาท)</label><input type="text" value={formData.damageAgricultureCost} onChange={e => setFormData({...formData, damageAgricultureCost: e.target.value})} className="w-full rounded px-2 py-1 text-sm border border-[var(--border-light)] outline-none bg-red-50 dark:bg-red-900/10" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">พืชไร่ (ไร่)</label><input type="text" value={formData.damageAgricultureCrops} onChange={e => setFormData({...formData, damageAgricultureCrops: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">นา (ไร่)</label><input type="text" value={formData.damageAgricultureRice} onChange={e => setFormData({...formData, damageAgricultureRice: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">สวน (ไร่)</label><input type="text" value={formData.damageAgricultureOrchard} onChange={e => setFormData({...formData, damageAgricultureOrchard: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">บ่อปลา (ไร่)</label><input type="text" value={formData.damageAgricultureFish} onChange={e => setFormData({...formData, damageAgricultureFish: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">บ่อกุ้ง (ไร่)</label><input type="text" value={formData.damageAgricultureShrimp} onChange={e => setFormData({...formData, damageAgricultureShrimp: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">โค/กระบือ (ตัว)</label><input type="text" value={formData.damageLivestockCow} onChange={e => setFormData({...formData, damageLivestockCow: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">สุกร (ตัว)</label><input type="text" value={formData.damageLivestockPig} onChange={e => setFormData({...formData, damageLivestockPig: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">เป็ด/ไก่ (ตัว)</label><input type="text" value={formData.damageLivestockPoultry} onChange={e => setFormData({...formData, damageLivestockPoultry: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">อื่นๆ (ปศุสัตว์)</label><input type="text" value={formData.damageLivestockOther} onChange={e => setFormData({...formData, damageLivestockOther: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block font-semibold text-rose-600 dark:text-rose-400">ความเสียหายประมาณ (บาท)</label><input type="text" value={formData.damageAgricultureCost} onChange={e => setFormData({...formData, damageAgricultureCost: e.target.value})} className="w-full rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums border border-rose-500/30 outline-none bg-rose-500/5 text-[var(--text-primary)]" /></div>
             </div>
           </div>
 
-          <div className="bg-[var(--bg-overlay)] p-4 rounded-lg border border-[var(--border-light)] space-y-3">
+          <div className="bg-[var(--bg-secondary)] p-4 rounded-lg border border-[var(--border-light)] space-y-3">
             <h3 className="text-xs font-bold text-[var(--text-secondary)]">๕.๓ สิ่งสาธารณประโยชน์</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              <div><label className="text-xs mb-1 block">ถนน (สาย)</label><input type="text" value={formData.damagePublicRoads} onChange={e => setFormData({...formData, damagePublicRoads: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">สะพาน (แห่ง)</label><input type="text" value={formData.damagePublicBridges} onChange={e => setFormData({...formData, damagePublicBridges: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">คอสะพาน (แห่ง)</label><input type="text" value={formData.damagePublicBridgeApproaches} onChange={e => setFormData({...formData, damagePublicBridgeApproaches: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">ฝาย (แห่ง)</label><input type="text" value={formData.damagePublicWeirs} onChange={e => setFormData({...formData, damagePublicWeirs: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block">อื่นๆ</label><input type="text" value={formData.damagePublicOther} onChange={e => setFormData({...formData, damagePublicOther: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-md px-2.5 py-1.5 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-              <div><label className="text-xs mb-1 block font-bold text-red-600">ความเสียหายประมาณ (บาท)</label><input type="text" value={formData.damagePublicCost} onChange={e => setFormData({...formData, damagePublicCost: e.target.value})} className="w-full rounded px-2 py-1 text-sm border border-[var(--border-light)] outline-none bg-red-50 dark:bg-red-900/10" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">ถนน (สาย)</label><input type="text" value={formData.damagePublicRoads} onChange={e => setFormData({...formData, damagePublicRoads: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">สะพาน (แห่ง)</label><input type="text" value={formData.damagePublicBridges} onChange={e => setFormData({...formData, damagePublicBridges: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">คอสะพาน (แห่ง)</label><input type="text" value={formData.damagePublicBridgeApproaches} onChange={e => setFormData({...formData, damagePublicBridgeApproaches: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">ฝาย (แห่ง)</label><input type="text" value={formData.damagePublicWeirs} onChange={e => setFormData({...formData, damagePublicWeirs: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block text-[var(--text-secondary)]">อื่นๆ</label><input type="text" value={formData.damagePublicOther} onChange={e => setFormData({...formData, damagePublicOther: e.target.value})} className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+              <div><label className="text-xs mb-1 block font-semibold text-rose-600 dark:text-rose-400">ความเสียหายประมาณ (บาท)</label><input type="text" value={formData.damagePublicCost} onChange={e => setFormData({...formData, damagePublicCost: e.target.value})} className="w-full rounded-lg px-2.5 py-1.5 text-sm font-mono tabular-nums border border-rose-500/30 outline-none bg-rose-500/5 text-[var(--text-primary)]" /></div>
             </div>
           </div>
           
-          <div className="flex items-center gap-4 bg-red-50 dark:bg-red-900/20 p-4 rounded-lg border border-red-200 dark:border-red-900">
+          <div className="flex items-center gap-4 bg-rose-500/10 p-4 rounded-lg border border-rose-500/20">
             <div className="flex-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <h3 className="text-sm font-bold text-red-700 dark:text-red-400 whitespace-nowrap">รวมความเสียหายเบื้องต้น</h3>
+              <h3 className="text-sm font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap">รวมความเสียหายเบื้องต้น</h3>
               <div className="flex items-center gap-2">
                 <button 
+                  type="button"
                   onClick={() => {
                     const toNum = (str: string) => {
                       if (!str) return 0;
@@ -2745,13 +2745,13 @@ html, body {
                     // Simply converting to string for now, user can click Thai conversion later if needed
                     setFormData({...formData, totalDamageCost: total.toLocaleString()});
                   }}
-                  className="bg-red-100 hover:bg-red-200 text-red-700 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors"
+                  className="bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   คำนวณยอดรวม
                 </button>
                 <div className="flex items-center gap-2 max-w-sm">
-                  <input type="text" value={formData.totalDamageCost} onChange={e => setFormData({...formData, totalDamageCost: e.target.value})} className="w-full rounded px-3 py-2 text-sm font-bold text-red-700 border border-red-300 outline-none" placeholder="จำนวนเงิน" />
-                  <span className="text-sm font-bold text-red-700 dark:text-red-400">บาท</span>
+                  <input type="text" value={formData.totalDamageCost} onChange={e => setFormData({...formData, totalDamageCost: e.target.value})} className="w-full bg-[var(--bg-card)] rounded-lg px-3 py-1.5 text-sm font-mono tabular-nums font-bold text-rose-600 dark:text-rose-400 border border-rose-500/30 outline-none" placeholder="จำนวนเงิน" />
+                  <span className="text-sm font-bold text-rose-600 dark:text-rose-400">บาท</span>
                 </div>
               </div>
             </div>
@@ -2759,35 +2759,35 @@ html, body {
         </section>
 
         {/* 6. การบรรเทาภัย */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <section className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <h2 className="text-base font-bold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-3">๖. การบรรเทาภัย</h2>
-          <textarea value={formData.mitigation} onChange={e => setFormData({...formData, mitigation: e.target.value})} rows={3} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-3 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none resize-none transition-all" placeholder="อธิบายการบรรเทาภัย..." />
+          <textarea value={formData.mitigation} onChange={e => setFormData({...formData, mitigation: e.target.value})} rows={3} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none resize-none transition-colors" placeholder="อธิบายการบรรเทาภัย..." />
         </section>
 
         {/* 7. เครื่องมือ/อุปกรณ์ที่ใช้ */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <section className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <h2 className="text-base font-bold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-3">๗. เครื่องมือ/อุปกรณ์ที่ใช้</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">รถดับเพลิง (คัน)</label><input type="text" value={formData.toolsFireTrucks} onChange={e => setFormData({...formData, toolsFireTrucks: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">รถบรรทุกน้ำ (คัน)</label><input type="text" value={formData.toolsWaterTrucks} onChange={e => setFormData({...formData, toolsWaterTrucks: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">รถกู้ภัย (คัน)</label><input type="text" value={formData.toolsRescueTrucks} onChange={e => setFormData({...formData, toolsRescueTrucks: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">เรือดับเพลิง (ลำ)</label><input type="text" value={formData.toolsFireBoats} onChange={e => setFormData({...formData, toolsFireBoats: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">เครื่องสูบน้ำ (เครื่อง)</label><input type="text" value={formData.toolsWaterPumps} onChange={e => setFormData({...formData, toolsWaterPumps: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-            <div className="col-span-2 md:col-span-3"><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">อื่นๆ</label><input type="text" value={formData.toolsOther} onChange={e => setFormData({...formData, toolsOther: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
+            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">รถดับเพลิง (คัน)</label><input type="text" value={formData.toolsFireTrucks} onChange={e => setFormData({...formData, toolsFireTrucks: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">รถบรรทุกน้ำ (คัน)</label><input type="text" value={formData.toolsWaterTrucks} onChange={e => setFormData({...formData, toolsWaterTrucks: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">รถกู้ภัย (คัน)</label><input type="text" value={formData.toolsRescueTrucks} onChange={e => setFormData({...formData, toolsRescueTrucks: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">เรือดับเพลิง (ลำ)</label><input type="text" value={formData.toolsFireBoats} onChange={e => setFormData({...formData, toolsFireBoats: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">เครื่องสูบน้ำ (เครื่อง)</label><input type="text" value={formData.toolsWaterPumps} onChange={e => setFormData({...formData, toolsWaterPumps: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+            <div className="col-span-2 md:col-span-3"><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">อื่นๆ</label><input type="text" value={formData.toolsOther} onChange={e => setFormData({...formData, toolsOther: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">๗.๑ ส่วนราชการ (หน่วยงาน)</label><input type="text" value={formData.opsGovAgencies} onChange={e => setFormData({...formData, opsGovAgencies: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
-            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">๗.๒ เอกชน/ประชาชน (กลุ่ม/คน)</label><input type="text" value={formData.opsPrivateSector} onChange={e => setFormData({...formData, opsPrivateSector: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" /></div>
+            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">๗.๑ ส่วนราชการ (หน่วยงาน)</label><input type="text" value={formData.opsGovAgencies} onChange={e => setFormData({...formData, opsGovAgencies: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
+            <div><label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">๗.๒ เอกชน/ประชาชน (กลุ่ม/คน)</label><input type="text" value={formData.opsPrivateSector} onChange={e => setFormData({...formData, opsPrivateSector: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" /></div>
           </div>
         </section>
 
         {/* 9. ข้อเสนอ */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <section className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <h2 className="text-base font-bold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-3">๙. ข้อเสนอ</h2>
           <div className="space-y-2">
             {PROPOSALS.map(prop => (
               <label key={prop} className="flex items-center gap-2 text-sm text-[var(--text-primary)] cursor-pointer">
-                <input type="checkbox" checked={formData.proposals.includes(prop)} onChange={() => handleCheckboxChange('proposals', prop)} className="w-4 h-4 rounded border-[var(--border-light)] text-red-600 focus:ring-red-500 bg-[var(--bg-overlay)]" />
+                <input type="checkbox" checked={formData.proposals.includes(prop)} onChange={() => handleCheckboxChange('proposals', prop)} className="w-4 h-4 rounded border-[var(--border-light)] accent-[var(--primary-color)]" />
                 {prop}
               </label>
             ))}
@@ -2795,7 +2795,7 @@ html, body {
         </section>
 
         {/* ลายมือชื่อผู้รายงาน (Signatures) & รูปความเสียหาย (Damage Photos) */}
-        <section className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl shadow-sm p-4 sm:p-6 space-y-6">
+        <section className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-6 space-y-6">
           <div className="border-b border-[var(--border-light)] pb-3">
             <h2 className="text-base font-bold text-[var(--text-primary)]">ผู้รายงานและหลักฐานแนบ</h2>
           </div>
@@ -2803,11 +2803,11 @@ html, body {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">ชื่อผู้รายงาน</label>
-              <input type="text" value={formData.reporterName} onChange={e => setFormData({...formData, reporterName: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" placeholder="(ลงชื่อ)" />
+              <input type="text" value={formData.reporterName} onChange={e => setFormData({...formData, reporterName: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" placeholder="(ลงชื่อ)" />
             </div>
             <div>
               <label className="block text-xs text-[var(--text-secondary)] font-medium mb-1">ตำแหน่ง</label>
-              <input type="text" value={formData.reporterPosition} onChange={e => setFormData({...formData, reporterPosition: e.target.value})} className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent outline-none transition-all" placeholder="เช่น นายอำเภอเมือง" />
+              <input type="text" value={formData.reporterPosition} onChange={e => setFormData({...formData, reporterPosition: e.target.value})} className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--border-medium)] outline-none transition-colors" placeholder="เช่น นายอำเภอเมือง" />
             </div>
           </div>
 
@@ -2817,12 +2817,12 @@ html, body {
               <label className="block text-sm font-bold text-[var(--text-primary)]">ลายมือชื่อผู้รายงาน</label>
               
               {formData.signatureImage ? (
-                <div className="bg-[var(--bg-overlay)] p-4 rounded-lg border border-[var(--border-light)] flex flex-col items-center gap-3 relative group">
+                <div className="bg-[var(--bg-secondary)] p-4 rounded-lg border border-[var(--border-light)] flex flex-col items-center gap-3 relative group">
                   <img src={formData.signatureImage} alt="Signature" className="max-h-28 object-contain mix-blend-multiply dark:mix-blend-normal bg-white p-2 rounded" />
                   <button 
                     onClick={() => setFormData(prev => ({ ...prev, signatureImage: '' }))}
                     type="button"
-                    className="absolute top-2 right-2 p-1.5 bg-red-100 hover:bg-red-200 text-red-600 rounded-full transition-colors"
+                    className="absolute top-2 right-2 p-1.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 rounded-md transition-colors cursor-pointer"
                     title="ลบลายมือชื่อ"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -2830,12 +2830,12 @@ html, body {
                   <span className="text-xs text-[var(--text-secondary)]">ตรวจจับจากไฟล์สแกน หรืออัปโหลด/วาดด้วยตนเอง</span>
                 </div>
               ) : (
-                <div className="bg-[var(--bg-overlay)] p-6 rounded-lg border border-dashed border-[var(--border-light)] flex flex-col items-center justify-center gap-4 text-center">
+                <div className="bg-[var(--bg-secondary)] p-6 rounded-lg border border-dashed border-[var(--border-light)] flex flex-col items-center justify-center gap-4 text-center">
                   <div className="text-xs text-[var(--text-secondary)]">ยังไม่มีภาพลายมือชื่อผู้รายงาน</div>
                   
                   {isDrawingSignature ? (
                     <div className="w-full max-w-sm space-y-3">
-                      <div className="relative border border-gray-300 dark:border-neutral-700 rounded-lg bg-white overflow-hidden">
+                      <div className="relative border border-[var(--border-medium)] rounded-lg bg-white overflow-hidden">
                         <canvas
                           ref={canvasRef}
                           width={320}
@@ -2851,20 +2851,20 @@ html, body {
                         />
                       </div>
                       <div className="flex items-center justify-center gap-2">
-                        <button type="button" onClick={clearCanvas} className="px-3 py-1 text-xs bg-gray-100 hover:bg-gray-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-[var(--text-primary)] rounded">
+                        <button type="button" onClick={clearCanvas} className="px-3 py-1.5 text-xs bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] rounded-lg cursor-pointer">
                           ล้างกระดาน
                         </button>
-                        <button type="button" onClick={saveSignature} className="px-3 py-1 text-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded font-medium">
+                        <button type="button" onClick={saveSignature} className="px-3 py-1.5 text-xs bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg font-semibold cursor-pointer">
                           บันทึกลายเซ็น
                         </button>
-                        <button type="button" onClick={() => setIsDrawingSignature(false)} className="px-3 py-1 text-xs text-red-600 hover:bg-red-50 rounded">
+                        <button type="button" onClick={() => setIsDrawingSignature(false)} className="px-3 py-1.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 rounded-lg cursor-pointer">
                           ยกเลิก
                         </button>
                       </div>
                     </div>
                   ) : (
                     <div className="flex flex-wrap items-center justify-center gap-3">
-                      <label className="bg-[var(--bg-elevated)] border border-[var(--border-light)] hover:bg-[var(--border-lighter)] text-[var(--text-primary)] px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors">
+                      <label className="bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors">
                         <Plus className="w-3.5 h-3.5" /> อัปโหลดรูปภาพลายเซ็น
                         <input 
                           type="file" 
@@ -2885,7 +2885,7 @@ html, body {
                       <button 
                         type="button"
                         onClick={() => setIsDrawingSignature(true)}
-                        className="bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/20 dark:hover:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
+                        className="bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <Edit className="w-3.5 h-3.5" /> วาดด้วยนิ้ว/เมาส์
                       </button>
@@ -2899,7 +2899,7 @@ html, body {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <label className="block text-sm font-bold text-[var(--text-primary)]">ภาพถ่ายความเสียหายในพื้นที่</label>
-                <label className="text-xs text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 font-bold cursor-pointer flex items-center gap-1">
+                <label className="text-xs text-[var(--text-primary)] hover:opacity-80 font-semibold cursor-pointer flex items-center gap-1 bg-[var(--bg-secondary)] border border-[var(--border-light)] px-2.5 py-1 rounded-lg">
                   <Plus className="w-3 h-3" /> เพิ่มรูปภาพ
                   <input 
                     type="file" 
@@ -2924,7 +2924,7 @@ html, body {
               </div>
 
               {formData.damageImages && formData.damageImages.length > 0 ? (
-                <div className="grid grid-cols-2 gap-3 max-h-56 overflow-y-auto p-2 bg-[var(--bg-overlay)] rounded-lg border border-[var(--border-light)]">
+                <div className="grid grid-cols-2 gap-3 max-h-56 overflow-y-auto p-2 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)]">
                   {formData.damageImages.map((imgUrl, index) => (
                     <div key={index} className="relative group border border-[var(--border-light)] rounded-md overflow-hidden bg-black flex items-center justify-center aspect-video">
                       <img src={imgUrl} alt={`Damage ${index + 1}`} className="max-h-full max-w-full object-contain" />
@@ -2936,19 +2936,19 @@ html, body {
                             damageImages: (prev.damageImages || []).filter((_, i) => i !== index)
                           }));
                         }}
-                        className="absolute top-1 right-1 p-1 bg-red-600 text-white rounded-full opacity-0 group-hover:opacity-100 hover:bg-red-700 transition-opacity"
+                        className="absolute top-1 right-1 p-1 bg-rose-600 text-white rounded-md opacity-0 group-hover:opacity-100 hover:bg-rose-700 transition-opacity cursor-pointer"
                         title="ลบรูปภาพ"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
-                      <div className="absolute bottom-0 inset-x-0 bg-black/60 text-[10px] text-white py-0.5 text-center">
+                      <div className="absolute bottom-0 inset-x-0 bg-black/60 text-[10px] text-white py-0.5 text-center font-mono tabular-nums">
                         ภาพที่ {index + 1}
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="bg-[var(--bg-overlay)] p-6 rounded-lg border border-dashed border-[var(--border-light)] flex flex-col items-center justify-center gap-2 text-center h-[130px]">
+                <div className="bg-[var(--bg-secondary)] p-6 rounded-lg border border-dashed border-[var(--border-light)] flex flex-col items-center justify-center gap-2 text-center h-[130px]">
                   <div className="text-xs text-[var(--text-secondary)]">ยังไม่มีภาพถ่ายภัยพิบัติแนบ</div>
                   <span className="text-[10px] text-[var(--text-secondary)]">สกัดภาพอัตโนมัติเมื่อใช้ AI สแกน หรือกดปุ่ม "เพิ่มรูปภาพ" เพื่ออัปโหลดเอง</span>
                 </div>

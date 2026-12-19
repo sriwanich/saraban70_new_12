@@ -171,15 +171,15 @@ export const SurveyShareModal: React.FC<SurveyShareModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-[10px] w-full max-w-xl shadow-2xl overflow-hidden flex flex-col">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-lighter)] bg-[var(--bg-surface)]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-light)] bg-[var(--bg-card)]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
+            <div className="p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)]">
               <Share2 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-[var(--text-primary)]">
+              <h3 className="font-semibold text-base text-[var(--text-primary)]">
                 แชร์และเผยแพร่แบบสำรวจ
               </h3>
               <p className="text-xs text-[var(--text-muted)] truncate max-w-sm">
@@ -189,19 +189,19 @@ export const SurveyShareModal: React.FC<SurveyShareModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded-xl hover:bg-[var(--bg-canvas)] transition-colors"
+            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded-lg hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-[var(--border-lighter)] px-6 pt-2 bg-[var(--bg-surface)]/50">
+        <div className="flex border-b border-[var(--border-light)] px-6 pt-2 bg-[var(--bg-secondary)] overflow-x-auto">
           <button
             onClick={() => setActiveTab('link')}
-            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-all cursor-pointer ${
+            className={`flex items-center gap-2 pb-3 px-3 text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'link'
-                ? 'border-[var(--primary-color)] text-[var(--primary-color)]'
+                ? 'border-[var(--primary-color)] text-[var(--text-primary)]'
                 : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -209,19 +209,19 @@ export const SurveyShareModal: React.FC<SurveyShareModalProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('qr')}
-            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-all cursor-pointer ${
+            className={`flex items-center gap-2 pb-3 px-3 text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'qr'
-                ? 'border-[var(--primary-color)] text-[var(--primary-color)]'
+                ? 'border-[var(--primary-color)] text-[var(--text-primary)]'
                 : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
-            <QrCode className="w-4 h-4" /> QR Code & ป้ายประชาสัมพันธ์
+            <QrCode className="w-4 h-4" /> QR Code &amp; ป้ายประชาสัมพันธ์
           </button>
           <button
             onClick={() => setActiveTab('embed')}
-            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-all cursor-pointer ${
+            className={`flex items-center gap-2 pb-3 px-3 text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               activeTab === 'embed'
-                ? 'border-[var(--primary-color)] text-[var(--primary-color)]'
+                ? 'border-[var(--primary-color)] text-[var(--text-primary)]'
                 : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -230,14 +230,14 @@ export const SurveyShareModal: React.FC<SurveyShareModalProps> = ({
         </div>
 
         {/* Body Content */}
-        <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto custom-scrollbar">
+        <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto custom-scrollbar">
           {/* Hidden Canvas for QR Rendering */}
           <canvas ref={qrCanvasRef} className="hidden" />
 
           {activeTab === 'link' && (
             <div className="space-y-4">
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[var(--text-secondary)] block">
+                <label className="text-xs font-semibold text-[var(--text-secondary)] block">
                   ลิงก์สำหรับผู้ตอบแบบสำรวจ (Direct Respondent URL)
                 </label>
                 <div className="flex items-center gap-2">
@@ -245,13 +245,13 @@ export const SurveyShareModal: React.FC<SurveyShareModalProps> = ({
                     type="text"
                     readOnly
                     value={surveyShareUrl}
-                    className="flex-1 bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-primary)] font-mono outline-none select-all"
+                    className="flex-1 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3.5 py-2 text-xs text-[var(--text-primary)] font-mono outline-none select-all"
                   />
                   <button
                     onClick={handleCopyLink}
-                    className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs transition-all shadow-xs ${
+                    className={`flex items-center gap-1.5 px-4 py-2 rounded-lg font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       copiedLink
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                         : 'bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90'
                     }`}
                   >
@@ -262,12 +262,12 @@ export const SurveyShareModal: React.FC<SurveyShareModalProps> = ({
               </div>
 
               {/* Status Notice */}
-              <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-xs text-blue-700 dark:text-blue-300 space-y-2">
-                <div className="font-bold flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-blue-500" />
+              <div className="p-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs text-[var(--text-secondary)] space-y-1.5">
+                <div className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-[var(--text-muted)]" />
                   <span>ระบบรองรับการสแกนตอบผ่านสมาร์ตโฟนและแท็บเล็ตทุกอุปกรณ์ 100%</span>
                 </div>
-                <p className="text-[11px] leading-relaxed opacity-90">
+                <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
                   ผู้ตอบสามารถเข้าใช้งานได้ทันทีโดยไม่ต้องติดตั้งแอปพลิเคชันเพิ่มเติม รองรับโหมดไม่ระบุตัวตน (Anonymous) หรือเชื่อมกับระบบราชการ
                 </p>
               </div>
@@ -278,7 +278,7 @@ export const SurveyShareModal: React.FC<SurveyShareModalProps> = ({
                   href={surveyShareUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-1.5 text-xs font-bold text-[var(--primary-color)] hover:underline"
+                  className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] hover:underline"
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>เปิดหน้าจอผู้ตอบแบบสำรวจในแท็บใหม่</span>
@@ -290,13 +290,13 @@ export const SurveyShareModal: React.FC<SurveyShareModalProps> = ({
           {activeTab === 'qr' && (
             <div className="flex flex-col items-center text-center space-y-5">
               {/* QR Preview Card */}
-              <div className="p-5 rounded-[10px] bg-white shadow-sm border border-slate-200 inline-block">
+              <div className="p-5 rounded-[10px] bg-white border border-[var(--border-light)] inline-block">
                 {qrDataUrl ? (
-                  <img src={qrDataUrl} alt="Survey QR" className="w-56 h-56 rounded-xl object-contain mx-auto" />
+                  <img src={qrDataUrl} alt="Survey QR" className="w-56 h-56 rounded-lg object-contain mx-auto" />
                 ) : (
-                  <div className="w-56 h-56 flex items-center justify-center text-slate-400">กำลังสร้าง QR Code...</div>
+                  <div className="w-56 h-56 flex items-center justify-center text-slate-400 text-xs">กำลังสร้าง QR Code...</div>
                 )}
-                <div className="mt-3 text-[11px] font-bold text-slate-800">
+                <div className="mt-3 text-[11px] font-semibold text-slate-800">
                   สแกนเพื่อตอบ: {survey.title}
                 </div>
               </div>
@@ -305,14 +305,14 @@ export const SurveyShareModal: React.FC<SurveyShareModalProps> = ({
               <div className="flex flex-wrap items-center justify-center gap-3 w-full">
                 <button
                   onClick={handleDownloadQr}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-canvas)] border border-[var(--border-lighter)] text-xs font-bold text-[var(--text-primary)] transition-all shadow-xs"
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <Download className="w-4 h-4 text-blue-500" />
+                  <Download className="w-4 h-4 text-[var(--text-secondary)]" />
                   <span>ดาวน์โหลดรูปภาพ QR (PNG)</span>
                 </button>
                 <button
                   onClick={handlePrintPoster}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-md"
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold transition-opacity cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <Printer className="w-4 h-4" />
                   <span>พิมพ์ป้ายตั้งโต๊ะ / ประชาสัมพันธ์</span>
@@ -324,21 +324,21 @@ export const SurveyShareModal: React.FC<SurveyShareModalProps> = ({
           {activeTab === 'embed' && (
             <div className="space-y-4">
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[var(--text-secondary)] block">
+                <label className="text-xs font-semibold text-[var(--text-secondary)] block">
                   โค้ด HTML สำหรับนำไปฝังในหน้าเว็บไซต์หรือพอร์ทัลภายใน (iFrame Embed)
                 </label>
                 <textarea
                   readOnly
                   rows={4}
                   value={embedCodeSnippet}
-                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl p-3 text-xs text-[var(--text-primary)] font-mono outline-none select-all"
+                  className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-3 text-xs text-[var(--text-primary)] font-mono outline-none select-all"
                 />
               </div>
               <button
                 onClick={handleCopyEmbed}
-                className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs transition-all shadow-xs ${
+                className={`flex items-center gap-1.5 px-4 py-2 rounded-lg font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   copiedEmbed
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                     : 'bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90'
                 }`}
               >
@@ -350,10 +350,10 @@ export const SurveyShareModal: React.FC<SurveyShareModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-[var(--border-lighter)] bg-[var(--bg-surface)] flex items-center justify-end">
+        <div className="px-6 py-4 border-t border-[var(--border-light)] bg-[var(--bg-secondary)] flex items-center justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[var(--bg-canvas)] hover:bg-[var(--border-lighter)] text-xs font-bold text-[var(--text-secondary)] transition-colors"
+            className="px-5 py-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-xs font-medium text-[var(--text-secondary)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             ปิดหน้าต่าง
           </button>

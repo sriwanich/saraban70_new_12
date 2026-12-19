@@ -107,11 +107,11 @@ export default function DigitalSignaturesLogView({ user, onViewCertificate }: Pr
   return (
     <div className="space-y-6">
       {/* Header & Controls Bar */}
-      <div className="p-5 sm:p-6 bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-lighter)] shadow-xs space-y-4">
+      <div className="p-5 sm:p-6 bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-light)] space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] flex items-center gap-2.5">
-              <div className="p-2 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl border border-indigo-500/20">
+            <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] flex items-center gap-2.5 tracking-tight">
+              <div className="p-2 bg-[var(--bg-secondary)] text-[var(--text-primary)] rounded-lg border border-[var(--border-light)]">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <span>สมุดบันทึกหลักฐานตราเวลา (Digital TSA Audit Trail)</span>
@@ -125,17 +125,17 @@ export default function DigitalSignaturesLogView({ user, onViewCertificate }: Pr
             <button 
               type="button"
               onClick={fetchLogs} 
-              className="flex items-center justify-center gap-2 px-4 py-2.5 bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-xl text-xs font-bold cursor-pointer transition-all hover:shadow-xs active:scale-95"
+              className="flex items-center justify-center gap-2 px-3.5 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap shrink-0 tabular-nums"
               title="รีเฟรชประวัติการลงนาม"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-indigo-600' : 'text-indigo-600'}`}/>
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[var(--text-primary)]' : 'text-[var(--text-muted)]'}`}/>
               <span>รีเฟรชประวัติ ({logs.length})</span>
             </button>
             {(user?.role === 'admin' || user?.role === 'ผู้ดูแลระบบ') && logs.length > 0 && (
               <button 
                 type="button"
                 onClick={clearAll} 
-                className="flex items-center justify-center gap-2 px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold cursor-pointer transition-all shadow-xs hover:shadow-sm active:scale-95"
+                className="flex items-center justify-center gap-2 px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap shrink-0"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>ล้างประวัติทั้งหมด</span>
@@ -146,18 +146,18 @@ export default function DigitalSignaturesLogView({ user, onViewCertificate }: Pr
 
         {/* Search Bar */}
         <div className="relative w-full">
-          <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-[var(--text-muted)]" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="ค้นหาตามชื่อเรื่อง, เลขที่หนังสือ, ผู้ลงนาม, Certificate Serial หรือ SHA-256..."
-            className="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm rounded-xl border border-[var(--border-light)] bg-[var(--bg-elevated)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all placeholder:text-[var(--text-muted)]"
+            className="w-full pl-10 pr-10 py-2 text-xs sm:text-sm rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--primary-color)] transition-colors placeholder:text-[var(--text-muted)]"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-3 text-slate-400 hover:text-slate-600 p-0.5 rounded-full"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] p-0.5 rounded"
             >
               <X className="w-4 h-4" />
             </button>
@@ -166,65 +166,68 @@ export default function DigitalSignaturesLogView({ user, onViewCertificate }: Pr
       </div>
       
       {toastMessage && (
-        <div className={`p-4 rounded-xl border flex items-center justify-between shadow-md animate-fade-in ${
-          toastMessage.type === 'success' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
+        <div className={`p-3.5 rounded-[10px] border flex items-center justify-between animate-fade-in ${
+          toastMessage.type === 'success' ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300'
         }`}>
           <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold">
             {toastMessage.type === 'success' ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <AlertTriangle className="w-4 h-4 text-rose-500" />}
             {toastMessage.text}
           </div>
-          <button onClick={() => setToastMessage(null)} className="cursor-pointer text-slate-400 hover:text-slate-600">
+          <button onClick={() => setToastMessage(null)} className="cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-primary)]">
             <X className="w-4 h-4"/>
           </button>
         </div>
       )}
 
       {/* Audit Trail Table */}
-      <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-2xl shadow-xs overflow-hidden">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-light)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
-                <th className="py-3.5 px-4 text-center w-28">รหัสบันทึก</th>
-                <th className="py-3.5 px-4 min-w-[240px]">เอกสารราชการ</th>
-                <th className="py-3.5 px-4 min-w-[180px]">ผู้ลงนามดิจิทัล</th>
-                <th className="py-3.5 px-4 min-w-[160px]">เวลาตราประทับ (TSA)</th>
-                <th className="py-3.5 px-4 min-w-[200px]">SHA-256 Hash</th>
-                <th className="py-3.5 px-4 text-center w-36">การจัดการ</th>
+              <tr className="bg-[var(--bg-secondary)] border-b border-[var(--border-light)] text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
+                <th className="py-3 px-4 text-center w-28">รหัสบันทึก</th>
+                <th className="py-3 px-4 min-w-[240px]">เอกสารราชการ</th>
+                <th className="py-3 px-4 min-w-[180px]">ผู้ลงนามดิจิทัล</th>
+                <th className="py-3 px-4 min-w-[160px]">เวลาตราประทับ (TSA)</th>
+                <th className="py-3 px-4 min-w-[200px]">SHA-256 Hash</th>
+                <th className="py-3 px-4 text-center w-36">การจัดการ</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--border-lighter)] text-xs">
+            <tbody className="divide-y divide-[var(--border-light)] text-xs">
               {filteredLogs.length > 0 ? (
                 filteredLogs.map(log => (
-                  <tr key={log.id} className="hover:bg-[var(--bg-elevated)]/40 transition-colors group">
+                  <tr key={log.id} className="hover:bg-[var(--bg-elevated)]/60 transition-colors group">
                     <td className="py-3.5 px-4 text-center align-middle">
-                      <span className="font-mono text-[10px] font-bold px-2 py-1 rounded-md bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-light)]">
+                      <span className="font-mono tabular-nums text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-light)]">
                         {log.id.slice(0, 8)}
                       </span>
                     </td>
                     <td className="py-3.5 px-4 align-middle space-y-1">
-                      <div className="font-bold text-[var(--text-primary)] line-clamp-1">
+                      <div className="font-semibold text-[var(--text-primary)] line-clamp-1">
                         {log.docTitle}
                       </div>
-                      <div className="flex items-center gap-2 text-[10px] text-[var(--text-muted)]">
-                        <span className="font-mono text-emerald-600 dark:text-emerald-400 font-semibold">{log.docNumber || `DOC-${log.docId}`}</span>
+                      <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)] font-mono tabular-nums">
+                        <span className="text-[var(--text-secondary)] font-semibold">{log.docNumber || `DOC-${log.docId}`}</span>
                         {log.certificateSerial && (
-                          <span className="font-mono truncate max-w-[140px]">Serial: {log.certificateSerial}</span>
+                          <>
+                            <span>·</span>
+                            <span className="truncate max-w-[140px]">Serial: {log.certificateSerial}</span>
+                          </>
                         )}
                       </div>
                     </td>
                     <td className="py-3.5 px-4 align-middle space-y-0.5">
-                      <div className="font-bold text-[var(--text-primary)]">
+                      <div className="font-semibold text-[var(--text-primary)]">
                         {log.signerName}
                       </div>
-                      <div className="text-[10px] text-[var(--text-muted)]">
+                      <div className="text-[11px] text-[var(--text-muted)]">
                         {log.signerPosition || '-'}
                       </div>
                     </td>
                     <td className="py-3.5 px-4 align-middle">
-                      <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-medium">
-                        <Clock className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
-                        <span className="text-[11px] whitespace-nowrap">
+                      <div className="flex items-center gap-1.5 text-[var(--text-secondary)] font-medium">
+                        <Clock className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                        <span className="text-[11px] font-mono tabular-nums whitespace-nowrap">
                           {log.timestampFormatted || (log.timestampIso ? formatThaiDateTime(log.timestampIso) : '-')}
                         </span>
                       </div>
@@ -232,13 +235,13 @@ export default function DigitalSignaturesLogView({ user, onViewCertificate }: Pr
                     <td className="py-3.5 px-4 align-middle">
                       {log.documentHash ? (
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-[10px] text-[var(--text-muted)] truncate max-w-[130px] bg-[var(--bg-elevated)] px-2 py-1 rounded border border-[var(--border-light)]">
+                          <span className="font-mono tabular-nums text-[10px] text-[var(--text-muted)] truncate max-w-[130px] bg-[var(--bg-secondary)] px-2 py-1 rounded border border-[var(--border-light)]">
                             {log.documentHash.slice(0, 16)}...
                           </span>
                           <button
                             type="button"
                             onClick={() => handleCopyHash(log.documentHash, log.id)}
-                            className="p-1 rounded text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition-colors"
+                            className="p-1 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
                             title="คัดลอก SHA-256 Hash"
                           >
                             {copiedId === log.id ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -254,7 +257,7 @@ export default function DigitalSignaturesLogView({ user, onViewCertificate }: Pr
                           <button
                             type="button"
                             onClick={() => onViewCertificate(log)}
-                            className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-lg transition-colors"
+                            className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg transition-colors cursor-pointer"
                             title="ดูใบรับรอง & ตราประทับ"
                           >
                             <QrCode className="w-4 h-4" />
@@ -264,7 +267,7 @@ export default function DigitalSignaturesLogView({ user, onViewCertificate }: Pr
                           href={`/api/digital-signatures/download-pdf/${log.id}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-lg transition-colors"
+                          className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg transition-colors"
                           title="ดาวน์โหลด PDF"
                         >
                           <Download className="w-4 h-4" />
@@ -273,7 +276,7 @@ export default function DigitalSignaturesLogView({ user, onViewCertificate }: Pr
                           <button 
                             type="button"
                             onClick={() => deleteLog(log.id)} 
-                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-rose-600 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer"
                             title="ลบรายการ"
                           >
                             <Trash2 className="w-4 h-4" />

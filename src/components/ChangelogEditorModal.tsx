@@ -361,7 +361,7 @@ export default function ChangelogEditorModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-black/65 backdrop-blur-sm overflow-y-auto animate-fade-in">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden my-auto">
         
         {/* Modal Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-light)] bg-[var(--bg-secondary)]">
@@ -439,7 +439,7 @@ export default function ChangelogEditorModal({
                   disabled
                   value={version}
                   placeholder="ระบบคำนวณอัตโนมัติ"
-                  className="w-full pl-3.5 pr-9 py-2 text-sm rounded-lg bg-[var(--bg-surface)]/60 border border-[var(--border-light)] text-[var(--primary-color)] focus:outline-none font-mono font-extrabold cursor-not-allowed select-none shadow-inner opacity-95"
+                  className="w-full pl-3.5 pr-9 py-2 text-sm rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--primary-color)] focus:outline-none font-mono font-bold cursor-not-allowed select-none opacity-95"
                 />
                 <div className="absolute right-3 top-2.5 text-[var(--text-muted)] pointer-events-none" title="ระบบกำหนดอัตโนมัติ ไม่สามารถแก้ไขได้เอง">
                   <Lock className="w-4 h-4 text-[var(--text-muted)]" />
@@ -458,22 +458,22 @@ export default function ChangelogEditorModal({
             {/* Release Date */}
             <div>
               <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[var(--primary-color)]" />
-                วันที่ปล่อยอัปเดต (Date) <span className="text-red-500">*</span>
+                <Calendar className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                วันที่ปล่อยอัปเดต (Date) <span className="text-rose-500">*</span>
               </label>
               <input
                 type="date"
                 required
                 value={releaseDate}
                 onChange={e => setReleaseDate(e.target.value)}
-                className="w-full px-3.5 py-2 text-sm rounded-lg bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                className="w-full px-3.5 py-2 text-xs rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-medium)]"
               />
             </div>
 
             {/* Author */}
             <div>
               <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5 flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-[var(--primary-color)]" />
+                <User className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                 ผู้บันทึก / เผยแพร่
               </label>
               <input
@@ -481,7 +481,7 @@ export default function ChangelogEditorModal({
                 value={author}
                 onChange={e => setAuthor(e.target.value)}
                 placeholder="เช่น ผู้ดูแลระบบกลาง"
-                className="w-full px-3.5 py-2 text-sm rounded-lg bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"
+                className="w-full px-3.5 py-2 text-xs rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-medium)]"
               />
             </div>
           </div>
@@ -490,7 +490,7 @@ export default function ChangelogEditorModal({
           <div className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
-                ชื่อหัวข้อการอัปเดต (Release Title) <span className="text-red-500">*</span>
+                ชื่อหัวข้อการอัปเดต (Release Title) <span className="text-rose-500">*</span>
               </label>
               <input
                 type="text"
@@ -498,7 +498,7 @@ export default function ChangelogEditorModal({
                 value={title}
                 onChange={e => setTitle(e.target.value)}
                 placeholder="เช่น เปิดตัวระบบ Changelog & Release Notes และศูนย์ความปลอดภัยเต็มระบบ"
-                className="w-full px-4 py-2.5 text-sm rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] shadow-sm"
+                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] font-semibold focus:outline-none focus:border-[var(--border-medium)]"
               />
             </div>
 
@@ -511,7 +511,7 @@ export default function ChangelogEditorModal({
                 value={summary}
                 onChange={e => setSummary(e.target.value)}
                 placeholder="อธิบายสรุปสั้นๆ เกี่ยวกับวัตถุประสงค์และภาพรวมของการอัปเดตเวอร์ชันนี้..."
-                className="w-full px-4 py-2.5 text-sm rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] resize-y shadow-sm"
+                className="w-full px-3.5 py-2.5 text-sm rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-medium)] resize-y"
               />
             </div>
           </div>
@@ -551,7 +551,7 @@ export default function ChangelogEditorModal({
             </div>
 
             {changes.length === 0 ? (
-              <div className="p-8 text-center bg-[var(--bg-elevated)]/40 border border-dashed border-[var(--border-light)] rounded-xl text-[var(--text-muted)] text-sm">
+              <div className="p-8 text-center bg-[var(--bg-secondary)] border border-dashed border-[var(--border-light)] rounded-[10px] text-[var(--text-muted)] text-sm">
                 ยังไม่มีหมวดหมู่การเปลี่ยนแปลง กรุณาเลือกหมวดหมู่ด้านบนแล้วกด "เพิ่มหมวดหมู่นี้"
               </div>
             ) : (
@@ -654,16 +654,16 @@ export default function ChangelogEditorModal({
                 {images.map((img, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] space-y-2.5 relative group shadow-sm flex flex-col"
+                    className="p-3.5 rounded-[10px] bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-2.5 relative group flex flex-col"
                   >
                     {/* Image Preview */}
-                    <div className="h-44 w-full rounded-lg overflow-hidden bg-black/5 dark:bg-black/40 border border-[var(--border-lighter)] flex items-center justify-center relative">
+                    <div className="h-44 w-full rounded-lg overflow-hidden bg-black/5 dark:bg-black/40 border border-[var(--border-light)] flex items-center justify-center relative">
                       <img
                         src={img.url}
                         alt={img.caption || `Screenshot ${idx + 1}`}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <div className="absolute top-2 right-2 flex items-center gap-1 bg-black/60 backdrop-blur-sm rounded-lg p-1">
+                      <div className="absolute top-2 right-2 flex items-center gap-1 bg-black/70 rounded-lg p-1">
                         <button
                           type="button"
                           onClick={() => handleMoveImage(idx, 'up')}
@@ -685,7 +685,7 @@ export default function ChangelogEditorModal({
                         <button
                           type="button"
                           onClick={() => handleRemoveImage(idx)}
-                          className="text-red-400 hover:text-red-300 p-1 cursor-pointer"
+                          className="text-rose-400 hover:text-rose-300 p-1 cursor-pointer"
                           title="ลบรูปภาพนี้"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -703,7 +703,7 @@ export default function ChangelogEditorModal({
                         value={img.caption || ''}
                         onChange={e => handleImageCaptionChange(idx, e.target.value)}
                         placeholder="ระบุคำอธิบายภาพ เช่น หน้าจอการกำหนดสิทธิ์ผู้ใช้งาน..."
-                        className="w-full px-3 py-1.5 text-xs rounded-lg bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
+                        className="w-full px-3 py-1.5 text-xs rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-medium)]"
                       />
                     </div>
                   </div>
@@ -713,13 +713,13 @@ export default function ChangelogEditorModal({
           </div>
 
           {/* Visibility & Badges Toggles */}
-          <div className="p-4 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex flex-wrap items-center justify-between gap-4">
+          <div className="p-4 rounded-[10px] bg-[var(--bg-secondary)] border border-[var(--border-light)] flex flex-wrap items-center justify-between gap-4">
             <label className="flex items-center gap-3 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={isLatest}
                 onChange={e => setIsLatest(e.target.checked)}
-                className="w-4 h-4 text-[var(--primary-color)] rounded border-[var(--border-medium)] focus:ring-[var(--primary-color)] cursor-pointer"
+                className="w-4 h-4 accent-[var(--primary-color)] rounded border-[var(--border-medium)] cursor-pointer"
               />
               <div>
                 <span className="text-sm font-semibold text-[var(--text-primary)]">ตั้งเป็นเวอร์ชันล่าสุดของระบบ (Latest Version)</span>
@@ -732,7 +732,7 @@ export default function ChangelogEditorModal({
                 type="checkbox"
                 checked={isPublished}
                 onChange={e => setIsPublished(e.target.checked)}
-                className="w-4 h-4 text-emerald-600 rounded border-[var(--border-medium)] focus:ring-emerald-500 cursor-pointer"
+                className="w-4 h-4 accent-emerald-600 rounded border-[var(--border-medium)] cursor-pointer"
               />
               <div>
                 <span className="text-sm font-semibold text-[var(--text-primary)]">เผยแพร่สู่ผู้ใช้งานทันที (Published)</span>

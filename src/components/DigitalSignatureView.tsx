@@ -431,7 +431,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
       {activeTab === 'queue' && (
         <div className="space-y-5">
           {/* Controls Bar */}
-          <div className="p-4 bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-lighter)] flex flex-col lg:flex-row items-center justify-between gap-3.5 shadow-xs">
+          <div className="p-4 bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-light)] flex flex-col lg:flex-row items-center justify-between gap-3.5">
             {/* Search Input */}
             <div className="relative w-full lg:w-96">
               <Search className="w-4 h-4 absolute left-3.5 top-3 text-[var(--text-muted)]" />
@@ -440,12 +440,12 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="ค้นหาเลขที่หนังสือ, ชื่อเรื่อง, ผู้ลงนาม, หรือกลุ่มงาน..."
-                className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border-light)] bg-[var(--bg-elevated)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all placeholder:text-[var(--text-muted)]"
+                className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)] transition-colors placeholder:text-[var(--text-muted)]"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 p-0.5"
+                  className="absolute right-2.5 top-2.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] p-0.5 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -454,13 +454,13 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
 
             {/* Filter Pills & Department Selector */}
             <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2 w-full lg:w-auto">
-              {/* Status Segmented Pills */}
-              <div className="inline-flex p-1 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-light)] shrink-0">
+              {/* Status Segmented Tabs */}
+              <div className="inline-flex p-1 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)] shrink-0">
                 <button
                   onClick={() => setStatusFilter('all')}
-                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums cursor-pointer ${
                     statusFilter === 'all'
-                      ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs'
+                      ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -468,9 +468,9 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                 </button>
                 <button
                   onClick={() => setStatusFilter('pending')}
-                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums cursor-pointer ${
                     statusFilter === 'pending'
-                      ? 'bg-amber-500 text-white shadow-xs'
+                      ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -478,9 +478,9 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                 </button>
                 <button
                   onClick={() => setStatusFilter('signed')}
-                  className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 tabular-nums cursor-pointer ${
                     statusFilter === 'signed'
-                      ? 'bg-emerald-600 text-white shadow-xs'
+                      ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -494,7 +494,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                   <select
                     value={departmentFilter}
                     onChange={(e) => setDepartmentFilter(e.target.value)}
-                    className="py-1.5 pl-3 pr-8 text-xs font-medium rounded-xl border border-[var(--border-light)] bg-[var(--bg-elevated)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+                    className="py-1.5 pl-3 pr-8 text-xs font-medium rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)] cursor-pointer"
                   >
                     <option value="all">ทุกกลุ่มงาน/ฝ่าย</option>
                     {departments.map((dept) => (
@@ -505,12 +505,12 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
               )}
 
               {/* View Mode Toggle */}
-              <div className="inline-flex p-1 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-light)] shrink-0">
+              <div className="inline-flex p-1 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)] shrink-0">
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`p-1.5 rounded-lg transition-all ${
+                  className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                     viewMode === 'grid'
-                      ? 'bg-white dark:bg-slate-800 text-[var(--primary-color)] shadow-xs'
+                      ? 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-light)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                   title="มุมมองการ์ด"
@@ -519,9 +519,9 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                 </button>
                 <button
                   onClick={() => setViewMode('table')}
-                  className={`p-1.5 rounded-lg transition-all ${
+                  className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                     viewMode === 'table'
-                      ? 'bg-white dark:bg-slate-800 text-[var(--primary-color)] shadow-xs'
+                      ? 'bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-light)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                   title="มุมมองตาราง"
@@ -599,13 +599,13 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
 
                       {/* Signature Certified Box if signed */}
                       {doc.signatureRecord && (
-                        <div className="p-3 bg-emerald-500/5 dark:bg-emerald-950/20 rounded-xl border border-emerald-500/20 text-[11px] space-y-2 shadow-inner">
-                          <div className="flex items-center justify-between">
-                            <span className="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1 truncate">
-                              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <div className="p-3 bg-emerald-500/5 rounded-lg border border-emerald-500/20 text-[11px] space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-semibold text-emerald-700 dark:text-emerald-300 flex items-center gap-1 truncate">
+                              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                               <span className="truncate">{doc.signatureRecord.signerName}</span>
                             </span>
-                            <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded shrink-0">
+                            <span className="text-[9px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded shrink-0">
                               TSA Verified
                             </span>
                           </div>
@@ -614,14 +614,14 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                             ตำแหน่ง: {doc.signatureRecord.signerPosition}
                           </p>
 
-                          <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 font-mono bg-white/70 dark:bg-black/30 px-2 py-1 rounded border border-emerald-500/10">
+                          <div className="flex items-center justify-between text-[10px] text-[var(--text-secondary)] font-mono bg-[var(--bg-card)] px-2 py-1 rounded border border-[var(--border-light)]">
                             <span className="truncate max-w-[160px]">
                               SHA-256: {doc.signatureRecord.documentHash?.slice(0, 14)}...
                             </span>
                             <button
                               type="button"
                               onClick={() => handleCopyText(doc.signatureRecord!.documentHash, `card-${doc.id}`)}
-                              className="text-slate-400 hover:text-emerald-600 p-0.5"
+                              className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-0.5 cursor-pointer"
                               title="คัดลอก Hash"
                             >
                               {copiedHashKey === `card-${doc.id}` ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
@@ -632,10 +632,10 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                     </div>
 
                     {/* Card Actions Footer */}
-                    <div className="pt-3 border-t border-[var(--border-lighter)] flex items-center justify-between gap-2 shrink-0">
+                    <div className="pt-3 border-t border-[var(--border-light)] flex items-center justify-between gap-2 shrink-0">
                       <button
                         onClick={() => onViewDoc && onViewDoc(doc)}
-                        className="px-3 py-1.5 text-xs font-bold rounded-xl text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] transition-all flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 text-xs font-medium rounded-lg text-[var(--text-secondary)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] border border-[var(--border-light)] transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>เปิดอ่าน</span>
@@ -645,7 +645,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                         <div className="flex items-center gap-1.5">
                           <button
                             onClick={() => setSelectedSigModal(doc.signatureRecord!)}
-                            className="px-2.5 py-1.5 text-xs font-bold rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                             title="ดูใบรับรองและตราประทับดิจิทัล"
                           >
                             <QrCode className="w-3.5 h-3.5 text-emerald-500" /> 
@@ -656,7 +656,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                             href={`/api/digital-signatures/download-pdf/${doc.signatureRecord.id}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-3 py-1.5 text-xs font-bold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition-all shadow-xs flex items-center gap-1 cursor-pointer"
+                            className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                             title="ดาวน์โหลดไฟล์ PDF ที่ลงนามแล้ว"
                           >
                             <Download className="w-3.5 h-3.5" /> 
@@ -666,7 +666,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                       ) : (
                         <button
                           onClick={() => setSigningDoc(doc)}
-                          className="px-3.5 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs hover:shadow-sm transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
+                          className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] transition-opacity flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           <PenTool className="w-3.5 h-3.5" /> 
                           <span>ลงนามดิจิทัล</span>
@@ -681,11 +681,11 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
 
           {/* TABLE VIEW */}
           {viewMode === 'table' && (
-            <div className="bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-lighter)] shadow-xs overflow-hidden">
+            <div className="bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-light)] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-light)] text-[11px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
+                    <tr className="bg-[var(--bg-secondary)] border-b border-[var(--border-light)] text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
                       <th className="py-3 px-4 text-center w-28">เลขที่หนังสือ</th>
                       <th className="py-3 px-4 min-w-[220px]">เรื่อง</th>
                       <th className="py-3 px-4 min-w-[140px]">กลุ่มงาน/ฝ่าย</th>
@@ -695,19 +695,19 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                       <th className="py-3 px-4 text-center w-40">การปฏิบัติการ</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--border-lighter)] text-xs">
+                  <tbody className="divide-y divide-[var(--border-light)] text-xs">
                     {filteredDocs.length > 0 ? (
                       filteredDocs.map((doc) => (
                         <tr key={doc.id} className="hover:bg-[var(--bg-elevated)]/40 transition-colors">
                           <td className="py-3 px-4 text-center align-middle">
-                            <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)]">
+                            <span className="font-mono tabular-nums text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] whitespace-nowrap">
                               {doc.docNumber || doc.receiveNumber || `DOC-${doc.id}`}
                             </span>
                           </td>
                           <td className="py-3 px-4 align-middle">
                             <p
                               onClick={() => onViewDoc && onViewDoc(doc)}
-                              className="font-bold text-[var(--text-primary)] hover:text-indigo-600 cursor-pointer line-clamp-1"
+                              className="font-semibold text-[var(--text-primary)] hover:underline cursor-pointer line-clamp-1"
                             >
                               {doc.title}
                             </p>
@@ -715,16 +715,16 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                           <td className="py-3 px-4 align-middle text-[var(--text-secondary)] font-medium">
                             {doc.department || '-'}
                           </td>
-                          <td className="py-3 px-4 align-middle text-[var(--text-muted)] whitespace-nowrap">
+                          <td className="py-3 px-4 align-middle text-[var(--text-muted)] font-mono tabular-nums whitespace-nowrap">
                             {formatThaiDate(doc.date)}
                           </td>
                           <td className="py-3 px-4 text-center align-middle">
                             {doc.isSigned ? (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
                                 <CheckCircle2 className="w-3 h-3" /> ลงนามแล้ว
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 whitespace-nowrap">
                                 <Clock className="w-3 h-3" /> รอลงนาม
                               </span>
                             )}
@@ -732,11 +732,11 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                           <td className="py-3 px-4 align-middle">
                             {doc.signatureRecord ? (
                               <div className="space-y-0.5 text-[11px]">
-                                <div className="font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
+                                <div className="font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                                   <ShieldCheck className="w-3 h-3" />
                                   <span>{doc.signatureRecord.signerName}</span>
                                 </div>
-                                <div className="text-[10px] text-[var(--text-muted)] font-mono">
+                                <div className="text-[10px] text-[var(--text-muted)] font-mono tabular-nums">
                                   {doc.signatureRecord.timestampFormatted}
                                 </div>
                               </div>
@@ -750,7 +750,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                                 <>
                                   <button
                                     onClick={() => setSelectedSigModal(doc.signatureRecord!)}
-                                    className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 rounded-lg transition-colors"
+                                    className="p-1.5 text-[var(--text-secondary)] hover:text-emerald-600 hover:bg-emerald-500/10 rounded-lg transition-colors cursor-pointer"
                                     title="ดูใบรับรอง & ตราประทับ"
                                   >
                                     <QrCode className="w-4 h-4" />
@@ -759,7 +759,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                                     href={`/api/digital-signatures/download-pdf/${doc.signatureRecord.id}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-lg transition-colors"
+                                    className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg transition-colors cursor-pointer"
                                     title="ดาวน์โหลด PDF"
                                   >
                                     <Download className="w-4 h-4" />
@@ -768,7 +768,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                               ) : (
                                 <button
                                   onClick={() => setSigningDoc(doc)}
-                                  className="px-3 py-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 text-white rounded-lg text-xs font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer"
+                                  className="px-3 py-1 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg text-xs font-semibold transition-opacity flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                                 >
                                   <PenTool className="w-3 h-3" />
                                   <span>ลงนาม</span>
@@ -828,10 +828,10 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                   const file = e.dataTransfer.files?.[0];
                   if (file) handleFileUploadVerify(file);
                 }}
-                className={`p-6 rounded-2xl border-2 border-dashed transition-all text-center flex flex-col items-center justify-between min-h-[220px] ${
+                className={`p-6 rounded-[10px] border border-dashed transition-colors text-center flex flex-col items-center justify-between min-h-[220px] ${
                   dragOver
-                    ? 'border-emerald-500 bg-emerald-500/10 scale-[1.01]'
-                    : 'border-[var(--border-light)] bg-[var(--bg-elevated)] hover:border-emerald-500/40'
+                    ? 'border-[var(--primary-color)] bg-[var(--bg-elevated)]'
+                    : 'border-[var(--border-medium)] bg-[var(--bg-secondary)] hover:border-[var(--border-strong)]'
                 }`}
               >
                 <input
@@ -847,7 +847,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                 />
 
                 <div className="space-y-3 my-auto cursor-pointer" onClick={() => fileInputRef.current?.click()}>
-                  <div className="p-3.5 bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-light)] w-14 h-14 flex items-center justify-center mx-auto shadow-xs text-emerald-600 dark:text-emerald-400">
+                  <div className="p-3.5 bg-[var(--bg-card)] rounded-lg border border-[var(--border-light)] w-14 h-14 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
                     <Upload className="w-7 h-7" />
                   </div>
                   <div>
@@ -864,11 +864,11 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                 </div>
 
                 {selectedVerifyFile && (
-                  <div className="w-full mt-2 p-2 bg-[var(--bg-surface)] rounded-xl border border-[var(--border-light)] flex items-center justify-between text-xs">
-                    <span className="font-mono text-emerald-600 truncate max-w-[200px]">{selectedVerifyFile.name}</span>
+                  <div className="w-full mt-2 p-2 bg-[var(--bg-card)] rounded-lg border border-[var(--border-light)] flex items-center justify-between text-xs">
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400 truncate max-w-[200px]">{selectedVerifyFile.name}</span>
                     <button
                       onClick={(e) => { e.stopPropagation(); setSelectedVerifyFile(null); }}
-                      className="text-slate-400 hover:text-slate-600 p-0.5"
+                      className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-0.5 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -877,10 +877,10 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
               </div>
 
               {/* Option 2: Search Hash or Serial Input */}
-              <div className="p-6 bg-[var(--bg-elevated)] rounded-2xl border border-[var(--border-light)] flex flex-col justify-between space-y-4">
+              <div className="p-6 bg-[var(--bg-secondary)] rounded-[10px] border border-[var(--border-light)] flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                    <div className="p-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)]">
                       <Search className="w-4 h-4" />
                     </div>
                     <h4 className="text-sm font-bold text-[var(--text-primary)]">
@@ -900,14 +900,14 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                       onChange={(e) => setVerifySearchInput(e.target.value)}
                       onKeyDown={(e) => { if (e.key === 'Enter') handleRunVerify(); }}
                       placeholder="ป้อน SHA-256 Hash, Serial Key, หรือเลขที่หนังสือ..."
-                      className="flex-1 px-3.5 py-2.5 rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface)] text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-mono text-[var(--text-primary)]"
+                      className="flex-1 px-3.5 py-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-xs focus:outline-none focus:border-[var(--border-strong)] font-mono text-[var(--text-primary)]"
                     />
                     <button
                       onClick={() => handleRunVerify()}
                       disabled={isVerifying || !verifySearchInput.trim()}
-                      className="px-5 py-2.5 text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 hover:opacity-90 disabled:opacity-50 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                      className="px-5 py-2.5 text-xs font-semibold bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50 rounded-lg transition-opacity flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      {isVerifying ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4 text-emerald-400" />}
+                      {isVerifying ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ShieldCheck className="w-4 h-4 text-emerald-500" />}
                       <span>ตรวจสอบ</span>
                     </button>
                   </div>
@@ -915,7 +915,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                   {/* Quick Preset Sample Chips */}
                   {signatures.length > 0 && (
                     <div className="space-y-1.5 pt-1">
-                      <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
+                      <span className="text-[10px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">
                         ตัวอย่างรหัสจากระบบเพื่อทดสอบด่วน:
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -927,10 +927,10 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                               setVerifySearchInput(sig.docNumber || sig.certificateSerial || sig.documentHash);
                               handleRunVerify(sig.docNumber || sig.certificateSerial || sig.documentHash);
                             }}
-                            className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-light)] text-[10px] font-mono text-indigo-600 dark:text-indigo-400 hover:border-indigo-400 transition-colors flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] text-[10px] font-mono text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors flex items-center gap-1 cursor-pointer"
                           >
                             <span>{sig.docNumber || sig.certificateSerial?.slice(0, 12)}</span>
-                            <ArrowRight className="w-2.5 h-2.5" />
+                            <ArrowRight className="w-2.5 h-2.5 text-[var(--text-muted)]" />
                           </button>
                         ))}
                       </div>
@@ -950,39 +950,45 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                 }`}
               >
                 {/* Status Header */}
-                <div className={`p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-b ${
+                <div className={`p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[var(--border-light)] ${
                   verifyResult.valid
-                    ? 'bg-emerald-600 text-white border-emerald-700'
-                    : 'bg-rose-600 text-white border-rose-700'
+                    ? 'bg-emerald-500/10 text-[var(--text-primary)]'
+                    : 'bg-rose-500/10 text-[var(--text-primary)]'
                 }`}>
                   <div className="flex items-center gap-4 text-center sm:text-left">
-                    <div className="shrink-0 p-2.5 bg-white/15 rounded-lg">
-                      {verifyResult.valid ? <CheckCircle2 className="w-8 h-8 text-white" /> : <AlertTriangle className="w-8 h-8 text-white" />}
+                    <div className={`shrink-0 p-2.5 rounded-lg border ${
+                      verifyResult.valid
+                        ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                        : 'bg-rose-500/15 border-rose-500/30 text-rose-600 dark:text-rose-400'
+                    }`}>
+                      {verifyResult.valid ? <CheckCircle2 className="w-7 h-7" /> : <AlertTriangle className="w-7 h-7" />}
                     </div>
                     <div className="space-y-1">
-                      <h3 className="text-lg sm:text-xl font-semibold tracking-tight font-sans">
+                      <h3 className="text-lg sm:text-xl font-semibold tracking-tight font-sans text-[var(--text-primary)]">
                         {verifyResult.statusText}
                       </h3>
-                      <p className="text-xs opacity-90 font-mono tabular-nums">
+                      <p className="text-xs text-[var(--text-secondary)] font-mono tabular-nums">
                         ประมวลผลการตรวจสอบ ณ วันที่ {formatThaiDateTime(new Date().toISOString())}
                       </p>
                     </div>
                   </div>
 
-                  <div className="shrink-0 flex items-center gap-2 px-3.5 py-2 bg-black/25 rounded-lg border border-white/20">
-                    <span className="text-[10px] font-semibold uppercase tracking-widest text-white/80">Score</span>
-                    <span className="text-xl font-semibold font-mono tabular-nums">{verifyResult.valid ? '100%' : '0%'}</span>
+                  <div className="shrink-0 flex items-center gap-2 px-3.5 py-2 bg-[var(--bg-card)] rounded-lg border border-[var(--border-light)]">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">Score</span>
+                    <span className={`text-xl font-semibold font-mono tabular-nums ${
+                      verifyResult.valid ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+                    }`}>{verifyResult.valid ? '100%' : '0%'}</span>
                   </div>
                 </div>
 
                 {/* Result Details Body */}
-                <div className="p-6 bg-[var(--bg-surface)] space-y-6">
+                <div className="p-6 bg-[var(--bg-card)] space-y-6">
                   
                   {/* Summary Callout Box */}
-                  <div className={`p-4 rounded-2xl border flex gap-3 items-start ${
+                  <div className={`p-4 rounded-[10px] border flex gap-3 items-start ${
                     verifyResult.valid 
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/20 dark:border-emerald-800/50 dark:text-emerald-300' 
-                      : 'bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/20 dark:border-rose-800/50 dark:text-rose-300'
+                      ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-800 dark:text-emerald-300' 
+                      : 'bg-rose-500/5 border-rose-500/20 text-rose-800 dark:text-rose-300'
                   }`}>
                     <ShieldCheck className="w-5 h-5 shrink-0 mt-0.5" />
                     <div>
@@ -994,112 +1000,112 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                   {/* 4 Pillars Inspection Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {/* Pillar 1: File Integrity */}
-                    <div className="p-4 bg-[var(--bg-elevated)] rounded-2xl border border-[var(--border-lighter)] space-y-2.5">
+                    <div className="p-4 bg-[var(--bg-secondary)] rounded-[10px] border border-[var(--border-light)] space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase text-[var(--text-muted)] tracking-wider">Pillar 1</span>
+                        <span className="text-[10px] font-semibold uppercase text-[var(--text-muted)] tracking-wider">Pillar 1</span>
                         {verifyResult.valid ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <AlertTriangle className="w-4 h-4 text-rose-500" />}
                       </div>
                       <h5 className="text-xs font-bold text-[var(--text-primary)]">ความถูกต้องสมบูรณ์ (Integrity)</h5>
                       <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
                         เปรียบเทียบค่า SHA-256 Fingerprint กับสารบรรณกลาง
                       </p>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                      <div className="w-full bg-[var(--border-light)] h-1.5 rounded-full overflow-hidden">
                         <div className={`h-full ${verifyResult.valid ? 'w-full bg-emerald-500' : 'w-0 bg-rose-500'}`} />
                       </div>
                     </div>
 
                     {/* Pillar 2: Signer Authenticity */}
-                    <div className="p-4 bg-[var(--bg-elevated)] rounded-2xl border border-[var(--border-lighter)] space-y-2.5">
+                    <div className="p-4 bg-[var(--bg-secondary)] rounded-[10px] border border-[var(--border-light)] space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase text-[var(--text-muted)] tracking-wider">Pillar 2</span>
+                        <span className="text-[10px] font-semibold uppercase text-[var(--text-muted)] tracking-wider">Pillar 2</span>
                         {verifyResult.valid && verifyResult.signature ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <X className="w-4 h-4 text-rose-500" />}
                       </div>
                       <h5 className="text-xs font-bold text-[var(--text-primary)]">ตัวตนผู้ลงนาม (Authenticity)</h5>
                       <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
                         ตรวจสอบคีย์คู่ขนานอสมมาตรและบทบาทหน้าที่
                       </p>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                      <div className="w-full bg-[var(--border-light)] h-1.5 rounded-full overflow-hidden">
                         <div className={`h-full ${verifyResult.valid && verifyResult.signature ? 'w-full bg-emerald-500' : 'w-0 bg-rose-500'}`} />
                       </div>
                     </div>
 
                     {/* Pillar 3: Non-Repudiation (TSA) */}
-                    <div className="p-4 bg-[var(--bg-elevated)] rounded-2xl border border-[var(--border-lighter)] space-y-2.5">
+                    <div className="p-4 bg-[var(--bg-secondary)] rounded-[10px] border border-[var(--border-light)] space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase text-[var(--text-muted)] tracking-wider">Pillar 3</span>
+                        <span className="text-[10px] font-semibold uppercase text-[var(--text-muted)] tracking-wider">Pillar 3</span>
                         {verifyResult.valid && verifyResult.signature ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <X className="w-4 h-4 text-rose-500" />}
                       </div>
                       <h5 className="text-xs font-bold text-[var(--text-primary)]">ตราประทับเวลา (TSA Time)</h5>
                       <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
                         เวลาสากลรับรองสิทธิ์ ไม่สามารถย้อนหลังได้
                       </p>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                      <div className="w-full bg-[var(--border-light)] h-1.5 rounded-full overflow-hidden">
                         <div className={`h-full ${verifyResult.valid && verifyResult.signature ? 'w-full bg-emerald-500' : 'w-0 bg-rose-500'}`} />
                       </div>
                     </div>
 
                     {/* Pillar 4: AI Semantic Audit */}
-                    <div className="p-4 bg-[var(--bg-elevated)] rounded-2xl border border-[var(--border-lighter)] space-y-2.5">
+                    <div className="p-4 bg-[var(--bg-secondary)] rounded-[10px] border border-[var(--border-light)] space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase text-[var(--text-muted)] tracking-wider">Pillar 4</span>
-                        {verifyResult.aiAnalysis ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <RefreshCw className="w-4 h-4 text-indigo-500 animate-spin" />}
+                        <span className="text-[10px] font-semibold uppercase text-[var(--text-muted)] tracking-wider">Pillar 4</span>
+                        {verifyResult.aiAnalysis ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <RefreshCw className="w-4 h-4 text-[var(--text-primary)] animate-spin" />}
                       </div>
                       <h5 className="text-xs font-bold text-[var(--text-primary)]">AI Semantic Audit</h5>
                       <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
                         ตรวจจับการแก้ไขดัดแปลงโครงสร้างข้อความ
                       </p>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
-                        <div className={`h-full ${verifyResult.aiAnalysis ? 'w-full bg-emerald-500' : 'w-1/2 bg-indigo-500'}`} />
+                      <div className="w-full bg-[var(--border-light)] h-1.5 rounded-full overflow-hidden">
+                        <div className={`h-full ${verifyResult.aiAnalysis ? 'w-full bg-emerald-500' : 'w-1/2 bg-[var(--primary-color)]'}`} />
                       </div>
                     </div>
                   </div>
 
                   {/* Certificate Information Details */}
                   {verifyResult.signature && (
-                    <div className="border border-[var(--border-lighter)] rounded-2xl overflow-hidden shadow-xs">
-                      <div className="bg-[var(--bg-elevated)] px-4 py-3 border-b border-[var(--border-lighter)] flex items-center justify-between">
+                    <div className="border border-[var(--border-light)] rounded-[10px] overflow-hidden">
+                      <div className="bg-[var(--bg-secondary)] px-4 py-3 border-b border-[var(--border-light)] flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <FileText className="w-4 h-4 text-emerald-600" />
+                          <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                           <span className="text-xs font-bold text-[var(--text-primary)]">ข้อมูลใบรับรองสารบรรณดิจิทัล (Certificate Metadata)</span>
                         </div>
-                        <span className="text-[10px] font-mono text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-md font-semibold">
+                        <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md font-semibold">
                           Serial: {verifyResult.signature.certificateSerial}
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-lighter)] bg-[var(--bg-surface)]">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-light)] bg-[var(--bg-card)]">
                         <div className="p-4 space-y-1">
-                          <p className="text-[10px] uppercase font-bold text-[var(--text-muted)]">เลขที่หนังสือ / เรื่อง</p>
-                          <p className="text-sm font-bold text-[var(--text-primary)]">{verifyResult.signature.docNumber}</p>
+                          <p className="text-[10px] uppercase font-semibold text-[var(--text-muted)]">เลขที่หนังสือ / เรื่อง</p>
+                          <p className="text-sm font-bold font-mono tabular-nums text-[var(--text-primary)]">{verifyResult.signature.docNumber}</p>
                           <p className="text-xs text-[var(--text-secondary)] line-clamp-1">{verifyResult.signature.docTitle}</p>
                         </div>
                         <div className="p-4 space-y-1">
-                          <p className="text-[10px] uppercase font-bold text-[var(--text-muted)]">ผู้ลงนามรับรอง</p>
+                          <p className="text-[10px] uppercase font-semibold text-[var(--text-muted)]">ผู้ลงนามรับรอง</p>
                           <p className="text-sm font-bold text-[var(--text-primary)]">{verifyResult.signature.signerName}</p>
                           <p className="text-xs text-[var(--text-secondary)]">{verifyResult.signature.signerPosition}</p>
                         </div>
                         <div className="p-4 space-y-1">
-                          <p className="text-[10px] uppercase font-bold text-[var(--text-muted)]">ตราเวลาสากล (TSA Time)</p>
-                          <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400">{verifyResult.signature.timestampFormatted}</p>
+                          <p className="text-[10px] uppercase font-semibold text-[var(--text-muted)]">ตราเวลาสากล (TSA Time)</p>
+                          <p className="text-sm font-mono tabular-nums font-bold text-emerald-600 dark:text-emerald-400">{verifyResult.signature.timestampFormatted}</p>
                           <p className="text-[10px] text-[var(--text-muted)]">{verifyResult.signature.certificateIssuer}</p>
                         </div>
                       </div>
 
-                      <div className="p-4 bg-[var(--bg-elevated)] border-t border-[var(--border-lighter)] space-y-2">
+                      <div className="p-4 bg-[var(--bg-secondary)] border-t border-[var(--border-light)] space-y-2">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <KeyRound className="w-3.5 h-3.5 text-slate-400" />
-                            <span className="text-[10px] font-bold text-slate-500 uppercase">SHA-256 Digital Fingerprint (Immutable Hash)</span>
+                            <KeyRound className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                            <span className="text-[10px] font-semibold text-[var(--text-muted)] uppercase">SHA-256 Digital Fingerprint (Immutable Hash)</span>
                           </div>
                           <button
                             onClick={() => handleCopyText(verifyResult.computedHash || verifyResult.signature.documentHash, 'verify-hash')}
-                            className="text-xs text-indigo-600 hover:underline flex items-center gap-1 font-semibold"
+                            className="text-xs text-[var(--text-primary)] hover:underline flex items-center gap-1 font-semibold cursor-pointer"
                           >
                             {copiedHashKey === 'verify-hash' ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                             <span>{copiedHashKey === 'verify-hash' ? 'คัดลอกแล้ว' : 'คัดลอก Hash'}</span>
                           </button>
                         </div>
-                        <p className="font-mono text-[10px] break-all bg-[var(--bg-surface)] p-3 rounded-xl border border-[var(--border-light)] text-slate-600 dark:text-slate-400 leading-normal">
+                        <p className="font-mono text-[10px] break-all bg-[var(--bg-card)] p-3 rounded-lg border border-[var(--border-light)] text-[var(--text-secondary)] leading-normal">
                           {verifyResult.computedHash || verifyResult.signature.documentHash}
                         </p>
                       </div>
@@ -1108,22 +1114,24 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
 
                   {/* AI Semantic Analysis Result */}
                   {verifyResult.aiAnalysis && (
-                    <div className={`border rounded-2xl overflow-hidden ${
+                    <div className={`border rounded-[10px] overflow-hidden ${
                       verifyResult.aiAnalysis.matchStatus === 'MISMATCH' 
-                        ? 'border-rose-500/20 bg-rose-500/5 dark:bg-rose-500/10' 
-                        : 'border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-500/10'
+                        ? 'border-rose-500/25 bg-rose-500/5' 
+                        : 'border-emerald-500/25 bg-emerald-500/5'
                     }`}>
                       <div className={`px-4 py-3 border-b flex items-center justify-between ${
                         verifyResult.aiAnalysis.matchStatus === 'MISMATCH' ? 'border-rose-500/20' : 'border-emerald-500/20'
                       }`}>
                         <div className="flex items-center gap-2">
                           <Sparkles className={`w-4 h-4 ${verifyResult.aiAnalysis.matchStatus === 'MISMATCH' ? 'text-rose-500' : 'text-emerald-500'}`} />
-                          <span className={`text-xs font-bold ${verifyResult.aiAnalysis.matchStatus === 'MISMATCH' ? 'text-rose-800 dark:text-rose-300' : 'text-emerald-800 dark:text-emerald-300'}`}>
+                          <span className={`text-xs font-bold ${verifyResult.aiAnalysis.matchStatus === 'MISMATCH' ? 'text-rose-700 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'}`}>
                             การวิเคราะห์ความสอดคล้องเนื้อหาโดยปัญญาประดิษฐ์ (AI Semantic Audit)
                           </span>
                         </div>
-                        <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full text-white ${
-                          verifyResult.aiAnalysis.matchStatus === 'MISMATCH' ? 'bg-rose-600' : 'bg-emerald-600'
+                        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-md border ${
+                          verifyResult.aiAnalysis.matchStatus === 'MISMATCH'
+                            ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30'
+                            : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
                         }`}>
                           {verifyResult.aiAnalysis.matchStatus === 'MISMATCH' ? 'DISCREPANCY DETECTED' : 'AI VERIFIED'}
                         </span>
@@ -1132,19 +1140,19 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                       <div className="p-4 space-y-3">
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                           <div className="space-y-0.5">
-                            <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase">ระดับความมั่นใจ</span>
-                            <div className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">
+                            <span className="text-[10px] font-semibold text-[var(--text-muted)] uppercase">ระดับความมั่นใจ</span>
+                            <div className="text-xs sm:text-sm font-bold font-mono tabular-nums text-[var(--text-primary)]">
                               {verifyResult.aiAnalysis.confidence === 'สูง' ? '98.5% (High)' : (verifyResult.aiAnalysis.confidence === 'ปานกลาง' ? '75%' : '40%')}
                             </div>
                           </div>
                           <div className="space-y-0.5">
-                            <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase">สถานะเปรียบเทียบ</span>
-                            <div className={`text-xs sm:text-sm font-bold ${verifyResult.aiAnalysis.matchStatus === 'MISMATCH' ? 'text-rose-600' : 'text-emerald-600'}`}>
+                            <span className="text-[10px] font-semibold text-[var(--text-muted)] uppercase">สถานะเปรียบเทียบ</span>
+                            <div className={`text-xs sm:text-sm font-bold ${verifyResult.aiAnalysis.matchStatus === 'MISMATCH' ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                               {verifyResult.aiAnalysis.matchStatus === 'MATCH' ? 'ตรงตามต้นฉบับทุกประการ' : (verifyResult.aiAnalysis.matchStatus === 'MISMATCH' ? 'พบจุดไม่ตรงกับข้อมูลลงนาม' : 'เอกสารใหม่ในระบบ')}
                             </div>
                           </div>
                           <div className="space-y-0.5">
-                            <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase">ประเภทเอกสาร</span>
+                            <span className="text-[10px] font-semibold text-[var(--text-muted)] uppercase">ประเภทเอกสาร</span>
                             <div className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">
                               {verifyResult.aiAnalysis.isOfficial ? 'เอกสารทางราชการ (Official)' : 'เอกสารทั่วไป'}
                             </div>
@@ -1152,13 +1160,13 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                         </div>
 
                         {verifyResult.aiAnalysis.discrepancyNote && (
-                          <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-xs text-rose-800 dark:text-rose-200">
+                          <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-xs text-rose-700 dark:text-rose-300">
                             <strong>บันทึกข้อแตกต่างที่ตรวจพบ:</strong> {verifyResult.aiAnalysis.discrepancyNote}
                           </div>
                         )}
 
-                        <div className="p-3 bg-white/70 dark:bg-black/20 rounded-xl border border-current/5">
-                          <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase block mb-1">สรุปเนื้อหาจาก AI:</span>
+                        <div className="p-3 bg-[var(--bg-card)] rounded-lg border border-[var(--border-light)]">
+                          <span className="text-[10px] font-semibold text-[var(--text-muted)] uppercase block mb-1">สรุปเนื้อหาจาก AI:</span>
                           <p className="text-xs text-[var(--text-primary)] italic leading-relaxed">
                             "{verifyResult.aiAnalysis.bodySummary || 'จากการสแกนเปรียบเทียบเนื้อหาของไฟล์สอดคล้องกับพจนานุกรมและเมตาดาต้าสากลของสลากใบรับรองต้นฉบับ ไม่พบโครงสร้างประโยคดัดแปลงหลังการลงนาม'}"
                           </p>
@@ -1174,7 +1182,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                         href={`/api/digital-signatures/download-pdf/${verifyResult.signature.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-6 py-2.5 bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                        className="px-6 py-2.5 bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90 rounded-lg font-semibold text-xs sm:text-sm transition-opacity flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Download className="w-4 h-4" /> 
                         <span>ดาวน์โหลดไฟล์ PDF ต้นฉบับ</span>
@@ -1183,7 +1191,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
 
                     <button
                       onClick={handlePrintCertificate}
-                      className="px-5 py-2.5 bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)] rounded-xl font-bold text-xs sm:text-sm border border-[var(--border-light)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="px-5 py-2.5 bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg font-semibold text-xs sm:text-sm border border-[var(--border-light)] transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <Printer className="w-4 h-4" />
                       <span>พิมพ์ผลการตรวจสอบ</span>
@@ -1195,7 +1203,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
                         setVerifySearchInput('');
                         setSelectedVerifyFile(null);
                       }}
-                      className="px-5 py-2.5 bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)] rounded-xl font-bold text-xs sm:text-sm border border-[var(--border-light)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="px-5 py-2.5 bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg font-semibold text-xs sm:text-sm border border-[var(--border-light)] transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <RefreshCw className="w-4 h-4" /> 
                       <span>ตรวจสอบเอกสารฉบับอื่น</span>
@@ -1229,7 +1237,7 @@ export default function DigitalSignatureView({ user, documents, onViewDoc, onRef
       {/* 8. CERTIFICATE DETAILS POPUP MODAL */}
       {selectedSigModal && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/65 backdrop-blur-[2px] p-3 sm:p-4 overflow-y-auto animate-fade-in">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden my-auto relative">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden my-auto relative">
             <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
               {/* Header */}
               <div className="shrink-0 bg-[var(--bg-secondary)] p-5 flex flex-col items-center justify-center relative border-b border-[var(--border-light)] text-center text-[var(--text-primary)]">

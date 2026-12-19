@@ -509,21 +509,21 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
       )}
 
       {/* Top Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+      <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="p-2 rounded-lg bg-[var(--bg-canvas)] hover:bg-[var(--border-lighter)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            className="p-2 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             title="ย้อนกลับ"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--text-primary)]">
                 สถิติและรายงานผลแบบสำรวจ (Survey Analytics)
               </h2>
-              <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-500/10 text-blue-600 border border-blue-500/20">
+              <span className="px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-light)] whitespace-nowrap shrink-0">
                 {survey.categoryLabel || 'ความพึงพอใจ'}
               </span>
             </div>
@@ -537,14 +537,14 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
         <div className="flex items-center gap-2">
           <button
             onClick={handleExportExcel}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] font-semibold text-xs transition-opacity cursor-pointer whitespace-nowrap shrink-0"
           >
             <FileSpreadsheet className="w-4 h-4" />
             <span>ส่งออก Excel / CSV</span>
           </button>
           <button
             onClick={handlePrintReport}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--bg-canvas)] hover:bg-[var(--border-lighter)] border border-[var(--border-lighter)] text-[var(--text-primary)] font-semibold text-xs transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Printer className="w-4 h-4" />
             <span>พิมพ์รายงานสรุป</span>
@@ -554,43 +554,43 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
 
       {/* KPI Overview Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-        <div className="p-4 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+        <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[var(--text-muted)]">ผู้ตอบทั้งหมด</span>
-            <Users className="w-4 h-4 text-blue-500" />
+            <span className="text-xs font-medium text-[var(--text-muted)]">ผู้ตอบทั้งหมด</span>
+            <Users className="w-4 h-4 text-[var(--text-secondary)]" />
           </div>
-          <div className="text-2xl font-mono tabular-nums font-extrabold text-[var(--text-primary)] mt-2">
+          <div className="text-2xl font-mono tabular-nums font-bold text-[var(--text-primary)] mt-2">
             {totalResponses} <span className="text-xs font-sans font-normal text-[var(--text-muted)]">ชุด</span>
           </div>
         </div>
 
-        <div className="p-4 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+        <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[var(--text-muted)]">คะแนนความพึงพอใจ (CSAT)</span>
+            <span className="text-xs font-medium text-[var(--text-muted)]">คะแนนความพึงพอใจ (CSAT)</span>
             <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
           </div>
-          <div className="text-2xl font-mono tabular-nums font-extrabold text-amber-600 dark:text-amber-400 mt-2">
+          <div className="text-2xl font-mono tabular-nums font-bold text-amber-600 dark:text-amber-400 mt-2">
             {avgSatisfactionScore}%
           </div>
         </div>
 
-        <div className="p-4 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+        <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[var(--text-muted)]">เวลาเฉลี่ยในการตอบ</span>
+            <span className="text-xs font-medium text-[var(--text-muted)]">เวลาเฉลี่ยในการตอบ</span>
             <Clock className="w-4 h-4 text-emerald-500" />
           </div>
-          <div className="text-2xl font-mono tabular-nums font-extrabold text-[var(--text-primary)] mt-2">
+          <div className="text-2xl font-mono tabular-nums font-bold text-[var(--text-primary)] mt-2">
             {Math.floor(avgTimeSeconds / 60)}:{(avgTimeSeconds % 60).toString().padStart(2, '0')}{' '}
             <span className="text-xs font-sans font-normal text-[var(--text-muted)]">นาที</span>
           </div>
         </div>
 
-        <div className="p-4 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+        <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[var(--text-muted)]">จำนวนข้อคำถาม</span>
-            <CheckCircle2 className="w-4 h-4 text-indigo-500" />
+            <span className="text-xs font-medium text-[var(--text-muted)]">จำนวนข้อคำถาม</span>
+            <CheckCircle2 className="w-4 h-4 text-[var(--text-secondary)]" />
           </div>
-          <div className="text-2xl font-mono tabular-nums font-extrabold text-[var(--text-primary)] mt-2">
+          <div className="text-2xl font-mono tabular-nums font-bold text-[var(--text-primary)] mt-2">
             {survey.questions.filter(q => q.type !== 'section_header').length}{' '}
             <span className="text-xs font-sans font-normal text-[var(--text-muted)]">ข้อ</span>
           </div>
@@ -599,41 +599,41 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
 
       {/* Enterprise Exam Mode KPI Overview (if Exam Mode) */}
       {examStats && (
-        <div className="p-4 sm:p-5 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-light)]">
+        <div className="p-4 sm:p-5 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
           <div className="flex items-center gap-2 mb-3">
-            <Trophy className="w-5 h-5 text-purple-600" />
-            <h3 className="text-sm font-black text-[var(--text-primary)]">
+            <Trophy className="w-5 h-5 text-[var(--text-primary)]" />
+            <h3 className="text-sm font-semibold text-[var(--text-primary)]">
               สถิติการสอบประเมินความรู้ (Exam Mode Analytics)
             </h3>
-            <span className="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-700 dark:text-purple-300 text-[10px] font-bold">
+            <span className="px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] text-[10px] font-mono tabular-nums font-semibold">
               เกณฑ์ผ่าน {survey.settings?.passingScore || 70}%
             </span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
-              <span className="text-[11px] font-bold text-[var(--text-muted)] block">อัตราสอบผ่าน (Pass Rate)</span>
-              <div className="text-xl font-black text-emerald-600 font-mono mt-1">
+            <div className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
+              <span className="text-[11px] font-medium text-[var(--text-muted)] block">อัตราสอบผ่าน (Pass Rate)</span>
+              <div className="text-xl font-bold text-emerald-600 font-mono tabular-nums mt-1">
                 {examStats.passRate}%
               </div>
-              <span className="text-[10px] text-[var(--text-muted)]">ผ่าน {examStats.passCount} จาก {examStats.total} คน</span>
+              <span className="text-[10px] text-[var(--text-muted)] font-mono tabular-nums">ผ่าน {examStats.passCount} จาก {examStats.total} คน</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
-              <span className="text-[11px] font-bold text-[var(--text-muted)] block">คะแนนสอบเฉลี่ย</span>
-              <div className="text-xl font-black text-blue-600 font-mono mt-1">
+            <div className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
+              <span className="text-[11px] font-medium text-[var(--text-muted)] block">คะแนนสอบเฉลี่ย</span>
+              <div className="text-xl font-bold text-[var(--text-primary)] font-mono tabular-nums mt-1">
                 {examStats.avgExamScore}%
               </div>
               <span className="text-[10px] text-[var(--text-muted)]">คำนวณจากทุกชุดคำตอบ</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
-              <span className="text-[11px] font-bold text-[var(--text-muted)] block">ผู้สอบไม่ผ่านเกณฑ์</span>
-              <div className="text-xl font-black text-rose-600 font-mono mt-1">
+            <div className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
+              <span className="text-[11px] font-medium text-[var(--text-muted)] block">ผู้สอบไม่ผ่านเกณฑ์</span>
+              <div className="text-xl font-bold text-rose-600 font-mono tabular-nums mt-1">
                 {examStats.total - examStats.passCount} คน
               </div>
-              <span className="text-[10px] text-[var(--text-muted)]">({100 - examStats.passRate}%)</span>
+              <span className="text-[10px] text-[var(--text-muted)] font-mono tabular-nums">({100 - examStats.passRate}%)</span>
             </div>
-            <div className="p-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
-              <span className="text-[11px] font-bold text-[var(--text-muted)] block">เกียรติบัตร (E-Certificate)</span>
-              <div className="text-sm font-bold text-purple-600 mt-1.5 flex items-center gap-1">
+            <div className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
+              <span className="text-[11px] font-medium text-[var(--text-muted)] block">เกียรติบัตร (E-Certificate)</span>
+              <div className="text-sm font-semibold text-[var(--text-primary)] mt-1.5 flex items-center gap-1">
                 <Award className="w-4 h-4" />
                 <span>{survey.settings?.certificateOnPass ? 'เปิดใช้งาน' : 'ปิดใช้งาน'}</span>
               </div>
@@ -644,12 +644,12 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
       )}
 
       {/* Sub-tab Navigation */}
-      <div className="flex border-b border-[var(--border-lighter)] gap-2">
+      <div className="flex border-b border-[var(--border-light)] gap-2 overflow-x-auto">
         <button
           onClick={() => setActiveTab('analytics')}
-          className={`flex items-center gap-2 pb-3 px-4 text-xs font-bold border-b-2 transition-all cursor-pointer ${
+          className={`flex items-center gap-2 pb-3 px-4 text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'analytics'
-              ? 'border-blue-600 text-blue-600'
+              ? 'border-[var(--primary-color)] text-[var(--text-primary)]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
@@ -657,13 +657,13 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
         </button>
         <button
           onClick={() => setActiveTab('responses')}
-          className={`flex items-center gap-2 pb-3 px-4 text-xs font-bold border-b-2 transition-all cursor-pointer ${
+          className={`flex items-center gap-2 pb-3 px-4 text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'responses'
-              ? 'border-blue-600 text-blue-600'
+              ? 'border-[var(--primary-color)] text-[var(--text-primary)]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
-          <FileText className="w-4 h-4" /> ตารางรายการคำตอบทั้งหมด ({responses.length})
+          <FileText className="w-4 h-4" /> ตารางรายการคำตอบทั้งหมด (<span className="font-mono tabular-nums">{responses.length}</span>)
         </button>
         <button
           onClick={() => {
@@ -672,25 +672,25 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
               fetchAiInsights();
             }
           }}
-          className={`flex items-center gap-2 pb-3 px-4 text-xs font-bold border-b-2 transition-all cursor-pointer ${
+          className={`flex items-center gap-2 pb-3 px-4 text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'ai_insights'
-              ? 'border-purple-600 text-purple-600'
+              ? 'border-[var(--primary-color)] text-[var(--text-primary)]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
-          <Sparkles className="w-4 h-4 text-purple-500" /> วิเคราะห์เชิงลึก AI (Gemini AI Insights)
+          <Sparkles className="w-4 h-4" /> วิเคราะห์เชิงลึก AI (Gemini AI Insights)
         </button>
         <button
           onClick={() => setActiveTab('proctoring_audit')}
-          className={`flex items-center gap-2 pb-3 px-4 text-xs font-bold border-b-2 transition-all cursor-pointer ${
+          className={`flex items-center gap-2 pb-3 px-4 text-xs font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === 'proctoring_audit'
-              ? 'border-rose-600 text-rose-600'
+              ? 'border-[var(--primary-color)] text-[var(--text-primary)]'
               : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
           <ShieldAlert className="w-4 h-4 text-rose-500" /> ตรวจสอบความโปร่งใส & อนุมัติผล (Audit & Proctoring)
           {proctoringStats.pendingReviewCount > 0 && (
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500 text-white font-bold">
+            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono tabular-nums bg-rose-500 text-white font-semibold">
               {proctoringStats.pendingReviewCount}
             </span>
           )}
@@ -701,9 +701,9 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
       {activeTab === 'analytics' && (
         <div className="space-y-6">
           {totalResponses === 0 ? (
-            <div className="p-12 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-center space-y-3">
-              <Users className="w-12 h-12 text-slate-400 mx-auto" />
-              <h3 className="text-base font-bold text-[var(--text-primary)]">
+            <div className="p-12 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] text-center space-y-3">
+              <Users className="w-12 h-12 text-[var(--text-muted)] mx-auto" />
+              <h3 className="text-base font-semibold text-[var(--text-primary)]">
                 ยังไม่มีข้อมูลคำตอบแบบสำรวจ
               </h3>
               <p className="text-xs text-[var(--text-muted)] max-w-sm mx-auto">
@@ -739,15 +739,15 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                 }));
 
                 return (
-                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-4">
-                    <div className="flex flex-wrap items-center justify-between border-b border-[var(--border-lighter)] pb-3 gap-2">
+                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4">
+                    <div className="flex flex-wrap items-center justify-between border-b border-[var(--border-light)] pb-3 gap-2">
                       <div>
-                        <span className="text-xs font-bold text-blue-600 block mb-0.5">ข้อที่ {qIndex + 1} ({q.type === 'multiple_choice' ? 'เลือกได้หลายข้อ' : 'เลือกตอบข้อเดียว'})</span>
-                        <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                        <span className="text-xs font-semibold text-[var(--text-muted)] block mb-0.5">ข้อที่ {qIndex + 1} · {q.type === 'multiple_choice' ? 'เลือกได้หลายข้อ' : 'เลือกตอบข้อเดียว'}</span>
+                        <h4 className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">
                           {q.title}
                         </h4>
                       </div>
-                      <span className="text-xs px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-600 font-bold">
+                      <span className="text-xs px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] font-mono tabular-nums font-semibold">
                         ตอบแล้ว {answeredUsers} / {totalResponses} คน
                       </span>
                     </div>
@@ -757,10 +757,10 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                         {chartData.map((item, i) => (
                           <div key={i} className="space-y-1">
                             <div className="flex justify-between text-xs font-medium">
-                              <span className="text-[var(--text-primary)] truncate max-w-[280px] font-bold">{item.name}</span>
-                              <span className="font-bold text-[var(--text-secondary)]">{item.value} คน ({item.percent}%)</span>
+                              <span className="text-[var(--text-primary)] truncate max-w-[280px] font-semibold">{item.name}</span>
+                              <span className="font-mono tabular-nums font-semibold text-[var(--text-secondary)]">{item.value} คน ({item.percent}%)</span>
                             </div>
-                            <div className="w-full bg-[var(--bg-canvas)] h-2.5 rounded-full overflow-hidden border border-[var(--border-lighter)]">
+                            <div className="w-full bg-[var(--bg-secondary)] h-2.5 rounded-full overflow-hidden border border-[var(--border-light)]">
                               <div 
                                 className="h-full rounded-full transition-all"
                                 style={{ width: `${item.percent}%`, backgroundColor: COLORS[i % COLORS.length] }}
@@ -840,22 +840,22 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                 const overallQualitative = getLikertQualitativeLabel(Number(overallMatrixMean));
 
                 return (
-                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-5">
-                    <div className="flex flex-wrap items-center justify-between border-b border-[var(--border-lighter)] pb-3 gap-2">
+                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-5">
+                    <div className="flex flex-wrap items-center justify-between border-b border-[var(--border-light)] pb-3 gap-2">
                       <div>
-                        <span className="text-xs font-bold text-blue-600 block mb-0.5">
-                          ข้อที่ {qIndex + 1} (ตารางประเมินระดับความพึงพอใจ 5 ระดับ)
+                        <span className="text-xs font-semibold text-[var(--text-muted)] block mb-0.5">
+                          ข้อที่ {qIndex + 1} · ตารางประเมินระดับความพึงพอใจ 5 ระดับ
                         </span>
-                        <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                        <h4 className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">
                           {q.title}
                         </h4>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-[var(--text-muted)]">คะแนนเฉลี่ยรวม:</span>
-                        <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
-                          ⭐ {overallMatrixMean} / 5.00
+                        <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono tabular-nums">
+                          {overallMatrixMean} / 5.00
                         </span>
-                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${overallQualitative.color}`}>
+                        <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-semibold ${overallQualitative.color}`}>
                           {overallQualitative.text}
                         </span>
                       </div>
@@ -866,19 +866,19 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                         const qual = getLikertQualitativeLabel(rowStat.mean);
 
                         return (
-                          <div key={rIdx} className="p-4 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] space-y-3">
+                          <div key={rIdx} className="p-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-3">
                             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                               <div className="flex items-start gap-2">
-                                <span className="text-xs font-bold text-blue-600 font-mono">{rIdx + 1}.</span>
-                                <span className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">{rowStat.name}</span>
+                                <span className="text-xs font-semibold text-[var(--text-muted)] font-mono tabular-nums">{rIdx + 1}.</span>
+                                <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">{rowStat.name}</span>
                               </div>
                               <div className="flex items-center gap-3 self-end sm:self-auto">
                                 <div className="text-right">
-                                  <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
-                                    $\bar&#123;X&#125;$ = {rowStat.mean.toFixed(2)} (S.D. = {rowStat.sd.toFixed(2)})
+                                  <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 font-mono tabular-nums">
+                                    Mean = {rowStat.mean.toFixed(2)} (S.D. = {rowStat.sd.toFixed(2)})
                                   </span>
                                 </div>
-                                <span className={`px-2 py-0.5 rounded-lg text-[10px] font-bold ${qual.color}`}>
+                                <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold ${qual.color}`}>
                                   {qual.text}
                                 </span>
                               </div>
@@ -891,13 +891,13 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                                 const pct = rowStat.count > 0 ? Math.round((cnt / rowStat.count) * 100) : 0;
                                 const lvlLabel = lvl === 5 ? 'มากที่สุด' : lvl === 4 ? 'มาก' : lvl === 3 ? 'ปานกลาง' : lvl === 2 ? 'น้อย' : 'น้อยที่สุด';
                                 return (
-                                  <div key={lvl} className="p-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-center space-y-1">
+                                  <div key={lvl} className="p-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-center space-y-1">
                                     <span className="text-[10px] text-[var(--text-muted)] block truncate">{lvl} ({lvlLabel})</span>
-                                    <span className="text-xs font-extrabold text-[var(--text-primary)] block font-mono">{cnt} คน</span>
-                                    <div className="w-full bg-[var(--bg-canvas)] h-1.5 rounded-full overflow-hidden">
-                                      <div className="h-full bg-blue-500 rounded-full" style={{ width: `${pct}%` }} />
+                                    <span className="text-xs font-bold text-[var(--text-primary)] block font-mono tabular-nums">{cnt} คน</span>
+                                    <div className="w-full bg-[var(--bg-secondary)] h-1.5 rounded-full overflow-hidden">
+                                      <div className="h-full bg-[var(--primary-color)] rounded-full" style={{ width: `${pct}%` }} />
                                     </div>
-                                    <span className="text-[9px] text-[var(--text-muted)] block font-mono">{pct}%</span>
+                                    <span className="text-[9px] text-[var(--text-muted)] block font-mono tabular-nums">{pct}%</span>
                                   </div>
                                 );
                               })}
@@ -928,15 +928,15 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                 const avgStars = count > 0 ? (totalScore / count).toFixed(2) : '0.00';
 
                 return (
-                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-4">
-                    <div className="flex items-center justify-between border-b border-[var(--border-lighter)] pb-3">
+                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4">
+                    <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-3">
                       <div>
-                        <span className="text-xs font-bold text-blue-600 block mb-0.5">ข้อที่ {qIndex + 1} (การให้คะแนนดาว)</span>
-                        <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">{q.title}</h4>
+                        <span className="text-xs font-semibold text-[var(--text-muted)] block mb-0.5">ข้อที่ {qIndex + 1} · การให้คะแนนดาว</span>
+                        <h4 className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">{q.title}</h4>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-                        <span className="text-base font-extrabold text-amber-600 font-mono">
+                        <span className="text-base font-bold text-amber-600 font-mono tabular-nums">
                           {avgStars} / 5.00 ดาว
                         </span>
                       </div>
@@ -947,13 +947,13 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                         const cnt = starDist[star] || 0;
                         const pct = count > 0 ? Math.round((cnt / count) * 100) : 0;
                         return (
-                          <div key={star} className="p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] text-center space-y-1">
-                            <span className="text-xs font-bold text-amber-500 block">⭐ {star} ดาว</span>
-                            <span className="text-sm font-extrabold text-[var(--text-primary)] block font-mono">{cnt} คน</span>
-                            <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                          <div key={star} className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-center space-y-1">
+                            <span className="text-xs font-semibold text-amber-500 block font-mono tabular-nums">{star} ดาว</span>
+                            <span className="text-sm font-bold text-[var(--text-primary)] block font-mono tabular-nums">{cnt} คน</span>
+                            <div className="w-full bg-[var(--bg-elevated)] h-2 rounded-full overflow-hidden">
                               <div className="h-full bg-amber-500 rounded-full" style={{ width: `${pct}%` }} />
                             </div>
-                            <span className="text-[10px] text-[var(--text-muted)] font-mono">{pct}%</span>
+                            <span className="text-[10px] text-[var(--text-muted)] font-mono tabular-nums">{pct}%</span>
                           </div>
                         );
                       })}
@@ -977,25 +977,25 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                 const avgScore = count > 0 ? (scoreSum / count).toFixed(1) : '0';
 
                 return (
-                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-4">
-                    <div className="flex items-center justify-between border-b border-[var(--border-lighter)] pb-3">
+                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4">
+                    <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-3">
                       <div>
-                        <span className="text-xs font-bold text-blue-600 block mb-0.5">ข้อที่ {qIndex + 1} (แถบวัดคะแนน)</span>
-                        <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">{q.title}</h4>
+                        <span className="text-xs font-semibold text-[var(--text-muted)] block mb-0.5">ข้อที่ {qIndex + 1} · แถบวัดคะแนน</span>
+                        <h4 className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">{q.title}</h4>
                       </div>
-                      <span className="text-base font-extrabold text-blue-600 font-mono">
+                      <span className="text-base font-bold text-[var(--text-primary)] font-mono tabular-nums">
                         เฉลี่ย: {avgScore} / {q.maxScore || 100} คะแนน
                       </span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] space-y-2">
-                      <div className="flex justify-between text-xs text-[var(--text-muted)]">
+                    <div className="p-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-2">
+                      <div className="flex justify-between text-xs text-[var(--text-muted)] font-mono tabular-nums">
                         <span>0 คะแนน</span>
                         <span>{q.maxScore || 100} คะแนน</span>
                       </div>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 h-3 rounded-full overflow-hidden">
+                      <div className="w-full bg-[var(--bg-elevated)] h-3 rounded-full overflow-hidden">
                         <div 
-                          className="h-full bg-blue-600 rounded-full"
+                          className="h-full bg-[var(--primary-color)] rounded-full"
                           style={{ width: `${Math.min(100, (Number(avgScore) / (q.maxScore || 100)) * 100)}%` }}
                         />
                       </div>
@@ -1018,22 +1018,22 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                   .filter(item => !searchKw || item.text.toLowerCase().includes(searchKw) || item.respondent.toLowerCase().includes(searchKw));
 
                 return (
-                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-4">
-                    <div className="flex flex-wrap items-center justify-between border-b border-[var(--border-lighter)] pb-3 gap-2">
+                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4">
+                    <div className="flex flex-wrap items-center justify-between border-b border-[var(--border-light)] pb-3 gap-2">
                       <div>
-                        <span className="text-xs font-bold text-blue-600 block mb-0.5">ข้อที่ {qIndex + 1} (ข้อคิดเห็นและข้อเสนอแนะ)</span>
-                        <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                        <span className="text-xs font-semibold text-[var(--text-muted)] block mb-0.5">ข้อที่ {qIndex + 1} · ข้อคิดเห็นและข้อเสนอแนะ</span>
+                        <h4 className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">
                           {q.title}
                         </h4>
                       </div>
-                      <span className="text-xs text-[var(--text-muted)]">
+                      <span className="text-xs text-[var(--text-muted)] font-mono tabular-nums">
                         ได้รับข้อเสนอแนะ {textAnswers.length} รายการ
                       </span>
                     </div>
 
                     {/* Search inside text answers */}
-                    <div className="flex items-center gap-2 p-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)]">
-                      <Search className="w-3.5 h-3.5 text-slate-400 ml-1" />
+                    <div className="flex items-center gap-2 p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] focus-within:border-[var(--border-strong)]">
+                      <Search className="w-3.5 h-3.5 text-[var(--text-muted)] ml-1" />
                       <input
                         type="text"
                         placeholder="ค้นหาข้อความในข้อนี้..."
@@ -1045,18 +1045,18 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
 
                     <div className="space-y-2.5 max-h-72 overflow-y-auto custom-scrollbar">
                       {textAnswers.length === 0 ? (
-                        <div className="text-xs text-slate-400 italic py-4 text-center">
+                        <div className="text-xs text-[var(--text-muted)] italic py-4 text-center">
                           ไม่มีข้อความตอบกลับหรือคำค้นหาไม่ตรงกับรายการใด
                         </div>
                       ) : (
                         textAnswers.map((item, tIdx) => (
-                          <div key={tIdx} className="p-3.5 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] space-y-1.5">
+                          <div key={tIdx} className="p-3.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-1.5">
                             <p className="text-xs sm:text-sm text-[var(--text-primary)] font-medium leading-relaxed whitespace-pre-wrap">
                               "{item.text}"
                             </p>
-                            <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-lighter)]/50">
+                            <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-light)]">
                               <span>{item.respondent} ({item.department})</span>
-                              <span>{new Date(item.submittedAt).toLocaleString('th-TH')}</span>
+                              <span className="font-mono tabular-nums">{new Date(item.submittedAt).toLocaleString('th-TH')}</span>
                             </div>
                           </div>
                         ))
@@ -1092,14 +1092,14 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                 const npsScore = promoterPct - detractorPct;
 
                 return (
-                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-4">
-                    <div className="flex flex-wrap items-center justify-between border-b border-[var(--border-lighter)] pb-3 gap-2">
+                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4">
+                    <div className="flex flex-wrap items-center justify-between border-b border-[var(--border-light)] pb-3 gap-2">
                       <div>
-                        <span className="text-xs font-bold text-blue-600 block mb-0.5">ข้อที่ {qIndex + 1} (Net Promoter Score - NPS)</span>
-                        <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">{q.title}</h4>
+                        <span className="text-xs font-semibold text-[var(--text-muted)] block mb-0.5">ข้อที่ {qIndex + 1} · Net Promoter Score - NPS</span>
+                        <h4 className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">{q.title}</h4>
                       </div>
                       <div className="text-right">
-                        <span className={`text-2xl font-black font-mono ${npsScore >= 50 ? 'text-emerald-600' : npsScore >= 0 ? 'text-blue-600' : 'text-rose-600'}`}>
+                        <span className={`text-2xl font-bold font-mono tabular-nums ${npsScore >= 50 ? 'text-emerald-600' : npsScore >= 0 ? 'text-[var(--text-primary)]' : 'text-rose-600'}`}>
                           {npsScore > 0 ? `+${npsScore}` : npsScore}
                         </span>
                         <span className="text-[10px] text-[var(--text-muted)] block">คะแนน NPS Score (-100 ถึง +100)</span>
@@ -1107,20 +1107,20 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                     </div>
 
                     <div className="grid grid-cols-3 gap-3">
-                      <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-center space-y-1">
-                        <span className="text-xs font-bold text-rose-600 block">Detractors (0-6)</span>
-                        <span className="text-xl font-black text-rose-700 font-mono block">{detractorPct}%</span>
-                        <span className="text-[10px] text-rose-600/80">{detractorCount} คน</span>
+                      <div className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-center space-y-1">
+                        <span className="text-xs font-semibold text-rose-600 block">Detractors (0-6)</span>
+                        <span className="text-xl font-bold text-rose-700 font-mono tabular-nums block">{detractorPct}%</span>
+                        <span className="text-[10px] text-rose-600/80 font-mono tabular-nums">{detractorCount} คน</span>
                       </div>
-                      <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-center space-y-1">
-                        <span className="text-xs font-bold text-amber-600 block">Passives (7-8)</span>
-                        <span className="text-xl font-black text-amber-700 font-mono block">{passivePct}%</span>
-                        <span className="text-[10px] text-amber-600/80">{passiveCount} คน</span>
+                      <div className="p-3.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-center space-y-1">
+                        <span className="text-xs font-semibold text-amber-600 block">Passives (7-8)</span>
+                        <span className="text-xl font-bold text-amber-700 font-mono tabular-nums block">{passivePct}%</span>
+                        <span className="text-[10px] text-amber-600/80 font-mono tabular-nums">{passiveCount} คน</span>
                       </div>
-                      <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-center space-y-1">
-                        <span className="text-xs font-bold text-emerald-600 block">Promoters (9-10)</span>
-                        <span className="text-xl font-black text-emerald-700 font-mono block">{promoterPct}%</span>
-                        <span className="text-[10px] text-emerald-600/80">{promoterCount} คน</span>
+                      <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-center space-y-1">
+                        <span className="text-xs font-semibold text-emerald-600 block">Promoters (9-10)</span>
+                        <span className="text-xl font-bold text-emerald-700 font-mono tabular-nums block">{promoterPct}%</span>
+                        <span className="text-[10px] text-emerald-600/80 font-mono tabular-nums">{promoterCount} คน</span>
                       </div>
                     </div>
                   </div>
@@ -1151,27 +1151,29 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                 }).sort((a, b) => a.avgRank - b.avgRank);
 
                 return (
-                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-4">
-                    <div className="flex flex-wrap items-center justify-between border-b border-[var(--border-lighter)] pb-3 gap-2">
+                  <div key={q.id} className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4">
+                    <div className="flex flex-wrap items-center justify-between border-b border-[var(--border-light)] pb-3 gap-2">
                       <div>
-                        <span className="text-xs font-bold text-blue-600 block mb-0.5">ข้อที่ {qIndex + 1} (การจัดลำดับความสำคัญ - Ranking)</span>
-                        <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">{q.title}</h4>
+                        <span className="text-xs font-semibold text-[var(--text-muted)] block mb-0.5">ข้อที่ {qIndex + 1} · การจัดลำดับความสำคัญ - Ranking</span>
+                        <h4 className="text-sm sm:text-base font-semibold text-[var(--text-primary)]">{q.title}</h4>
                       </div>
                       <span className="text-xs text-[var(--text-muted)]">คะแนนเฉลี่ยลำดับที่ (ยิ่งน้อย ยิ่งสำคัญมาก)</span>
                     </div>
 
                     <div className="space-y-2">
                       {rankedLeaderboard.map((item, rIdx) => (
-                        <div key={rIdx} className="flex items-center justify-between p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)]">
+                        <div key={rIdx} className="flex items-center justify-between p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
                           <div className="flex items-center gap-3">
-                            <span className={`w-7 h-7 rounded-xl text-white text-xs font-black flex items-center justify-center shrink-0 ${
-                              rIdx === 0 ? 'bg-amber-500' : rIdx === 1 ? 'bg-slate-400' : rIdx === 2 ? 'bg-amber-700' : 'bg-blue-600'
+                            <span className={`w-7 h-7 rounded-md text-xs font-mono tabular-nums font-bold flex items-center justify-center shrink-0 ${
+                              rIdx === 0
+                                ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                                : 'bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)]'
                             }`}>
                               #{rIdx + 1}
                             </span>
                             <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">{item.text}</span>
                           </div>
-                          <span className="text-xs font-mono font-bold text-blue-600">ลำดับเฉลี่ย {item.avgRank}</span>
+                          <span className="text-xs font-mono tabular-nums font-semibold text-[var(--text-primary)]">ลำดับเฉลี่ย {item.avgRank}</span>
                         </div>
                       ))}
                     </div>
@@ -1190,11 +1192,11 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
         <div className="space-y-4">
           
           {/* Controls Bar: Search + Filter Chips + Sort */}
-          <div className="p-4 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] space-y-3">
+          <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               {/* Search Box */}
-              <div className="flex items-center gap-2 px-3 py-2 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] flex-1 min-w-[240px]">
-                <Search className="w-4 h-4 text-slate-400" />
+              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] focus-within:border-[var(--border-strong)] flex-1 min-w-[240px]">
+                <Search className="w-4 h-4 text-[var(--text-muted)]" />
                 <input
                   type="text"
                   placeholder="ค้นหาชื่อผู้ตอบ, สังกัด, หรือข้อความคำตอบ..."
@@ -1203,7 +1205,7 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                   className="flex-1 bg-transparent text-xs text-[var(--text-primary)] outline-none"
                 />
                 {searchKeyword && (
-                  <button onClick={() => setSearchKeyword('')} className="text-slate-400 hover:text-slate-200">
+                  <button onClick={() => setSearchKeyword('')} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer">
                     <X className="w-3.5 h-3.5" />
                   </button>
                 )}
@@ -1217,7 +1219,7 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                 <select
                   value={sortBy}
                   onChange={(e: any) => setSortBy(e.target.value)}
-                  className="bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3 py-2 text-xs font-bold text-[var(--text-primary)] outline-none cursor-pointer"
+                  className="bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)] cursor-pointer"
                 >
                   <option value="newest">เวลาล่าสุด (ใหม่ - เก่า)</option>
                   <option value="oldest">เวลาแรกเริ่ม (เก่า - ใหม่)</option>
@@ -1229,43 +1231,43 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
 
             {/* Quick Filter Chips */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="text-[11px] font-bold text-[var(--text-muted)] mr-1">ตัวกรอง:</span>
+              <span className="text-[11px] font-semibold text-[var(--text-muted)] mr-1">ตัวกรอง:</span>
               <button
                 onClick={() => setFilterType('all')}
-                className={`px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   filterType === 'all'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-lighter)]'
+                    ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-light)]'
                 }`}
               >
-                ทั้งหมด ({responses.length})
+                ทั้งหมด (<span className="font-mono tabular-nums">{responses.length}</span>)
               </button>
               <button
                 onClick={() => setFilterType('identified')}
-                className={`px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   filterType === 'identified'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-lighter)]'
+                    ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-light)]'
                 }`}
               >
-                ระบุตัวตน ({responses.filter(r => !!r.respondentName && r.respondentName.trim() !== '').length})
+                ระบุตัวตน (<span className="font-mono tabular-nums">{responses.filter(r => !!r.respondentName && r.respondentName.trim() !== '').length}</span>)
               </button>
               <button
                 onClick={() => setFilterType('anonymous')}
-                className={`px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   filterType === 'anonymous'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-lighter)]'
+                    ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-light)]'
                 }`}
               >
-                ไม่ระบุตัวตน / นิรนาม ({responses.filter(r => !r.respondentName || r.respondentName.trim() === '').length})
+                ไม่ระบุตัวตน / นิรนาม (<span className="font-mono tabular-nums">{responses.filter(r => !r.respondentName || r.respondentName.trim() === '').length}</span>)
               </button>
               <button
                 onClick={() => setFilterType('has_feedback')}
-                className={`px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   filterType === 'has_feedback'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-lighter)]'
+                    ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-light)]'
                 }`}
               >
                 มีข้อเสนอแนะเพิ่มเติม
@@ -1274,11 +1276,11 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
           </div>
 
           {/* Table Container */}
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-[10px] overflow-hidden shadow-xs">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[var(--border-lighter)] bg-[var(--bg-canvas)]/60 text-[var(--text-muted)] font-bold">
+                  <tr className="border-b border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-muted)] font-semibold">
                     <th className="p-4 w-12 text-center">#</th>
                     <th className="p-4">ผู้ตอบ / หน่วยงาน</th>
                     {isRsvpForm && <th className="p-4">การตอบรับ (RSVP)</th>}
@@ -1290,10 +1292,10 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                     <th className="p-4 text-right">การจัดการ</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--border-lighter)]/60">
+                <tbody className="divide-y divide-[var(--border-light)]">
                   {processedResponses.length === 0 ? (
                     <tr>
-                      <td colSpan={isRsvpForm ? 9 : 8} className="p-12 text-center text-slate-400 text-xs">
+                      <td colSpan={isRsvpForm ? 9 : 8} className="p-12 text-center text-[var(--text-muted)] text-xs">
                         ไม่พบรายการคำตอบตามเงื่อนไขที่ระบุ
                       </td>
                     </tr>
@@ -1314,23 +1316,23 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
 
                       return (
                         <React.Fragment key={r.id}>
-                          <tr className={`hover:bg-[var(--bg-canvas)]/50 transition-colors ${isExpanded ? 'bg-blue-50/20 dark:bg-blue-950/20' : ''}`}>
+                          <tr className={`hover:bg-[var(--bg-secondary)] transition-colors ${isExpanded ? 'bg-[var(--bg-secondary)]' : ''}`}>
                             <td className="p-4 text-center">
                               <button
                                 onClick={() => toggleRowAccordion(r.id)}
-                                className="p-1 rounded-md hover:bg-[var(--bg-canvas)] text-slate-400 hover:text-blue-600 transition cursor-pointer"
+                                className="p-1 rounded-md hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition cursor-pointer"
                                 title={isExpanded ? 'ย่อคำตอบ' : 'ดูคำตอบย่อในตาราง'}
                               >
                                 {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                               </button>
                             </td>
                             <td className="p-4">
-                              <span className="font-bold text-[var(--text-primary)] block">
+                              <span className="font-semibold text-[var(--text-primary)] block">
                                 {r.respondentName || (answers.name) || 'ไม่ระบุตัวตน (Anonymous)'}
                               </span>
                               <div className="flex flex-col text-[10px] sm:text-[11px] text-[var(--text-muted)]">
                                 {(r.respondentPosition || answers.position || Object.values(answers).find((a: any) => typeof a === 'object' && a?.position)?.position) && (
-                                  <span className="font-medium text-indigo-500">
+                                  <span className="font-medium text-[var(--text-secondary)]">
                                     ตำแหน่ง: {r.respondentPosition || answers.position || Object.values(answers).find((a: any) => typeof a === 'object' && a?.position)?.position}
                                   </span>
                                 )}
@@ -1341,14 +1343,14 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                             </td>
                             {isRsvpForm && (
                               <td className="p-4 whitespace-nowrap">
-                                <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold border ${
+                                <span className={`px-2.5 py-1 rounded-md text-[10px] font-semibold border ${
                                   rsvpStatus.includes('ตนเอง') || rsvpStatus.includes('เข้าร่วม') && !rsvpStatus.includes('ไม่สะดวก')
                                     ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20'
                                     : rsvpStatus.includes('ผู้แทน')
                                     ? 'bg-blue-500/10 text-blue-600 border-blue-500/20'
                                     : rsvpStatus !== '-' 
                                     ? 'bg-rose-500/10 text-rose-600 border-rose-500/20'
-                                    : 'bg-slate-100 text-slate-400 border-slate-200'
+                                    : 'bg-[var(--bg-secondary)] text-[var(--text-muted)] border-[var(--border-light)]'
                                 }`}>
                                   {rsvpStatus}
                                 </span>
@@ -1359,10 +1361,10 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                                 <div className="space-y-0.5">
                                   <div className="flex items-center gap-1">
                                     <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                                    <span className="font-extrabold text-[var(--text-primary)] font-mono">
+                                    <span className="font-bold text-[var(--text-primary)] font-mono tabular-nums">
                                       {scoreObj.avgScoreOutOf5} / 5.0
                                     </span>
-                                    <span className="text-[10px] text-emerald-600 font-bold">
+                                    <span className="text-[10px] text-emerald-600 font-mono tabular-nums font-semibold">
                                       ({scoreObj.avgPercent}%)
                                     </span>
                                   </div>
@@ -1371,22 +1373,22 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                                   </span>
                                 </div>
                               ) : (
-                                <span className="text-slate-400 italic text-[11px]">ไม่มีคะแนนวัดผล</span>
+                                <span className="text-[var(--text-muted)] italic text-[11px]">ไม่มีคะแนนวัดผล</span>
                               )}
                             </td>
 
                             {/* Proctoring & Integrity */}
                             <td className="p-4 whitespace-nowrap">
                               {r.isDisqualified ? (
-                                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 border border-rose-500/20 flex items-center gap-1 w-fit">
+                                <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-rose-500/10 text-rose-600 border border-rose-500/20 flex items-center gap-1 w-fit">
                                   <ShieldAlert className="w-3 h-3" /> ตัดสิทธิ์ทุจริต
                                 </span>
                               ) : r.screenSwitchCount && r.screenSwitchCount > 0 ? (
-                                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 border border-amber-500/20 flex items-center gap-1 w-fit">
+                                <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 border border-amber-500/20 flex items-center gap-1 w-fit font-mono tabular-nums">
                                   <AlertTriangle className="w-3 h-3" /> สลับจอ {r.screenSwitchCount} ครั้ง
                                 </span>
                               ) : (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center gap-1 w-fit">
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center gap-1 w-fit">
                                   <Check className="w-3 h-3" /> ปกติ (Normal)
                                 </span>
                               )}
@@ -1395,36 +1397,36 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                             {/* Review & Audit Status */}
                             <td className="p-4 whitespace-nowrap">
                               {r.reviewStatus === 'approved' ? (
-                                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center gap-1 w-fit">
+                                <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center gap-1 w-fit">
                                   <CheckCircle2 className="w-3 h-3" /> อนุมัติแล้ว
                                 </span>
                               ) : r.reviewStatus === 'rejected' ? (
-                                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 border border-rose-500/20 flex items-center gap-1 w-fit">
+                                <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-rose-500/10 text-rose-600 border border-rose-500/20 flex items-center gap-1 w-fit">
                                   <XCircle className="w-3 h-3" /> ไม่อนุมัติ
                                 </span>
                               ) : (
-                                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 border border-amber-500/20 flex items-center gap-1 w-fit">
+                                <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 border border-amber-500/20 flex items-center gap-1 w-fit">
                                   <Clock className="w-3 h-3" /> รอตรวจทาน
                                 </span>
                               )}
                             </td>
 
                             <td className="p-4 text-[var(--text-secondary)]">
-                              <span className="block font-medium">
+                              <span className="block font-medium font-mono tabular-nums">
                                 {new Date(r.submittedAt).toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' })}
                               </span>
-                              <span className="text-[10px] text-[var(--text-muted)] font-mono">
+                              <span className="text-[10px] text-[var(--text-muted)] font-mono tabular-nums">
                                 {new Date(r.submittedAt).toLocaleTimeString('th-TH')} น.
                               </span>
                             </td>
-                            <td className="p-4 text-[var(--text-secondary)] font-mono">
+                            <td className="p-4 text-[var(--text-secondary)] font-mono tabular-nums">
                               {r.timeSpentSeconds ? `${r.timeSpentSeconds} วินาที` : 'ประมาณ 1 นาที'}
                             </td>
                             <td className="p-4 text-right">
                               <div className="flex items-center justify-end gap-1.5">
                                 <button
                                   onClick={() => setSelectedResponse(r)}
-                                  className="px-3 py-1.5 rounded-xl text-blue-600 bg-blue-500/10 hover:bg-blue-500/20 font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+                                  className="px-3 py-1.5 rounded-lg text-[var(--text-primary)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
                                 >
                                   <Eye className="w-3.5 h-3.5" />
                                   <span>ตรวจทานฉบับเต็ม</span>
@@ -1443,7 +1445,7 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                                         onDeleteResponse(r.id);
                                       }
                                     }}
-                                    className="p-1.5 rounded-xl text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
+                                    className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
                                     title="ลบคำตอบนี้"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
@@ -1456,15 +1458,15 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                           {/* Accordion Row Preview */}
                           {isExpanded && (
                             <tr>
-                              <td colSpan={isRsvpForm ? 9 : 8} className="p-4 bg-slate-50/70 dark:bg-slate-900/70 border-b border-[var(--border-lighter)]">
-                                <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] space-y-3">
-                                  <div className="flex items-center justify-between border-b border-[var(--border-lighter)] pb-2">
-                                    <span className="text-xs font-bold text-blue-600 flex items-center gap-1.5">
+                              <td colSpan={isRsvpForm ? 9 : 8} className="p-4 bg-[var(--bg-secondary)] border-b border-[var(--border-light)]">
+                                <div className="p-4 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
+                                  <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-2">
+                                    <span className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
                                       <Sparkles className="w-3.5 h-3.5" /> ตัวอย่างคำตอบฉบับย่อของผู้ตอบรายนี้
                                     </span>
                                     <button
                                       onClick={() => setSelectedResponse(r)}
-                                      className="text-xs font-bold text-blue-600 hover:underline cursor-pointer"
+                                      className="text-xs font-semibold text-[var(--text-primary)] hover:underline cursor-pointer"
                                     >
                                       เปิดดูฉบับเต็มและพิมพ์ใบบันทึก ›
                                     </button>
@@ -1477,28 +1479,28 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                                       const ans = safeAnswers[q.id];
 
                                       return (
-                                        <div key={q.id} className="p-2.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] space-y-1">
-                                          <span className="text-[10px] font-bold text-[var(--text-muted)] block truncate">
+                                        <div key={q.id} className="p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-1">
+                                          <span className="text-[10px] font-semibold text-[var(--text-muted)] block truncate">
                                             ข้อ {qIdx + 1}: {q.title}
                                           </span>
-                                          <div className="font-bold text-[var(--text-primary)]">
+                                          <div className="font-semibold text-[var(--text-primary)]">
                                             {ans === undefined || ans === null || ans === '' ? (
-                                              <span className="text-slate-400 italic">ไม่ได้ตอบ</span>
+                                              <span className="text-[var(--text-muted)] italic">ไม่ได้ตอบ</span>
                                             ) : q.type === 'rsvp_status' ? (
                                               <div className="space-y-1">
-                                                <div className="flex items-center gap-1.5 text-blue-600">
-                                                  <CheckCircle2 className="w-3.5 h-3.5" />
+                                                <div className="flex items-center gap-1.5 text-[var(--text-primary)]">
+                                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                                                   <span>{String(ans)}</span>
                                                 </div>
                                                 {safeAnswers['representative_details'] && (
-                                                  <div className="mt-1 p-2 rounded-lg bg-blue-500/5 border border-blue-500/10 text-[10px] space-y-0.5">
+                                                  <div className="mt-1 p-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[10px] space-y-0.5">
                                                     <div className="flex justify-between">
-                                                      <span className="text-slate-500">ผู้แทน:</span>
-                                                      <span className="text-blue-700">{safeAnswers['representative_details'].name}</span>
+                                                      <span className="text-[var(--text-muted)]">ผู้แทน:</span>
+                                                      <span className="text-[var(--text-primary)]">{safeAnswers['representative_details'].name}</span>
                                                     </div>
                                                     <div className="flex justify-between">
-                                                      <span className="text-slate-500">ตำแหน่ง:</span>
-                                                      <span className="text-indigo-600">{safeAnswers['representative_details'].position}</span>
+                                                      <span className="text-[var(--text-muted)]">ตำแหน่ง:</span>
+                                                      <span className="text-[var(--text-secondary)]">{safeAnswers['representative_details'].position}</span>
                                                     </div>
                                                   </div>
                                                 )}
@@ -1508,15 +1510,15 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                                                 {q.matrixRows?.slice(0, 3).map(mRow => (
                                                   <div key={mRow.id} className="flex justify-between text-[11px]">
                                                     <span className="text-[var(--text-secondary)] truncate max-w-[180px]">{mRow.text}</span>
-                                                    <span className="font-mono text-emerald-600 font-bold">⭐ {(ans as any)[mRow.id] || '-'} / 5</span>
+                                                    <span className="font-mono tabular-nums text-emerald-600 font-bold">{(ans as any)[mRow.id] || '-'} / 5</span>
                                                   </div>
                                                 ))}
                                                 {(q.matrixRows?.length || 0) > 3 && (
-                                                  <span className="text-[10px] text-slate-400 italic block text-right">+ อีก {(q.matrixRows?.length || 0) - 3} ประเด็น</span>
+                                                  <span className="text-[10px] text-[var(--text-muted)] italic block text-right font-mono tabular-nums">+ อีก {(q.matrixRows?.length || 0) - 3} ประเด็น</span>
                                                 )}
                                               </div>
                                             ) : q.type === 'rating_stars' ? (
-                                              <span className="text-amber-500 font-mono">⭐ {ans} ดาว</span>
+                                              <span className="text-amber-500 font-mono tabular-nums">{ans} ดาว</span>
                                             ) : q.type === 'multiple_choice' && Array.isArray(ans) ? (
                                               <span>{ans.join(', ')}</span>
                                             ) : q.type === 'signature' ? (
@@ -1529,7 +1531,7 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                                                 </div>
                                                 <div className="flex justify-between">
                                                   <span className="text-[var(--text-muted)]">ตำแหน่ง:</span>
-                                                  <span className="text-indigo-500 font-bold">{ans.position || '-'}</span>
+                                                  <span className="text-[var(--text-secondary)] font-semibold">{ans.position || '-'}</span>
                                                 </div>
                                                 <div className="flex justify-between">
                                                   <span className="text-[var(--text-muted)]">หน่วยงาน:</span>
@@ -1563,17 +1565,17 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
       {activeTab === 'ai_insights' && (
         <div className="space-y-6">
           {/* AI Tab Header */}
-          <div className="p-6 rounded-[10px] bg-linear-to-r from-purple-900/20 via-indigo-900/10 to-blue-900/10 border border-purple-500/20 flex flex-wrap items-center justify-between gap-4">
+          <div className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center shadow-md">
+              <div className="w-12 h-12 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] flex items-center justify-center shrink-0">
                 <Sparkles className="w-6 h-6" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-base sm:text-lg font-black text-[var(--text-primary)]">
-                    บทสรุปผู้บริหารและการวิเคราะห์เชิงลึกด้วย Gemini AI
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-base sm:text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+                    บทสรุปผู้บริหารและการวิเคราะห์เชิงลึกด้วย AI
                   </h3>
-                  <span className="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-700 dark:text-purple-300 text-[10px] font-bold">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] text-[10px] font-semibold whitespace-nowrap shrink-0">
                     Advanced Analytics
                   </span>
                 </div>
@@ -1586,7 +1588,7 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
             <button
               onClick={fetchAiInsights}
               disabled={isLoadingInsights || responses.length === 0}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] font-semibold text-xs transition-opacity disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
             >
               <RefreshCw className={`w-4 h-4 ${isLoadingInsights ? 'animate-spin' : ''}`} />
               <span>{isLoadingInsights ? 'กำลังวิเคราะห์ด้วย AI...' : 'ประมวลผลใหม่ (Re-generate)'}</span>
@@ -1595,15 +1597,15 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
 
           {/* Loading State */}
           {isLoadingInsights && (
-            <div className="p-12 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-center space-y-4">
+            <div className="p-12 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] text-center space-y-4">
               <div className="w-12 h-12 mx-auto rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--primary-color)] flex items-center justify-center">
                 <Sparkles className="w-6 h-6 animate-spin" />
               </div>
-              <h4 className="text-base font-bold text-[var(--text-primary)]">
-                Gemini AI กำลังสังเคราะห์และวิเคราะห์คำตอบแบบสำรวจ...
+              <h4 className="text-base font-semibold text-[var(--text-primary)]">
+                AI กำลังสังเคราะห์และวิเคราะห์คำตอบแบบสำรวจ...
               </h4>
               <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto leading-relaxed">
-                กำลังอ่านความคิดเห็นและข้อมูลสถิติของทั้ง {responses.length} ชุดคำตอบ เพื่อสร้างรายงานบทสรุปเชิงลึก
+                กำลังอ่านความคิดเห็นและข้อมูลสถิติของทั้ง <span className="font-mono tabular-nums">{responses.length}</span> ชุดคำตอบ เพื่อสร้างรายงานบทสรุปเชิงลึก
               </p>
             </div>
           )}
@@ -1611,14 +1613,14 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
           {/* Error State */}
           {insightsError && !isLoadingInsights && (
             <div className="p-6 rounded-[10px] bg-rose-500/10 border border-rose-500/20 text-left space-y-3">
-              <div className="flex items-center gap-2 text-rose-600 font-bold text-sm">
+              <div className="flex items-center gap-2 text-rose-600 font-semibold text-sm">
                 <AlertTriangle className="w-5 h-5" />
                 <span>ไม่สามารถประมวลผลบทสรุป AI ได้</span>
               </div>
               <p className="text-xs text-rose-700 dark:text-rose-300">{insightsError}</p>
               <button
                 onClick={fetchAiInsights}
-                className="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 transition cursor-pointer"
               >
                 ลองใหม่อีกครั้ง
               </button>
@@ -1627,9 +1629,9 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
 
           {/* Empty Responses State */}
           {responses.length === 0 && !isLoadingInsights && (
-            <div className="p-12 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-center space-y-3">
-              <Users className="w-12 h-12 text-slate-400 mx-auto" />
-              <h4 className="text-base font-bold text-[var(--text-primary)]">
+            <div className="p-12 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] text-center space-y-3">
+              <Users className="w-12 h-12 text-[var(--text-muted)] mx-auto" />
+              <h4 className="text-base font-semibold text-[var(--text-primary)]">
                 ยังไม่มีชุดข้อมูลคำตอบสำหรับประมวลผล AI
               </h4>
               <p className="text-xs text-[var(--text-muted)] max-w-sm mx-auto">
@@ -1642,10 +1644,10 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
           {insights && !isLoadingInsights && (
             <div className="space-y-6">
               {/* 1. Executive Summary */}
-              <div className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-3">
-                <div className="flex items-center gap-2 border-b border-[var(--border-lighter)] pb-3">
-                  <FileText className="w-4 h-4 text-purple-600" />
-                  <h4 className="text-sm font-bold text-[var(--text-primary)]">
+              <div className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
+                <div className="flex items-center gap-2 border-b border-[var(--border-light)] pb-3">
+                  <FileText className="w-4 h-4 text-[var(--text-secondary)]" />
+                  <h4 className="text-sm font-semibold text-[var(--text-primary)]">
                     บทสรุปภาพรวมสำหรับผู้บริหาร (Executive Summary)
                   </h4>
                 </div>
@@ -1656,11 +1658,11 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
 
               {/* 2. Sentiment & Atmosphere */}
               {insights.sentiment && (
-                <div className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-4">
-                  <div className="flex items-center justify-between border-b border-[var(--border-lighter)] pb-3">
+                <div className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4">
+                  <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-3">
                     <div className="flex items-center gap-2">
-                      <TrendingUp className="w-4 h-4 text-blue-600" />
-                      <h4 className="text-sm font-bold text-[var(--text-primary)]">
+                      <TrendingUp className="w-4 h-4 text-[var(--text-secondary)]" />
+                      <h4 className="text-sm font-semibold text-[var(--text-primary)]">
                         การวิเคราะห์อารมณ์และความรู้สึก (Sentiment Analysis)
                       </h4>
                     </div>
@@ -1670,11 +1672,11 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-center space-y-1">
-                      <span className="text-xs font-bold text-emerald-600 flex items-center justify-center gap-1">
+                    <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-center space-y-1">
+                      <span className="text-xs font-semibold text-emerald-600 flex items-center justify-center gap-1">
                         <ThumbsUp className="w-3.5 h-3.5" /> เชิงบวก / พึงพอใจมาก
                       </span>
-                      <span className="text-2xl font-black text-emerald-700 font-mono block">
+                      <span className="text-2xl font-bold text-emerald-700 font-mono tabular-nums block">
                         {insights.sentiment.positivePercent || 0}%
                       </span>
                       <div className="w-full bg-emerald-200 dark:bg-emerald-900/40 h-2 rounded-full overflow-hidden">
@@ -1682,11 +1684,11 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-center space-y-1">
-                      <span className="text-xs font-bold text-amber-600 block">
+                    <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20 text-center space-y-1">
+                      <span className="text-xs font-semibold text-amber-600 block">
                         เป็นกลาง / ทั่วไป
                       </span>
-                      <span className="text-2xl font-black text-amber-700 font-mono block">
+                      <span className="text-2xl font-bold text-amber-700 font-mono tabular-nums block">
                         {insights.sentiment.neutralPercent || 0}%
                       </span>
                       <div className="w-full bg-amber-200 dark:bg-amber-900/40 h-2 rounded-full overflow-hidden">
@@ -1694,11 +1696,11 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-center space-y-1">
-                      <span className="text-xs font-bold text-rose-600 flex items-center justify-center gap-1">
+                    <div className="p-4 rounded-lg bg-rose-500/10 border border-rose-500/20 text-center space-y-1">
+                      <span className="text-xs font-semibold text-rose-600 flex items-center justify-center gap-1">
                         <ThumbsDown className="w-3.5 h-3.5" /> ข้อกังวล / ควรปรับปรุง
                       </span>
-                      <span className="text-2xl font-black text-rose-700 font-mono block">
+                      <span className="text-2xl font-bold text-rose-700 font-mono tabular-nums block">
                         {insights.sentiment.negativePercent || 0}%
                       </span>
                       <div className="w-full bg-rose-200 dark:bg-rose-900/40 h-2 rounded-full overflow-hidden">
@@ -1712,10 +1714,10 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
               {/* 3. Strengths vs Pain Points */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Strengths */}
-                <div className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-3">
-                  <div className="flex items-center gap-2 border-b border-[var(--border-lighter)] pb-3">
+                <div className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
+                  <div className="flex items-center gap-2 border-b border-[var(--border-light)] pb-3">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    <h4 className="text-sm font-bold text-[var(--text-primary)]">
+                    <h4 className="text-sm font-semibold text-[var(--text-primary)]">
                       จุดเด่นและความประทับใจหลัก (Strengths)
                     </h4>
                   </div>
@@ -1730,10 +1732,10 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                 </div>
 
                 {/* Pain Points */}
-                <div className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-3">
-                  <div className="flex items-center gap-2 border-b border-[var(--border-lighter)] pb-3">
+                <div className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
+                  <div className="flex items-center gap-2 border-b border-[var(--border-light)] pb-3">
                     <AlertTriangle className="w-4 h-4 text-amber-600" />
-                    <h4 className="text-sm font-bold text-[var(--text-primary)]">
+                    <h4 className="text-sm font-semibold text-[var(--text-primary)]">
                       ประเด็นปัญหาและข้อสังเกต (Pain Points)
                     </h4>
                   </div>
@@ -1750,25 +1752,25 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
 
               {/* 4. Strategic Recommendations */}
               {Array.isArray(insights.recommendations) && insights.recommendations.length > 0 && (
-                <div className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs space-y-3">
-                  <div className="flex items-center gap-2 border-b border-[var(--border-lighter)] pb-3">
-                    <Award className="w-4 h-4 text-indigo-600" />
-                    <h4 className="text-sm font-bold text-[var(--text-primary)]">
+                <div className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
+                  <div className="flex items-center gap-2 border-b border-[var(--border-light)] pb-3">
+                    <Award className="w-4 h-4 text-[var(--text-secondary)]" />
+                    <h4 className="text-sm font-semibold text-[var(--text-primary)]">
                       ข้อเสนอแนะเชิงกลยุทธ์และการปรับปรุง (Strategic Recommendations)
                     </h4>
                   </div>
                   <div className="space-y-3">
                     {insights.recommendations.map((rec: any, rIdx: number) => (
-                      <div key={rIdx} className="p-4 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] space-y-1.5">
+                      <div key={rIdx} className="p-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-1.5">
                         <div className="flex items-center justify-between">
-                          <h5 className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">
+                          <h5 className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
                             {rIdx + 1}. {rec.title}
                           </h5>
                           {rec.priority && (
-                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold ${
                               rec.priority === 'urgent' || rec.priority === 'สูง' 
                                 ? 'bg-rose-500/10 text-rose-600' 
-                                : 'bg-blue-500/10 text-blue-600'
+                                : 'bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)]'
                             }`}>
                               {rec.priority}
                             </span>
@@ -1791,14 +1793,14 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
       {activeTab === 'proctoring_audit' && (
         <div className="space-y-6">
           {/* Proctoring & Integrity Summary Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-[10px] bg-linear-to-r from-rose-500/10 via-amber-500/10 to-blue-500/10 border border-rose-500/20 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <div className="p-2 rounded-2xl bg-rose-500 text-white shadow-xs">
+              <div className="flex items-center gap-2.5">
+                <div className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-600 shrink-0">
                   <ShieldAlert className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-[var(--text-primary)]">
+                  <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
                     ระบบตรวจสอบความโปร่งใส & การอนุมัติผล (Proctoring & Audit Workflow)
                   </h3>
                   <p className="text-xs text-[var(--text-muted)]">
@@ -1814,7 +1816,7 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                 type="button"
                 disabled={isBatchUpdating || proctoringStats.pendingReviewCount === 0}
                 onClick={handleBatchApproveClean}
-                className="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] font-semibold text-xs transition-opacity flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
               >
                 <UserCheck className="w-4 h-4" />
                 <span>{isBatchUpdating ? 'กำลังอนุมัติ...' : 'อนุมัติชุดคำตอบปกติทั้งหมด (Batch Approve)'}</span>
@@ -1824,59 +1826,59 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
 
           {/* KPI Cards for Audit */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-[10px] bg-[var(--bg-surface)] border border-amber-500/30 shadow-xs">
+            <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-600">รอการตรวจทาน</span>
+                <span className="text-xs font-semibold text-amber-600">รอการตรวจทาน</span>
                 <Clock className="w-4 h-4 text-amber-500" />
               </div>
-              <div className="text-2xl font-black text-amber-600 font-mono mt-2">
+              <div className="text-2xl font-bold text-amber-600 font-mono tabular-nums mt-2">
                 {proctoringStats.pendingReviewCount}
-                <span className="text-xs font-normal text-[var(--text-muted)] ml-1">ฉบับ</span>
+                <span className="text-xs font-sans font-normal text-[var(--text-muted)] ml-1">ฉบับ</span>
               </div>
               <span className="text-[10px] text-[var(--text-muted)] block mt-1">ต้องตรวจพิจารณา</span>
             </div>
 
-            <div className="p-4 rounded-[10px] bg-[var(--bg-surface)] border border-emerald-500/30 shadow-xs">
+            <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-emerald-600">อนุมัติผลสมบูรณ์</span>
+                <span className="text-xs font-semibold text-emerald-600">อนุมัติผลสมบูรณ์</span>
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
               </div>
-              <div className="text-2xl font-black text-emerald-600 font-mono mt-2">
+              <div className="text-2xl font-bold text-emerald-600 font-mono tabular-nums mt-2">
                 {proctoringStats.approvedCount}
-                <span className="text-xs font-normal text-[var(--text-muted)] ml-1">ฉบับ</span>
+                <span className="text-xs font-sans font-normal text-[var(--text-muted)] ml-1">ฉบับ</span>
               </div>
               <span className="text-[10px] text-[var(--text-muted)] block mt-1">ผ่านการลงนามอนุมัติ</span>
             </div>
 
-            <div className="p-4 rounded-[10px] bg-[var(--bg-surface)] border border-blue-500/30 shadow-xs">
+            <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-blue-600">พบการสลับหน้าจอ</span>
-                <AlertTriangle className="w-4 h-4 text-blue-500" />
+                <span className="text-xs font-semibold text-[var(--text-primary)]">พบการสลับหน้าจอ</span>
+                <AlertTriangle className="w-4 h-4 text-[var(--text-secondary)]" />
               </div>
-              <div className="text-2xl font-black text-blue-600 font-mono mt-2">
+              <div className="text-2xl font-bold text-[var(--text-primary)] font-mono tabular-nums mt-2">
                 {proctoringStats.flaggedRespondents}
-                <span className="text-xs font-normal text-[var(--text-muted)] ml-1">คน ({proctoringStats.totalSwitches} ครั้ง)</span>
+                <span className="text-xs font-sans font-normal text-[var(--text-muted)] ml-1">คน (<span className="font-mono tabular-nums">{proctoringStats.totalSwitches}</span> ครั้ง)</span>
               </div>
               <span className="text-[10px] text-[var(--text-muted)] block mt-1">แจ้งเตือนพฤติกรรม</span>
             </div>
 
-            <div className="p-4 rounded-[10px] bg-[var(--bg-surface)] border border-rose-500/30 shadow-xs">
+            <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-rose-600">ถูกตัดสิทธิ์ทุจริต</span>
+                <span className="text-xs font-semibold text-rose-600">ถูกตัดสิทธิ์ทุจริต</span>
                 <ShieldAlert className="w-4 h-4 text-rose-500" />
               </div>
-              <div className="text-2xl font-black text-rose-600 font-mono mt-2">
+              <div className="text-2xl font-bold text-rose-600 font-mono tabular-nums mt-2">
                 {proctoringStats.disqualifiedCount}
-                <span className="text-xs font-normal text-[var(--text-muted)] ml-1">คน</span>
+                <span className="text-xs font-sans font-normal text-[var(--text-muted)] ml-1">คน</span>
               </div>
               <span className="text-[10px] text-[var(--text-muted)] block mt-1">สลับจอเกินเกณฑ์ที่อนุญาต</span>
             </div>
           </div>
 
           {/* Audit Filter Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)]">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-[var(--text-muted)] flex items-center gap-1 mr-1">
+              <span className="text-xs font-semibold text-[var(--text-muted)] flex items-center gap-1 mr-1">
                 <Filter className="w-3.5 h-3.5" /> ตัวกรองสถานะ:
               </span>
               {[
@@ -1890,15 +1892,15 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                 <button
                   key={f.id}
                   onClick={() => setAuditFilter(f.id as any)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                     auditFilter === f.id
-                      ? 'bg-blue-600 text-white shadow-xs'
-                      : 'bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:bg-[var(--border-lighter)]'
+                      ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                      : 'bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                   }`}
                 >
                   <span>{f.label}</span>
-                  <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                    auditFilter === f.id ? 'bg-white/20 text-white' : 'bg-[var(--border-lighter)] text-[var(--text-muted)]'
+                  <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono tabular-nums ${
+                    auditFilter === f.id ? 'bg-white/20 text-[var(--primary-foreground)]' : 'bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-muted)]'
                   }`}>
                     {f.count}
                   </span>
@@ -1906,17 +1908,17 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
               ))}
             </div>
 
-            <div className="text-xs text-[var(--text-muted)]">
+            <div className="text-xs text-[var(--text-muted)] font-mono tabular-nums">
               แสดง {processedResponses.length} จากทั้งหมด {responseList.length} รายการ
             </div>
           </div>
 
           {/* Audit & Integrity Table */}
-          <div className="rounded-[10px] border border-[var(--border-lighter)] bg-[var(--bg-surface)] shadow-xs overflow-hidden">
+          <div className="rounded-[10px] border border-[var(--border-light)] bg-[var(--bg-card)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[var(--border-lighter)] bg-[var(--bg-canvas)]/60 text-[var(--text-muted)] font-bold">
+                  <tr className="border-b border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-muted)] font-semibold">
                     <th className="p-4 w-12 text-center">#</th>
                     <th className="p-4">ผู้ตอบ / ผู้เข้าสอบ</th>
                     <th className="p-4">คะแนนประเมิน</th>
@@ -1927,10 +1929,10 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                     <th className="p-4 text-right">ดำเนินการ</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--border-lighter)]/60">
+                <tbody className="divide-y divide-[var(--border-light)]">
                   {processedResponses.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="p-12 text-center text-slate-400 text-xs">
+                      <td colSpan={8} className="p-12 text-center text-[var(--text-muted)] text-xs">
                         ไม่พบรายการตามเงื่อนไขที่เลือก
                       </td>
                     </tr>
@@ -1938,12 +1940,12 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                     processedResponses.map((r, idx) => {
                       const scoreObj = computeResponseScore(r);
                       return (
-                        <tr key={r.id} className="hover:bg-[var(--bg-canvas)]/50 transition-colors">
-                          <td className="p-4 text-center font-mono text-[var(--text-muted)]">
+                        <tr key={r.id} className="hover:bg-[var(--bg-secondary)] transition-colors">
+                          <td className="p-4 text-center font-mono tabular-nums text-[var(--text-muted)]">
                             {idx + 1}
                           </td>
                           <td className="p-4">
-                            <span className="font-bold text-[var(--text-primary)] block">
+                            <span className="font-semibold text-[var(--text-primary)] block">
                               {r.respondentName || 'ไม่ระบุตัวตน (Anonymous)'}
                             </span>
                             <span className="text-[10px] text-[var(--text-muted)]">
@@ -1954,51 +1956,51 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                             {scoreObj ? (
                               <div className="flex items-center gap-1">
                                 <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                                <span className="font-extrabold text-[var(--text-primary)] font-mono">
+                                <span className="font-bold text-[var(--text-primary)] font-mono tabular-nums">
                                   {scoreObj.avgScoreOutOf5} / 5.0
                                 </span>
-                                <span className="text-[10px] text-emerald-600 font-bold">
+                                <span className="text-[10px] text-emerald-600 font-mono tabular-nums font-semibold">
                                   ({scoreObj.avgPercent}%)
                                 </span>
                               </div>
                             ) : (
-                              <span className="text-slate-400 italic text-[11px]">-</span>
+                              <span className="text-[var(--text-muted)] italic text-[11px]">-</span>
                             )}
                           </td>
                           <td className="p-4">
                             {r.isDisqualified ? (
                               <div className="space-y-0.5">
-                                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 border border-rose-500/20 flex items-center gap-1 w-fit">
+                                <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-rose-500/10 text-rose-600 border border-rose-500/20 flex items-center gap-1 w-fit">
                                   <ShieldAlert className="w-3 h-3" /> ถูกตัดสิทธิ์ทุจริต
                                 </span>
-                                <span className="text-[10px] text-rose-500 block truncate max-w-[200px]" title={r.disqualificationReason}>
+                                <span className="text-[10px] text-rose-500 block truncate max-w-[200px] font-mono tabular-nums" title={r.disqualificationReason}>
                                   สลับจอ {r.screenSwitchCount || 0} ครั้ง ({r.disqualificationReason || 'เกินเกณฑ์'})
                                 </span>
                               </div>
                             ) : r.screenSwitchCount && r.screenSwitchCount > 0 ? (
                               <div className="space-y-0.5">
-                                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 border border-amber-500/20 flex items-center gap-1 w-fit">
+                                <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 border border-amber-500/20 flex items-center gap-1 w-fit font-mono tabular-nums">
                                   <AlertTriangle className="w-3 h-3" /> สลับจอ {r.screenSwitchCount} ครั้ง
                                 </span>
                                 <span className="text-[10px] text-amber-600 block">อยู่ในเกณฑ์ที่อนุญาต</span>
                               </div>
                             ) : (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center gap-1 w-fit">
+                              <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center gap-1 w-fit">
                                 <Check className="w-3 h-3" /> ผ่านเกณฑ์ความโปร่งใส
                               </span>
                             )}
                           </td>
                           <td className="p-4 whitespace-nowrap">
                             {r.reviewStatus === 'approved' ? (
-                              <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center gap-1 w-fit">
+                              <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center gap-1 w-fit">
                                 <CheckCircle2 className="w-3 h-3" /> อนุมัติแล้ว
                               </span>
                             ) : r.reviewStatus === 'rejected' ? (
-                              <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 border border-rose-500/20 flex items-center gap-1 w-fit">
+                              <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-rose-500/10 text-rose-600 border border-rose-500/20 flex items-center gap-1 w-fit">
                                 <XCircle className="w-3 h-3" /> ไม่อนุมัติ
                               </span>
                             ) : (
-                              <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 border border-amber-500/20 flex items-center gap-1 w-fit">
+                              <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 border border-amber-500/20 flex items-center gap-1 w-fit">
                                 <Clock className="w-3 h-3" /> รอการตรวจทาน
                               </span>
                             )}
@@ -2009,7 +2011,7 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                                 {r.reviewerNote}
                               </span>
                             ) : (
-                              <span className="text-[11px] text-slate-400 italic">ยังไม่มีบันทึก</span>
+                              <span className="text-[11px] text-[var(--text-muted)] italic">ยังไม่มีบันทึก</span>
                             )}
                             {r.reviewedBy && (
                               <span className="text-[10px] text-[var(--text-muted)] block mt-0.5">
@@ -2017,13 +2019,13 @@ export const SurveyAnalyticsDashboard: React.FC<SurveyAnalyticsDashboardProps> =
                               </span>
                             )}
                           </td>
-                          <td className="p-4 text-[var(--text-secondary)] whitespace-nowrap font-mono text-[11px]">
+                          <td className="p-4 text-[var(--text-secondary)] whitespace-nowrap font-mono tabular-nums text-[11px]">
                             {new Date(r.submittedAt).toLocaleTimeString('th-TH')} น.
                           </td>
                           <td className="p-4 text-right whitespace-nowrap">
                             <button
                               onClick={() => setSelectedResponse(r)}
-                              className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold transition flex items-center gap-1.5 ml-auto cursor-pointer shadow-xs"
+                              className="px-3.5 py-1.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] font-semibold transition-opacity flex items-center gap-1.5 ml-auto cursor-pointer whitespace-nowrap shrink-0"
                             >
                               <FileCheck className="w-3.5 h-3.5" />
                               <span>ตรวจทาน & อนุมัติ</span>

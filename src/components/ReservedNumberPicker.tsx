@@ -96,7 +96,7 @@ export default function ReservedNumberPicker({
       />
 
       <div
-        className={`bg-[var(--bg-card)] border border-[var(--border-light)] shadow-2xl flex flex-col overflow-hidden transition-all duration-200 relative z-10 ${
+        className={`bg-[var(--bg-card)] border border-[var(--border-medium)] flex flex-col overflow-hidden transition-all duration-200 relative z-10 ${
           isFullScreen 
             ? 'w-full h-full sm:rounded-none' 
             : 'w-full max-w-4xl h-[85vh] sm:rounded-[10px]'

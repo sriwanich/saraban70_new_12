@@ -338,7 +338,7 @@ export default function App() {
   }
 
   const flashBanner = systemFlash ? (
-    <div className="fixed top-4 right-4 z-[99999] max-w-md w-[calc(100%-2rem)] bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-xl shadow-2xl p-4 flex items-start justify-between gap-3 animate-fade-in">
+    <div className="fixed top-4 right-4 z-[99999] max-w-md w-[calc(100%-2rem)] bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] p-4 flex items-start justify-between gap-3 animate-fade-in">
       <div className="space-y-1 min-w-0">
         <div className={`text-xs font-semibold ${systemFlash.type === 'warning' ? 'text-amber-500' : 'text-[var(--text-primary)]'}`}>
           {systemFlash.title}

@@ -326,7 +326,7 @@ export default function AiDocumentStamperModal({
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-[2px] overflow-y-auto">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden text-[var(--text-primary)]">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden text-[var(--text-primary)]">
         
         {/* Hidden File Input for uploading real files */}
         <input 
@@ -505,7 +505,7 @@ export default function AiDocumentStamperModal({
 
             {/* A4 Sheet Container or PDF Viewer */}
             {viewMode === 'pdf' ? (
-              <div className="w-full max-w-[420px] aspect-[1/1.414] bg-white rounded-2xl shadow-xl border border-slate-300 dark:border-slate-700 overflow-hidden flex flex-col">
+              <div className="w-full max-w-[420px] aspect-[1/1.414] bg-white rounded-[10px] border border-[var(--border-medium)] overflow-hidden flex flex-col">
                 <iframe
                   src={`${layoutData?.realFileUrl || selectedFileUrl}#page=${selectedPageIndex + 1}&view=FitH`}
                   title="PDF Viewer"
@@ -516,10 +516,7 @@ export default function AiDocumentStamperModal({
             <div 
               ref={canvasRef}
               onClick={handleCanvasClick}
-              className="relative w-full max-w-[420px] aspect-[1/1.414] bg-white text-slate-900 rounded-2xl shadow-xl border border-slate-300 dark:border-slate-700 overflow-hidden cursor-crosshair select-none p-6 flex flex-col justify-between"
-              style={{
-                boxShadow: '0 20px 40px -15px rgba(0,0,0,0.2), 0 0 0 1px rgba(0,0,0,0.05)'
-              }}
+              className="relative w-full max-w-[420px] aspect-[1/1.414] bg-white text-slate-900 rounded-[10px] border border-[var(--border-medium)] overflow-hidden cursor-crosshair select-none p-6 flex flex-col justify-between"
             >
               {/* If real page JPEG thumbnail preview is available from Puppeteer */}
               {layoutData?.pagePreviewUrl ? (
@@ -667,10 +664,10 @@ export default function AiDocumentStamperModal({
             )}
 
             {/* Real-time Collision Status Bar */}
-            <div className={`w-full max-w-[420px] p-3 rounded-2xl border flex items-center gap-2.5 text-xs transition-all ${
+            <div className={`w-full max-w-[420px] p-3 rounded-[10px] border flex items-center gap-2.5 text-xs transition-colors ${
               collisionStatus.isSafe 
-                ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300' 
-                : 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/60 text-rose-800 dark:text-rose-300'
+                ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300' 
+                : 'bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300'
             }`}>
               {collisionStatus.isSafe ? (
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -868,7 +865,7 @@ export default function AiDocumentStamperModal({
                     href={stampResult.stampedPdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md font-semibold text-[11px] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] rounded-lg font-semibold text-[11px] transition-colors whitespace-nowrap shrink-0"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>เปิดดู / ดาวน์โหลดไฟล์ PDF ที่ประทับตราแล้ว</span>

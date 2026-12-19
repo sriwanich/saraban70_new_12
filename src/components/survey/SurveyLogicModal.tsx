@@ -213,7 +213,7 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fade-in text-left">
-      <div className="bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-[10px] w-full max-w-4xl max-h-[90vh] shadow-2xl overflow-hidden flex flex-col">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
         
         {/* Modal Header */}
         <div className="p-5 bg-[var(--bg-card)] border-b border-[var(--border-light)] text-[var(--text-primary)] flex items-center justify-between shrink-0">
@@ -254,15 +254,15 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
         <div className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden">
           
           {/* Left Column: Rule List & Presets */}
-          <div className="w-full md:w-72 bg-[var(--bg-surface)] border-r border-[var(--border-lighter)] p-4 flex flex-col overflow-y-auto custom-scrollbar shrink-0 space-y-4">
+          <div className="w-full md:w-72 bg-[var(--bg-secondary)] border-r border-[var(--border-light)] p-4 flex flex-col overflow-y-auto custom-scrollbar shrink-0 space-y-4">
             
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[var(--text-primary)]">
+              <span className="text-xs font-semibold text-[var(--text-primary)]">
                 กฎเงื่อนไขของข้อนี้ ({rules.length})
               </span>
               <button
                 onClick={() => handleAddNewRule('show')}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition-all shadow-xs cursor-pointer"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-[11px] font-semibold transition-opacity cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Plus className="w-3 h-3" />
                 <span>เพิ่มกฎ</span>
@@ -271,15 +271,15 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
 
             {/* Rules List */}
             {rules.length === 0 ? (
-              <div className="p-4 rounded-2xl bg-[var(--bg-canvas)] border border-dashed border-[var(--border-lighter)] text-center space-y-2">
-                <GitBranch className="w-6 h-6 mx-auto text-[var(--text-muted)] opacity-50" />
+              <div className="p-4 rounded-lg bg-[var(--bg-card)] border border-dashed border-[var(--border-medium)] text-center space-y-2">
+                <GitBranch className="w-6 h-6 mx-auto text-[var(--text-muted)] opacity-60" />
                 <p className="text-xs text-[var(--text-secondary)] font-medium">ยังไม่มีการตั้งตรรกะเงื่อนไข</p>
                 <p className="text-[10px] text-[var(--text-muted)]">
                   คำถามข้อนี้จะแสดงผลตามลำดับปกติเสมอ
                 </p>
                 <button
                   onClick={() => handleAddNewRule('show')}
-                  className="mt-1 px-3 py-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold hover:bg-blue-500/20 transition-all cursor-pointer"
+                  className="mt-1 px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-semibold hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
                 >
                   + เพิ่มกฎเงื่อนไขแรก
                 </button>
@@ -292,20 +292,20 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                     <div
                       key={r.id || rIdx}
                       onClick={() => setEditingIndex(rIdx)}
-                      className={`p-3 rounded-2xl border text-left cursor-pointer transition-all ${
+                      className={`p-3 rounded-lg border text-left cursor-pointer transition-colors ${
                         isSelected
-                          ? 'border-blue-500 bg-blue-500/10 shadow-xs ring-1 ring-blue-500/30'
-                          : 'border-[var(--border-lighter)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-elevated)]'
+                          ? 'border-[var(--border-strong)] bg-[var(--bg-card)]'
+                          : 'border-[var(--border-light)] bg-[var(--bg-card)]/70 hover:bg-[var(--bg-elevated)]'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-1.5">
-                          {r.action === 'show' && <Eye className="w-3.5 h-3.5 text-blue-500" />}
+                          {r.action === 'show' && <Eye className="w-3.5 h-3.5 text-emerald-500" />}
                           {r.action === 'hide' && <EyeOff className="w-3.5 h-3.5 text-rose-500" />}
                           {r.action === 'jump_to_question' && <FastForward className="w-3.5 h-3.5 text-amber-500" />}
                           {r.action === 'jump_to_end' && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />}
-                          {r.action === 'require' && <AlertCircle className="w-3.5 h-3.5 text-purple-500" />}
-                          <span className="text-xs font-bold text-[var(--text-primary)]">
+                          {r.action === 'require' && <AlertCircle className="w-3.5 h-3.5 text-amber-500" />}
+                          <span className="text-xs font-semibold text-[var(--text-primary)]">
                             {r.name || `กฎที่ ${rIdx + 1}`}
                           </span>
                         </div>
@@ -330,15 +330,15 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
             )}
 
             {/* Quick Presets Section */}
-            <div className="pt-3 border-t border-[var(--border-lighter)] space-y-2">
-              <span className="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-wider block">
+            <div className="pt-3 border-t border-[var(--border-light)] space-y-2">
+              <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider block">
                 แม่แบบตรรกะด่วน (Quick Presets)
               </span>
 
               <div className="space-y-1.5">
                 <button
                   onClick={() => handleApplyPreset('low_rating')}
-                  className="w-full text-left p-2 rounded-xl bg-[var(--bg-canvas)] hover:bg-blue-500/10 border border-[var(--border-lighter)] text-xs text-[var(--text-secondary)] hover:text-blue-600 transition-colors flex items-center gap-2 cursor-pointer"
+                  className="w-full text-left p-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors flex items-center gap-2 cursor-pointer"
                 >
                   <Star className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                   <span>แสดงเมื่อคะแนน &le; 2 ดาว (ถามสาเหตุ)</span>
@@ -346,23 +346,23 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
 
                 <button
                   onClick={() => handleApplyPreset('other_specify')}
-                  className="w-full text-left p-2 rounded-xl bg-[var(--bg-canvas)] hover:bg-blue-500/10 border border-[var(--border-lighter)] text-xs text-[var(--text-secondary)] hover:text-blue-600 transition-colors flex items-center gap-2 cursor-pointer"
+                  className="w-full text-left p-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors flex items-center gap-2 cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
                   <span>แสดงเมื่อเลือกตัวเลือก "อื่นๆ"</span>
                 </button>
 
                 <button
                   onClick={() => handleApplyPreset('govt_only')}
-                  className="w-full text-left p-2 rounded-xl bg-[var(--bg-canvas)] hover:bg-blue-500/10 border border-[var(--border-lighter)] text-xs text-[var(--text-secondary)] hover:text-blue-600 transition-colors flex items-center gap-2 cursor-pointer"
+                  className="w-full text-left p-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors flex items-center gap-2 cursor-pointer"
                 >
-                  <CheckSquare className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                  <CheckSquare className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
                   <span>แสดงเฉพาะกลุ่มเจ้าหน้าที่ภาครัฐ</span>
                 </button>
 
                 <button
                   onClick={() => handleApplyPreset('jump_end')}
-                  className="w-full text-left p-2 rounded-xl bg-[var(--bg-canvas)] hover:bg-rose-500/10 border border-[var(--border-lighter)] text-xs text-[var(--text-secondary)] hover:text-rose-600 transition-colors flex items-center gap-2 cursor-pointer"
+                  className="w-full text-left p-2 rounded-lg bg-[var(--bg-card)] hover:bg-rose-500/10 border border-[var(--border-light)] text-xs text-[var(--text-secondary)] hover:text-rose-600 transition-colors flex items-center gap-2 cursor-pointer"
                 >
                   <FastForward className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                   <span>ข้ามไปส่งแบบสำรวจทันที (Jump to End)</span>
@@ -374,44 +374,44 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
             <div className="pt-2">
               <button
                 onClick={() => setShowSimulator(!showSimulator)}
-                className={`w-full py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                className={`w-full py-2 px-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   showSimulator
-                    ? 'bg-emerald-600 text-white border-emerald-600'
-                    : 'bg-[var(--bg-canvas)] text-[var(--text-secondary)] border-[var(--border-lighter)] hover:bg-[var(--bg-elevated)]'
+                    ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)] border-[var(--primary-color)]'
+                    : 'bg-[var(--bg-card)] text-[var(--text-secondary)] border-[var(--border-light)] hover:bg-[var(--bg-elevated)]'
                 }`}
               >
                 <Play className="w-3.5 h-3.5" />
-                <span>{showSimulator ? 'ปิดโหมดจำลองทดสอบ' : '🎮 เปิดโหมดจำลองทดสอบ (Test Simulator)'}</span>
+                <span>{showSimulator ? 'ปิดโหมดจำลองทดสอบ' : 'เปิดโหมดจำลองทดสอบ (Simulator)'}</span>
               </button>
             </div>
           </div>
 
           {/* Right Column: Rule Editor Panel */}
-          <div className="flex-1 bg-[var(--bg-canvas)] p-5 overflow-y-auto custom-scrollbar flex flex-col space-y-5">
+          <div className="flex-1 bg-[var(--bg-base)] p-5 overflow-y-auto custom-scrollbar flex flex-col space-y-5">
             
             {showSimulator ? (
               /* Interactive Simulator Sandbox */
               <div className="space-y-4 animate-fade-in">
-                <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+                <div className="p-4 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)]">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-                      <Play className="w-4 h-4 text-emerald-600" />
+                    <h4 className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-2">
+                      <Play className="w-4 h-4 text-emerald-500" />
                       <span>โหมดจำลองทดสอบตรรกะแบบเรียลไทม์ (Logic Simulator)</span>
                     </h4>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono font-bold">
+                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-mono font-semibold">
                       Live Testing
                     </span>
                   </div>
-                  <p className="text-xs text-emerald-900/80 dark:text-emerald-200/80">
+                  <p className="text-xs text-[var(--text-secondary)]">
                     ลองจำลองเลือกคำตอบในข้อก่อนหน้า เพื่อดูว่าคำถามข้อนี้จะแสดงผลหรือซ่อนตามตรรกะที่ตั้งไว้หรือไม่
                   </p>
                 </div>
 
                 {/* Status Indicator */}
-                <div className="p-4 rounded-2xl border bg-[var(--bg-surface)] flex items-center justify-between shadow-xs">
+                <div className="p-4 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] flex items-center justify-between">
                   <div>
                     <span className="text-[11px] text-[var(--text-muted)] block">สถานะผลลัพธ์ของคำถามข้อนี้:</span>
-                    <span className={`text-base font-bold flex items-center gap-1.5 mt-0.5 ${
+                    <span className={`text-base font-semibold flex items-center gap-1.5 mt-0.5 ${
                       simState.isVisible ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'
                     }`}>
                       {simState.isVisible ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" />}
@@ -421,7 +421,7 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
 
                   <button
                     onClick={() => setTestAnswers({})}
-                    className="px-3 py-1.5 rounded-xl border border-[var(--border-lighter)] text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] cursor-pointer whitespace-nowrap shrink-0"
                   >
                     รีเซ็ตคำตอบทดสอบ
                   </button>
@@ -429,14 +429,14 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
 
                 {/* Mock Answer Inputs for Available Trigger Questions */}
                 <div className="space-y-3 pt-2">
-                  <span className="text-xs font-bold text-[var(--text-primary)] block">
+                  <span className="text-xs font-semibold text-[var(--text-primary)] block">
                     เลือกคำตอบจำลองสำหรับข้อที่เกี่ยวข้อง:
                   </span>
 
                   <div className="space-y-3">
                     {availableTriggerQuestions.slice(0, 5).map((tq, idx) => (
-                      <div key={tq.id} className="p-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] space-y-2">
-                        <span className="text-xs font-bold text-[var(--text-primary)] block">
+                      <div key={tq.id} className="p-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] space-y-2">
+                        <span className="text-xs font-semibold text-[var(--text-primary)] block">
                           ข้อ {idx + 1}. {tq.title}
                         </span>
 
@@ -447,10 +447,10 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                                 key={opt.id}
                                 type="button"
                                 onClick={() => setTestAnswers(prev => ({ ...prev, [tq.id]: opt.id }))}
-                                className={`px-2.5 py-1 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+                                className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                                   testAnswers[tq.id] === opt.id
-                                    ? 'bg-blue-600 text-white font-bold'
-                                    : 'bg-[var(--bg-canvas)] text-[var(--text-secondary)] border border-[var(--border-lighter)]'
+                                    ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold'
+                                    : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-light)]'
                                 }`}
                               >
                                 {opt.text}
@@ -464,10 +464,10 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                                 key={star}
                                 type="button"
                                 onClick={() => setTestAnswers(prev => ({ ...prev, [tq.id]: star }))}
-                                className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold transition-all cursor-pointer ${
+                                className={`w-8 h-8 rounded-md flex items-center justify-center text-xs font-mono tabular-nums font-semibold transition-colors cursor-pointer ${
                                   testAnswers[tq.id] === star
-                                    ? 'bg-amber-500 text-white'
-                                    : 'bg-[var(--bg-canvas)] border border-[var(--border-lighter)]'
+                                    ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                                    : 'bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)]'
                                 }`}
                               >
                                 {star} ★
@@ -480,7 +480,7 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                             placeholder="พิมพ์คำตอบจำลอง..."
                             value={testAnswers[tq.id] || ''}
                             onChange={(e) => setTestAnswers(prev => ({ ...prev, [tq.id]: e.target.value }))}
-                            className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3 py-1.5 text-xs text-[var(--text-primary)]"
+                            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                           />
                         )}
                       </div>
@@ -492,46 +492,46 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
               /* Rule Editor Details */
               <div className="space-y-5 animate-fade-in">
                 {/* Rule Title & Action */}
-                <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] space-y-4 shadow-xs">
+                <div className="p-4 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-[var(--text-secondary)]">ชื่อกฎเงื่อนไข</label>
+                      <label className="text-xs font-semibold text-[var(--text-secondary)]">ชื่อกฎเงื่อนไข</label>
                       <input
                         type="text"
                         value={activeRule.name || ''}
                         onChange={(e) => handleUpdateRule(editingIndex, { name: e.target.value })}
                         placeholder="เช่น แสดงเมื่อให้คะแนนต่ำ..."
-                        className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3 py-2 text-xs font-bold text-[var(--text-primary)] outline-none focus:border-blue-500"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs font-medium text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-[var(--text-secondary)]">ผลลัพธ์การกระทำ (Action)</label>
+                      <label className="text-xs font-semibold text-[var(--text-secondary)]">ผลลัพธ์การกระทำ (Action)</label>
                       <select
                         value={activeRule.action}
                         onChange={(e) => handleUpdateRule(editingIndex, { action: e.target.value as any })}
-                        className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3 py-2 text-xs font-bold text-[var(--text-primary)] outline-none focus:border-blue-500"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs font-medium text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                       >
-                        <option value="show">👁️ แสดงคำถามนี้ (Show Question - ซ่อนไว้ก่อน)</option>
-                        <option value="hide">🚫 ซ่อนคำถามนี้ (Hide Question)</option>
-                        <option value="jump_to_question">⏩ ข้ามไปยังข้อคำถามที่กำหนด (Jump to Question)</option>
-                        <option value="jump_to_end">🏁 ข้ามไปส่งแบบสำรวจทันที (Jump to End / Submit)</option>
-                        <option value="require">⚠️ บังคับตอบเฉพาะเมื่อตรงเงื่อนไข (Dynamic Require)</option>
+                        <option value="show">แสดงคำถามนี้ (Show Question - ซ่อนไว้ก่อน)</option>
+                        <option value="hide">ซ่อนคำถามนี้ (Hide Question)</option>
+                        <option value="jump_to_question">ข้ามไปยังข้อคำถามที่กำหนด (Jump to Question)</option>
+                        <option value="jump_to_end">ข้ามไปส่งแบบสำรวจทันที (Jump to End / Submit)</option>
+                        <option value="require">บังคับตอบเฉพาะเมื่อตรงเงื่อนไข (Dynamic Require)</option>
                       </select>
                     </div>
                   </div>
 
                   {/* Target Question Picker if jump_to_question */}
                   {activeRule.action === 'jump_to_question' && (
-                    <div className="space-y-1 pt-2 border-t border-[var(--border-lighter)]">
-                      <label className="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                    <div className="space-y-1 pt-2 border-t border-[var(--border-light)]">
+                      <label className="text-xs font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
                         <FastForward className="w-4 h-4" />
                         <span>เลือกข้อคำถามปลายทางที่ต้องการกระโดดข้ามไป:</span>
                       </label>
                       <select
                         value={activeRule.targetQuestionId || ''}
                         onChange={(e) => handleUpdateRule(editingIndex, { targetQuestionId: e.target.value })}
-                        className="w-full bg-[var(--bg-canvas)] border border-amber-500/40 rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
+                        className="w-full bg-[var(--bg-secondary)] border border-amber-500/40 rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
                       >
                         <option value="">-- เลือกข้อคำถามปลายทาง --</option>
                         {allQuestions.map((q, idx) => (
@@ -544,18 +544,18 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                   )}
 
                   {/* Condition Match (AND / OR) */}
-                  <div className="pt-2 border-t border-[var(--border-lighter)] flex items-center justify-between flex-wrap gap-2">
-                    <span className="text-xs font-bold text-[var(--text-primary)]">
+                  <div className="pt-2 border-t border-[var(--border-light)] flex items-center justify-between flex-wrap gap-2">
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">
                       รูปแบบการตรวจสอบเงื่อนไข (Condition Matching):
                     </span>
 
-                    <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)]">
+                    <div className="flex items-center gap-1 p-1 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
                       <button
                         type="button"
                         onClick={() => handleUpdateRule(editingIndex, { conditionMatch: 'all' })}
-                        className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                           activeRule.conditionMatch === 'all'
-                            ? 'bg-blue-600 text-white shadow-xs'
+                            ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                             : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                         }`}
                       >
@@ -564,9 +564,9 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleUpdateRule(editingIndex, { conditionMatch: 'any' })}
-                        className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                           activeRule.conditionMatch === 'any'
-                            ? 'bg-blue-600 text-white shadow-xs'
+                            ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                             : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                         }`}
                       >
@@ -579,13 +579,13 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                 {/* Conditions List */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[var(--text-primary)]">
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">
                       รายการเงื่อนไข ({activeRule.conditions?.length || 0})
                     </span>
                     <button
                       type="button"
                       onClick={() => handleAddCondition(editingIndex)}
-                      className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 text-xs font-bold transition-all cursor-pointer"
+                      className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>เพิ่มเงื่อนไขย่อย</span>
@@ -600,10 +600,10 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                       return (
                         <div
                           key={cond.id || condIdx}
-                          className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] space-y-3 shadow-xs"
+                          className="p-4 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-blue-600 dark:text-blue-400">
+                            <span className="text-xs font-semibold text-[var(--text-primary)] font-mono tabular-nums">
                               เงื่อนไขที่ {condIdx + 1} {condIdx > 0 ? (activeRule.conditionMatch === 'all' ? '(และ - AND)' : '(หรือ - OR)') : ''}
                             </span>
                             {activeRule.conditions.length > 1 && (
@@ -620,11 +620,11 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                             {/* 1. Trigger Question */}
                             <div className="space-y-1">
-                              <label className="text-[11px] font-bold text-[var(--text-muted)]">เมื่อคำถามข้อ:</label>
+                              <label className="text-[11px] font-medium text-[var(--text-muted)]">เมื่อคำถามข้อ:</label>
                               <select
                                 value={cond.triggerQuestionId}
                                 onChange={(e) => handleUpdateCondition(editingIndex, condIdx, { triggerQuestionId: e.target.value })}
-                                className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
+                                className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
                               >
                                 {availableTriggerQuestions.map((tq, tIdx) => (
                                   <option key={tq.id} value={tq.id}>
@@ -636,11 +636,11 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
 
                             {/* 2. Operator */}
                             <div className="space-y-1">
-                              <label className="text-[11px] font-bold text-[var(--text-muted)]">ตัวดำเนินการ (Operator):</label>
+                              <label className="text-[11px] font-medium text-[var(--text-muted)]">ตัวดำเนินการ (Operator):</label>
                               <select
                                 value={cond.operator}
                                 onChange={(e) => handleUpdateCondition(editingIndex, condIdx, { operator: e.target.value as any })}
-                                className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
+                                className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
                               >
                                 <option value="equals">เท่ากับ (Equals)</option>
                                 <option value="not_equals">ไม่เท่ากับ (Not Equals)</option>
@@ -661,16 +661,16 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
 
                             {/* 3. Trigger Value */}
                             <div className="space-y-1">
-                              <label className="text-[11px] font-bold text-[var(--text-muted)]">ค่าคำตอบที่ตรงเงื่อนไข:</label>
+                              <label className="text-[11px] font-medium text-[var(--text-muted)]">ค่าคำตอบที่ตรงเงื่อนไข:</label>
                               {cond.operator === 'is_empty' || cond.operator === 'is_answered' ? (
-                                <div className="p-1.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] text-xs text-[var(--text-muted)] text-center">
+                                <div className="p-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs text-[var(--text-muted)] text-center">
                                   ตรวจสอบสถานะการตอบ
                                 </div>
                               ) : trigQ?.options && trigQ.options.length > 0 ? (
                                 <select
                                   value={cond.triggerValue || ''}
                                   onChange={(e) => handleUpdateCondition(editingIndex, condIdx, { triggerValue: e.target.value })}
-                                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
+                                  className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
                                 >
                                   {trigQ.options.map(opt => (
                                     <option key={opt.id} value={opt.id}>
@@ -682,7 +682,7 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                                 <select
                                   value={cond.triggerValue || 3}
                                   onChange={(e) => handleUpdateCondition(editingIndex, condIdx, { triggerValue: Number(e.target.value) })}
-                                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
+                                  className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
                                 >
                                   {[1, 2, 3, 4, 5].map(star => (
                                     <option key={star} value={star}>{star} ดาว</option>
@@ -694,7 +694,7 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                                   value={cond.triggerValue || ''}
                                   onChange={(e) => handleUpdateCondition(editingIndex, condIdx, { triggerValue: e.target.value })}
                                   placeholder="พิมพ์ค่าคำตอบ..."
-                                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
+                                  className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
                                 />
                               )}
                             </div>
@@ -706,9 +706,9 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
                 </div>
 
                 {/* Thai Preview Summary Card */}
-                <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-xs space-y-1">
-                  <span className="font-bold text-blue-900 dark:text-blue-300 block">สรุปการทำงานของกฎข้อนี้:</span>
-                  <p className="text-blue-800 dark:text-blue-200 leading-relaxed font-medium">
+                <div className="p-4 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-xs space-y-1">
+                  <span className="font-semibold text-[var(--text-primary)] block">สรุปการทำงานของกฎข้อนี้:</span>
+                  <p className="text-[var(--text-secondary)] leading-relaxed font-medium">
                     {getReadableRuleDescription(activeRule, allQuestions)}
                   </p>
                 </div>
@@ -723,17 +723,17 @@ export const SurveyLogicModal: React.FC<SurveyLogicModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-[var(--border-lighter)] bg-[var(--bg-surface)] flex items-center justify-between shrink-0">
+        <div className="p-4 border-t border-[var(--border-light)] bg-[var(--bg-secondary)] flex items-center justify-between shrink-0">
           <div className="text-xs text-[var(--text-muted)]">
             <span>มีทั้งหมด </span>
-            <span className="font-bold text-[var(--text-primary)]">{rules.length} กฎ</span>
+            <span className="font-mono tabular-nums font-semibold text-[var(--text-primary)]">{rules.length} กฎ</span>
             <span> ในคำถามข้อนี้</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-bold text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-lg text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               ยกเลิก
             </button>

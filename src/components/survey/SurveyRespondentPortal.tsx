@@ -578,18 +578,18 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
         className={`min-h-screen py-12 px-4 flex flex-col items-center justify-center ${getFontFamilyClass(themeConfig.fontFamily)}`}
         style={{ backgroundColor: themeConfig.bgColor }}
       >
-        <div className="max-w-md w-full p-8 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-center space-y-4 shadow-xl">
+        <div className="max-w-md w-full p-8 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] text-center space-y-4">
           <div className="w-16 h-16 rounded-full bg-amber-500/10 text-amber-500 mx-auto flex items-center justify-center">
             <PauseCircle className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-black text-[var(--text-primary)]">แบบสำรวจปิดรับคำตอบแล้ว</h2>
+          <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">แบบสำรวจปิดรับคำตอบแล้ว</h2>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
             {survey.settings.quotaReachedMessage || `แบบสำรวจนี้ได้รับคำตอบครบตามโควตาที่กำหนดไว้แล้ว (${survey.settings.maxResponses} รายการ)`}
           </p>
           {onBack && (
             <button
               onClick={onBack}
-              className="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-bold text-[var(--text-primary)] hover:opacity-80 transition cursor-pointer"
+              className="px-5 py-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-xs font-semibold text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               กลับสู่หน้ารายการ
             </button>
@@ -794,18 +794,18 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
             ) : (
               /* Digital Submission Receipt for Standard Surveys */
               <div 
-                className="mt-8 p-6 rounded-2xl border border-[var(--border-lighter)] text-left space-y-4 relative overflow-hidden"
+                className="mt-8 p-6 rounded-[10px] border border-[var(--border-light)] text-left space-y-4 relative overflow-hidden"
                 style={{ 
-                  backgroundColor: 'var(--bg-canvas)',
+                  backgroundColor: 'var(--bg-secondary)',
                   borderTop: `4px solid ${primaryColor}`
                 }}
               >
-                <div className="flex items-center justify-between border-b border-[var(--border-lighter)] pb-3">
+                <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-3">
                   <div className="flex items-center gap-2">
                     <FileText className="w-5 h-5" style={{ color: primaryColor }} />
-                    <span className="text-xs font-bold text-[var(--text-secondary)]">ใบเสร็จส่งข้อมูลอิเล็กทรอนิกส์</span>
+                    <span className="text-xs font-semibold text-[var(--text-secondary)]">ใบเสร็จส่งข้อมูลอิเล็กทรอนิกส์</span>
                   </div>
-                  <span className="text-[10px] font-mono bg-[var(--border-lighter)] text-[var(--text-muted)] px-2 py-0.5 rounded-md font-bold">
+                  <span className="text-[10px] font-mono tabular-nums bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-muted)] px-2 py-0.5 rounded-md font-semibold">
                     {survey.id.slice(0, 8).toUpperCase()}
                   </span>
                 </div>
@@ -813,27 +813,27 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                 <div className="space-y-2 text-xs">
                   <div className="flex justify-between">
                     <span className="text-[var(--text-muted)] font-medium">ชื่อแบบสำรวจ:</span>
-                    <span className="font-bold text-[var(--text-primary)] text-right max-w-[250px] truncate">{survey.title}</span>
+                    <span className="font-semibold text-[var(--text-primary)] text-right max-w-[250px] truncate">{survey.title}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[var(--text-muted)] font-medium">รหัสส่งข้อมูล:</span>
-                    <span className="font-mono font-bold text-[var(--text-primary)]">{survey.id}</span>
+                    <span className="font-mono font-semibold text-[var(--text-primary)]">{survey.id}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[var(--text-muted)] font-medium">เวลาที่ส่งสำเร็จ:</span>
-                    <span className="font-bold text-[var(--text-primary)]">{new Date().toLocaleTimeString('th-TH')} น.</span>
+                    <span className="font-mono tabular-nums font-semibold text-[var(--text-primary)]">{new Date().toLocaleTimeString('th-TH')} น.</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[var(--text-muted)] font-medium">สถานะการบันทึก:</span>
-                    <span className="text-emerald-500 font-extrabold flex items-center gap-1">
+                    <span className="text-emerald-500 font-semibold flex items-center gap-1">
                       <Check className="w-3.5 h-3.5" /> บันทึกแล้ว (MySQL & Local Cache)
                     </span>
                   </div>
                 </div>
 
                 {/* Simulated Barcode at the bottom of Receipt */}
-                <div className="pt-2 border-t border-[var(--border-lighter)] flex justify-between items-center gap-4">
-                  <div className="flex items-center gap-0.5 h-6 w-32 bg-[var(--bg-surface)] px-1 py-0.5 rounded opacity-60">
+                <div className="pt-2 border-t border-[var(--border-light)] flex justify-between items-center gap-4">
+                  <div className="flex items-center gap-0.5 h-6 w-32 bg-[var(--bg-card)] px-1 py-0.5 rounded opacity-60">
                     <span className="w-[1px] h-full bg-[var(--text-muted)]"></span>
                     <span className="w-[2.5px] h-full bg-[var(--text-muted)]"></span>
                     <span className="w-[1px] h-full bg-[var(--text-muted)]"></span>
@@ -847,7 +847,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                   </div>
                   <button 
                     onClick={() => window.print()}
-                    className="text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1 transition"
+                    className="text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1 transition cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" /> พิมพ์ใบเสร็จ
                   </button>
@@ -857,43 +857,43 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
 
             {/* SurveyKing Exam Result Card */}
             {survey.settings?.isExamMode && examResult && (
-              <div className="mt-8 p-6 rounded-[10px] bg-[var(--bg-canvas)] border border-[var(--border-lighter)] text-left space-y-4">
+              <div className="mt-8 p-6 rounded-[10px] bg-[var(--bg-secondary)] border border-[var(--border-light)] text-left space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-xs ${
+                    <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${
                       examResult.isPassed ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'
                     }`}>
                       {examResult.isPassed ? <Trophy className="w-6 h-6" /> : <XCircle className="w-6 h-6" />}
                     </div>
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-[var(--text-muted)] block">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] block">
                         สรุปผลการทดสอบ (ASSESSMENT RESULT)
                       </span>
-                      <h4 className="text-base font-black text-[var(--text-primary)]">
-                        {examResult.isPassed ? '🎉 ยินดีด้วย! ท่านสอบผ่านเกณฑ์' : '⚠️ ยังไม่ผ่านเกณฑ์การประเมิน'}
+                      <h4 className="text-base font-semibold text-[var(--text-primary)]">
+                        {examResult.isPassed ? 'ยินดีด้วย! ท่านสอบผ่านเกณฑ์' : 'ยังไม่ผ่านเกณฑ์การประเมิน'}
                       </h4>
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className={`text-2xl font-black ${examResult.isPassed ? 'text-emerald-600' : 'text-rose-600'}`}>
+                    <span className={`text-2xl font-bold font-mono tabular-nums ${examResult.isPassed ? 'text-emerald-600' : 'text-rose-600'}`}>
                       {examResult.percentEarned}%
                     </span>
-                    <span className="text-[10px] text-[var(--text-muted)] block">
+                    <span className="text-[10px] text-[var(--text-muted)] font-mono tabular-nums block">
                       เกณฑ์ผ่าน: {survey.settings.passingScore || 70}%
                     </span>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[var(--border-lighter)] text-xs">
-                  <div className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+                <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[var(--border-light)] text-xs">
+                  <div className="p-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)]">
                     <span className="text-[10px] text-[var(--text-muted)] block">คะแนนที่ได้:</span>
-                    <span className="text-sm font-bold text-[var(--text-primary)]">
+                    <span className="text-sm font-semibold font-mono tabular-nums text-[var(--text-primary)]">
                       {examResult.earnedScore} / {examResult.maxScore} คะแนน
                     </span>
                   </div>
-                  <div className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+                  <div className="p-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)]">
                     <span className="text-[10px] text-[var(--text-muted)] block">สถานะผลการสอบ:</span>
-                    <span className={`text-sm font-bold ${examResult.isPassed ? 'text-emerald-600' : 'text-rose-600'}`}>
+                    <span className={`text-sm font-semibold ${examResult.isPassed ? 'text-emerald-600' : 'text-rose-600'}`}>
                       {examResult.isPassed ? 'ผ่านเกณฑ์มาตรฐาน' : 'ไม่ผ่านเกณฑ์'}
                     </span>
                   </div>
@@ -905,7 +905,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowCertificateModal(true)}
-                      className="w-full py-3 px-4 rounded-2xl bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20 transition-all cursor-pointer"
+                      className="w-full py-3 px-4 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] font-semibold text-xs flex items-center justify-center gap-2 transition-opacity cursor-pointer"
                     >
                       <Award className="w-4 h-4" />
                       <span>เปิดดู / พิมพ์เกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate)</span>
@@ -915,11 +915,11 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
 
                 {/* Review Correct Answers Toggle */}
                 {survey.settings.showCorrectAnswers && (
-                  <div className="pt-2 border-t border-[var(--border-lighter)]">
+                  <div className="pt-2 border-t border-[var(--border-light)]">
                     <button
                       type="button"
                       onClick={() => setShowAnswersReview(!showAnswersReview)}
-                      className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1.5 cursor-pointer"
+                      className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1.5 cursor-pointer"
                     >
                       <HelpCircle className="w-3.5 h-3.5" />
                       <span>{showAnswersReview ? 'ซ่อนเฉลยคำตอบ' : 'ดูเฉลยคำตอบพร้อมคำอธิบาย (Question Review)'}</span>
@@ -932,12 +932,12 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                           const correctOpt = q.options?.find(o => o.id === q.correctOptionId);
                           const isCorrect = correctOpt && (userAns === correctOpt.text || userAns === correctOpt.id);
                           return (
-                            <div key={q.id} className="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs space-y-1.5">
+                            <div key={q.id} className="p-3.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-xs space-y-1.5">
                               <div className="flex items-start justify-between gap-2">
-                                <span className="font-bold text-[var(--text-primary)]">
+                                <span className="font-semibold text-[var(--text-primary)]">
                                   ข้อ {qIdx + 1}. {q.title}
                                 </span>
-                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold font-mono tabular-nums whitespace-nowrap shrink-0 ${
                                   isCorrect ? 'bg-emerald-500/10 text-emerald-600' : 'bg-rose-500/10 text-rose-600'
                                 }`}>
                                   {isCorrect ? '✓ ถูกต้อง' : '✗ ไม่ถูกต้อง'} (+{isCorrect ? (q.points || 0) : 0} คะแนน)
@@ -952,8 +952,8 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                                 </div>
                               )}
                               {q.explanation && (
-                                <div className="p-2 rounded-lg bg-purple-500/5 text-purple-700 dark:text-purple-300 text-[10px] leading-relaxed">
-                                  💡 คำอธิบาย: {q.explanation}
+                                <div className="p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] text-[10px] leading-relaxed">
+                                  คำอธิบาย: {q.explanation}
                                 </div>
                               )}
                             </div>
@@ -1045,12 +1045,12 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
             )}
 
             {/* Premium Action Buttons Grid */}
-            <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="mt-8 pt-6 border-t border-[var(--border-light)] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {/* Copy Share Link Button */}
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-[var(--text-primary)] font-bold text-xs flex items-center justify-center gap-2 transition duration-200 hover:shadow-sm cursor-pointer select-none"
+                className="px-5 py-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer select-none"
               >
                 {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Share2 className="w-4 h-4" />}
                 <span>{copied ? 'คัดลอกลิงก์สำเร็จ!' : 'แชร์แบบสำรวจนี้'}</span>
@@ -1060,7 +1060,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
               <button
                 type="button"
                 onClick={handleReset}
-                className="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-[var(--text-primary)] font-bold text-xs flex items-center justify-center gap-2 transition duration-200 hover:shadow-sm cursor-pointer select-none"
+                className="px-5 py-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer select-none"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>ทำแบบประเมินอีกครั้ง</span>
@@ -1069,7 +1069,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
               {onBack && (
                 <button
                   onClick={onBack}
-                  className="sm:col-span-2 px-6 py-3.5 rounded-xl text-white text-xs font-black transition-all hover:opacity-90 cursor-pointer shadow-md shadow-blue-500/10 flex items-center justify-center gap-2 mt-2"
+                  className="sm:col-span-2 px-6 py-3.5 rounded-lg text-white text-xs font-semibold transition-opacity hover:opacity-90 cursor-pointer flex items-center justify-center gap-2 mt-2"
                   style={{ backgroundColor: primaryColor || '#1e3a8a' }}
                 >
                   <ArrowLeft className="w-4 h-4" />
@@ -1085,12 +1085,12 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
 
   if (survey.settings?.isOpen === false || survey.settings?.status === 'paused') {
     return (
-      <div className="max-w-2xl mx-auto p-8 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] shadow-md text-center space-y-6 my-12">
+      <div className="max-w-2xl mx-auto p-8 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] text-center space-y-6 my-12">
         <div className="w-16 h-16 bg-amber-500/10 text-amber-500 rounded-full flex items-center justify-center mx-auto">
           <PauseCircle className="w-8 h-8" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-xl font-black text-[var(--text-primary)]">แบบสำรวจนี้ปิดรับคำตอบแล้ว</h2>
+          <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">แบบสำรวจนี้ปิดรับคำตอบแล้ว</h2>
           <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed">
             ขออภัยในความไม่สะดวก ขณะนี้ผู้ดูแลระบบได้ปิดการรับคำตอบสำหรับแบบสำรวจ "{survey.title}" เรียบร้อยแล้ว หากมีข้อสงสัยโปรดติดต่อหน่วยงานผู้จัดทำ
           </p>
@@ -1099,7 +1099,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="px-6 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs hover:bg-blue-700 transition cursor-pointer shadow-md"
+            className="px-6 py-2.5 rounded-lg bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold text-xs hover:opacity-90 transition-opacity cursor-pointer"
           >
             ย้อนกลับ
           </button>
@@ -1118,22 +1118,22 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
     >
       {/* Top Floating Progress Bar */}
       {survey.settings.showProgressBar && (
-        <div className="sticky top-2 z-30 bg-[var(--bg-surface)]/90 backdrop-blur-md border border-[var(--border-lighter)] rounded-2xl p-3 shadow-md flex items-center gap-3">
+        <div className="sticky top-2 z-30 bg-[var(--bg-card)]/95 backdrop-blur-md border border-[var(--border-light)] rounded-lg p-3 flex items-center gap-3">
           {onBack && (
             <button
               onClick={onBack}
-              className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded-lg"
+              className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded-lg cursor-pointer"
               title="ย้อนกลับ"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
           )}
           <div className="flex-1">
-            <div className="flex justify-between text-[11px] font-bold text-[var(--text-muted)] mb-1">
+            <div className="flex justify-between text-[11px] font-semibold text-[var(--text-muted)] mb-1">
               <span>ความคืบหน้าการตอบ</span>
-              <span style={{ color: primaryColor }}>{progressPercent}% ({answeredCount}/{totalQuestions} ข้อ)</span>
+              <span className="font-mono tabular-nums" style={{ color: primaryColor }}>{progressPercent}% ({answeredCount}/{totalQuestions} ข้อ)</span>
             </div>
-            <div className="w-full bg-[var(--bg-canvas)] h-2 rounded-full overflow-hidden border border-[var(--border-lighter)]">
+            <div className="w-full bg-[var(--bg-secondary)] h-2 rounded-full overflow-hidden border border-[var(--border-light)]">
               <div 
                 className="h-full rounded-full transition-all duration-300"
                 style={{ width: `${progressPercent}%`, backgroundColor: primaryColor }}
@@ -1145,7 +1145,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
 
       {/* SurveyKing Exam Mode Sticky Countdown Timer Bar */}
       {survey.settings?.isExamMode && timeLimitMinutes > 0 && (
-        <div className={`sticky top-16 z-20 rounded-lg p-3.5 shadow-sm flex items-center justify-between border transition-colors ${
+        <div className={`sticky top-16 z-20 rounded-lg p-3.5 flex items-center justify-between border transition-colors ${
           timeLeftSeconds <= 60 
             ? 'bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300' 
             : 'bg-amber-500/10 border-amber-500/30 text-amber-800 dark:text-amber-200'
@@ -1153,16 +1153,16 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
           <div className="flex items-center gap-2.5">
             <Timer className={`w-5 h-5 ${timeLeftSeconds <= 60 ? 'text-rose-500' : 'text-amber-600'}`} />
             <div>
-              <span className="text-xs font-black block">โหมดทำข้อสอบ (Exam Mode)</span>
+              <span className="text-xs font-semibold block">โหมดทำข้อสอบ (Exam Mode)</span>
               <span className="text-[10px] opacity-80">
-                {survey.settings?.passingScore ? `เกณฑ์ผ่าน: ${survey.settings.passingScore}% • ` : ''}
+                {survey.settings?.passingScore ? `เกณฑ์ผ่าน: ${survey.settings.passingScore}% · ` : ''}
                 ระบบจะส่งข้อสอบอัตโนมัติเมื่อหมดเวลา
               </span>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold">เวลาที่เหลือ:</span>
-            <span className="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-current font-mono tabular-nums font-bold text-sm">
+            <span className="px-3 py-1 rounded-lg bg-[var(--bg-card)] border border-current font-mono tabular-nums font-bold text-sm">
               {Math.floor(timeLeftSeconds / 60).toString().padStart(2, '0')}:
               {(timeLeftSeconds % 60).toString().padStart(2, '0')}
             </span>
@@ -1172,28 +1172,28 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
 
       {/* SurveyKing Anti-Cheating & Proctoring Bar */}
       {antiCheatingEnabled && (
-        <div className={`sticky ${survey.settings?.isExamMode && timeLimitMinutes > 0 ? 'top-32' : 'top-16'} z-20 rounded-lg p-3 shadow-sm flex items-center justify-between border ${
+        <div className={`sticky ${survey.settings?.isExamMode && timeLimitMinutes > 0 ? 'top-32' : 'top-16'} z-20 rounded-lg p-3 flex items-center justify-between border ${
           screenSwitchCount > 0 
             ? 'bg-rose-500/10 border-rose-500/40 text-rose-700 dark:text-rose-300' 
-            : 'bg-purple-500/10 border-purple-500/30 text-purple-800 dark:text-purple-200'
+            : 'bg-[var(--bg-card)] border-[var(--border-medium)] text-[var(--text-primary)]'
         }`}>
           <div className="flex items-center gap-2">
-            <ShieldAlert className={`w-4 h-4 ${screenSwitchCount > 0 ? 'text-rose-600' : 'text-purple-600'}`} />
+            <ShieldAlert className={`w-4 h-4 ${screenSwitchCount > 0 ? 'text-rose-600' : 'text-[var(--text-secondary)]'}`} />
             <div>
-              <span className="text-xs font-bold block">ระบบควบคุมความโปร่งใส (Anti-Cheating Proctoring)</span>
+              <span className="text-xs font-semibold block">ระบบควบคุมความโปร่งใส (Anti-Cheating Proctoring)</span>
               <span className="text-[10px] opacity-85">
                 ห้ามสลับหน้าจอ/แท็บ ห้ามคลิกขวา ห้ามคัดลอกข้อความ
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-1.5 text-xs font-bold">
+          <div className="flex items-center gap-1.5 text-xs font-semibold">
             <span>สลับหน้าจอ:</span>
-            <span className={`px-2 py-0.5 rounded-lg border font-mono tabular-nums ${
+            <span className={`px-2 py-0.5 rounded-md border font-mono tabular-nums ${
               screenSwitchCount >= maxAllowedSwitches 
                 ? 'bg-rose-600 text-white border-rose-600' 
                 : screenSwitchCount > 0 
                 ? 'bg-amber-500 text-white border-amber-500' 
-                : 'bg-white dark:bg-slate-900 border-current'
+                : 'bg-[var(--bg-secondary)] border-[var(--border-light)]'
             }`}>
               {screenSwitchCount}/{maxAllowedSwitches} ครั้ง
             </span>
@@ -1204,13 +1204,13 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
       {/* Anti-Cheating Warning Modal */}
       {showCheatingWarningModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
-          <div className="bg-[var(--bg-surface)] text-[var(--text-primary)] w-full max-w-md rounded-[10px] p-6 sm:p-8 shadow-2xl border-2 border-rose-500 text-center space-y-4">
+          <div className="bg-[var(--bg-card)] text-[var(--text-primary)] w-full max-w-md rounded-[10px] p-6 sm:p-8 border border-rose-500/50 text-center space-y-4">
             <div className="w-16 h-16 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-600 flex items-center justify-center mx-auto">
               <ShieldAlert className="w-8 h-8" />
             </div>
 
             <div className="space-y-1.5">
-              <h3 className="text-lg font-black text-rose-600">
+              <h3 className="text-lg font-semibold text-rose-600">
                 {screenSwitchCount >= maxAllowedSwitches 
                   ? 'ถูกตัดสิทธิ์การทำข้อสอบ (Disqualified)' 
                   : 'คำเตือน: ตรวจพบการสลับหน้าจอหรือเปิดแท็บอื่น!'}
@@ -1222,7 +1222,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs font-bold text-rose-700 dark:text-rose-300">
+            <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs font-mono tabular-nums font-semibold text-rose-700 dark:text-rose-300">
               สถานะ: บันทึกการสลับหน้าจอ {screenSwitchCount}/{maxAllowedSwitches} ครั้ง
             </div>
 
@@ -1230,7 +1230,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowCheatingWarningModal(false)}
-                className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition cursor-pointer"
+                className="w-full py-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition cursor-pointer"
               >
                 รับทราบและกลับไปทำข้อสอบต่อ
               </button>
@@ -1241,10 +1241,10 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
 
       {/* SurveyKing Paging Step Indicator */}
       {isPagingEnabled && pagedQuestions.length > 1 && (
-        <div className="flex items-center justify-between px-4 py-2.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs">
-          <div className="flex items-center gap-2 font-bold text-[var(--text-secondary)]">
-            <Layers className="w-4 h-4 text-blue-600" />
-            <span>หน้า {currentPageIndex + 1} จากทั้งหมด {pagedQuestions.length} หน้า</span>
+        <div className="flex items-center justify-between px-4 py-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-xs">
+          <div className="flex items-center gap-2 font-semibold text-[var(--text-secondary)]">
+            <Layers className="w-4 h-4 text-[var(--text-primary)]" />
+            <span className="font-mono tabular-nums">หน้า {currentPageIndex + 1} จากทั้งหมด {pagedQuestions.length} หน้า</span>
           </div>
           <div className="flex items-center gap-1.5">
             {pagedQuestions.map((_, pIdx) => (
@@ -1252,10 +1252,10 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                 key={pIdx}
                 className={`h-2 rounded-full transition-all ${
                   pIdx === currentPageIndex
-                    ? 'bg-blue-600 w-6'
+                    ? 'bg-[var(--primary-color)] w-6'
                     : pIdx < currentPageIndex
                     ? 'bg-emerald-500 w-2'
-                    : 'bg-slate-200 dark:bg-slate-700 w-2'
+                    : 'bg-[var(--bg-elevated)] w-2'
                 }`}
               />
             ))}
@@ -1265,7 +1265,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
 
       {/* Header Banner */}
       <div 
-        className="p-6 sm:p-8 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] space-y-4 relative overflow-hidden"
+        className="p-6 sm:p-8 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4 relative overflow-hidden"
         style={{ borderTopWidth: '6px', borderTopColor: primaryColor }}
       >
         <div className="flex items-center gap-4">
@@ -1277,23 +1277,23 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
             />
           )}
           <div className="min-w-0">
-            <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider block">
+            <span className="text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider block">
               {survey.department || getSystemBrandingInfo().orgName}
             </span>
-            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] leading-snug">
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] leading-snug">
               {survey.title}
             </h1>
           </div>
         </div>
 
         {survey.description && (
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed pt-2 border-t border-[var(--border-lighter)]">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed pt-2 border-t border-[var(--border-light)]">
             {survey.description}
           </p>
         )}
 
         {survey.settings.linkedDocNumber && (
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-blue-500/10 text-blue-600 text-xs font-medium border border-blue-500/20">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)] text-xs font-medium border border-[var(--border-light)]">
             <FileText className="w-3.5 h-3.5" />
             <span>อ้างถึงหนังสือราชการ: {survey.settings.linkedDocNumber}</span>
           </div>
@@ -1317,9 +1317,9 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
 
           if (q.type === 'section_header') {
             return (
-              <div key={q.id} className="pt-6 pb-2 border-b-2 border-blue-500/30">
-                <h3 className="text-base font-bold text-[var(--text-primary)] flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-blue-500" />
+              <div key={q.id} className="pt-6 pb-2 border-b border-[var(--border-medium)]">
+                <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)] flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[var(--text-secondary)]" />
                   <span>{q.title}</span>
                 </h3>
                 {q.description && (
@@ -1333,15 +1333,15 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
             <div
               key={q.id}
               id={`q_box_${q.id}`}
-              className={`p-5 sm:p-6 rounded-[10px] bg-[var(--bg-surface)] border transition-colors duration-150 ${
+              className={`p-5 sm:p-6 rounded-[10px] bg-[var(--bg-card)] border transition-colors duration-150 ${
                 hasError
-                  ? 'border-rose-500 ring-2 ring-rose-500/20'
-                  : 'border-[var(--border-lighter)] hover:border-slate-300 dark:hover:border-slate-700'
+                  ? 'border-rose-500 ring-1 ring-rose-500/30'
+                  : 'border-[var(--border-light)] hover:border-[var(--border-medium)]'
               }`}
             >
               {/* Conditional Logic Trigger Banner */}
               {qState?.isTriggered && qState.triggeredReason && (
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-semibold mb-3.5">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] text-xs font-medium mb-3.5">
                   <GitBranch className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">แสดงตามเงื่อนไข: {qState.triggeredReason}</span>
                 </div>
@@ -1351,7 +1351,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
               <div className="space-y-1 mb-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-start gap-2">
-                    <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug">
+                    <h3 className="text-sm sm:text-base font-semibold text-[var(--text-primary)] leading-snug">
                       {q.title}
                     </h3>
                     {isRequired && (
@@ -1359,7 +1359,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                     )}
                   </div>
                   {survey.settings?.isExamMode && q.points && q.points > 0 && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-300 text-[11px] font-bold shrink-0 border border-purple-500/20">
+                    <span className="px-2.5 py-0.5 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)] text-[11px] font-mono tabular-nums font-semibold shrink-0 border border-[var(--border-light)]">
                       {q.points} คะแนน
                     </span>
                   )}
@@ -1389,34 +1389,34 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSetAnswer(q.id, opt.text)}
-                          className={`p-4 rounded-2xl border text-left flex flex-col justify-between transition-all cursor-pointer relative ${
+                          className={`p-4 rounded-lg border text-left flex flex-col justify-between transition-colors cursor-pointer relative ${
                             isSelected
                               ? isYes 
-                                ? 'bg-emerald-500/10 border-emerald-500 text-emerald-900 dark:text-emerald-200 ring-2 ring-emerald-500/30'
+                                ? 'bg-emerald-500/10 border-emerald-500 text-emerald-900 dark:text-emerald-200'
                                 : isRep
-                                ? 'bg-blue-500/10 border-blue-500 text-blue-900 dark:text-blue-200 ring-2 ring-blue-500/30'
-                                : 'bg-rose-500/10 border-rose-500 text-rose-900 dark:text-rose-200 ring-2 ring-rose-500/30'
-                              : 'bg-[var(--bg-canvas)] hover:border-slate-300 dark:hover:border-slate-700 border-[var(--border-lighter)] text-[var(--text-primary)]'
+                                ? 'bg-blue-500/10 border-blue-500 text-blue-900 dark:text-blue-200'
+                                : 'bg-rose-500/10 border-rose-500 text-rose-900 dark:text-rose-200'
+                              : 'bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border-[var(--border-light)] text-[var(--text-primary)]'
                           }`}
                         >
                           <div className="flex items-center justify-between w-full mb-2">
-                            <span className="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-base shadow-xs"
+                            <span className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base"
                               style={{
                                 backgroundColor: isYes ? '#10b98120' : isRep ? '#3b82f620' : '#f43f5e20',
                                 color: isYes ? '#10b981' : isRep ? '#3b82f6' : '#f43f5e'
                               }}
                             >
-                              {isYes ? '✅' : isRep ? '👥' : '❌'}
+                              {isYes ? '✓' : isRep ? '👥' : '✕'}
                             </span>
                             {isSelected && (
-                              <span className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold">
+                              <span className="w-5 h-5 rounded-md bg-[var(--primary-color)] text-[var(--primary-foreground)] flex items-center justify-center text-[10px] font-bold">
                                 ✓
                               </span>
                             )}
                           </div>
 
                           <div>
-                            <h4 className="text-xs font-bold leading-snug">
+                            <h4 className="text-xs font-semibold leading-snug">
                               {opt.text}
                             </h4>
                             <span className="text-[10px] text-[var(--text-muted)] mt-1 block">
@@ -1427,86 +1427,86 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
 
                         {/* If Representative is selected, show rep fields right under the button in a mobile-friendly way or after the grid */}
                         {isRep && isSelected && (
-                          <div className="col-span-1 sm:col-span-3 mt-3 p-5 rounded-2xl bg-blue-500/5 border border-blue-500/20 space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
-                            <div className="flex items-center gap-2 pb-2 border-b border-blue-500/10">
-                              <GitBranch className="w-4 h-4 text-blue-500" />
-                              <h5 className="text-xs font-bold text-blue-600">ข้อมูลผู้แทน (Representative Details)</h5>
+                          <div className="col-span-1 sm:col-span-3 mt-3 p-5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
+                            <div className="flex items-center gap-2 pb-2 border-b border-[var(--border-light)]">
+                              <GitBranch className="w-4 h-4 text-[var(--text-secondary)]" />
+                              <h5 className="text-xs font-semibold text-[var(--text-primary)]">ข้อมูลผู้แทน (Representative Details)</h5>
                             </div>
                             
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                               <div className="space-y-1">
-                                <label className="text-[10px] font-bold text-[var(--text-muted)] uppercase">ชื่อ-นามสกุล ผู้แทน</label>
+                                <label className="text-[10px] font-semibold text-[var(--text-muted)] uppercase">ชื่อ-นามสกุล ผู้แทน</label>
                                 <div className="relative">
-                                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+                                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--text-muted)]" />
                                   <input
                                     type="text"
                                     value={representativeInfo.name}
                                     onChange={(e) => setRepresentativeInfo(prev => ({ ...prev, name: e.target.value }))}
                                     placeholder="ระบุชื่อ-นามสกุล ผู้แทน"
-                                    className={`w-full bg-[var(--bg-canvas)] border rounded-xl pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] focus:border-blue-500 outline-none transition-all ${
-                                      validationErrors[`${q.id}_rep_name`] ? 'border-rose-500 bg-rose-500/5' : 'border-[var(--border-lighter)]'
+                                    className={`w-full bg-[var(--bg-card)] border rounded-lg pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none transition-colors ${
+                                      validationErrors[`${q.id}_rep_name`] ? 'border-rose-500 bg-rose-500/5' : 'border-[var(--border-light)]'
                                     }`}
                                   />
                                 </div>
                                 {validationErrors[`${q.id}_rep_name`] && (
-                                  <p className="text-[10px] text-rose-500 font-bold mt-1 flex items-center gap-1">
+                                  <p className="text-[10px] text-rose-500 font-semibold mt-1 flex items-center gap-1">
                                     <AlertCircle className="w-3 h-3" /> {validationErrors[`${q.id}_rep_name`]}
                                   </p>
                                 )}
                               </div>
                               
                               <div className="space-y-1">
-                                <label className="text-[10px] font-bold text-[var(--text-muted)] uppercase">ตำแหน่งของผู้แทน</label>
+                                <label className="text-[10px] font-semibold text-[var(--text-muted)] uppercase">ตำแหน่งของผู้แทน</label>
                                 <div className="relative">
-                                  <Sliders className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+                                  <Sliders className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--text-muted)]" />
                                   <input
                                     type="text"
                                     value={representativeInfo.position}
                                     onChange={(e) => setRepresentativeInfo(prev => ({ ...prev, position: e.target.value }))}
                                     placeholder="ระบุตำแหน่งของผู้แทน"
-                                    className={`w-full bg-[var(--bg-canvas)] border rounded-xl pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] focus:border-blue-500 outline-none transition-all ${
-                                      validationErrors[`${q.id}_rep_position`] ? 'border-rose-500 bg-rose-500/5' : 'border-[var(--border-lighter)]'
+                                    className={`w-full bg-[var(--bg-card)] border rounded-lg pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none transition-colors ${
+                                      validationErrors[`${q.id}_rep_position`] ? 'border-rose-500 bg-rose-500/5' : 'border-[var(--border-light)]'
                                     }`}
                                   />
                                 </div>
                                 {validationErrors[`${q.id}_rep_position`] && (
-                                  <p className="text-[10px] text-rose-500 font-bold mt-1 flex items-center gap-1">
+                                  <p className="text-[10px] text-rose-500 font-semibold mt-1 flex items-center gap-1">
                                     <AlertCircle className="w-3 h-3" /> {validationErrors[`${q.id}_rep_position`]}
                                   </p>
                                 )}
                               </div>
 
                               <div className="space-y-1">
-                                <label className="text-[10px] font-bold text-[var(--text-muted)] uppercase">เบอร์โทรศัพท์ติดต่อ</label>
+                                <label className="text-[10px] font-semibold text-[var(--text-muted)] uppercase">เบอร์โทรศัพท์ติดต่อ</label>
                                 <div className="relative">
-                                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+                                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--text-muted)]" />
                                   <input
                                     type="tel"
                                     value={representativeInfo.phone}
                                     onChange={(e) => setRepresentativeInfo(prev => ({ ...prev, phone: e.target.value }))}
                                     placeholder="เช่น 081-234-5678"
-                                    className={`w-full bg-[var(--bg-canvas)] border rounded-xl pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] focus:border-blue-500 outline-none transition-all ${
-                                      validationErrors[`${q.id}_rep_phone`] ? 'border-rose-500 bg-rose-500/5' : 'border-[var(--border-lighter)]'
+                                    className={`w-full bg-[var(--bg-card)] border rounded-lg pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none transition-colors ${
+                                      validationErrors[`${q.id}_rep_phone`] ? 'border-rose-500 bg-rose-500/5' : 'border-[var(--border-light)]'
                                     }`}
                                   />
                                 </div>
                                 {validationErrors[`${q.id}_rep_phone`] && (
-                                  <p className="text-[10px] text-rose-500 font-bold mt-1 flex items-center gap-1">
+                                  <p className="text-[10px] text-rose-500 font-semibold mt-1 flex items-center gap-1">
                                     <AlertCircle className="w-3 h-3" /> {validationErrors[`${q.id}_rep_phone`]}
                                   </p>
                                 )}
                               </div>
 
                               <div className="space-y-1">
-                                <label className="text-[10px] font-bold text-[var(--text-muted)] uppercase">อีเมล (ถ้ามี)</label>
+                                <label className="text-[10px] font-semibold text-[var(--text-muted)] uppercase">อีเมล (ถ้ามี)</label>
                                 <div className="relative">
-                                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+                                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--text-muted)]" />
                                   <input
                                     type="email"
                                     value={representativeInfo.email}
                                     onChange={(e) => setRepresentativeInfo(prev => ({ ...prev, email: e.target.value }))}
                                     placeholder="example@email.com"
-                                    className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] focus:border-blue-500 outline-none"
+                                    className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg pl-9 pr-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                                   />
                                 </div>
                               </div>
@@ -1526,10 +1526,10 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                       <label
                         key={opt.id}
                         onClick={() => handleSetAnswer(q.id, opt.text)}
-                        className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer ${
+                        className={`flex items-center gap-3 p-3.5 rounded-lg border transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-blue-500/10 border-blue-500 text-blue-900 dark:text-blue-100 font-medium'
-                            : 'bg-[var(--bg-canvas)] hover:bg-[var(--bg-elevated)] border-[var(--border-lighter)] text-[var(--text-primary)]'
+                            ? 'bg-[var(--bg-elevated)] border-[var(--border-strong)] text-[var(--text-primary)] font-semibold'
+                            : 'bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border-[var(--border-light)] text-[var(--text-primary)]'
                         }`}
                       >
                         <input
@@ -1537,7 +1537,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                           name={q.id}
                           checked={isSelected}
                           onChange={() => {}}
-                          className="w-4 h-4 text-blue-600 focus:ring-0 cursor-pointer"
+                          className="w-4 h-4 accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                         />
                         <span className="text-xs sm:text-sm flex-1">{opt.text}</span>
                       </label>
@@ -1554,7 +1554,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                           setOtherTexts(prev => ({ ...prev, [q.id]: e.target.value }));
                           handleSetAnswer(q.id, `อื่นๆ: ${e.target.value}`);
                         }}
-                        className="w-full text-xs bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3.5 py-2 text-[var(--text-primary)] outline-none focus:border-blue-500"
+                        className="w-full text-xs bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3.5 py-2 text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                       />
                     </div>
                   )}
@@ -1570,17 +1570,17 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                       <label
                         key={opt.id}
                         onClick={() => handleToggleMultipleChoice(q.id, opt.text)}
-                        className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer ${
+                        className={`flex items-center gap-3 p-3.5 rounded-lg border transition-colors cursor-pointer ${
                           isChecked
-                            ? 'bg-blue-500/10 border-blue-500 text-blue-900 dark:text-blue-100 font-medium'
-                            : 'bg-[var(--bg-canvas)] hover:bg-[var(--bg-elevated)] border-[var(--border-lighter)] text-[var(--text-primary)]'
+                            ? 'bg-[var(--bg-elevated)] border-[var(--border-strong)] text-[var(--text-primary)] font-semibold'
+                            : 'bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border-[var(--border-light)] text-[var(--text-primary)]'
                         }`}
                       >
                         <input
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => {}}
-                          className="w-4 h-4 rounded text-blue-600 focus:ring-0 cursor-pointer"
+                          className="w-4 h-4 rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                         />
                         <span className="text-xs sm:text-sm flex-1">{opt.text}</span>
                       </label>
@@ -1595,7 +1595,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                   <select
                     value={currentAnswer || ''}
                     onChange={(e) => handleSetAnswer(q.id, e.target.value)}
-                    className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-2xl p-3 text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-blue-500"
+                    className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-3 text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                   >
                     <option value="">-- กรุณาเลือกคำตอบ --</option>
                     {q.options?.map(opt => (
@@ -1615,7 +1615,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                     value={currentAnswer || ''}
                     onChange={(e) => handleSetAnswer(q.id, e.target.value)}
                     placeholder={q.placeholder || 'พิมพ์คำตอบของท่านที่นี่...'}
-                    className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-2xl p-3 text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-blue-500"
+                    className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-3 text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                   />
                 </div>
               )}
@@ -1628,7 +1628,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                     value={currentAnswer || ''}
                     onChange={(e) => handleSetAnswer(q.id, e.target.value)}
                     placeholder={q.placeholder || 'พิมพ์ข้อความหรือข้อคิดเห็นของท่านที่นี่...'}
-                    className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-2xl p-3.5 text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-blue-500 resize-none leading-relaxed"
+                    className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-3.5 text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)] resize-none leading-relaxed"
                   />
                 </div>
               )}
@@ -1674,10 +1674,10 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                       return (
                         <div 
                           key={row.id}
-                          className="p-3.5 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] space-y-2.5"
+                          className="p-3.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-2.5"
                         >
-                          <div className="font-bold text-xs text-[var(--text-primary)] leading-snug">
-                            {rIdx + 1}. {row.text}
+                          <div className="font-semibold text-xs text-[var(--text-primary)] leading-snug">
+                            <span className="font-mono tabular-nums">{rIdx + 1}.</span> {row.text}
                           </div>
                           <div className="grid grid-cols-5 gap-1.5">
                             {q.matrixCols?.map(col => {
@@ -1687,13 +1687,13 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                                   key={col.id}
                                   type="button"
                                   onClick={() => handleSelectMatrixCell(q.id, row.id, col.score || 0)}
-                                  className={`py-2 px-1 rounded-xl text-center flex flex-col items-center justify-center transition-all cursor-pointer ${
+                                  className={`py-2 px-1 rounded-lg text-center flex flex-col items-center justify-center transition-colors cursor-pointer ${
                                     isChecked
-                                      ? 'bg-blue-600 text-white font-bold shadow-xs ring-2 ring-blue-400/30'
-                                      : 'bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-lighter)]'
+                                      ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold'
+                                      : 'bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-light)]'
                                   }`}
                                 >
-                                  <span className="text-xs font-extrabold">{col.score}</span>
+                                  <span className="text-xs font-mono tabular-nums font-bold">{col.score}</span>
                                   <span className="text-[9px] line-clamp-1 opacity-80 mt-0.5">{col.text.split(' ')[0]}</span>
                                 </button>
                               );
@@ -1708,15 +1708,15 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                   <div className="hidden sm:block overflow-x-auto">
                     <table className="w-full text-xs text-left border-collapse min-w-[500px]">
                       <thead>
-                        <tr className="border-b border-[var(--border-lighter)] bg-[var(--bg-canvas)]/50">
-                          <th className="p-3 font-bold text-[var(--text-secondary)] rounded-tl-xl">
+                        <tr className="border-b border-[var(--border-light)] bg-[var(--bg-secondary)]">
+                          <th className="p-3 font-semibold text-[var(--text-secondary)] rounded-tl-lg">
                             ประเด็นการประเมิน
                           </th>
                           {q.matrixCols?.map((col, cIdx) => (
                             <th 
                               key={col.id} 
-                              className={`p-3 font-bold text-center text-[var(--text-secondary)] ${
-                                cIdx === (q.matrixCols?.length || 0) - 1 ? 'rounded-tr-xl' : ''
+                              className={`p-3 font-semibold text-center text-[var(--text-secondary)] ${
+                                cIdx === (q.matrixCols?.length || 0) - 1 ? 'rounded-tr-lg' : ''
                               }`}
                             >
                               {col.text}
@@ -1730,8 +1730,8 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                           return (
                             <tr 
                               key={row.id} 
-                              className={`border-b border-[var(--border-lighter)]/60 transition-colors ${
-                                rIdx % 2 === 0 ? 'bg-transparent' : 'bg-[var(--bg-canvas)]/30'
+                              className={`border-b border-[var(--border-light)] transition-colors ${
+                                rIdx % 2 === 0 ? 'bg-transparent' : 'bg-[var(--bg-secondary)]/50'
                               }`}
                             >
                               <td className="p-3 font-medium text-[var(--text-primary)] text-xs sm:text-sm">
@@ -1743,14 +1743,14 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                                   <td 
                                     key={col.id} 
                                     onClick={() => handleSelectMatrixCell(q.id, row.id, col.score || 0)}
-                                    className="p-3 text-center cursor-pointer hover:bg-blue-500/10 transition-colors"
+                                    className="p-3 text-center cursor-pointer hover:bg-[var(--bg-elevated)] transition-colors"
                                   >
                                     <input
                                       type="radio"
                                       name={`${q.id}_${row.id}`}
                                       checked={isChecked}
                                       onChange={() => {}}
-                                      className="w-4 h-4 text-blue-600 focus:ring-0 cursor-pointer"
+                                      className="w-4 h-4 accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                                     />
                                   </td>
                                 );
@@ -1767,12 +1767,12 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
               {/* Slider Score */}
               {q.type === 'slider_score' && (
                 <div className="space-y-4 py-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-[var(--text-muted)]">
-                    <span>{q.minScore || 0} (น้อยที่สุด)</span>
-                    <span className="text-base font-extrabold text-blue-600 dark:text-blue-400">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
+                    <span className="font-mono tabular-nums">{q.minScore || 0} (น้อยที่สุด)</span>
+                    <span className="text-base font-mono tabular-nums font-bold text-[var(--text-primary)]">
                       คะแนน: {currentAnswer !== undefined ? currentAnswer : (q.minScore || 0)}
                     </span>
-                    <span>{q.maxScore || 10} (มากที่สุด)</span>
+                    <span className="font-mono tabular-nums">{q.maxScore || 10} (มากที่สุด)</span>
                   </div>
                   <input
                     type="range"
@@ -1781,7 +1781,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                     step={q.step || 1}
                     value={currentAnswer !== undefined ? currentAnswer : (q.minScore || 0)}
                     onChange={(e) => handleSetAnswer(q.id, Number(e.target.value))}
-                    className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                    className="w-full h-2 bg-[var(--bg-elevated)] rounded-lg appearance-none cursor-pointer accent-[var(--primary-color)]"
                   />
                 </div>
               )}
@@ -1799,20 +1799,20 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                       const isDetractor = npsScore <= 6;
                       const isPassive = npsScore === 7 || npsScore === 8;
 
-                      let activeClass = 'bg-blue-600 text-white shadow-md ring-2 ring-blue-400';
-                      if (isDetractor) activeClass = 'bg-rose-500 text-white shadow-md ring-2 ring-rose-300';
-                      else if (isPassive) activeClass = 'bg-amber-500 text-white shadow-md ring-2 ring-amber-300';
-                      else activeClass = 'bg-emerald-600 text-white shadow-md ring-2 ring-emerald-300';
+                      let activeClass = 'bg-[var(--primary-color)] text-[var(--primary-foreground)] border-[var(--primary-color)]';
+                      if (isDetractor) activeClass = 'bg-rose-600 text-white border-rose-600';
+                      else if (isPassive) activeClass = 'bg-amber-500 text-white border-amber-500';
+                      else activeClass = 'bg-emerald-600 text-white border-emerald-600';
 
                       return (
                         <button
                           key={npsScore}
                           type="button"
                           onClick={() => handleSetAnswer(q.id, npsScore)}
-                          className={`py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-black transition-all cursor-pointer border ${
+                          className={`py-3 sm:py-3.5 rounded-lg text-xs sm:text-sm font-mono tabular-nums font-bold transition-colors cursor-pointer border ${
                             isSelected
                               ? activeClass
-                              : 'bg-[var(--bg-canvas)] border-[var(--border-lighter)] text-[var(--text-primary)] hover:border-slate-400 hover:scale-105'
+                              : 'bg-[var(--bg-secondary)] border-[var(--border-light)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] hover:border-[var(--border-medium)]'
                           }`}
                         >
                           {npsScore}
@@ -1822,7 +1822,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                   </div>
                   {currentAnswer !== undefined && (
                     <div className="text-center pt-1">
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono tabular-nums font-semibold ${
                         currentAnswer <= 6 
                           ? 'bg-rose-500/10 text-rose-600' 
                           : currentAnswer <= 8 
@@ -1861,10 +1861,10 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                         {currentRankedList.map((itemText, idx) => (
                           <div
                             key={idx}
-                            className="flex items-center justify-between p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] hover:border-blue-400 transition-colors"
+                            className="flex items-center justify-between p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:border-[var(--border-medium)] transition-colors"
                           >
                             <div className="flex items-center gap-3">
-                              <span className="w-7 h-7 rounded-xl bg-blue-600 text-white text-xs font-black flex items-center justify-center shrink-0 shadow-xs">
+                              <span className="w-7 h-7 rounded-md bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-mono tabular-nums font-bold flex items-center justify-center shrink-0">
                                 {idx + 1}
                               </span>
                               <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
@@ -1876,7 +1876,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                                 type="button"
                                 disabled={idx === 0}
                                 onClick={() => moveRank(idx, idx - 1)}
-                                className="p-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-30 cursor-pointer"
+                                className="p-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-30 cursor-pointer"
                                 title="เลื่อนขึ้นอันดับสูงกว่า"
                               >
                                 ↑
@@ -1885,7 +1885,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                                 type="button"
                                 disabled={idx === currentRankedList.length - 1}
                                 onClick={() => moveRank(idx, idx + 1)}
-                                className="p-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-30 cursor-pointer"
+                                className="p-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-30 cursor-pointer"
                                 title="เลื่อนลงอันดับต่ำกว่า"
                               >
                                 ↓
@@ -1919,7 +1919,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                     return (
                       <>
                         <div>
-                          <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1">
+                          <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1">
                             ระดับที่ 1: อำเภอ (District)
                           </label>
                           <select
@@ -1928,7 +1928,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                               const newLevel1 = e.target.value;
                               handleSetAnswer(q.id, { level1: newLevel1, level2: '' });
                             }}
-                            className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-2xl p-3 text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-blue-500"
+                            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-3 text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                           >
                             <option value="">-- กรุณาเลือกอำเภอ --</option>
                             {Object.keys(cascadeData).map(dist => (
@@ -1937,7 +1937,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                           </select>
                         </div>
                         <div>
-                          <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1">
+                          <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1">
                             ระดับที่ 2: ตำบล (Subdistrict)
                           </label>
                           <select
@@ -1946,7 +1946,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                             onChange={(e) => {
                               handleSetAnswer(q.id, { ...currentVal, level2: e.target.value });
                             }}
-                            className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-2xl p-3 text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-blue-500 disabled:opacity-50"
+                            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-3 text-xs sm:text-sm text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)] disabled:opacity-50"
                           >
                             <option value="">-- {currentVal.level1 ? 'กรุณาเลือกตำบล' : 'โปรดเลือกอำเภอก่อน'} --</option>
                             {availableSubdistricts.map(sub => (
@@ -1963,7 +1963,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
               {/* Signature Pad */}
               {q.type === 'signature' && (
                 <div className="space-y-2">
-                  <div className="border border-slate-300 dark:border-slate-700 rounded-2xl overflow-hidden bg-white">
+                  <div className="border border-[var(--border-medium)] rounded-lg overflow-hidden bg-white">
                     <canvas
                       ref={signatureCanvasRef}
                       width={600}
@@ -1979,11 +1979,11 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                     />
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400 italic">วาดลายเซ็นของคุณในกรอบสีขาวด้านบน</span>
+                    <span className="text-[var(--text-muted)] italic">วาดลายเซ็นของคุณในกรอบสีขาวด้านบน</span>
                     <button
                       type="button"
                       onClick={clearSignature}
-                      className="flex items-center gap-1 text-rose-500 hover:underline font-medium"
+                      className="flex items-center gap-1 text-rose-500 hover:underline font-semibold cursor-pointer"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>ล้างลายเซ็น</span>
@@ -2008,7 +2008,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                         handleSetAnswer(q.id, { ...contactInfo, name: val });
                       }}
                       placeholder="เช่น นายสมชาย ใจดี"
-                      className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl p-2.5 text-xs text-[var(--text-primary)]"
+                      className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-2.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                     />
                   </div>
                   <div>
@@ -2024,7 +2024,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                         handleSetAnswer(q.id, { ...contactInfo, position: val });
                       }}
                       placeholder="เช่น นักวิชาการคอมพิวเตอร์ปฏิบัติการ"
-                      className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl p-2.5 text-xs text-[var(--text-primary)]"
+                      className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-2.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                     />
                   </div>
                   <div>
@@ -2040,7 +2040,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                         handleSetAnswer(q.id, { ...contactInfo, dept: val });
                       }}
                       placeholder="เช่น อบต.เชิงเนิน, ประชาชน ม.3"
-                      className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl p-2.5 text-xs text-[var(--text-primary)]"
+                      className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-2.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                     />
                   </div>
                   <div>
@@ -2056,7 +2056,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                         handleSetAnswer(q.id, { ...contactInfo, phone: val });
                       }}
                       placeholder="08X-XXX-XXXX"
-                      className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl p-2.5 text-xs text-[var(--text-primary)]"
+                      className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-2.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                     />
                   </div>
                   <div>
@@ -2072,7 +2072,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                         handleSetAnswer(q.id, { ...contactInfo, email: val });
                       }}
                       placeholder="example@rayong.go.th"
-                      className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl p-2.5 text-xs text-[var(--text-primary)]"
+                      className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-2.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                     />
                   </div>
                 </div>
@@ -2080,7 +2080,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
 
               {/* Error warning badge */}
               {hasError && (
-                <div className="mt-3 flex items-center gap-1.5 text-xs font-bold text-rose-500 animate-shake">
+                <div className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-rose-500 animate-shake">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{validationErrors[q.id]}</span>
                 </div>
@@ -2097,10 +2097,10 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
         )}
 
         {/* Submit Actions / Paging Wizard Bar */}
-        <div className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-[var(--text-muted)] text-center sm:text-left">
             {isPagingEnabled ? (
-              <span className="font-semibold">หน้า {currentPageIndex + 1} จากทั้งหมด {pagedQuestions.length} หน้า</span>
+              <span className="font-semibold font-mono tabular-nums">หน้า {currentPageIndex + 1} จากทั้งหมด {pagedQuestions.length} หน้า</span>
             ) : (
               <span>โปรดตรวจสอบความถูกต้องของข้อมูลก่อนกดยืนยันส่งข้อมูล</span>
             )}
@@ -2111,7 +2111,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
               <button
                 type="button"
                 onClick={handlePrevPage}
-                className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] hover:border-slate-400 text-[var(--text-primary)] font-bold text-xs transition cursor-pointer"
+                className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-5 py-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>หน้าก่อนหน้า</span>
@@ -2122,7 +2122,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
               <button
                 type="button"
                 onClick={handleNextPage}
-                className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-2xl text-white font-bold text-xs shadow-md transition hover:opacity-90 cursor-pointer"
+                className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-6 py-3 rounded-lg text-white font-semibold text-xs transition-opacity hover:opacity-90 cursor-pointer whitespace-nowrap shrink-0"
                 style={{ backgroundColor: primaryColor }}
               >
                 <span>ถัดไป</span>
@@ -2133,7 +2133,7 @@ export const SurveyRespondentPortal: React.FC<SurveyRespondentPortalProps> = ({
                 id="survey_submit_btn"
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-3 rounded-lg text-white font-semibold text-sm transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
                 style={{ backgroundColor: primaryColor }}
               >
                 <Send className={`w-4 h-4 ${isSubmitting ? 'animate-spin' : ''}`} />

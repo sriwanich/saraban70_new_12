@@ -296,10 +296,10 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 border-b border-[var(--border-light)] pb-6 print:hidden">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="p-1.5 bg-indigo-500/15 text-indigo-600 rounded-lg dark:text-indigo-400">
-              <BookOpen className="w-5 h-5 animate-pulse" />
+            <span className="p-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg">
+              <BookOpen className="w-4 h-4" />
             </span>
-            <span className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 tracking-wider uppercase">คู่มือการปฏิบัติงานระบบสารบรรณ ปภ.ระยอง</span>
+            <span className="text-xs font-semibold text-[var(--text-secondary)] tracking-wider uppercase">คู่มือการปฏิบัติงานระบบสารบรรณ ปภ.ระยอง</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold font-sans tracking-tight text-[var(--text-primary)] leading-tight">
             ศูนย์การเรียนรู้ระบบสารบรรณอิเล็กทรอนิกส์ (EDMS)
@@ -310,13 +310,13 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={handlePrint}
-            className="px-4 py-2.5 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-xs font-bold border border-[var(--border-light)] text-[var(--text-primary)] flex items-center gap-2 cursor-pointer shadow-xs transition-all duration-200 active:scale-95"
+            className="px-4 py-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-xs font-semibold border border-[var(--border-light)] text-[var(--text-primary)] flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
           >
-            <Printer className="w-4 h-4 text-slate-500" />
+            <Printer className="w-4 h-4 text-[var(--text-muted)]" />
             พิมพ์คู่มือเล่มจริง (Print)
           </button>
           
@@ -325,7 +325,7 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
             onClick={() => {
               if (onNavigateToTab) onNavigateToTab('overview');
             }}
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer shadow-sm hover:shadow transition-all duration-200 active:scale-95"
+            className="px-4 py-2 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold flex items-center gap-2 cursor-pointer transition-opacity whitespace-nowrap shrink-0"
           >
             ไปที่หน้าบอร์ดทำงานหลัก
             <ArrowRight className="w-4 h-4" />
@@ -358,12 +358,12 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
             placeholder="ค้นหาข้อความ ขั้นตอนการทำสารบรรณ หรือคำสำคัญ (เช่น ดิจิทัล, สิทธิ์, คัดแยก, AI, รายงานภัย...)"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-16 py-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-medium)] placeholder-[var(--text-muted)] text-[var(--text-primary)] focus:outline-none focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 text-sm shadow-2xs transition-all"
+            className="w-full pl-11 pr-24 py-3 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] placeholder-[var(--text-muted)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-strong)] text-sm transition-colors"
           />
           {searchQuery && (
             <button 
               onClick={() => setSearchQuery('')}
-              className="absolute right-3.5 top-3 px-2.5 py-1 text-[10px] font-bold text-slate-400 hover:text-indigo-600 bg-slate-100 dark:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+              className="absolute right-3 top-2.5 px-2.5 py-1 text-[10px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-md transition-colors cursor-pointer"
             >
               เคลียร์ผลค้นหา
             </button>
@@ -371,13 +371,13 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
         </div>
 
         {/* Current Role Banner */}
-        <div className="bg-gradient-to-r from-indigo-500/10 to-blue-500/10 border border-indigo-500/10 rounded-2xl p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-            <Users className="w-5 h-5" />
+        <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] flex items-center justify-center shrink-0">
+            <Users className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <span className="block text-[10px] font-extrabold text-indigo-500 tracking-wider uppercase">สิทธิ์ปัจจุบันของคุณ</span>
-            <span className="text-xs font-bold text-[var(--text-primary)] block truncate mt-0.5">
+            <span className="block text-[10px] font-semibold text-[var(--text-muted)] tracking-wider uppercase">สิทธิ์ปัจจุบันของคุณ</span>
+            <span className="text-xs font-semibold text-[var(--text-primary)] block truncate mt-0.5">
               {user?.firstName || 'ผู้ใช้บริการทั่วไป'} ({user?.role === 'admin' ? 'ผู้ดูแลระบบสูงสุด' : user?.role === 'moderator' ? 'หัวหน้าฝ่าย' : 'พนักงานเจ้าหน้าที่'})
             </span>
           </div>
@@ -388,7 +388,7 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
       <div className="print:hidden">
         {/* Mobile Horizontal Carousel Tabs (Shown on screens < lg) */}
         <div className="lg:hidden">
-          <span className="block text-[10px] font-bold text-[var(--text-muted)] tracking-wider uppercase mb-2 px-1">
+          <span className="block text-[10px] font-semibold text-[var(--text-muted)] tracking-wider uppercase mb-2 px-1">
             เลือกหัวข้อเรียนรู้
           </span>
           <div className="flex items-center gap-2 overflow-x-auto pb-3 scrollbar-none snap-x snap-mandatory">
@@ -402,10 +402,10 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
                     setActiveChapter(ch.id);
                     setSearchQuery('');
                   }}
-                  className={`flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-bold shrink-0 snap-align-none transition-all cursor-pointer border ${
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold shrink-0 whitespace-nowrap snap-align-none transition-colors cursor-pointer border ${
                     isActive 
-                      ? 'bg-indigo-600 border-indigo-500 text-white shadow-md shadow-indigo-600/10' 
-                      : 'bg-[var(--bg-surface)] border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      ? 'bg-[var(--primary-color)] border-[var(--primary-color)] text-[var(--primary-foreground)]' 
+                      : 'bg-[var(--bg-card)] border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -418,17 +418,17 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
       </div>
 
       {/* 4. CORE INTERACTIVE WORKSPACE */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
         
         {/* DESKTOP SIDEBAR NAVIGATION (Hides on mobile / screens < lg, and print) */}
         <div className="hidden lg:block lg:col-span-1 space-y-4 sticky top-6 self-start print:hidden">
-          <div className="p-4 bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl shadow-2xs">
-            <h3 className="text-[10px] font-bold text-[var(--text-muted)] tracking-wider uppercase px-2 mb-4 flex items-center gap-1.5">
-              <Book className="w-4 h-4 text-indigo-500" />
+          <div className="p-4 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px]">
+            <h3 className="text-[10px] font-semibold text-[var(--text-muted)] tracking-wider uppercase px-2 mb-3 flex items-center gap-1.5">
+              <Book className="w-4 h-4 text-[var(--text-primary)]" />
               สารบัญบทเรียนสารบรรณ
             </h3>
             
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               {chapters.map((ch) => {
                 const isActive = activeChapter === ch.id && !searchQuery;
                 const ChapterIcon = ch.icon;
@@ -439,17 +439,17 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
                       setActiveChapter(ch.id);
                       setSearchQuery('');
                     }}
-                    className={`w-full text-left px-3.5 py-3 rounded-xl text-xs font-bold transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                    className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold transition-colors flex items-center justify-between gap-3 cursor-pointer ${
                       isActive 
-                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/10' 
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' 
                         : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <ChapterIcon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <ChapterIcon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[var(--primary-foreground)]' : 'text-[var(--text-muted)]'}`} />
                       <span className="truncate">{ch.title}</span>
                     </div>
-                    <ChevronRight className={`w-4 h-4 shrink-0 opacity-70 transition-transform ${isActive ? 'translate-x-1' : ''}`} />
+                    <ChevronRight className={`w-4 h-4 shrink-0 opacity-70 transition-transform ${isActive ? 'translate-x-0.5' : ''}`} />
                   </button>
                 );
               })}
@@ -469,7 +469,7 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
             </div>
             <a
               href="#faqs-section"
-              className="inline-flex px-3.5 py-1.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+              className="inline-flex px-3.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[10px] font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
             >
               ข้ามไปดูตารางถาม-ตอบ
             </a>
@@ -481,23 +481,23 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
           
           {/* SEARCH RESULTS MODE (Active when searchQuery is present) */}
           {searchQuery ? (
-            <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 sm:p-8 space-y-6">
               <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-4">
                 <div className="flex items-center gap-2">
-                  <Search className="w-5 h-5 text-indigo-500" />
+                  <Search className="w-5 h-5 text-[var(--text-primary)]" />
                   <h2 className="text-md font-bold text-[var(--text-primary)]">
-                    ผลการค้นพบสำหรับ: <span className="text-indigo-600 dark:text-indigo-400">"{searchQuery}"</span>
+                    ผลการค้นพบสำหรับ: <span>"{searchQuery}"</span>
                   </h2>
                 </div>
-                <div className="text-xs font-bold text-[var(--text-muted)]">
+                <div className="text-xs font-semibold font-mono tabular-nums text-[var(--text-muted)]">
                   พบข้อมูล {filteredChapters.length} หมวดที่เกี่ยวข้อง
                 </div>
               </div>
 
               {filteredChapters.length === 0 ? (
                 <div className="text-center py-12 space-y-4">
-                  <div className="w-14 h-14 bg-amber-500/10 text-amber-500 rounded-full flex items-center justify-center mx-auto">
-                    <AlertTriangle className="w-7 h-7" />
+                  <div className="w-12 h-12 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-lg flex items-center justify-center mx-auto">
+                    <AlertTriangle className="w-6 h-6" />
                   </div>
                   <div className="space-y-1 max-w-md mx-auto">
                     <h3 className="text-sm font-bold text-[var(--text-primary)]">ไม่พบประโยคที่ตรงกับข้อมูลค้นหา</h3>
@@ -511,9 +511,9 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
                   {filteredChapters.map((ch) => {
                     const ChapterIcon = ch.icon;
                     return (
-                      <div key={ch.id} className="border-b border-[var(--border-lighter)] last:border-0 pb-6 last:pb-0 space-y-4">
+                      <div key={ch.id} className="border-b border-[var(--border-light)] last:border-0 pb-6 last:pb-0 space-y-4">
                         <div className="flex items-center gap-2.5">
-                          <span className="p-1.5 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 rounded-lg">
+                          <span className="p-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg">
                             <ChapterIcon className="w-4 h-4" />
                           </span>
                           <h3 className="text-sm font-bold text-[var(--text-primary)]">{ch.title}</h3>
@@ -521,8 +521,8 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
 
                         <div className="space-y-4 pl-0 sm:pl-8">
                           {ch.sections.map((sec, idx) => (
-                            <div key={idx} className="bg-[var(--bg-canvas)] p-4 rounded-xl border border-[var(--border-lighter)] space-y-2">
-                              <h4 className="text-xs font-bold text-indigo-600 dark:text-indigo-400">{sec.title}</h4>
+                            <div key={idx} className="bg-[var(--bg-secondary)] p-4 rounded-lg border border-[var(--border-light)] space-y-2">
+                              <h4 className="text-xs font-bold text-[var(--text-primary)]">{sec.title}</h4>
                               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{sec.content}</p>
                             </div>
                           ))}
@@ -545,14 +545,14 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
                   <div 
                     key={ch.id} 
                     className={`
-                      bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-5 sm:p-8 shadow-2xs space-y-6
+                      bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 sm:p-8 space-y-6
                       print:block print:border-none print:shadow-none print:p-0 print:mb-12
                       ${isCurrent ? 'block animate-fadeIn' : 'hidden print:block'}
                     `}
                   >
                     {/* Chapter Title Block */}
                     <div className="flex items-center gap-3.5 border-b border-[var(--border-light)] pb-5 print:pb-2 print:border-black">
-                      <span className="p-2.5 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-xl print:hidden">
+                      <span className="p-2.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg print:hidden">
                         <ChapterIcon className="w-5 h-5" />
                       </span>
                       <div className="space-y-1">
@@ -701,7 +701,7 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
                               "ช่วยเขียนร่างหนังสือด่วนที่สุด ชี้แจงซ้อมแผนป้องกันภัยสึนามิตำบลเพ อำเภอเมืองระยอง"
                             </div>
                             <div className="text-right">
-                              <span className="text-[9px] bg-indigo-600 text-white font-extrabold px-2.5 py-1 rounded-md">ประมวลผลทันที ➔</span>
+                              <span className="text-[9px] bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold px-2.5 py-1 rounded-md">ประมวลผลทันที ➔</span>
                             </div>
                           </div>
 
@@ -758,24 +758,23 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
                     <div className="space-y-6">
                       {ch.sections.map((sec, idx) => (
                         <div key={idx} className="space-y-3.5 print:break-inside-avoid">
-                          <h3 className="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-2 print:text-black print:text-xs">
-                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 print:bg-black shrink-0" />
+                          <h3 className="text-xs sm:text-sm font-bold text-[var(--text-primary)] flex items-center gap-2 print:text-black print:text-xs">
                             {sec.title}
                           </h3>
-                          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed pl-3.5 print:text-black print:text-xs">
+                          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed print:text-black print:text-xs">
                             {sec.content}
                           </p>
 
                           {/* Render Bullet lists if exists */}
                           {sec.bulletList && (
-                            <ul className="space-y-3 pl-7 mt-3">
+                            <ul className="space-y-3 pl-5 mt-3">
                               {sec.bulletList.map((item, bIdx) => {
                                 const parts = item.split(':');
                                 return (
                                   <li key={bIdx} className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed list-disc">
                                     {parts.length > 1 ? (
                                       <span>
-                                        <strong className="text-[var(--text-primary)] font-extrabold">{parts[0]}:</strong>
+                                        <strong className="text-[var(--text-primary)] font-semibold">{parts[0]}:</strong>
                                         {parts.slice(1).join(':')}
                                       </span>
                                     ) : (
@@ -789,10 +788,10 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
 
                           {/* Render Badge List */}
                           {sec.badgeList && (
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pl-3.5 pt-3">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                               {sec.badgeList.map((badge, bIdx) => (
-                                <div key={bIdx} className="p-4 bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl space-y-2 shadow-3xs hover:border-indigo-500/20 transition-all print:border-slate-300">
-                                  <div className="inline-block text-[9px] font-extrabold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 px-2.5 py-1 rounded-md print:border print:text-black">
+                                <div key={bIdx} className="p-4 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg space-y-2 print:border-slate-300">
+                                  <div className="inline-block text-[10px] font-semibold bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] px-2.5 py-0.5 rounded-md print:border print:text-black">
                                     {badge.label}
                                   </div>
                                   <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
@@ -812,7 +811,7 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
                         type="button"
                         disabled={currentChapterIndex === 0}
                         onClick={handlePrevChapter}
-                        className="px-3.5 py-2 rounded-xl text-xs font-bold text-[var(--text-secondary)] bg-[var(--bg-elevated)] border border-[var(--border-light)] disabled:opacity-40 transition-opacity flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed hover:text-[var(--text-primary)]"
+                        className="px-3.5 py-2 rounded-lg text-xs font-semibold text-[var(--text-secondary)] bg-[var(--bg-secondary)] border border-[var(--border-light)] disabled:opacity-40 transition-colors flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] whitespace-nowrap shrink-0"
                       >
                         <ChevronLeft className="w-4 h-4" />
                         ย้อนกลับบทก่อนหน้า
@@ -822,7 +821,7 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
                         type="button"
                         disabled={currentChapterIndex === chapters.length - 1}
                         onClick={handleNextChapter}
-                        className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 transition-colors flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
+                        className="px-4 py-2 rounded-lg text-xs font-semibold text-[var(--primary-foreground)] bg-[var(--primary-color)] hover:opacity-90 disabled:opacity-40 transition-opacity flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed whitespace-nowrap shrink-0"
                       >
                         บทถัดไป
                         <ChevronRight className="w-4 h-4" />
@@ -836,11 +835,11 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
           )}
 
           {/* 5. INTERACTIVE WORKFLOW TUTORIAL WIZARD */}
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-5 sm:p-7 shadow-xs space-y-6 print:hidden">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-light)] pb-4.5">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 sm:p-7 space-y-6 print:hidden">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-light)] pb-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400">
-                  <UserCheck className="w-4 h-4" />
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">
+                  <UserCheck className="w-4 h-4 text-[var(--text-primary)]" />
                   <span>โปรแกรมจำลองสอนระบบการทำงานสารบรรณ (Interactive Guide Tour)</span>
                 </div>
                 <h3 className="text-md sm:text-base font-bold text-[var(--text-primary)]">
@@ -849,22 +848,22 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
               </div>
 
               {/* Tour Option Buttons */}
-              <div className="flex gap-1.5 bg-[var(--bg-elevated)] p-1 rounded-xl border border-[var(--border-light)] self-start sm:self-auto">
+              <div className="flex gap-1 bg-[var(--bg-secondary)] p-1 rounded-lg border border-[var(--border-light)] self-start sm:self-auto">
                 <button
                   onClick={() => handleStartTour('receive')}
-                  className={`px-3 py-1.5 text-[10px] font-bold rounded-lg cursor-pointer transition-all ${selectedTour === 'receive' ? 'bg-indigo-600 text-white shadow-xs' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
+                  className={`px-3 py-1.5 text-[11px] font-semibold rounded-md cursor-pointer transition-colors whitespace-nowrap shrink-0 ${selectedTour === 'receive' ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
                 >
                   ขั้นตอนรับจดหมาย
                 </button>
                 <button
                   onClick={() => handleStartTour('draft_ai')}
-                  className={`px-3 py-1.5 text-[10px] font-bold rounded-lg cursor-pointer transition-all ${selectedTour === 'draft_ai' ? 'bg-indigo-600 text-white shadow-xs' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
+                  className={`px-3 py-1.5 text-[11px] font-semibold rounded-md cursor-pointer transition-colors whitespace-nowrap shrink-0 ${selectedTour === 'draft_ai' ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
                 >
                   ยกร่างด้วย AI
                 </button>
                 <button
                   onClick={() => handleStartTour('sign')}
-                  className={`px-3 py-1.5 text-[10px] font-bold rounded-lg cursor-pointer transition-all ${selectedTour === 'sign' ? 'bg-indigo-600 text-white shadow-xs' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
+                  className={`px-3 py-1.5 text-[11px] font-semibold rounded-md cursor-pointer transition-colors whitespace-nowrap shrink-0 ${selectedTour === 'sign' ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'}`}
                 >
                   ลงชื่ออนุมัติ
                 </button>
@@ -872,7 +871,7 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
             </div>
 
             {/* Stepper Wizard Display */}
-            <div className="bg-[var(--bg-canvas)] rounded-2xl border border-[var(--border-lighter)] p-4 sm:p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div className="bg-[var(--bg-secondary)] rounded-[10px] border border-[var(--border-light)] p-4 sm:p-6 grid grid-cols-1 md:grid-cols-4 gap-6">
               
               {/* Steppers Steps timeline */}
               <div className="md:col-span-1 flex flex-row md:flex-col overflow-x-auto md:overflow-x-visible gap-2 pb-2 md:pb-0 scrollbar-none">
@@ -880,22 +879,22 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
                   <button
                     key={idx}
                     onClick={() => setTourStep(idx)}
-                    className={`p-3.5 rounded-xl text-left text-[11px] font-bold border transition-all shrink-0 md:shrink-1 cursor-pointer w-32 md:w-full ${
+                    className={`p-3 rounded-lg text-left text-[11px] font-semibold border transition-colors shrink-0 md:shrink-1 cursor-pointer w-32 md:w-full ${
                       tourStep === idx
-                        ? 'bg-indigo-600 border-indigo-500 text-white shadow-xs'
-                        : 'bg-[var(--bg-surface)] border-[var(--border-light)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
+                        ? 'bg-[var(--primary-color)] border-[var(--primary-color)] text-[var(--primary-foreground)]'
+                        : 'bg-[var(--bg-card)] border-[var(--border-light)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                     }`}
                   >
-                    <span className="block opacity-75 text-[9px] uppercase tracking-wide">ขั้นตอนที่ {idx + 1}</span>
+                    <span className="block opacity-75 text-[9px] font-mono tabular-nums uppercase tracking-wide">ขั้นตอนที่ {idx + 1}</span>
                     <span className="block mt-0.5 truncate">{step.step.split('. ')[1]}</span>
                   </button>
                 ))}
               </div>
 
               {/* Display Information box */}
-              <div className="md:col-span-3 bg-[var(--bg-surface)] p-5 rounded-2xl border border-[var(--border-light)] flex flex-col justify-between space-y-6">
+              <div className="md:col-span-3 bg-[var(--bg-card)] p-5 rounded-[10px] border border-[var(--border-light)] flex flex-col justify-between space-y-6">
                 <div className="space-y-3">
-                  <div className="inline-block px-2.5 py-1 text-[10px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 rounded-md">
+                  <div className="inline-block px-2.5 py-1 text-[10px] font-semibold bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-md">
                     {activeTourSteps[tourStep].step}
                   </div>
                   <p className="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
@@ -903,30 +902,30 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-[var(--border-lighter)] pt-4">
+                <div className="flex items-center justify-between border-t border-[var(--border-light)] pt-4">
                   <button
                     disabled={tourStep === 0}
                     onClick={() => setTourStep(prev => Math.max(0, prev - 1))}
-                    className="px-3.5 py-2 text-xs font-bold rounded-lg bg-[var(--bg-elevated)] text-[var(--text-secondary)] disabled:opacity-40 transition-opacity cursor-pointer disabled:cursor-not-allowed border border-[var(--border-light)]"
+                    className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-40 transition-colors cursor-pointer disabled:cursor-not-allowed border border-[var(--border-light)] whitespace-nowrap"
                   >
                     ขั้นตอนก่อนหน้า
                   </button>
 
-                  <span className="text-xs text-[var(--text-muted)] font-bold">
+                  <span className="text-xs text-[var(--text-muted)] font-mono tabular-nums font-semibold">
                     หน้า {tourStep + 1} / {activeTourSteps.length}
                   </span>
 
                   {tourStep < activeTourSteps.length - 1 ? (
                     <button
                       onClick={() => setTourStep(prev => prev + 1)}
-                      className="px-4 py-2 text-xs font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors cursor-pointer"
+                      className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
                     >
                       ขั้นตอนถัดไป
                     </button>
                   ) : (
                     <button
                       onClick={() => setTourStep(0)}
-                      className="px-4 py-2 text-xs font-bold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors cursor-pointer flex items-center gap-1"
+                      className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer flex items-center gap-1 whitespace-nowrap"
                     >
                       <Check className="w-3.5 h-3.5" />
                       จบทัวร์/เริ่มใหม่
@@ -939,9 +938,9 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
           </div>
 
           {/* 6. COLLAPSIBLE ACCORDION FOR FAQs */}
-          <div id="faqs-section" className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-5 sm:p-8 shadow-2xs space-y-6 print:break-inside-avoid">
+          <div id="faqs-section" className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 sm:p-8 space-y-6 print:break-inside-avoid">
             <div className="flex items-center gap-3 border-b border-[var(--border-light)] pb-5 print:pb-2 print:border-black">
-              <span className="p-2.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl print:hidden">
+              <span className="p-2.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 rounded-lg print:hidden">
                 <HelpIcon className="w-5 h-5" />
               </span>
               <div>
@@ -960,31 +959,31 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
                 return (
                   <div 
                     key={idx} 
-                    className="border border-[var(--border-medium)] rounded-xl overflow-hidden bg-[var(--bg-canvas)] transition-all duration-200 print:border-none print:shadow-none print:bg-white print:mb-4"
+                    className="border border-[var(--border-light)] rounded-lg overflow-hidden bg-[var(--bg-secondary)] transition-colors print:border-none print:shadow-none print:bg-white print:mb-4"
                   >
                     <button
                       type="button"
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer print:p-0 print:hover:bg-transparent print:text-black"
+                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-semibold text-xs sm:text-sm text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer print:p-0 print:hover:bg-transparent print:text-black"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="w-5.5 h-5.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-extrabold text-[10px] flex items-center justify-center shrink-0 print:border print:text-black">
+                        <span className="w-6 h-6 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-mono font-bold text-[10px] flex items-center justify-center shrink-0 print:border print:text-black">
                           Q
                         </span>
                         <span className="leading-snug">{faq.q}</span>
                       </div>
-                      <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 print:hidden ${isOpen ? 'rotate-180 text-emerald-600' : 'text-slate-400'}`} />
+                      <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 print:hidden ${isOpen ? 'rotate-180 text-[var(--text-primary)]' : 'text-[var(--text-muted)]'}`} />
                     </button>
 
                     <div 
                       className={`
                         transition-all duration-200 overflow-hidden
                         print:block print:max-h-full print:opacity-100
-                        ${isOpen ? 'max-h-[350px] opacity-100 border-t border-[var(--border-lighter)]' : 'max-h-0 opacity-0'}
+                        ${isOpen ? 'max-h-[350px] opacity-100 border-t border-[var(--border-light)]' : 'max-h-0 opacity-0'}
                       `}
                     >
-                      <div className="p-4 sm:p-5 bg-[var(--bg-surface)] text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed flex gap-3 print:p-0 print:mt-1.5 print:bg-transparent print:text-black">
-                        <span className="w-5.5 h-5.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-extrabold text-[10px] flex items-center justify-center shrink-0 print:border print:text-black print:bg-transparent">
+                      <div className="p-4 sm:p-5 bg-[var(--bg-card)] text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed flex gap-3 print:p-0 print:mt-1.5 print:bg-transparent print:text-black">
+                        <span className="w-6 h-6 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] font-mono font-bold text-[10px] flex items-center justify-center shrink-0 print:border print:text-black print:bg-transparent">
                           A
                         </span>
                         <p className="flex-1 leading-relaxed">{faq.a}</p>
@@ -1014,7 +1013,6 @@ export default function UserManualView({ user, onNavigateToTab }: UserManualView
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-3 pt-4 border-t border-[var(--border-light)] text-xs text-[var(--text-secondary)]">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span>เบอร์สำนักงานหลัก: <strong className="font-mono tabular-nums text-[var(--text-primary)]">038694129</strong> (ฝ่ายป้องกันและปฏิบัติการ)</span>
                 </div>
                 <div className="flex items-center gap-1.5">

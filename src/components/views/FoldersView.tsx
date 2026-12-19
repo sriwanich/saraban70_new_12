@@ -564,7 +564,7 @@ export default function FoldersView({ documents, onViewDoc, onRefreshDocs, user,
       {/* Edit Folder Modal */}
       {editingFolder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-xl w-full max-w-md shadow-2xl overflow-hidden">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-md overflow-hidden">
             <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-light)] bg-[var(--bg-elevated)]">
               <h3 className="font-sans font-semibold text-base text-[var(--text-primary)] flex items-center gap-2">
                 <Pencil className="w-4 h-4 text-[var(--text-secondary)]" />
@@ -632,7 +632,7 @@ export default function FoldersView({ documents, onViewDoc, onRefreshDocs, user,
       {/* Delete Folder Confirmation Modal */}
       {deletingFolder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-xl w-full max-w-md shadow-2xl overflow-hidden">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-md overflow-hidden">
             <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-light)] bg-[var(--bg-elevated)]">
               <h3 className="font-sans font-semibold text-base text-rose-600 dark:text-rose-400 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0" />

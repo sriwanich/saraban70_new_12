@@ -1249,7 +1249,7 @@ export default function DocumentFormModal({ initialData, defaultType, documents,
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] flex items-center justify-center p-0 sm:p-4 animate-fade-in">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-light)] sm:rounded-[10px] rounded-none w-full max-w-4xl h-full sm:h-auto max-h-[100dvh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-light)] sm:rounded-[10px] rounded-none w-full max-w-4xl h-full sm:h-auto max-h-[100dvh] sm:max-h-[90vh] flex flex-col overflow-hidden">
         
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4 border-b border-[var(--border-light)] bg-[var(--bg-secondary)] shrink-0">
@@ -2174,10 +2174,10 @@ export default function DocumentFormModal({ initialData, defaultType, documents,
                 onDrop={handleDrop}
                 onDragOver={handleDragOver}
                 onDragLeave={handleDragLeave}
-                className={`border-2 border-dashed rounded-2xl p-5 flex flex-col items-center justify-center text-center cursor-pointer transition-all ${
+                className={`border border-dashed rounded-[10px] p-5 flex flex-col items-center justify-center text-center cursor-pointer transition-colors ${
                   isDragging 
                     ? 'border-[var(--primary-color)] bg-[var(--primary-color)]/10 scale-[0.99]' 
-                    : 'border-[var(--border-medium)] bg-[var(--bg-overlay)]/50 hover:bg-[var(--bg-overlay)] hover:border-[var(--primary-color)]/50'
+                    : 'border-[var(--border-medium)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] hover:border-[var(--primary-color)]/50'
                 } ${isUploading ? 'opacity-60 cursor-not-allowed' : ''}`}
               >
                 {isUploading ? (
@@ -2187,8 +2187,8 @@ export default function DocumentFormModal({ initialData, defaultType, documents,
                   </div>
                 ) : (
                   <>
-                    <div className="w-10 h-10 rounded-2xl bg-[var(--primary-color)]/10 flex items-center justify-center mb-2.5 shadow-sm group-hover:scale-110 transition-transform">
-                      <Upload className="w-5 h-5 text-[var(--primary-color)]" />
+                    <div className="w-10 h-10 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] flex items-center justify-center mb-2.5">
+                      <Upload className="w-5 h-5 text-[var(--text-primary)]" />
                     </div>
                     <span className="text-xs font-bold text-[var(--text-primary)]">คลิกเพื่อเลือกไฟล์ หรือ ลากและวางไฟล์ที่นี่</span>
                     <span className="text-[11px] text-[var(--text-muted)] mt-1">รองรับไฟล์ PDF, Word, Excel, JPG, PNG, ZIP (ไม่เกิน 30MB/ไฟล์)</span>

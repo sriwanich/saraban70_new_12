@@ -381,16 +381,16 @@ export default function AiScanView({ user, onSendToDraft, onSaveToRegistry, onSe
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Upload & Options Panel */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-xl p-5 shadow-sm space-y-4">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 space-y-4">
             <h3 className="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
-              <UploadCloud className="w-4 h-4 text-[var(--primary-color)]" /> อัปโหลดเอกสารที่ต้องการสแกน
+              <UploadCloud className="w-4 h-4 text-[var(--text-secondary)]" /> อัปโหลดเอกสารที่ต้องการสแกน
             </h3>
 
             {/* Drag & Drop Area */}
             <div
               onDragOver={handleDragOver}
               onDrop={handleDrop}
-              className="border-2 border-dashed border-[var(--border-light)] hover:border-[var(--primary-color)] rounded-xl p-6 text-center bg-[var(--bg-overlay)] hover:bg-[var(--bg-elevated)] transition-all cursor-pointer relative"
+              className="border border-dashed border-[var(--border-medium)] hover:border-[var(--border-strong)] rounded-lg p-6 text-center bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer relative"
             >
               <input
                 type="file"
@@ -399,8 +399,8 @@ export default function AiScanView({ user, onSendToDraft, onSaveToRegistry, onSe
                 className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
               />
               <div className="flex flex-col items-center justify-center gap-2">
-                <div className="w-12 h-12 rounded-full bg-[var(--primary-color)]/10 text-[var(--primary-color)] flex items-center justify-center">
-                  <UploadCloud className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] flex items-center justify-center">
+                  <UploadCloud className="w-5 h-5" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-[var(--text-primary)]">
@@ -471,7 +471,7 @@ export default function AiScanView({ user, onSendToDraft, onSaveToRegistry, onSe
                     type="button"
                     onClick={handleScanDoc}
                     disabled={loading}
-                    className="self-end px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                    className="self-end px-3 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg text-xs font-medium flex items-center gap-1.5 transition-opacity cursor-pointer"
                   >
                     <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
                     ลองสแกนใหม่อีกครั้ง
@@ -484,10 +484,10 @@ export default function AiScanView({ user, onSendToDraft, onSaveToRegistry, onSe
             <button
               onClick={handleScanDoc}
               disabled={loading || !file}
-              className={`w-full py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md ${
+              className={`w-full py-2.5 rounded-lg text-sm font-semibold transition-opacity flex items-center justify-center gap-2 cursor-pointer ${
                 loading || !file
-                  ? 'bg-gray-600 text-gray-300 cursor-not-allowed opacity-60'
-                  : 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:from-violet-500 hover:to-indigo-500'
+                  ? 'bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-light)] cursor-not-allowed opacity-60'
+                  : 'bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90'
               }`}
             >
               {loading ? (
@@ -505,21 +505,21 @@ export default function AiScanView({ user, onSendToDraft, onSaveToRegistry, onSe
 
         {/* Scan Result Panel */}
         <div className="lg:col-span-7 space-y-5">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-xl p-6 shadow-sm min-h-[420px] flex flex-col justify-between">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 min-h-[420px] flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between border-b border-[var(--border-lighter)] pb-3 mb-4">
+              <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-3 mb-4">
                 <h3 className="text-base font-bold text-[var(--text-primary)] flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400" /> ผลการวิเคราะห์และถอดข้อความ
+                  <CheckCircle2 className="w-5 h-5 text-emerald-500" /> ผลการวิเคราะห์และถอดข้อความ
                 </h3>
                 <div className="flex items-center gap-2">
                   {usedModel && (
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-300 border border-violet-500/20 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-md text-xs font-mono font-medium bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-light)] flex items-center gap-1">
                       <Sparkles className="w-3 h-3" /> {usedModel}
                     </span>
                   )}
                   {scanResult?.confidence && (
-                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
-                      scanResult.confidence === 'สูง' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+                    <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${
+                      scanResult.confidence === 'สูง' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
                     }`}>
                       ความแม่นยำ: {scanResult.confidence}
                     </span>
@@ -881,24 +881,24 @@ export default function AiScanView({ user, onSendToDraft, onSaveToRegistry, onSe
 
             {/* Action Transfer Buttons */}
             {scanResult && !loading && (
-              <div className="pt-4 border-t border-[var(--border-lighter)] flex flex-wrap gap-3 justify-end mt-4">
+              <div className="pt-4 border-t border-[var(--border-light)] flex flex-wrap gap-2.5 justify-end mt-4">
                 {(scanResult.docType === 'แบบรายงานเหตุด่วนสาธารณภัย' || outputType === 'แบบรายงานเหตุด่วนสาธารณภัย') && onSendToDisasterReport && (
                   <button
                     onClick={handleSendToDisasterReport}
-                    className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <AlertTriangle className="w-4 h-4" /> ส่งไปรายงานเหตุด่วน
                   </button>
                 )}
                 <button
                   onClick={handleSendToDraft}
-                  className="px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-bold rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Send className="w-4 h-4" /> ส่งไปร่างหนังสือ
                 </button>
                 <button
                   onClick={handleSaveToOutbox}
-                  className="px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-lg hover:bg-emerald-500 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save className="w-4 h-4" /> บันทึกเข้าสารบรรณ
                 </button>

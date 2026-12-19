@@ -627,7 +627,7 @@ export default function DocumentDetailModal({ doc, allDocuments, onClose, user, 
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-xs z-[100] flex items-center justify-center p-0 sm:p-4 animate-fade-in">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] sm:rounded-xl rounded-none w-full max-w-5xl h-full sm:h-[92vh] max-h-[100dvh] sm:max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-slide-up">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] sm:rounded-[10px] rounded-none w-full max-w-5xl h-full sm:h-[92vh] max-h-[100dvh] sm:max-h-[92vh] flex flex-col overflow-hidden animate-slide-up">
         
         {/* Header Actions */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-light)] bg-[var(--bg-secondary)] shrink-0">
@@ -1043,44 +1043,43 @@ export default function DocumentDetailModal({ doc, allDocuments, onClose, user, 
                     {docSignatures && docSignatures.length > 0 ? (
                       <div className="space-y-3">
                         {docSignatures.map((sig, sIdx) => (
-                          <div key={sig.id || sIdx} className="p-4 rounded-xl border-2 border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-950/10 space-y-3 text-xs">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-500/10 pb-2">
-                              <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1.5 text-xs sm:text-sm">
-                                <ShieldCheck className="w-4 h-4 text-emerald-500" /> รับรองแล้วด้วยลายมือชื่อดิจิทัล (Digital Signature Valid)
+                          <div key={sig.id || sIdx} className="p-4 rounded-[10px] border border-emerald-500/25 bg-emerald-500/[0.04] space-y-3 text-xs">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-500/15 pb-2">
+                              <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5 text-xs sm:text-sm">
+                                <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" /> รับรองแล้วด้วยลายมือชื่อดิจิทัล (Digital Signature Valid)
                               </span>
-                              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20">
+                              <span className="text-[10px] font-mono tabular-nums font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
                                 {sig.certificateSerial}
                               </span>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
                               <div className="md:col-span-3 flex justify-center md:justify-start">
-                                <div className="relative bg-white p-2 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <div className="bg-white p-2 rounded-lg border border-[var(--border-light)]">
                                   {sig.qrCodeDataUrl ? (
                                     <img src={sig.qrCodeDataUrl} alt="QR Code" className="w-20 h-20 object-contain rounded" />
                                   ) : (
-                                    <div className="w-20 h-20 bg-slate-50 flex items-center justify-center rounded">
-                                      <QrCode className="w-8 h-8 text-slate-300" />
+                                    <div className="w-20 h-20 bg-[var(--bg-secondary)] flex items-center justify-center rounded">
+                                      <QrCode className="w-8 h-8 text-[var(--text-muted)]" />
                                     </div>
                                   )}
-                                  <div className="absolute inset-0 border-2 border-emerald-500/20 rounded-xl m-1 pointer-events-none" />
                                 </div>
                               </div>
 
                               <div className="md:col-span-9 space-y-2 text-center md:text-left">
                                 <div>
-                                  <div className="text-[9px] uppercase font-bold text-slate-400 tracking-wider">Signed By</div>
-                                  <p className="font-bold text-slate-800 dark:text-slate-100 text-sm leading-tight">{sig.signerName}</p>
-                                  <p className="text-[11px] text-slate-500 dark:text-slate-400">{sig.signerPosition} / {sig.signerDepartment}</p>
+                                  <div className="text-[10px] font-medium text-[var(--text-muted)]">Signed By</div>
+                                  <p className="font-semibold text-[var(--text-primary)] text-sm leading-tight">{sig.signerName}</p>
+                                  <p className="text-[11px] text-[var(--text-secondary)]">{sig.signerPosition} / {sig.signerDepartment}</p>
                                 </div>
                                 
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] text-slate-600 dark:text-slate-300 font-mono mt-1">
-                                  <div className="p-2 bg-slate-50 dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-800/60 text-left">
-                                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Timestamp (TSA)</p>
-                                    <p className="font-semibold text-emerald-600 dark:text-emerald-400">{sig.timestampFormatted}</p>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] text-[var(--text-secondary)] font-mono mt-1">
+                                  <div className="p-2 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)] text-left">
+                                    <p className="text-[10px] font-medium text-[var(--text-muted)] mb-0.5">Timestamp (TSA)</p>
+                                    <p className="font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">{sig.timestampFormatted}</p>
                                   </div>
-                                  <div className="p-2 bg-slate-50 dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-800/60 text-left">
-                                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Fingerprint</p>
+                                  <div className="p-2 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)] text-left">
+                                    <p className="text-[10px] font-medium text-[var(--text-muted)] mb-0.5">Fingerprint</p>
                                     <p className="font-mono text-emerald-600 dark:text-emerald-400 truncate w-full max-w-[140px]">{sig.documentHash}</p>
                                   </div>
                                 </div>

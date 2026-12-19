@@ -2006,14 +2006,14 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
     <div className="space-y-6 max-w-7xl mx-auto px-4 py-2 relative">
       {/* Floating Toast Notification Banner */}
       {toast && (
-        <div className={`fixed top-6 right-6 z-[9999] px-4 py-3 rounded-2xl shadow-2xl border flex items-center gap-3 animate-in fade-in slide-in-from-top-4 duration-300 text-xs font-semibold max-w-md ${
-          toast.type === 'success' ? 'bg-emerald-600 text-white border-emerald-500 shadow-emerald-900/20' :
-          toast.type === 'error' ? 'bg-rose-600 text-white border-rose-500 shadow-rose-900/20' :
-          'bg-blue-600 text-white border-blue-500 shadow-blue-900/20'
+        <div className={`fixed top-6 right-6 z-[9999] px-4 py-3 rounded-[10px] border flex items-center gap-3 animate-in fade-in slide-in-from-top-4 duration-300 text-xs font-semibold max-w-md ${
+          toast.type === 'success' ? 'bg-emerald-600 text-white border-emerald-500' :
+          toast.type === 'error' ? 'bg-rose-600 text-white border-rose-500' :
+          'bg-[var(--primary-color)] text-[var(--primary-foreground)] border-[var(--border-medium)]'
         }`}>
           {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-200" />}
           {toast.type === 'error' && <AlertCircle className="w-5 h-5 shrink-0 text-rose-200" />}
-          {toast.type === 'info' && <Sparkles className="w-5 h-5 shrink-0 text-blue-200" />}
+          {toast.type === 'info' && <Sparkles className="w-5 h-5 shrink-0 opacity-80" />}
           <span className="flex-1 break-words">{toast.message}</span>
           <button 
             type="button"
@@ -2188,19 +2188,19 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
             {/* Left Column: Registered Dynamic QRs List */}
-            <div className="lg:col-span-4 bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-5 shadow-sm space-y-4">
-              <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
-                <h3 className="font-bold text-slate-800 dark:text-slate-200 text-sm">รายการคิวอาร์แบบไดนามิก ({dynamicQrs.length})</h3>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400">คลิกที่รายการด้านล่างเพื่อตรวจสอบสถิติการสแกน และพฤติกรรมผู้ใช้</p>
+            <div className="lg:col-span-4 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 space-y-4">
+              <div className="border-b border-[var(--border-light)] pb-3">
+                <h3 className="font-bold text-[var(--text-primary)] text-sm">รายการคิวอาร์แบบไดนามิก (<span className="font-mono tabular-nums">{dynamicQrs.length}</span>)</h3>
+                <p className="text-[11px] text-[var(--text-muted)]">คลิกที่รายการด้านล่างเพื่อตรวจสอบสถิติการสแกน และพฤติกรรมผู้ใช้</p>
               </div>
 
               {isLoadingQrs ? (
-                <div className="flex items-center justify-center p-8 text-xs font-bold text-slate-500 dark:text-slate-400 gap-2">
-                  <RefreshCw className="w-4 h-4 animate-spin text-blue-600" />
+                <div className="flex items-center justify-center p-8 text-xs font-semibold text-[var(--text-muted)] gap-2">
+                  <RefreshCw className="w-4 h-4 animate-spin text-[var(--text-secondary)]" />
                   <span>กำลังอัปเดตสล็อตข้อมูล...</span>
                 </div>
               ) : dynamicQrs.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400 italic">
+                <div className="p-8 text-center text-xs text-[var(--text-muted)]">
                   ยังไม่มีการลงทะเบียน Dynamic QR โค้ดในระบบสารบรรณ
                 </div>
               ) : (
@@ -2208,32 +2208,32 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                   {dynamicQrs.map((qr) => (
                     <div
                       key={qr.slug}
-                      className={`p-3 border rounded-xl text-left transition-all space-y-2 cursor-pointer ${analyticsSlug === qr.slug ? 'border-blue-600 bg-blue-50/10 dark:bg-blue-900/20' : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-slate-50/50 dark:bg-slate-900/40'}`}
+                      className={`p-3 border rounded-lg text-left transition-colors space-y-2 cursor-pointer ${analyticsSlug === qr.slug ? 'border-[var(--primary-color)] bg-[var(--bg-elevated)]' : 'border-[var(--border-light)] hover:border-[var(--border-medium)] bg-[var(--bg-secondary)]'}`}
                       onClick={() => loadAnalytics(qr.slug)}
                     >
                       <div className="flex justify-between items-start gap-1">
-                        <span className="font-bold text-xs text-slate-800 dark:text-slate-200 truncate block flex-1">{qr.title}</span>
+                        <span className="font-bold text-xs text-[var(--text-primary)] truncate block flex-1">{qr.title}</span>
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
                             handleToggleStatus(qr);
                           }}
-                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${qr.status === 'active' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-red-500/10 text-red-600 dark:text-red-400'}`}
+                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 cursor-pointer ${qr.status === 'active' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'}`}
                           title="คลิกเพื่อเปลี่ยนสถานะเปิด/ระงับชั่วคราว"
                         >
                           {qr.status === 'active' ? 'Active' : 'Paused'}
                         </button>
                       </div>
 
-                      <div className="text-[10px] text-slate-500 dark:text-slate-400 space-y-0.5">
+                      <div className="text-[11px] text-[var(--text-muted)] space-y-0.5">
                         <div className="flex items-center justify-between">
                           <span>รหัสเป้าหมาย:</span>
-                          <span className="font-mono text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 px-1 rounded truncate max-w-[120px]">{qr.slug}</span>
+                          <span className="font-mono text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-light)] px-1.5 py-0.5 rounded-md truncate max-w-[120px]">{qr.slug}</span>
                         </div>
-                        <div className="truncate text-blue-600 dark:text-blue-400">ปลายทาง: {qr.originalUrl}</div>
+                        <div className="truncate text-[var(--text-secondary)] font-mono text-[10px]">ปลายทาง: {qr.originalUrl}</div>
                       </div>
 
-                      <div className="flex justify-end gap-1.5 pt-1 border-t border-slate-100 dark:border-slate-800">
+                      <div className="flex justify-end gap-1.5 pt-1.5 border-t border-[var(--border-light)]">
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
@@ -2242,7 +2242,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                             setEditingUrl(qr.originalUrl);
                             setEditingStatus(qr.status);
                           }}
-                          className="px-1.5 py-0.5 text-[10px] font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded border border-blue-200 dark:border-blue-800 transition-colors"
+                          className="px-2 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] rounded-md border border-[var(--border-light)] transition-colors cursor-pointer"
                         >
                           <Edit className="w-3 h-3 inline mr-0.5" />แก้ไขลิงก์
                         </button>
@@ -2251,7 +2251,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                             e.stopPropagation();
                             handleDeleteDynamicQr(qr.slug);
                           }}
-                          className="px-1.5 py-0.5 text-[10px] font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded border border-red-100 dark:border-red-900/50 transition-colors"
+                          className="px-2 py-0.5 text-[10px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 rounded-md border border-rose-500/20 transition-colors cursor-pointer"
                         >
                           ลบ
                         </button>
@@ -2334,33 +2334,33 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
                   {/* Inline edit forms */}
                   {editingSlug === analyticsSlug && (
-                    <div className="p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-700/60 rounded-2xl space-y-3">
-                      <div className="font-bold text-xs text-amber-800 dark:text-amber-300">เครื่องมืออัปเดตเส้นทางสแกน:</div>
+                    <div className="p-4 bg-[var(--bg-secondary)] border border-[var(--border-medium)] rounded-[10px] space-y-3">
+                      <div className="font-bold text-xs text-[var(--text-primary)]">เครื่องมืออัปเดตเส้นทางสแกน:</div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div>
-                          <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">ชื่อคำอธิบายคิวอาร์:</label>
-                          <input type="text" value={editingTitle} onChange={(e)=>setEditingTitle(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded outline-none focus:ring-1 focus:ring-amber-500" />
+                          <label className="font-semibold block mb-1 text-[var(--text-secondary)]">ชื่อคำอธิบายคิวอาร์:</label>
+                          <input type="text" value={editingTitle} onChange={(e)=>setEditingTitle(e.target.value)} className="w-full p-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--primary-color)]" />
                         </div>
                         <div>
-                          <label className="font-semibold block mb-1 text-slate-700 dark:text-slate-300">จุดหมายลิงก์ปลายทาง (Redirect URL):</label>
-                          <input type="text" value={editingUrl} onChange={(e)=>setEditingUrl(e.target.value)} className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded outline-none focus:ring-1 focus:ring-amber-500" />
+                          <label className="font-semibold block mb-1 text-[var(--text-secondary)]">จุดหมายลิงก์ปลายทาง (Redirect URL):</label>
+                          <input type="text" value={editingUrl} onChange={(e)=>setEditingUrl(e.target.value)} className="w-full p-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--primary-color)] font-mono" />
                         </div>
                       </div>
                       <div className="flex justify-end gap-2 pt-2">
-                        <button onClick={()=>setEditingSlug(null)} className="px-3 py-1.5 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded text-[11px] font-semibold hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">ยกเลิก</button>
-                        <button onClick={()=>handleUpdateDynamicQr(analyticsSlug)} className="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded text-[11px] font-bold shadow-sm transition-colors">บันทึกอัปเดต</button>
+                        <button onClick={()=>setEditingSlug(null)} className="px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] rounded-lg text-[11px] font-semibold hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer">ยกเลิก</button>
+                        <button onClick={()=>handleUpdateDynamicQr(analyticsSlug)} className="px-3 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg text-[11px] font-semibold transition-opacity cursor-pointer">บันทึกอัปเดต</button>
                       </div>
                     </div>
                   )}
 
                   {/* Timeline Custom Chart */}
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300">ลำดับกิจกรรมการสแกน (Daily Scans History)</span>
-                    <div className="h-64 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 bg-slate-50/50 dark:bg-slate-900/40 flex flex-col justify-between">
+                    <span className="text-xs font-bold text-[var(--text-primary)]">ลำดับกิจกรรมการสแกน (Daily Scans History)</span>
+                    <div className="h-64 border border-[var(--border-light)] rounded-[10px] p-4 bg-[var(--bg-secondary)] flex flex-col justify-between">
                       {analyticsData.timeline?.length === 0 ? (
-                        <div className="flex items-center justify-center h-full text-xs text-slate-400 italic">ยังไม่มีประวัติสแกนรายวัน ให้กดปุ่ม "จำลองสแกนทดสอบ" เพื่อสร้างข้อมูล</div>
+                        <div className="flex items-center justify-center h-full text-xs text-[var(--text-muted)]">ยังไม่มีประวัติสแกนรายวัน ให้กดปุ่ม "จำลองสแกนทดสอบ" เพื่อสร้างข้อมูล</div>
                       ) : (
-                        <div className="flex items-end justify-between h-48 px-2 pt-6 pb-2 border-b border-slate-200 dark:border-slate-700">
+                        <div className="flex items-end justify-between h-48 px-2 pt-6 pb-2 border-b border-[var(--border-light)]">
                           {analyticsData.timeline.map((item: any, idx: number) => {
                             const maxVal = Math.max(...analyticsData.timeline.map((t: any) => t.count), 1);
                             const heightPercent = (item.count / maxVal) * 100;
@@ -2368,20 +2368,19 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                               <div key={idx} className="flex flex-col items-center flex-1 group relative mx-0.5 sm:mx-1">
                                 {/* Tooltip on hover */}
                                 <div className="absolute bottom-full mb-2 hidden group-hover:flex flex-col items-center z-10">
-                                  <div className="bg-slate-800 text-white text-[10px] py-1 px-2 rounded shadow-lg whitespace-nowrap">
+                                  <div className="bg-[var(--primary-color)] text-[var(--primary-foreground)] text-[10px] font-mono tabular-nums py-1 px-2 rounded-md border border-[var(--border-medium)] whitespace-nowrap">
                                     {new Date(item.date).toLocaleDateString('th-TH', { month: 'short', day: 'numeric' })}: {item.count} ครั้ง
                                   </div>
-                                  <div className="w-1.5 h-1.5 bg-slate-800 rotate-45 -mt-1"></div>
                                 </div>
                                 {/* Bar */}
                                 <div 
-                                  className="w-4 bg-gradient-to-t from-blue-500 to-blue-600 rounded-t-sm hover:from-blue-600 hover:to-blue-700 transition-all duration-300"
+                                  className="w-4 bg-[var(--primary-color)] rounded-t-sm hover:opacity-80 transition-all duration-300"
                                   style={{ height: `${Math.max(heightPercent, 4)}%` }}
                                 />
                                 {/* Value Label */}
-                                <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400 mt-1">{item.count}</span>
+                                <span className="text-[9px] font-mono tabular-nums font-bold text-[var(--text-secondary)] mt-1">{item.count}</span>
                                 {/* Date Label */}
-                                <span className="text-[9px] text-slate-400 dark:text-slate-500 mt-1 hidden sm:block">
+                                <span className="text-[9px] font-mono tabular-nums text-[var(--text-muted)] mt-1 hidden sm:block">
                                   {new Date(item.date).toLocaleDateString('th-TH', { day: 'numeric' })}
                                 </span>
                               </div>
@@ -2395,11 +2394,11 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                   {/* Device and Browser Breakdown */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Device Chart */}
-                    <div className="space-y-2 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 bg-slate-50/50 dark:bg-slate-900/40">
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-300">สัดส่วนตามช่องทางอุปกรณ์ (Devices Used)</span>
+                    <div className="space-y-2 border border-[var(--border-light)] rounded-[10px] p-4 bg-[var(--bg-secondary)]">
+                      <span className="text-xs font-bold text-[var(--text-primary)]">สัดส่วนตามช่องทางอุปกรณ์ (Devices Used)</span>
                       <div className="h-44 flex flex-col justify-center">
                         {analyticsData.deviceBreakdown?.length === 0 ? (
-                          <span className="text-xs text-slate-400 italic text-center">ไม่มีข้อมูลแสดงผล</span>
+                          <span className="text-xs text-[var(--text-muted)] text-center">ไม่มีข้อมูลแสดงผล</span>
                         ) : (
                           <div className="space-y-3 pt-2">
                             {analyticsData.deviceBreakdown.map((item: any, idx: number) => {
@@ -2408,15 +2407,15 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                               return (
                                 <div key={idx} className="space-y-1">
                                   <div className="flex justify-between items-center text-xs">
-                                    <span className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
-                                      {item.name === 'Mobile' ? <Smartphone className="w-3.5 h-3.5 text-blue-500" /> : <Laptop className="w-3.5 h-3.5 text-slate-500" />}
+                                    <span className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+                                      {item.name === 'Mobile' ? <Smartphone className="w-3.5 h-3.5 text-[var(--text-secondary)]" /> : <Laptop className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
                                       <span>{item.name === 'Mobile' ? 'มือถือ (Mobile)' : item.name === 'Tablet' ? 'แท็บเล็ต (Tablet)' : 'เดสก์ท็อป (Desktop)'}</span>
                                     </span>
-                                    <span className="font-bold text-slate-600 dark:text-slate-400">{item.value} ครั้ง ({percentage}%)</span>
+                                    <span className="font-mono tabular-nums font-semibold text-[var(--text-secondary)]">{item.value} ครั้ง ({percentage}%)</span>
                                   </div>
-                                  <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                  <div className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] h-2 rounded-full overflow-hidden">
                                     <div 
-                                      className="bg-blue-600 h-full rounded-full transition-all duration-500" 
+                                      className="bg-[var(--primary-color)] h-full rounded-full transition-all duration-500" 
                                       style={{ width: `${percentage}%` }}
                                     />
                                   </div>
@@ -2429,19 +2428,19 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                     </div>
 
                     {/* Location Breakdown list */}
-                    <div className="space-y-2 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 bg-slate-50/50 dark:bg-slate-900/40">
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-300">เมืองและพิกัดผู้สแกน (Top Scan Locations)</span>
-                      <div className="h-44 overflow-y-auto space-y-1 text-xs">
+                    <div className="space-y-2 border border-[var(--border-light)] rounded-[10px] p-4 bg-[var(--bg-secondary)]">
+                      <span className="text-xs font-bold text-[var(--text-primary)]">เมืองและพิกัดผู้สแกน (Top Scan Locations)</span>
+                      <div className="h-44 overflow-y-auto space-y-1.5 text-xs">
                         {analyticsData.locationBreakdown?.length === 0 ? (
-                          <div className="text-slate-400 italic py-8 text-center">ไม่มีข้อมูลสถานที่</div>
+                          <div className="text-[var(--text-muted)] py-8 text-center">ไม่มีข้อมูลสถานที่</div>
                         ) : (
                           analyticsData.locationBreakdown.map((loc:any, idx:number) => (
-                            <div key={idx} className="flex justify-between items-center p-2 bg-white dark:bg-slate-800 rounded-lg border border-slate-100 dark:border-slate-700">
-                              <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-300">
-                                <MapPin className="w-3.5 h-3.5 text-red-500" />
+                            <div key={idx} className="flex justify-between items-center p-2 bg-[var(--bg-card)] rounded-lg border border-[var(--border-light)]">
+                              <span className="flex items-center gap-1.5 font-semibold text-[var(--text-primary)]">
+                                <MapPin className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                                 <span>{loc.name}</span>
                               </span>
-                              <span className="font-mono bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 px-1.5 py-0.5 rounded font-bold">{loc.value} สแกน</span>
+                              <span className="font-mono tabular-nums bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] px-2 py-0.5 rounded-md font-semibold">{loc.value} สแกน</span>
                             </div>
                           ))
                         )}
@@ -2451,35 +2450,35 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
                   {/* Recent Logs List */}
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300">บันทึกรายการตรวจสอบสดล่าสุด (Real-Time Scan Logs Stream)</span>
-                    <div className="border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 max-h-56 overflow-y-auto">
+                    <span className="text-xs font-bold text-[var(--text-primary)]">บันทึกรายการตรวจสอบสดล่าสุด (Real-Time Scan Logs Stream)</span>
+                    <div className="border border-[var(--border-light)] rounded-[10px] overflow-hidden bg-[var(--bg-card)] max-h-56 overflow-y-auto">
                       <table className="w-full text-xs text-left">
-                        <thead className="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+                        <thead className="bg-[var(--bg-secondary)] border-b border-[var(--border-light)] text-[var(--text-secondary)]">
                           <tr>
-                            <th className="p-2.5 font-bold">เวลาสแกน</th>
-                            <th className="p-2.5 font-bold">ที่อยู่ IP</th>
-                            <th className="p-2.5 font-bold">เบราว์เซอร์ / OS</th>
-                            <th className="p-2.5 font-bold">ประเภทอุปกรณ์</th>
-                            <th className="p-2.5 font-bold">พิกัดสแกน</th>
+                            <th className="p-2.5 font-semibold">เวลาสแกน</th>
+                            <th className="p-2.5 font-semibold">ที่อยู่ IP</th>
+                            <th className="p-2.5 font-semibold">เบราว์เซอร์ / OS</th>
+                            <th className="p-2.5 font-semibold">ประเภทอุปกรณ์</th>
+                            <th className="p-2.5 font-semibold">พิกัดสแกน</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tbody className="divide-y divide-[var(--border-light)]">
                           {analyticsData.scans?.length === 0 ? (
                             <tr>
-                              <td colSpan={5} className="p-4 text-center text-slate-400 italic">ยังไม่มีการบันทึกรายการเข้าสแกนจากผู้สแกนหนังสือราชการ</td>
+                              <td colSpan={5} className="p-4 text-center text-[var(--text-muted)]">ยังไม่มีการบันทึกรายการเข้าสแกนจากผู้สแกนหนังสือราชการ</td>
                             </tr>
                           ) : (
                             analyticsData.scans.map((scan:any) => (
-                              <tr key={scan.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50">
-                                <td className="p-2.5 font-mono text-slate-500 dark:text-slate-400">{new Date(scan.scannedAt).toLocaleTimeString('th-TH')}</td>
-                                <td className="p-2.5 font-mono text-slate-700 dark:text-slate-300 font-bold">{scan.ipAddress}</td>
-                                <td className="p-2.5 text-slate-700 dark:text-slate-300">{scan.browser} / {scan.platform}</td>
+                              <tr key={scan.id} className="hover:bg-[var(--bg-secondary)] transition-colors">
+                                <td className="p-2.5 font-mono tabular-nums text-[var(--text-muted)]">{new Date(scan.scannedAt).toLocaleTimeString('th-TH')}</td>
+                                <td className="p-2.5 font-mono tabular-nums text-[var(--text-primary)] font-semibold">{scan.ipAddress}</td>
+                                <td className="p-2.5 text-[var(--text-secondary)]">{scan.browser} / {scan.platform}</td>
                                 <td className="p-2.5">
-                                  <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold ${scan.deviceType === 'Mobile' ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400' : 'bg-slate-500/10 text-slate-600 dark:text-slate-400'}`}>
+                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)]">
                                     {scan.deviceType}
                                   </span>
                                 </td>
-                                <td className="p-2.5 text-slate-700 dark:text-slate-300">{scan.location}</td>
+                                <td className="p-2.5 text-[var(--text-secondary)]">{scan.location}</td>
                               </tr>
                             ))
                           )}
@@ -2498,13 +2497,13 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
       {/* Tab 3: Bulk Generator */}
       {activeTab === 'bulk' && (
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-6 shadow-sm space-y-6">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-200 dark:border-slate-800 pb-4 gap-4">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 space-y-6">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-[var(--border-light)] pb-4 gap-4">
             <div>
-              <h2 className="text-xl font-bold font-sans text-slate-800 dark:text-slate-100">
+              <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">
                 ระบบสร้างคิวอาร์โค้ดคราวละจำนวนมาก (Bulk Generator)
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-[var(--text-secondary)] mt-1">
                 เหมาะสำหรับการออกแฟ้มเอกสารสารบรรณประจำสัปดาห์ หรือส่งลิงก์ตรวจหลายหน่วยงานพร้อมกันทีเดียว
               </p>
             </div>
@@ -2513,14 +2512,14 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
               <button
                 onClick={handleGenerateBulk}
                 disabled={isGeneratingBulk}
-                className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow disabled:opacity-40 transition-colors"
+                className="px-4 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg text-xs font-semibold disabled:opacity-40 transition-opacity cursor-pointer"
               >
                 {isGeneratingBulk ? 'กำลังประมวลผล...' : 'เริ่มกระบวนการสร้างแบบกลุ่ม'}
               </button>
               <button
                 onClick={handleDownloadBulkPDF}
                 disabled={bulkGeneratedItems.length === 0}
-                className="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white rounded-xl text-xs font-bold shadow disabled:opacity-40 transition-colors"
+                className="px-4 py-2 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg text-xs font-semibold disabled:opacity-40 transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4 inline mr-1" />
                 <span>พิมพ์แผ่นสติ๊กเกอร์ A4</span>
@@ -2533,17 +2532,17 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
             {/* Left Controls */}
             <div className="md:col-span-5 space-y-4 text-xs text-left">
               <div className="space-y-1.5">
-                <label className="font-bold text-slate-700 dark:text-slate-300">แหล่งนำเข้าข้อมูล (Data Source Selection):</label>
+                <label className="font-bold text-[var(--text-primary)]">แหล่งนำเข้าข้อมูล (Data Source Selection):</label>
                 <div className="flex gap-2">
                   <button
                     onClick={() => setBulkInputMode('text')}
-                    className={`flex-1 p-2 border rounded-xl text-center font-bold transition-colors ${bulkInputMode === 'text' ? 'border-blue-600 bg-blue-50/10 text-blue-600 dark:text-blue-400' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50'}`}
+                    className={`flex-1 p-2 border rounded-lg text-center font-semibold transition-colors cursor-pointer ${bulkInputMode === 'text' ? 'border-[var(--primary-color)] bg-[var(--primary-color)] text-[var(--primary-foreground)]' : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'}`}
                   >
                     ระบุลิงก์เป็นรายแถว (Lines of Text)
                   </button>
                   <button
                     onClick={() => setBulkInputMode('docs')}
-                    className={`flex-1 p-2 border rounded-xl text-center font-bold transition-colors ${bulkInputMode === 'docs' ? 'border-blue-600 bg-blue-50/10 text-blue-600 dark:text-blue-400' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50'}`}
+                    className={`flex-1 p-2 border rounded-lg text-center font-semibold transition-colors cursor-pointer ${bulkInputMode === 'docs' ? 'border-[var(--primary-color)] bg-[var(--primary-color)] text-[var(--primary-foreground)]' : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'}`}
                   >
                     เลือกจากหนังสือในระบบ (EDMS Docs)
                   </button>
@@ -2552,23 +2551,23 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
               {bulkInputMode === 'text' ? (
                 <div className="space-y-1.5">
-                  <label className="font-semibold text-slate-600 dark:text-slate-400">ระบุลิงก์หรือหัวข้อ (1 ลิงก์ต่อ 1 บรรทัด):</label>
+                  <label className="font-semibold text-[var(--text-secondary)]">ระบุลิงก์หรือหัวข้อ (1 ลิงก์ต่อ 1 บรรทัด):</label>
                   <textarea
                     rows={8}
                     value={bulkTextInput}
                     onChange={(e) => setBulkTextInput(e.target.value)}
-                    className="w-full p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl font-mono text-xs bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-full p-2.5 border border-[var(--border-light)] rounded-lg font-mono text-xs bg-[var(--bg-secondary)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                     placeholder="https://rayong.popt.go.th/page1&#10;https://rayong.popt.go.th/page2"
                   />
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <label className="font-semibold text-slate-600 dark:text-slate-400">ทำเครื่องหมายหน้าเอกสารที่ต้องการสร้าง QR พร้อมกัน:</label>
-                  <div className="border border-slate-200 dark:border-slate-700 rounded-xl p-3 max-h-56 overflow-y-auto space-y-1.5 bg-slate-50 dark:bg-slate-900/50">
+                  <label className="font-semibold text-[var(--text-secondary)]">ทำเครื่องหมายหน้าเอกสารที่ต้องการสร้าง QR พร้อมกัน:</label>
+                  <div className="border border-[var(--border-light)] rounded-lg p-3 max-h-56 overflow-y-auto space-y-1.5 bg-[var(--bg-secondary)]">
                     {documents.map((doc) => {
                       const checked = bulkSelectedDocIds.includes(doc.id);
                       return (
-                        <label key={doc.id} className="flex items-start gap-2.5 p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded hover:border-slate-300 dark:hover:border-slate-600 cursor-pointer transition-colors">
+                        <label key={doc.id} className="flex items-start gap-2.5 p-2 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg hover:border-[var(--border-medium)] cursor-pointer transition-colors">
                           <input
                             type="checkbox"
                             checked={checked}
@@ -2579,11 +2578,11 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                                 setBulkSelectedDocIds([...bulkSelectedDocIds, doc.id]);
                               }
                             }}
-                            className="rounded mt-0.5 text-blue-600"
+                            className="rounded mt-0.5 accent-[var(--primary-color)]"
                           />
                           <div className="min-w-0">
-                            <div className="font-bold text-slate-800 dark:text-slate-200">{doc.docNumber || 'ไม่มีเลข'}</div>
-                            <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{doc.title}</div>
+                            <div className="font-bold font-mono tabular-nums text-[var(--text-primary)]">{doc.docNumber || 'ไม่มีเลข'}</div>
+                            <div className="text-[11px] text-[var(--text-muted)] truncate">{doc.title}</div>
                           </div>
                         </label>
                       );
@@ -2595,19 +2594,19 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
             {/* Right Output list preview */}
             <div className="md:col-span-7 space-y-3">
-              <div className="font-bold text-slate-800 dark:text-slate-200 text-xs text-left">รายการภาพผลผลิตคิวอาร์ ({bulkGeneratedItems.length} รายการที่สร้างขึ้น):</div>
+              <div className="font-bold text-[var(--text-primary)] text-xs text-left">รายการภาพผลผลิตคิวอาร์ (<span className="font-mono tabular-nums">{bulkGeneratedItems.length}</span> รายการที่สร้างขึ้น):</div>
               {bulkGeneratedItems.length === 0 ? (
-                <div className="p-12 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl text-center text-xs text-slate-400 dark:text-slate-500 italic">
+                <div className="p-12 border border-dashed border-[var(--border-medium)] rounded-[10px] text-center text-xs text-[var(--text-muted)]">
                   กดปุ่ม "เริ่มกระบวนการสร้างแบบกลุ่ม" เพื่อพรีวิวแกลอรี่คิวอาร์โค้ด
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[50vh] overflow-y-auto p-1">
                   {bulkGeneratedItems.map((item) => (
-                    <div key={item.id} className="p-3 border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-left space-y-2 flex flex-col items-center">
-                      <img src={item.dataUrl} className="w-24 h-24 bg-white p-1 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm" alt="QR" />
+                    <div key={item.id} className="p-3 border border-[var(--border-light)] rounded-[10px] bg-[var(--bg-secondary)] text-left space-y-2 flex flex-col items-center">
+                      <img src={item.dataUrl} className="w-24 h-24 bg-white p-1 rounded-lg border border-[var(--border-light)]" alt="QR" />
                       <div className="w-full text-center">
-                        <div className="font-bold text-[10px] text-slate-800 dark:text-slate-200 truncate">{item.title}</div>
-                        <div className="text-[8px] text-slate-400 dark:text-slate-500 truncate">{item.payload}</div>
+                        <div className="font-bold text-[11px] text-[var(--text-primary)] truncate">{item.title}</div>
+                        <div className="text-[9px] font-mono text-[var(--text-muted)] truncate">{item.payload}</div>
                       </div>
                     </div>
                   ))}
@@ -2621,17 +2620,17 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
       {/* Tab 4: Save Templates Studio (Full Options Support) */}
       {activeTab === 'templates' && (
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-6 shadow-sm space-y-6">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 space-y-6">
           {/* Header & Stats Banner */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border-lighter)] pb-5 text-left">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--border-light)] pb-5 text-left">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <Bookmark className="w-6 h-6 text-blue-600" />
-                <h2 className="text-xl font-bold font-sans text-slate-800 dark:text-slate-100">
+                <Bookmark className="w-5 h-5 text-[var(--text-secondary)]" />
+                <h2 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">
                   ไลบรารีแม่แบบงานเอกสารสารบรรณ (Full Options QR Templates)
                 </h2>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[var(--text-secondary)]">
                 จัดการและบันทึกการตั้งค่าสี การไล่เฉด โลโก้ตราครุฑ กรอบข้อความ และระดับความละเอียดครบวงจร เพื่อเรียกใช้งานได้ทันที 100%
               </p>
             </div>
@@ -2641,7 +2640,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
               <button
                 type="button"
                 onClick={handleOpenSaveModal}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-1.5"
+                className="px-4 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg text-xs font-semibold transition-opacity flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>บันทึกดีไซน์ปัจจุบันเป็นแม่แบบ</span>
@@ -2650,20 +2649,20 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
               <button
                 type="button"
                 onClick={handleExportTemplatesJSON}
-                className="px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5"
+                className="px-3 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                 title="ส่งออกไฟล์ JSON เพื่อสำรองหรือแชร์แม่แบบ"
               >
-                <FileDown className="w-4 h-4 text-emerald-600" />
+                <FileDown className="w-4 h-4 text-[var(--text-muted)]" />
                 <span>ส่งออก JSON</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => jsonImportInputRef.current?.click()}
-                className="px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5"
+                className="px-3 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                 title="นำเข้าไฟล์แม่แบบจาก JSON"
               >
-                <Upload className="w-4 h-4 text-indigo-600" />
+                <Upload className="w-4 h-4 text-[var(--text-muted)]" />
                 <span>นำเข้า JSON</span>
               </button>
               <input
@@ -2677,7 +2676,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
               <button
                 type="button"
                 onClick={handleResetOfficialTemplates}
-                className="px-3 py-2 bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5"
+                className="px-3 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                 title="คืนค่าแม่แบบทางการและมาตรฐานภาครัฐทั้งหมด"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -2711,18 +2710,18 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                     key={cat.id}
                     type="button"
                     onClick={() => setTemplateCategoryFilter(cat.id)}
-                    className={`px-3 py-1.5 rounded-xl font-semibold transition-all flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-lg font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
                       isSelected
-                        ? 'bg-blue-600 text-white shadow-sm ring-1 ring-blue-500/30'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                        : 'bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
                     }`}
                   >
-                    <Icon className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-white' : 'text-slate-500 dark:text-slate-400'}`} />
+                    <Icon className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-[var(--primary-foreground)]' : 'text-[var(--text-muted)]'}`} />
                     <span>{cat.label}</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                    <span className={`text-[10px] font-mono tabular-nums px-1.5 py-0.5 rounded-md ${
                       isSelected
-                        ? 'bg-white/25 text-white'
-                        : 'bg-slate-200 dark:bg-slate-700 text-slate-500'
+                        ? 'bg-white/20 text-[var(--primary-foreground)]'
+                        : 'bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-muted)]'
                     }`}>
                       {count}
                     </span>
@@ -2733,19 +2732,19 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
             {/* Search Input */}
             <div className="relative min-w-[240px]">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
               <input
                 type="text"
                 value={templateSearch}
                 onChange={(e) => setTemplateSearch(e.target.value)}
                 placeholder="ค้นหาแม่แบบด้วยชื่อหรือรายละเอียด..."
-                className="w-full pl-9 pr-8 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 outline-none"
+                className="w-full pl-9 pr-8 py-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg text-xs focus:border-[var(--primary-color)] outline-none"
               />
               {templateSearch && (
                 <button
                   type="button"
                   onClick={() => setTemplateSearch('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] p-0.5 cursor-pointer"
                   title="ล้างข้อความค้นหา"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -2756,8 +2755,8 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
           {/* Template Cards Grid */}
           {isLoadingTemplates ? (
-            <div className="py-16 text-center text-slate-400 space-y-3">
-              <RefreshCw className="w-8 h-8 animate-spin text-blue-500 mx-auto" />
+            <div className="py-16 text-center text-[var(--text-muted)] space-y-3">
+              <RefreshCw className="w-8 h-8 animate-spin text-[var(--text-secondary)] mx-auto" />
               <p className="font-semibold text-xs">กำลังโหลดไลบรารีแม่แบบจากระบบ...</p>
             </div>
           ) : (
@@ -2773,16 +2772,16 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
               if (filtered.length === 0) {
                 return (
-                  <div className="py-16 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl text-center space-y-3 text-slate-400">
-                    <Bookmark className="w-10 h-10 mx-auto text-slate-300 dark:text-slate-700" />
-                    <div className="font-bold text-sm text-slate-600 dark:text-slate-400">ไม่พบแม่แบบที่ตรงกับเงื่อนไข</div>
+                  <div className="py-16 border border-dashed border-[var(--border-medium)] rounded-[10px] text-center space-y-3 text-[var(--text-muted)]">
+                    <Bookmark className="w-10 h-10 mx-auto text-[var(--text-muted)] opacity-50" />
+                    <div className="font-bold text-sm text-[var(--text-primary)]">ไม่พบแม่แบบที่ตรงกับเงื่อนไข</div>
                     <p className="text-xs max-w-sm mx-auto">
                       ลองเปลี่ยนหมวดหมู่ ค้นหาคำอื่น หรือคลิกปุ่ม &quot;บันทึกดีไซน์ปัจจุบันเป็นแม่แบบ&quot; เพื่อสร้างแม่แบบของคุณเอง
                     </p>
                     <button
                       type="button"
                       onClick={handleResetOfficialTemplates}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-all inline-flex items-center gap-1.5"
+                      className="px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] rounded-lg text-xs font-semibold hover:opacity-90 transition-opacity inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>โหลดแม่แบบมาตรฐานราชการ</span>
@@ -2796,13 +2795,13 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                   {filtered.map((t: any) => {
                     const isSelected = selectedTemplateId === t.id;
                     const catLabels: Record<string, { label: string; icon: any; color: string }> = {
-                      official: { label: 'ทางการ/สารบรรณ', icon: Landmark, color: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300' },
-                      urgent: { label: 'ด่วนที่สุด', icon: AlertTriangle, color: 'bg-red-100 dark:bg-red-950 text-red-700 dark:text-red-300' },
-                      public: { label: 'ประชาสัมพันธ์', icon: Megaphone, color: 'bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300' },
-                      vcard: { label: 'นามบัตร/ติดต่อ', icon: Briefcase, color: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' },
-                      wifi: { label: 'Wi-Fi องค์กร', icon: Wifi, color: 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300' },
-                      finance: { label: 'การเงิน/พร้อมเพย์', icon: CreditCard, color: 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300' },
-                      custom: { label: 'กำหนดเอง', icon: Star, color: 'bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300' },
+                      official: { label: 'ทางการ/สารบรรณ', icon: Landmark, color: 'bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)]' },
+                      urgent: { label: 'ด่วนที่สุด', icon: AlertTriangle, color: 'bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400' },
+                      public: { label: 'ประชาสัมพันธ์', icon: Megaphone, color: 'bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)]' },
+                      vcard: { label: 'นามบัตร/ติดต่อ', icon: Briefcase, color: 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400' },
+                      wifi: { label: 'Wi-Fi องค์กร', icon: Wifi, color: 'bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)]' },
+                      finance: { label: 'การเงิน/พร้อมเพย์', icon: CreditCard, color: 'bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400' },
+                      custom: { label: 'กำหนดเอง', icon: Star, color: 'bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)]' },
                     };
                     const catInfo = catLabels[t.category || 'official'] || catLabels.official;
                     const CatIcon = catInfo.icon;
@@ -2810,22 +2809,22 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                     return (
                       <div
                         key={t.id}
-                        className={`rounded-2xl border bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between text-left relative ${
+                        className={`rounded-[10px] border bg-[var(--bg-card)] overflow-hidden transition-colors flex flex-col justify-between text-left relative ${
                           isSelected
-                            ? 'border-blue-500 ring-2 ring-blue-500/20'
-                            : 'border-slate-200 dark:border-slate-800'
+                            ? 'border-[var(--primary-color)]'
+                            : 'border-[var(--border-light)] hover:border-[var(--border-medium)]'
                         }`}
                       >
                         {/* Top Header & Badges */}
                         <div className="p-4 space-y-3 flex-1">
                           <div className="flex items-start justify-between gap-2">
-                            <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5 ${catInfo.color}`}>
+                            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-md flex items-center gap-1.5 ${catInfo.color}`}>
                               <CatIcon className="w-3 h-3 shrink-0" />
                               <span>{catInfo.label}</span>
                             </span>
                             <div className="flex items-center gap-1">
                               {t.isDefault && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 rounded-full flex items-center gap-1">
+                                <span className="text-[10px] font-semibold px-2 py-0.5 bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 rounded-md flex items-center gap-1">
                                   <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                                   <span>ค่าเริ่มต้น</span>
                                 </span>
@@ -2833,7 +2832,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                               <button
                                 type="button"
                                 onClick={() => handleOpenEditModal(t)}
-                                className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded-md hover:bg-[var(--bg-secondary)] cursor-pointer"
                                 title="แก้ไขข้อมูลแม่แบบ"
                               >
                                 <Edit className="w-3.5 h-3.5" />
@@ -2841,7 +2840,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                               <button
                                 type="button"
                                 onClick={() => handleDuplicateTemplate(t)}
-                                className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded-md hover:bg-[var(--bg-secondary)] cursor-pointer"
                                 title="สร้างสำเนาแม่แบบ"
                               >
                                 <CopyPlus className="w-3.5 h-3.5" />
@@ -2849,7 +2848,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                               <button
                                 type="button"
                                 onClick={() => handleDeleteTemplate(t.id, t.name)}
-                                className="p-1 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                                className="p-1 text-[var(--text-muted)] hover:text-rose-600 rounded-md hover:bg-rose-500/10 cursor-pointer"
                                 title="ลบแม่แบบนี้"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -2860,7 +2859,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                           {/* Thumbnail and Title */}
                           <div className="flex items-start gap-3">
                             {/* Visual QR Snapshot or Color box */}
-                            <div className="w-16 h-16 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 flex items-center justify-center shrink-0 overflow-hidden relative group">
+                            <div className="w-16 h-16 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] flex items-center justify-center shrink-0 overflow-hidden relative group">
                               {t.previewDataUrl ? (
                                 <img
                                   src={t.previewDataUrl}
@@ -2869,7 +2868,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                                 />
                               ) : (
                                 <div
-                                  className="w-12 h-12 rounded-lg flex items-center justify-center text-white shadow-inner"
+                                  className="w-12 h-12 rounded-md flex items-center justify-center text-white"
                                   style={{
                                     backgroundColor: t.fgColor || '#0f172a',
                                     backgroundImage: t.gradientType === 'linear' 
@@ -2883,11 +2882,11 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                             </div>
 
                             <div className="min-w-0 flex-1 space-y-1">
-                              <h3 className="font-bold text-sm text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
+                              <h3 className="font-bold text-sm text-[var(--text-primary)] leading-snug line-clamp-2">
                                 {t.name}
                               </h3>
                               {t.description && (
-                                <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">
+                                <p className="text-[11px] text-[var(--text-muted)] line-clamp-2">
                                   {t.description}
                                 </p>
                               )}
@@ -2895,9 +2894,9 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                           </div>
 
                           {/* Design Spec Parameter Pills */}
-                          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 text-[10px]">
+                          <div className="pt-2 border-t border-[var(--border-light)] flex flex-wrap gap-1.5 text-[10px]">
                             {/* Color Swatch */}
-                            <div className="flex items-center gap-1 px-2 py-0.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 font-mono">
+                            <div className="flex items-center gap-1 px-2 py-0.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-md text-[var(--text-secondary)] font-mono">
                               <span
                                 className="w-2.5 h-2.5 rounded-full border border-black/10 shrink-0"
                                 style={{ backgroundColor: t.fgColor || '#0f172a' }}
@@ -2906,13 +2905,13 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                             </div>
 
                             {/* Gradient mode */}
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300">
-                              <Palette className="w-2.5 h-2.5 text-blue-500" />
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-md text-[var(--text-secondary)]">
+                              <Palette className="w-2.5 h-2.5 text-[var(--text-muted)]" />
                               <span>{t.gradientType === 'linear' ? 'ไล่สีเส้นตรง' : t.gradientType === 'radial' ? 'ไล่สีวงกลม' : 'สีเดี่ยว'}</span>
                             </span>
 
                             {/* Logo Type */}
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-md text-[var(--text-secondary)]">
                               {t.logoType === 'garuda' ? (
                                 <>
                                   <Shield className="w-2.5 h-2.5 text-amber-500" />
@@ -2920,7 +2919,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                                 </>
                               ) : t.logoType === 'ddpm' || t.logoType === 'province' ? (
                                 <>
-                                  <Building2 className="w-2.5 h-2.5 text-indigo-500" />
+                                  <Building2 className="w-2.5 h-2.5 text-[var(--text-muted)]" />
                                   <span>ตรา ปภ./จังหวัด</span>
                                 </>
                               ) : t.logoType === 'custom' ? (
@@ -2934,20 +2933,20 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                             </span>
 
                             {/* Frame Type */}
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-md text-[var(--text-secondary)]">
                               {t.frameType === 'top-bottom' ? (
                                 <>
-                                  <Layers className="w-2.5 h-2.5 text-blue-500" />
+                                  <Layers className="w-2.5 h-2.5 text-[var(--text-muted)]" />
                                   <span>กรอบบน-ล่าง</span>
                                 </>
                               ) : t.frameType === 'card' ? (
                                 <>
-                                  <Layers className="w-2.5 h-2.5 text-purple-500" />
+                                  <Layers className="w-2.5 h-2.5 text-[var(--text-muted)]" />
                                   <span>กรอบการ์ด</span>
                                 </>
                               ) : t.frameType === 'badge' ? (
                                 <>
-                                  <Tag className="w-2.5 h-2.5 text-amber-500" />
+                                  <Tag className="w-2.5 h-2.5 text-[var(--text-muted)]" />
                                   <span>ป้าย Badge</span>
                                 </>
                               ) : (
@@ -2956,20 +2955,20 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                             </span>
 
                             {/* Error Correction */}
-                            <span className="px-2 py-0.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 font-medium">
+                            <span className="px-2 py-0.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-md text-[var(--text-secondary)] font-medium">
                               ระดับ {t.errorCorrection || 'H'}
                             </span>
                           </div>
                         </div>
 
                         {/* Card Bottom Action Bar */}
-                        <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <div className="p-3 bg-[var(--bg-secondary)] border-t border-[var(--border-light)] flex items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5">
                             {!t.isDefault && (
                               <button
                                 type="button"
                                 onClick={() => handleSetDefaultTemplate(t.id)}
-                                className="px-2 py-1 bg-white dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/30 text-amber-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] font-semibold transition-colors flex items-center gap-1"
+                                className="px-2 py-1 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-amber-600 dark:text-amber-400 border border-[var(--border-light)] rounded-md text-[10px] font-semibold transition-colors flex items-center gap-1 cursor-pointer"
                                 title="กำหนดให้เป็นแม่แบบเริ่มต้นเมื่อเปิดระบบ"
                               >
                                 <Star className="w-3 h-3" />
@@ -2980,10 +2979,10 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                             <button
                               type="button"
                               onClick={() => handleOverwriteTemplateStyle(t)}
-                              className="px-2 py-1 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] font-semibold transition-colors flex items-center gap-1"
+                              className="px-2 py-1 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-light)] rounded-md text-[10px] font-semibold transition-colors flex items-center gap-1 cursor-pointer"
                               title="อัปเดตสไตล์ของแม่แบบนี้ด้วยการตั้งค่าบนหน้าจอปัจจุบัน"
                             >
-                              <Save className="w-3 h-3 text-blue-500" />
+                              <Save className="w-3 h-3 text-[var(--text-muted)]" />
                               <span>ทับด้วยดีไซน์ปัจจุบัน</span>
                             </button>
                           </div>
@@ -2991,7 +2990,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                           <button
                             type="button"
                             onClick={() => handleApplyTemplate(t, true)}
-                            className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 ml-auto"
+                            className="px-3 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg text-xs font-semibold transition-opacity flex items-center gap-1.5 ml-auto cursor-pointer"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>ใช้งานแม่แบบนี้</span>
@@ -3049,8 +3048,8 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
             <div className="lg:col-span-5 space-y-6">
               {/* Layout Picker */}
               <div className="space-y-3">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                  <LayoutGrid className="w-4 h-4 text-blue-500" />
+                <label className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                  <LayoutGrid className="w-4 h-4 text-[var(--text-muted)]" />
                   <span>เลือกจำนวนดวงต่อแผ่น A4 (Layout Density):</span>
                 </label>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -3065,22 +3064,22 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                         key={layout.id}
                         type="button"
                         onClick={() => setStickerLayout(layout.id as any)}
-                        className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-1.5 ${
+                        className={`p-3 rounded-[10px] border text-left transition-colors flex flex-col justify-between gap-1.5 cursor-pointer ${
                           isSelected
-                            ? 'border-blue-600 bg-blue-50/20 dark:bg-blue-900/20 ring-2 ring-blue-500/20'
-                            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                            ? 'border-[var(--primary-color)] bg-[var(--bg-secondary)]'
+                            : 'border-[var(--border-light)] bg-[var(--bg-card)] hover:bg-[var(--bg-secondary)]'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className={`text-xs font-bold ${isSelected ? 'text-blue-600 dark:text-blue-400' : 'text-slate-800 dark:text-slate-200'}`}>
+                          <span className="text-xs font-bold text-[var(--text-primary)]">
                             {layout.title}
                           </span>
-                          {isSelected && <Check className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />}
+                          {isSelected && <Check className="w-3.5 h-3.5 text-[var(--text-primary)]" />}
                         </div>
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
+                        <span className="text-[10px] text-[var(--text-muted)] leading-tight">
                           {layout.desc}
                         </span>
-                        <span className="text-[9px] font-medium px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 w-fit">
+                        <span className="text-[9px] font-medium px-1.5 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] w-fit">
                           {layout.sub}
                         </span>
                       </button>
@@ -3091,8 +3090,8 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
               {/* Title Input */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                  <Building2 className="w-4 h-4 text-blue-500" />
+                <label className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                  <Building2 className="w-4 h-4 text-[var(--text-muted)]" />
                   <span>ชื่อหน่วยงาน / หัวกระดาษสติ๊กเกอร์:</span>
                 </label>
                 <input
@@ -3100,67 +3099,67 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                   value={stickerCustomTitle}
                   onChange={(e) => setStickerCustomTitle(e.target.value)}
                   placeholder="เช่น สำนักงาน ปภ. จังหวัดระยอง"
-                  className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3.5 py-2.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg text-xs focus:border-[var(--primary-color)] outline-none"
                 />
               </div>
 
               {/* Toggle Options */}
-              <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-2">
+              <div className="space-y-2 pt-2 border-t border-[var(--border-light)]">
+                <span className="text-xs font-bold text-[var(--text-primary)] block mb-2">
                   ตัวเลือกการแสดงผลบนดวงสติ๊กเกอร์:
                 </span>
                 
-                <label className="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                  <span className="text-xs font-medium text-slate-700 dark:text-slate-300">แสดงชื่อหน่วยงานหัวสติ๊กเกอร์</span>
+                <label className="flex items-center justify-between p-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] cursor-pointer hover:bg-[var(--bg-elevated)] transition-colors">
+                  <span className="text-xs font-medium text-[var(--text-primary)]">แสดงชื่อหน่วยงานหัวสติ๊กเกอร์</span>
                   <input
                     type="checkbox"
                     checked={stickerShowOrg}
                     onChange={(e) => setStickerShowOrg(e.target.checked)}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    className="w-4 h-4 rounded accent-[var(--primary-color)] cursor-pointer"
                   />
                 </label>
 
-                <label className="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                  <span className="text-xs font-medium text-slate-700 dark:text-slate-300">แสดงเลขที่หนังสือ / ข้อมูลกำกับ</span>
+                <label className="flex items-center justify-between p-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] cursor-pointer hover:bg-[var(--bg-elevated)] transition-colors">
+                  <span className="text-xs font-medium text-[var(--text-primary)]">แสดงเลขที่หนังสือ / ข้อมูลกำกับ</span>
                   <input
                     type="checkbox"
                     checked={stickerShowDoc}
                     onChange={(e) => setStickerShowDoc(e.target.checked)}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    className="w-4 h-4 rounded accent-[var(--primary-color)] cursor-pointer"
                   />
                 </label>
 
-                <label className="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                  <span className="text-xs font-medium text-slate-700 dark:text-slate-300">แสดงวันที่ออกสติ๊กเกอร์ (วัน/เดือน/ปี)</span>
+                <label className="flex items-center justify-between p-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] cursor-pointer hover:bg-[var(--bg-elevated)] transition-colors">
+                  <span className="text-xs font-medium text-[var(--text-primary)]">แสดงวันที่ออกสติ๊กเกอร์ (วัน/เดือน/ปี)</span>
                   <input
                     type="checkbox"
                     checked={stickerShowDate}
                     onChange={(e) => setStickerShowDate(e.target.checked)}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    className="w-4 h-4 rounded accent-[var(--primary-color)] cursor-pointer"
                   />
                 </label>
 
-                <label className="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                  <span className="text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                    <Scissors className="w-3.5 h-3.5 text-slate-400" />
+                <label className="flex items-center justify-between p-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] cursor-pointer hover:bg-[var(--bg-elevated)] transition-colors">
+                  <span className="text-xs font-medium text-[var(--text-primary)] flex items-center gap-1.5">
+                    <Scissors className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                     <span>แสดงเส้นประนำทางรอยตัด (Cut Guides)</span>
                   </span>
                   <input
                     type="checkbox"
                     checked={stickerBorder}
                     onChange={(e) => setStickerBorder(e.target.checked)}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    className="w-4 h-4 rounded accent-[var(--primary-color)] cursor-pointer"
                   />
                 </label>
               </div>
 
               {/* Status Notice */}
-              <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-xs">
-                <div className="flex items-center gap-2 font-bold text-slate-700 dark:text-slate-300">
-                  <Info className="w-4 h-4 text-blue-500" />
+              <div className="p-4 rounded-[10px] bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-2 text-xs">
+                <div className="flex items-center gap-2 font-bold text-[var(--text-primary)]">
+                  <Info className="w-4 h-4 text-[var(--text-muted)]" />
                   <span>คำแนะนำการพิมพ์ราชการ</span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
                   ตั้งค่ากระดาษในไดอะล็อกพิมพ์เป็น <strong>A4</strong> และปรับระยะขอบ (Margins) เป็น <strong>ขั้นต่ำ (Minimum)</strong> เพื่อให้ดวงสติ๊กเกอร์ตรงกับแบบฟอร์มสติ๊กเกอร์ไดคัทมาตรฐาน
                 </p>
               </div>
@@ -3253,14 +3252,14 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
       {/* Tab 6: Simulator & Test */}
       {activeTab === 'test' && (
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-6 shadow-sm space-y-6 max-w-5xl mx-auto text-left">
-          <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-[var(--border-lighter)] pb-4 gap-4">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 space-y-6 max-w-5xl mx-auto text-left">
+          <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-[var(--border-light)] pb-4 gap-4">
             <div>
-              <h2 className="text-xl font-bold font-sans text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                <Eye className="w-6 h-6 text-emerald-500" />
+              <h2 className="text-lg font-bold font-sans text-[var(--text-primary)] flex items-center gap-2">
+                <Eye className="w-5 h-5 text-emerald-500" />
                 เครื่องจำลองสแกนและถอดรหัส QR Code (Scanner Simulator)
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-[var(--text-secondary)] mt-1">
                 ระบบถอดรหัสและประมวลผลข้อมูลจริงจาก QR Code ด้วย Cloud Engine เพื่อจำลองการแสดงผลบนอุปกรณ์มือถือแบบเรียลไทม์
               </p>
             </div>
@@ -3269,7 +3268,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
               type="button"
               onClick={() => handleDecodeAndVerify()}
               disabled={decodeLoading}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-xs font-bold rounded-xl shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--primary-color)] hover:opacity-90 disabled:opacity-50 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg transition-opacity cursor-pointer shrink-0 whitespace-nowrap"
             >
               <RefreshCw className={`w-4 h-4 ${decodeLoading ? 'animate-spin' : ''}`} />
               <span>ดึงข้อมูล/สแกนอีกครั้ง (Sync Data)</span>
@@ -3282,12 +3281,12 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
             <div className="lg:col-span-7 space-y-5">
               
               {/* Raw QR Payload Box */}
-              <div className="p-5 border border-[var(--border-light)] bg-slate-50/50 dark:bg-slate-900/30 rounded-2xl space-y-3">
+              <div className="p-5 border border-[var(--border-light)] bg-[var(--bg-secondary)] rounded-[10px] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
                     รหัสข้อมูลดิบของ QR Code (Raw Payload):
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-400">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)]">
                     {decodedResult?.type === 'document' ? 'เอกสารราชการ' :
                      decodedResult?.type === 'url' ? 'ลิงก์ภายนอก' :
                      decodedResult?.type === 'wifi' ? 'เครือข่าย Wi-Fi' :
@@ -3296,36 +3295,36 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                   </span>
                 </div>
                 
-                <div className="p-3 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl font-mono text-xs break-all text-slate-700 dark:text-slate-300 font-semibold shadow-inner min-h-[50px] flex items-center">
+                <div className="p-3 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg font-mono text-xs break-all text-[var(--text-primary)] font-medium min-h-[50px] flex items-center">
                   {rawQrPayload || 'ไม่มีข้อมูล QR Payload - กรุณาสร้าง QR Code ก่อน'}
                 </div>
 
-                <div className="flex items-center gap-2 text-[11px] text-slate-500">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
+                  <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
                   <span>ถอดรหัสอัตโนมัติเมื่อข้อมูลต้นทางเปลี่ยนแปลง หรือคลิก "Sync Data" เพื่อประมวลผลใหม่</span>
                 </div>
               </div>
 
               {/* Verified Status Guide Card */}
-              <div className="p-5 border border-emerald-500/10 bg-emerald-500/5 rounded-2xl space-y-3 text-xs">
+              <div className="p-5 border border-emerald-500/20 bg-emerald-500/5 rounded-[10px] space-y-3 text-xs">
                 <div className="flex items-center gap-2 font-bold text-sm text-emerald-700 dark:text-emerald-400">
                   <ShieldCheck className="w-5 h-5 shrink-0" />
                   <span>ระบบตรวจสอบความโปร่งใส (Transparency & Security Audit)</span>
                 </div>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-[var(--text-secondary)] leading-relaxed">
                   ในสถานการณ์จริง เมื่อประชาชนใช้โทรศัพท์มือถือสแกน QR Code นี้ ระบบจะตรวจสอบความสมบูรณ์ของเอกสารในฐานข้อมูลกลาง 
                   ร่วมกับการตรวจสอบ <strong>ลายมือชื่ออิเล็กทรอนิกส์ร่วมขั้นสูง (Co-Signature SHA-256)</strong> เพื่อป้องกันการลักลอบแก้ไขปลอมแปลงเอกสารราชการ
                 </p>
-                <div className="grid grid-cols-2 gap-3 pt-2 text-slate-500">
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                    <span className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 mb-0.5">
-                      <Clock className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-[var(--text-secondary)]">
+                  <div className="p-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)]">
+                    <span className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5 mb-0.5">
+                      <Clock className="w-3.5 h-3.5 text-sky-500 shrink-0" />
                       <span>Real-time Tracking</span>
                     </span>
                     บันทึกพิกัด เวลา และอุปกรณ์ที่ใช้สแกนลงบล็อกเกอร์ระบบ
                   </div>
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                    <span className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 mb-0.5">
+                  <div className="p-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)]">
+                    <span className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5 mb-0.5">
                       <Lock className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                       <span>No Cache Directs</span>
                     </span>
@@ -3351,70 +3350,65 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
             {/* Right Column: Simulated Smartphone */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative mx-auto w-[330px] h-[640px] rounded-[42px] border-[10px] border-slate-800 dark:border-slate-700 bg-slate-950 shadow-2xl overflow-hidden flex flex-col font-sans">
+              <div className="relative mx-auto w-[330px] h-[640px] rounded-[42px] border-[10px] border-neutral-800 dark:border-neutral-700 bg-neutral-950 overflow-hidden flex flex-col font-sans">
                 
                 {/* Ear speaker slot and camera notch cutout on top */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-slate-800 dark:bg-slate-700 rounded-b-2xl z-50 flex items-center justify-center">
-                  <div className="w-12 h-1 bg-slate-900 rounded-full mb-1"></div>
-                  <div className="w-2.5 h-2.5 bg-slate-950 rounded-full ml-3 mb-1"></div>
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-neutral-800 dark:bg-neutral-700 rounded-b-2xl z-50 flex items-center justify-center">
+                  <div className="w-12 h-1 bg-neutral-900 rounded-full mb-1"></div>
+                  <div className="w-2.5 h-2.5 bg-neutral-950 rounded-full ml-3 mb-1"></div>
                 </div>
 
                 {/* Mobile Phone Status Bar */}
-                <div className="h-8 pt-2 px-6 flex items-center justify-between text-slate-400 text-[10px] select-none z-30">
+                <div className="h-8 pt-2 px-6 flex items-center justify-between text-neutral-400 text-[10px] select-none z-30">
                   <span className="font-semibold">09:41</span>
                   <div className="flex items-center gap-1">
                     <Wifi className="w-3 h-3" />
                     <span className="font-bold">5G</span>
-                    <div className="w-5 h-2.5 border border-slate-400 rounded-sm p-px flex items-center">
-                      <div className="h-full w-full bg-slate-400 rounded-2xs"></div>
+                    <div className="w-5 h-2.5 border border-neutral-400 rounded-sm p-px flex items-center">
+                      <div className="h-full w-full bg-neutral-400 rounded-2xs"></div>
                     </div>
                   </div>
                 </div>
 
                 {/* Mock Address Bar */}
-                <div className="px-3 pb-1 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 z-20">
-                  <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[9px] text-slate-500 select-none">
+                <div className="px-3 pb-1 border-b border-[var(--border-light)] bg-[var(--bg-card)] z-20">
+                  <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-[var(--bg-secondary)] text-[9px] text-[var(--text-muted)] select-none">
                     <ShieldCheck className="w-2.5 h-2.5 text-emerald-600 shrink-0" />
                     <span className="truncate flex-1 font-medium font-mono text-left">
                       {rawQrPayload || 'scan-simulator.edms.go.th'}
                     </span>
-                    <button onClick={() => handleDecodeAndVerify()} className="p-0.5 hover:bg-slate-200 dark:hover:bg-slate-700 rounded transition-colors">
-                      <RefreshCw className={`w-2.5 h-2.5 text-slate-400 ${decodeLoading ? 'animate-spin' : ''}`} />
+                    <button onClick={() => handleDecodeAndVerify()} className="p-0.5 hover:bg-[var(--bg-elevated)] rounded transition-colors cursor-pointer">
+                      <RefreshCw className={`w-2.5 h-2.5 text-[var(--text-muted)] ${decodeLoading ? 'animate-spin' : ''}`} />
                     </button>
                   </div>
                 </div>
 
                 {/* Phone screen Viewport content */}
-                <div className="flex-1 bg-slate-50 dark:bg-slate-950 overflow-y-auto p-3.5 space-y-4 text-xs select-none relative scrollbar-none">
+                <div className="flex-1 bg-[var(--bg-base)] overflow-y-auto p-3.5 space-y-4 text-xs select-none relative scrollbar-none">
                   
                   {decodeLoading ? (
-                    /* Scanning Sonar View */
-                    <div className="absolute inset-0 bg-slate-950 flex flex-col items-center justify-center text-center p-6 space-y-4 z-40">
-                      <div className="relative w-20 h-20 flex items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/10">
-                        <QrCode className="w-9 h-9 text-emerald-500 animate-spin" />
+                    <div className="absolute inset-0 bg-[var(--bg-base)] flex flex-col items-center justify-center text-center p-6 space-y-4 z-40">
+                      <div className="relative w-16 h-16 flex items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10">
+                        <QrCode className="w-8 h-8 text-emerald-500 animate-spin" />
                       </div>
                       <div className="space-y-1">
-                        <p className="text-sm font-bold text-emerald-400">กำลังสแกนและแกะรหัส...</p>
-                        <p className="text-[10px] font-mono text-slate-400">ถอดรหัส Co-Signature SHA-256</p>
+                        <p className="text-sm font-bold text-emerald-500">กำลังสแกนและแกะรหัส...</p>
+                        <p className="text-[10px] font-mono text-[var(--text-muted)]">ถอดรหัส Co-Signature SHA-256</p>
                       </div>
                     </div>
                   ) : null}
 
                   {decodeError ? (
-                    <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-100 dark:border-rose-900/50 space-y-2 text-center my-4">
+                    <div className="p-4 rounded-[10px] bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 space-y-2 text-center my-4">
                       <AlertCircle className="w-8 h-8 text-rose-500 mx-auto" />
                       <p className="font-bold">ตรวจสอบผิดพลาด</p>
                       <p className="text-[10px] leading-relaxed">{decodeError}</p>
                     </div>
                   ) : decodedResult ? (
                     
-                    /* RENDER ACCORDING TO DECODED TYPE */
                     decodedResult.type === 'document' ? (
-                      /* Document verification layout */
                       <div className="space-y-3 text-left">
-                        
-                        {/* Header */}
-                        <div className="flex flex-col items-center text-center space-y-1 pb-2.5 border-b border-slate-200 dark:border-slate-800">
+                        <div className="flex flex-col items-center text-center space-y-1 pb-2.5 border-b border-[var(--border-light)]">
                           <img 
                             src={DDPM_LOGO_URL} 
                             className="w-8 h-8 object-contain" 
@@ -3423,14 +3417,13 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                               (e.target as HTMLImageElement).src = '/ddpm-logo.svg';
                             }}
                           />
-                          <h4 className="font-bold text-[10px] text-slate-800 dark:text-slate-200">ตรวจสอบความถูกต้องเอกสาร</h4>
-                          <span className="text-[8px] text-slate-400 font-bold uppercase tracking-wider">
+                          <h4 className="font-bold text-[10px] text-[var(--text-primary)]">ตรวจสอบความถูกต้องเอกสาร</h4>
+                          <span className="text-[8px] text-[var(--text-muted)] font-bold uppercase tracking-wider">
                             {sysSettings?.orgName || 'Rayong Disaster EDMS'}
                           </span>
                         </div>
 
-                        {/* Status Badge */}
-                        <div className={`p-2.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-800 dark:text-emerald-400 flex items-start gap-2`}>
+                        <div className="p-2.5 rounded-lg border border-emerald-500/20 bg-emerald-500/5 text-emerald-700 dark:text-emerald-400 flex items-start gap-2">
                           <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                           <div className="space-y-0.5">
                             <p className="font-bold text-[10px]">ลงนามดิจิทัลสมบูรณ์ (ETDA Certified)</p>
@@ -3440,65 +3433,63 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                           </div>
                         </div>
 
-                        {/* Metadata Details */}
-                        <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 space-y-2">
-                          <div className="border-b border-slate-100 dark:border-slate-800 pb-1.5 flex items-center gap-1.5">
-                            <FileText className="w-3.5 h-3.5 text-slate-400" />
-                            <span className="font-bold text-slate-700 dark:text-slate-300 text-[9px]">ข้อมูลเอกสารราชการ</span>
+                        <div className="p-3 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-2">
+                          <div className="border-b border-[var(--border-light)] pb-1.5 flex items-center gap-1.5">
+                            <FileText className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                            <span className="font-bold text-[var(--text-primary)] text-[9px]">ข้อมูลเอกสารราชการ</span>
                           </div>
 
                           <div className="space-y-2 text-[9px]">
                             <div>
-                              <span className="text-slate-400 block font-semibold">เรื่อง:</span>
-                              <span className="text-slate-800 dark:text-slate-200 font-bold leading-snug">
+                              <span className="text-[var(--text-muted)] block font-semibold">เรื่อง:</span>
+                              <span className="text-[var(--text-primary)] font-bold leading-snug">
                                 {decodedResult.document.title}
                               </span>
                             </div>
                             <div className="grid grid-cols-2 gap-2">
                               <div>
-                                <span className="text-slate-400 block font-semibold">เลขที่หนังสือ:</span>
-                                <span className="text-slate-800 dark:text-slate-200 font-mono font-bold">
+                                <span className="text-[var(--text-muted)] block font-semibold">เลขที่หนังสือ:</span>
+                                <span className="text-[var(--text-primary)] font-mono font-bold">
                                   {decodedResult.document.docNumber}
                                 </span>
                               </div>
                               <div>
-                                <span className="text-slate-400 block font-semibold">ลงวันที่:</span>
-                                <span className="text-slate-800 dark:text-slate-200 font-bold">
+                                <span className="text-[var(--text-muted)] block font-semibold">ลงวันที่:</span>
+                                <span className="text-[var(--text-primary)] font-bold">
                                   {decodedResult.document.date}
                                 </span>
                               </div>
                             </div>
                             <div>
-                              <span className="text-slate-400 block font-semibold">ต้นทาง (จาก):</span>
-                              <span className="text-slate-700 dark:text-slate-300 font-semibold">
+                              <span className="text-[var(--text-muted)] block font-semibold">ต้นทาง (จาก):</span>
+                              <span className="text-[var(--text-secondary)] font-semibold">
                                 {decodedResult.document.from}
                               </span>
                             </div>
                             <div>
-                              <span className="text-slate-400 block font-semibold">ปลายทาง (ถึง):</span>
-                              <span className="text-slate-700 dark:text-slate-300 font-semibold">
+                              <span className="text-[var(--text-muted)] block font-semibold">ปลายทาง (ถึง):</span>
+                              <span className="text-[var(--text-secondary)] font-semibold">
                                 {decodedResult.document.to}
                               </span>
                             </div>
                           </div>
                         </div>
 
-                        {/* Signatures List */}
                         {decodedResult.signatures && decodedResult.signatures.length > 0 && (
                           <div className="space-y-1.5">
-                            <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">
+                            <span className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-wider block">
                               ลายมือชื่อดิจิทัลที่ตรวจพบ ({decodedResult.signatures.length}):
                             </span>
                             {decodedResult.signatures.map((sig: any, idx: number) => (
-                              <div key={sig.id} className="p-2.5 rounded-xl border border-indigo-500/10 bg-indigo-500/5 space-y-1 text-[8px]">
-                                <div className="flex items-center justify-between font-bold text-indigo-800 dark:text-indigo-400 border-b border-indigo-500/10 pb-1">
+                              <div key={sig.id} className="p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] space-y-1 text-[8px]">
+                                <div className="flex items-center justify-between font-bold text-[var(--text-primary)] border-b border-[var(--border-light)] pb-1">
                                   <span>ผู้ลงนามลำดับที่ {idx + 1}</span>
-                                  <span className="font-mono text-[7px]">{sig.certificateSerial?.substring(0, 10)}...</span>
+                                  <span className="font-mono text-[7px] text-[var(--text-muted)]">{sig.certificateSerial?.substring(0, 10)}...</span>
                                 </div>
-                                <div className="space-y-0.5 text-slate-600 dark:text-slate-400">
-                                  <p><strong className="text-slate-800 dark:text-slate-200">{sig.signerName}</strong></p>
+                                <div className="space-y-0.5 text-[var(--text-secondary)]">
+                                  <p><strong className="text-[var(--text-primary)]">{sig.signerName}</strong></p>
                                   <p>{sig.signerPosition} / {sig.signerDepartment}</p>
-                                  <p className="font-mono text-[7px] text-slate-400">Timestamp: {sig.timestampFormatted || sig.timestampIso}</p>
+                                  <p className="font-mono text-[7px] text-[var(--text-muted)]">Timestamp: {sig.timestampFormatted || sig.timestampIso}</p>
                                 </div>
                               </div>
                             ))}
@@ -3506,51 +3497,48 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                         )}
                         
                         <div className="pt-2 text-center">
-                          <p className="text-[8px] text-slate-400">ระบบบันทึกความสมบูรณ์กลาง {sysSettings?.orgName || 'ปภ.ระยอง'}</p>
+                          <p className="text-[8px] text-[var(--text-muted)]">ระบบบันทึกความสมบูรณ์กลาง {sysSettings?.orgName || 'ปภ.ระยอง'}</p>
                         </div>
-
                       </div>
                     ) : decodedResult.type === 'document_not_found' ? (
-                      /* Document Not Found */
                       <div className="space-y-4 text-left py-4">
-                        <div className="w-12 h-12 bg-rose-100 dark:bg-rose-950 rounded-full flex items-center justify-center mx-auto text-rose-600 dark:text-rose-400">
-                          <AlertCircle className="w-8 h-8" />
+                        <div className="w-11 h-11 bg-rose-500/10 border border-rose-500/20 rounded-lg flex items-center justify-center mx-auto text-rose-500">
+                          <AlertCircle className="w-6 h-6" />
                         </div>
                         <div className="space-y-1 text-center">
-                          <h4 className="font-bold text-rose-600 dark:text-rose-400 text-sm">ไม่พบเอกสารราชการในระบบ</h4>
-                          <p className="text-[9px] text-slate-400">Document ID: "{decodedResult.docId}"</p>
+                          <h4 className="font-bold text-rose-500 text-sm">ไม่พบเอกสารราชการในระบบ</h4>
+                          <p className="text-[9px] text-[var(--text-muted)]">Document ID: "{decodedResult.docId}"</p>
                         </div>
-                        <div className="bg-rose-50 dark:bg-rose-950/20 text-rose-800 dark:text-rose-300 text-[9px] p-3 rounded-xl border border-rose-100 dark:border-rose-950/40 leading-relaxed font-semibold flex items-start gap-2">
+                        <div className="bg-rose-500/10 text-rose-600 dark:text-rose-300 text-[9px] p-3 rounded-[10px] border border-rose-500/20 leading-relaxed font-semibold flex items-start gap-2">
                           <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                           <span>คำเตือนสากล: ไม่พบรหัสลงทะเบียนนี้ในระบบ ปภ.จังหวัดระยอง หากเป็นเอกสารราชการแผ่นกระดาษที่มี QR Code นี้กำกับอยู่ มีความเสี่ยงสูงที่จะเป็นเอกสารปลอมแปลงหรือข้อมูลไม่ถูกต้อง กรุณาติดต่อกองสารบรรณเพื่อทำการตรวจสอบจริงทันที</span>
                         </div>
                       </div>
                     ) : decodedResult.type === 'url' ? (
-                      /* URL Preview layout - Updated to match v2.0 Verification Landing Page */
                       <div className="space-y-4 text-center py-1">
                         <div className="w-14 h-14 mx-auto rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
                           <Check className="w-7 h-7 text-emerald-600 dark:text-emerald-400 stroke-[3]" />
                         </div>
 
                         <div className="space-y-1">
-                          <h4 className="font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm">ผ่านการตรวจสอบความถูกต้อง</h4>
+                          <h4 className="font-bold text-[var(--text-primary)] text-xs sm:text-sm">ผ่านการตรวจสอบความถูกต้อง</h4>
                           <div className="flex items-center justify-center gap-1.5 text-[8px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
                             <ShieldCheck className="w-3 h-3" />
                             <span>QR Code Verified & Secure</span>
                           </div>
                         </div>
 
-                        <div className="p-3 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl text-left space-y-2.5">
+                        <div className="p-3 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] text-left space-y-2.5">
                           <div>
-                            <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest block mb-0.5">เนื้อหา / ชื่อเรื่อง:</span>
-                            <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200 leading-tight">
+                            <span className="text-[8px] font-bold text-[var(--text-muted)] uppercase tracking-widest block mb-0.5">เนื้อหา / ชื่อเรื่อง:</span>
+                            <p className="text-[11px] font-bold text-[var(--text-primary)] leading-tight">
                               {decodedResult.title || customTitle || (frameType !== 'none' && frameText ? frameText : 'สนง.ปภ.ระยอง')}
                             </p>
                           </div>
-                          <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-                            <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest block mb-1">ลิงก์ปลายทาง:</span>
-                            <div className="p-2 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-lg">
-                              <p className="font-mono text-[8px] text-slate-600 dark:text-slate-300 break-all leading-relaxed select-all">
+                          <div className="pt-2 border-t border-[var(--border-light)]">
+                            <span className="text-[8px] font-bold text-[var(--text-muted)] uppercase tracking-widest block mb-1">ลิงก์ปลายทาง:</span>
+                            <div className="p-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg">
+                              <p className="font-mono text-[8px] text-[var(--text-secondary)] break-all leading-relaxed select-all">
                                 {decodedResult.resolvedUrl}
                               </p>
                             </div>
@@ -3562,18 +3550,17 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                             href={decodedResult.resolvedUrl} 
                             target="_blank" 
                             rel="noreferrer"
-                            className="w-full h-10 bg-slate-900 dark:bg-slate-800 hover:bg-black dark:hover:bg-slate-700 text-white rounded-lg font-bold flex items-center justify-center gap-2 transition-colors text-xs"
+                            className="w-full h-10 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg font-semibold flex items-center justify-center gap-2 transition-opacity text-xs"
                           >
                             <span>เข้าสู่ลิงก์ที่ระบุ</span>
                             <ExternalLink className="w-3 h-3" />
                           </a>
 
-                          {/* Simulator Interactive Pause / Play and Progress */}
-                          <div className="p-2.5 bg-slate-100 dark:bg-slate-900/80 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1.5">
+                          <div className="p-2.5 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)] space-y-1.5">
                             <div className="flex items-center justify-between gap-1 text-[9px]">
                               <div className="flex items-center gap-1.5 truncate">
                                 <span className={`w-2 h-2 rounded-full shrink-0 ${simPaused ? 'bg-amber-500' : 'bg-emerald-500'}`} />
-                                <span className="font-bold text-slate-700 dark:text-slate-300 truncate">
+                                <span className="font-bold text-[var(--text-secondary)] truncate">
                                   {simPaused ? (
                                     <span className="text-amber-600 dark:text-amber-400">หยุดการนับถอยหลังชั่วคราว</span>
                                   ) : (
@@ -3584,13 +3571,13 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                               <button
                                 type="button"
                                 onClick={() => setSimPaused(!simPaused)}
-                                className="px-2 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg font-bold text-[8px] text-slate-700 dark:text-slate-200 hover:bg-slate-50 flex items-center gap-1 shrink-0 cursor-pointer"
+                                className="px-2 py-0.5 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-md font-semibold text-[8px] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] flex items-center gap-1 shrink-0 cursor-pointer"
                               >
                                 {simPaused ? <Play className="w-2.5 h-2.5 fill-current text-emerald-600" /> : <Pause className="w-2.5 h-2.5 fill-current text-amber-600" />}
                                 <span>{simPaused ? 'เริ่มต่อ' : 'หยุด'}</span>
                               </button>
                             </div>
-                            <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1 overflow-hidden">
+                            <div className="w-full bg-[var(--bg-card)] rounded-full h-1 overflow-hidden">
                               <div 
                                 className={`h-full transition-all duration-1000 ${simPaused ? 'bg-amber-500' : 'bg-emerald-500'}`}
                                 style={{ width: `${(simCountdown / 5) * 100}%` }}
@@ -3599,124 +3586,118 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                           </div>
                         </div>
                       </div>
-                    ) :
- decodedResult.type === 'wifi' ? (
-                      /* WiFi Config Layout */
+                    ) : decodedResult.type === 'wifi' ? (
                       <div className="space-y-4 text-left py-4">
-                        <div className="w-12 h-12 bg-blue-100 dark:bg-blue-950 rounded-full flex items-center justify-center mx-auto text-blue-600 dark:text-blue-400">
-                          <Wifi className="w-7 h-7" />
+                        <div className="w-11 h-11 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg flex items-center justify-center mx-auto text-[var(--text-primary)]">
+                          <Wifi className="w-6 h-6" />
                         </div>
                         <div className="space-y-1 text-center">
-                          <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs">เชื่อมต่อ Wi-Fi อัตโนมัติ</h4>
-                          <p className="text-[9px] text-slate-400">Wireless Network Config</p>
+                          <h4 className="font-bold text-[var(--text-primary)] text-xs">เชื่อมต่อ Wi-Fi อัตโนมัติ</h4>
+                          <p className="text-[9px] text-[var(--text-muted)]">Wireless Network Config</p>
                         </div>
-                        <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2.5 text-[9px]">
+                        <div className="p-3 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] space-y-2.5 text-[9px]">
                           <div>
-                            <span className="text-slate-400 font-semibold block">ชื่อเครือข่าย (SSID):</span>
-                            <span className="text-slate-800 dark:text-slate-200 font-bold font-mono text-[11px]">{decodedResult.wifi.ssid}</span>
+                            <span className="text-[var(--text-muted)] font-semibold block">ชื่อเครือข่าย (SSID):</span>
+                            <span className="text-[var(--text-primary)] font-bold font-mono text-[11px]">{decodedResult.wifi.ssid}</span>
                           </div>
                           <div>
-                            <span className="text-slate-400 font-semibold block">รหัสผ่าน (Password):</span>
-                            <span className="text-slate-800 dark:text-slate-200 font-mono font-semibold">{decodedResult.wifi.password}</span>
+                            <span className="text-[var(--text-muted)] font-semibold block">รหัสผ่าน (Password):</span>
+                            <span className="text-[var(--text-primary)] font-mono font-semibold">{decodedResult.wifi.password}</span>
                           </div>
                           <div>
-                            <span className="text-slate-400 font-semibold block">ระบบความปลอดภัย:</span>
-                            <span className="text-slate-800 dark:text-slate-200 font-bold">{decodedResult.wifi.encryption}</span>
+                            <span className="text-[var(--text-muted)] font-semibold block">ระบบความปลอดภัย:</span>
+                            <span className="text-[var(--text-primary)] font-bold">{decodedResult.wifi.encryption}</span>
                           </div>
                         </div>
-                        <button className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold rounded-xl shadow-md transition-colors">
+                        <button className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-[10px] font-semibold rounded-lg transition-opacity cursor-pointer">
                           <Wifi className="w-3.5 h-3.5" />
                           <span>สแกนเข้าใช้เครือข่ายทันที</span>
                         </button>
                       </div>
                     ) : decodedResult.type === 'promptpay' ? (
-                      /* PromptPay QR Code */
                       <div className="space-y-4 text-left py-4">
-                        <div className="w-12 h-12 bg-sky-100 dark:bg-sky-950 rounded-full flex items-center justify-center mx-auto text-sky-600 dark:text-sky-400">
-                          <CreditCard className="w-7 h-7" />
+                        <div className="w-11 h-11 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg flex items-center justify-center mx-auto text-[var(--text-primary)]">
+                          <CreditCard className="w-6 h-6" />
                         </div>
                         <div className="space-y-1 text-center">
-                          <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs">ข้อมูลโอนเงินผ่านพร้อมเพย์</h4>
-                          <p className="text-[9px] text-slate-400 dark:text-slate-500">PromptPay Electronic Payment</p>
+                          <h4 className="font-bold text-[var(--text-primary)] text-xs">ข้อมูลโอนเงินผ่านพร้อมเพย์</h4>
+                          <p className="text-[9px] text-[var(--text-muted)]">PromptPay Electronic Payment</p>
                         </div>
-                        <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2.5 text-[9px]">
+                        <div className="p-3 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] space-y-2.5 text-[9px]">
                           <div>
-                            <span className="text-slate-400 font-semibold block">เบอร์โทรศัพท์/เลขบัตรประชาชน:</span>
-                            <span className="text-slate-800 dark:text-slate-200 font-bold font-mono text-[12px]">{decodedResult.promptpay.id}</span>
+                            <span className="text-[var(--text-muted)] font-semibold block">เบอร์โทรศัพท์/เลขบัตรประชาชน:</span>
+                            <span className="text-[var(--text-primary)] font-bold font-mono text-[12px]">{decodedResult.promptpay.id}</span>
                           </div>
                           <div>
-                            <span className="text-slate-400 font-semibold block">จำนวนเงินโอน:</span>
-                            <span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono text-[14px]">{parseFloat(decodedResult.promptpay.amount || '0').toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</span>
+                            <span className="text-[var(--text-muted)] font-semibold block">จำนวนเงินโอน:</span>
+                            <span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono tabular-nums text-[14px]">{parseFloat(decodedResult.promptpay.amount || '0').toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</span>
                           </div>
                         </div>
-                        <p className="text-[8px] text-slate-400 dark:text-slate-500 text-center leading-relaxed flex items-center justify-center gap-1">
-                          <Shield className="w-2.5 h-2.5 text-slate-400 shrink-0" />
+                        <p className="text-[8px] text-[var(--text-muted)] text-center leading-relaxed flex items-center justify-center gap-1">
+                          <Shield className="w-2.5 h-2.5 text-[var(--text-muted)] shrink-0" />
                           <span>ตรวจสอบปลายทางของเลขพร้อมเพย์ให้ถูกต้องกับผู้รับเงินก่อนกดยืนยันผ่านแอพธนาคาร</span>
                         </p>
                       </div>
                     ) : decodedResult.type === 'vcard' ? (
-                      /* Contact VCard */
                       <div className="space-y-4 text-left py-4">
-                        <div className="w-12 h-12 bg-amber-100 dark:bg-amber-950 rounded-full flex items-center justify-center mx-auto text-amber-600 dark:text-amber-400">
-                          <User className="w-7 h-7" />
+                        <div className="w-11 h-11 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg flex items-center justify-center mx-auto text-[var(--text-primary)]">
+                          <User className="w-6 h-6" />
                         </div>
                         <div className="space-y-1 text-center">
-                          <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs">ข้อมูลนามบัตรอิเล็กทรอนิกส์</h4>
-                          <p className="text-[9px] text-slate-400 dark:text-slate-500">VCard Contact Card</p>
+                          <h4 className="font-bold text-[var(--text-primary)] text-xs">ข้อมูลนามบัตรอิเล็กทรอนิกส์</h4>
+                          <p className="text-[9px] text-[var(--text-muted)]">VCard Contact Card</p>
                         </div>
-                        <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2 text-[9px]">
+                        <div className="p-3 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] space-y-2 text-[9px]">
                           <div>
-                            <span className="text-slate-400 font-semibold block">ชื่อผู้ติดต่อ (Name):</span>
-                            <span className="text-slate-800 dark:text-slate-200 font-bold">{decodedResult.vcard.name}</span>
+                            <span className="text-[var(--text-muted)] font-semibold block">ชื่อผู้ติดต่อ (Name):</span>
+                            <span className="text-[var(--text-primary)] font-bold">{decodedResult.vcard.name}</span>
                           </div>
                           <div>
-                            <span className="text-slate-400 font-semibold block">ตำแหน่ง/หน่วยงาน:</span>
-                            <span className="text-slate-700 dark:text-slate-300 font-semibold">{decodedResult.vcard.org}</span>
+                            <span className="text-[var(--text-muted)] font-semibold block">ตำแหน่ง/หน่วยงาน:</span>
+                            <span className="text-[var(--text-secondary)] font-semibold">{decodedResult.vcard.org}</span>
                           </div>
                           <div>
-                            <span className="text-slate-400 font-semibold block">เบอร์โทรศัพท์ (Tel):</span>
-                            <span className="text-slate-800 dark:text-slate-200 font-mono font-semibold">{decodedResult.vcard.phone}</span>
+                            <span className="text-[var(--text-muted)] font-semibold block">เบอร์โทรศัพท์ (Tel):</span>
+                            <span className="text-[var(--text-primary)] font-mono font-semibold">{decodedResult.vcard.phone}</span>
                           </div>
                           <div>
-                            <span className="text-slate-400 font-semibold block">อีเมล (Email):</span>
-                            <span className="text-slate-800 dark:text-slate-200 font-mono font-semibold">{decodedResult.vcard.email}</span>
+                            <span className="text-[var(--text-muted)] font-semibold block">อีเมล (Email):</span>
+                            <span className="text-[var(--text-primary)] font-mono font-semibold">{decodedResult.vcard.email}</span>
                           </div>
                         </div>
-                        <button className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold rounded-xl shadow-md transition-colors">
+                        <button className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-[10px] font-semibold rounded-lg transition-opacity cursor-pointer">
                           <User className="w-3.5 h-3.5" />
                           <span>บันทึกชื่อลงโทรศัพท์</span>
                         </button>
                       </div>
                     ) : (
-                      /* General plain text */
                       <div className="space-y-3 text-left py-4">
-                        <div className="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto text-slate-600 dark:text-slate-300">
-                          <FileText className="w-7 h-7" />
+                        <div className="w-11 h-11 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg flex items-center justify-center mx-auto text-[var(--text-primary)]">
+                          <FileText className="w-6 h-6" />
                         </div>
                         <div className="space-y-1 text-center">
-                          <h4 className="font-bold text-slate-800 dark:text-slate-200 text-xs">ข้อมูลข้อความทั่วไป</h4>
-                          <p className="text-[9px] text-slate-400 dark:text-slate-500">Plain Text Payload</p>
+                          <h4 className="font-bold text-[var(--text-primary)] text-xs">ข้อมูลข้อความทั่วไป</h4>
+                          <p className="text-[9px] text-[var(--text-muted)]">Plain Text Payload</p>
                         </div>
-                        <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl font-mono text-[10px] text-slate-800 dark:text-slate-200 break-all leading-normal whitespace-pre-wrap">
+                        <div className="p-3 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] font-mono text-[10px] text-[var(--text-primary)] break-all leading-normal whitespace-pre-wrap">
                           {decodedResult.payload}
                         </div>
                       </div>
                     )
 
                   ) : (
-                    /* Initial No Result Box */
-                    <div className="flex flex-col items-center justify-center h-full text-center p-6 text-slate-400 space-y-2">
-                      <QrCode className="w-12 h-12 text-slate-300 dark:text-slate-700 animate-pulse" />
-                      <p className="font-bold text-xs text-slate-500 dark:text-slate-400">รอจำลองถอดรหัส QR</p>
-                      <p className="text-[10px] text-slate-400 dark:text-slate-500">กรุณากดปุ่ม Sync Data เพื่อโหลดการจำลองสแกนสด</p>
+                    <div className="flex flex-col items-center justify-center h-full text-center p-6 text-[var(--text-muted)] space-y-2">
+                      <QrCode className="w-12 h-12 text-[var(--text-muted)] opacity-50" />
+                      <p className="font-bold text-xs text-[var(--text-secondary)]">รอจำลองถอดรหัส QR</p>
+                      <p className="text-[10px] text-[var(--text-muted)]">กรุณากดปุ่ม Sync Data เพื่อโหลดการจำลองสแกนสด</p>
                     </div>
                   )}
 
                 </div>
 
                 {/* Home indicator bar at bottom */}
-                <div className="h-6 bg-white dark:bg-slate-950 flex items-center justify-center pb-2 z-30 select-none">
-                  <div className="w-24 h-1 bg-slate-400 dark:bg-slate-600 rounded-full"></div>
+                <div className="h-6 bg-[var(--bg-card)] flex items-center justify-center pb-2 z-30 select-none">
+                  <div className="w-24 h-1 bg-[var(--border-strong)] rounded-full"></div>
                 </div>
 
               </div>
@@ -3729,7 +3710,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
       {/* Modal: Save Full Options Template */}
       {showSaveTemplateModal && (
         <div className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-light)] shadow-2xl max-w-lg w-full overflow-hidden text-left flex flex-col max-h-[90vh]">
+          <div className="bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-medium)] max-w-lg w-full overflow-hidden text-left flex flex-col max-h-[90vh]">
             {/* Modal Header */}
             <div className="px-5 py-4 bg-[var(--bg-secondary)] border-b border-[var(--border-light)] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -3743,7 +3724,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
               <button
                 type="button"
                 onClick={() => setShowSaveTemplateModal(false)}
-                className="p-1.5 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
+                className="p-1.5 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
                 title="ปิดหน้าต่าง"
               >
                 <X className="w-4 h-4" />
@@ -3752,28 +3733,26 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
 
             {/* Modal Body */}
             <div className="p-6 space-y-4 overflow-y-auto text-xs flex-1">
-              {/* Design Snapshot Preview */}
-              <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 flex items-center gap-3">
-                <div className="w-14 h-14 rounded-xl bg-white dark:bg-slate-900 border flex items-center justify-center overflow-hidden shrink-0">
+              <div className="p-3 bg-[var(--bg-secondary)] rounded-[10px] border border-[var(--border-light)] flex items-center gap-3">
+                <div className="w-14 h-14 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] flex items-center justify-center overflow-hidden shrink-0">
                   {generatedDataUrl ? (
                     <img src={generatedDataUrl} alt="Preview" className="w-full h-full object-contain p-1" />
                   ) : (
-                    <QrCode className="w-8 h-8 text-blue-500" />
+                    <QrCode className="w-7 h-7 text-[var(--text-muted)]" />
                   )}
                 </div>
                 <div className="space-y-0.5 text-[11px]">
-                  <div className="font-bold text-slate-800 dark:text-slate-200">
+                  <div className="font-bold text-[var(--text-primary)]">
                     บันทึกตัวเลือกครบถ้วน 100%
                   </div>
-                  <div className="text-slate-500 dark:text-slate-400">
-                    สี: {fgColor} • พื้นหลัง: {transparentBg ? 'โปร่งใส' : bgColor} • กรอบ: {frameType} • โลโก้: {logoType}
+                  <div className="text-[var(--text-secondary)] font-mono">
+                    สี: {fgColor} · พื้นหลัง: {transparentBg ? 'โปร่งใส' : bgColor} · กรอบ: {frameType} · โลโก้: {logoType}
                   </div>
                 </div>
               </div>
 
-              {/* Template Name */}
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300 block">
+                <label className="font-semibold text-[var(--text-secondary)] block">
                   ชื่อแม่แบบ (Template Name) <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -3781,19 +3760,18 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                   value={modalTplName}
                   onChange={(e) => setModalTplName(e.target.value)}
                   placeholder="เช่น สติกเกอร์เอกสารสำคัญตราครุฑ ปภ."
-                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3.5 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                 />
               </div>
 
-              {/* Category Selection */}
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300 block">
+                <label className="font-semibold text-[var(--text-secondary)] block">
                   หมวดหมู่แม่แบบ (Category)
                 </label>
                 <select
                   value={modalTplCategory}
                   onChange={(e) => setModalTplCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3.5 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                 >
                   <option value="official">ทางการ / งานสารบรรณ (Official)</option>
                   <option value="urgent">ด่วนที่สุด / ตรวจสอบเร่งด่วน (Urgent)</option>
@@ -3805,9 +3783,8 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                 </select>
               </div>
 
-              {/* Description */}
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300 block">
+                <label className="font-semibold text-[var(--text-secondary)] block">
                   คำอธิบายหรือหมายเหตุ (Description)
                 </label>
                 <textarea
@@ -3815,19 +3792,18 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                   onChange={(e) => setModalTplDescription(e.target.value)}
                   rows={2}
                   placeholder="เช่น ใช้สำหรับติดหนังสือคำสั่งหรือประกาศของกองอำนวยการ..."
-                  className="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3.5 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                 />
               </div>
 
-              {/* Default QR Payload Type */}
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300 block">
+                <label className="font-semibold text-[var(--text-secondary)] block">
                   ประเภทเนื้อหาเริ่มต้น (Default Content Type)
                 </label>
                 <select
                   value={modalTplDefaultQrType}
                   onChange={(e) => setModalTplDefaultQrType(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3.5 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                 >
                   <option value="edms">เอกสารสารบรรณ EDMS</option>
                   <option value="url">เว็บไซต์ (URL Link)</option>
@@ -3838,19 +3814,18 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                 </select>
               </div>
 
-              {/* Is Default Checkbox */}
-              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer">
+              <label className="flex items-center gap-2.5 p-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={modalTplIsDefault}
                   onChange={(e) => setModalTplIsDefault(e.target.checked)}
-                  className="w-4 h-4 text-blue-600 rounded"
+                  className="w-4 h-4 accent-[var(--primary-color)] rounded"
                 />
                 <div className="space-y-0.5">
-                  <span className="font-bold text-slate-800 dark:text-slate-200 block">
+                  <span className="font-bold text-[var(--text-primary)] block">
                     ตั้งเป็นแม่แบบเริ่มต้นของระบบ (Default Template)
                   </span>
-                  <span className="text-[10px] text-slate-500 block">
+                  <span className="text-[10px] text-[var(--text-muted)] block">
                     เมื่อเข้าหน้าระบบสร้าง QR Studio สไตล์นี้จะถูกเรียกใช้งานทันทีโดยอัตโนมัติ
                   </span>
                 </div>
@@ -3862,14 +3837,14 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
               <button
                 type="button"
                 onClick={() => setShowSaveTemplateModal(false)}
-                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] rounded-lg text-xs font-semibold hover:bg-[var(--bg-elevated)] transition-colors"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] rounded-lg text-xs font-semibold hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
               >
                 ยกเลิก
               </button>
               <button
                 type="button"
                 onClick={handleSaveFullTemplate}
-                className="px-4 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg text-xs font-semibold transition-opacity flex items-center gap-1.5"
+                className="px-4 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg text-xs font-semibold transition-opacity flex items-center gap-1.5 cursor-pointer"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>บันทึกแม่แบบ</span>
@@ -3882,7 +3857,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
       {/* Modal: Edit Template Meta */}
       {showEditTemplateModal && (
         <div className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-light)] shadow-2xl max-w-lg w-full overflow-hidden text-left flex flex-col max-h-[90vh]">
+          <div className="bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-medium)] max-w-lg w-full overflow-hidden text-left flex flex-col max-h-[90vh]">
             {/* Modal Header */}
             <div className="px-5 py-4 bg-[var(--bg-secondary)] border-b border-[var(--border-light)] flex items-center justify-between">
               <div className="flex items-center gap-2.5">
@@ -3896,7 +3871,7 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
               <button
                 type="button"
                 onClick={() => setShowEditTemplateModal(false)}
-                className="p-1.5 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
+                className="p-1.5 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
                 title="ปิดหน้าต่าง"
               >
                 <X className="w-4 h-4" />
@@ -3906,25 +3881,25 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
             {/* Modal Body */}
             <div className="p-6 space-y-4 overflow-y-auto text-xs flex-1">
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300 block">
+                <label className="font-semibold text-[var(--text-secondary)] block">
                   ชื่อแม่แบบ <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
                   value={modalTplName}
                   onChange={(e) => setModalTplName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3.5 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300 block">
+                <label className="font-semibold text-[var(--text-secondary)] block">
                   หมวดหมู่
                 </label>
                 <select
                   value={modalTplCategory}
                   onChange={(e) => setModalTplCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3.5 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                 >
                   <option value="official">ทางการ / งานสารบรรณ (Official)</option>
                   <option value="urgent">ด่วนที่สุด / ตรวจสอบเร่งด่วน (Urgent)</option>
@@ -3937,25 +3912,25 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300 block">
+                <label className="font-semibold text-[var(--text-secondary)] block">
                   คำอธิบายหรือหมายเหตุ
                 </label>
                 <textarea
                   value={modalTplDescription}
                   onChange={(e) => setModalTplDescription(e.target.value)}
                   rows={2}
-                  className="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3.5 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold text-slate-700 dark:text-slate-300 block">
+                <label className="font-semibold text-[var(--text-secondary)] block">
                   ประเภทเนื้อหาเริ่มต้น
                 </label>
                 <select
                   value={modalTplDefaultQrType}
                   onChange={(e) => setModalTplDefaultQrType(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3.5 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                 >
                   <option value="edms">เอกสารสารบรรณ EDMS</option>
                   <option value="url">เว็บไซต์ (URL Link)</option>
@@ -3966,34 +3941,34 @@ export default function QrGeneratorView({ user, documents = [], initialDocId, on
                 </select>
               </div>
 
-              <label className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer">
+              <label className="flex items-center gap-2.5 p-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={modalTplIsDefault}
                   onChange={(e) => setModalTplIsDefault(e.target.checked)}
-                  className="w-4 h-4 text-blue-600 rounded"
+                  className="w-4 h-4 accent-[var(--primary-color)] rounded"
                 />
-                <span className="font-bold text-slate-800 dark:text-slate-200">
+                <span className="font-bold text-[var(--text-primary)]">
                   ตั้งเป็นแม่แบบเริ่มต้นของระบบ (Default Template)
                 </span>
               </label>
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex items-center justify-end gap-2">
+            <div className="px-5 py-3.5 bg-[var(--bg-secondary)] border-t border-[var(--border-light)] flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowEditTemplateModal(false)}
-                className="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-300 transition-colors"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] rounded-lg text-xs font-semibold hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
               >
                 ยกเลิก
               </button>
               <button
                 type="button"
                 onClick={handleUpdateTemplateMeta}
-                className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md transition-all flex items-center gap-1.5"
+                className="px-4 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg text-xs font-semibold transition-opacity flex items-center gap-1.5 cursor-pointer"
               >
-                <Save className="w-4 h-4" />
+                <Save className="w-3.5 h-3.5" />
                 <span>บันทึกการแก้ไข</span>
               </button>
             </div>

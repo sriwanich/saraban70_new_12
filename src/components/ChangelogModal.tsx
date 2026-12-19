@@ -359,7 +359,7 @@ export default function ChangelogModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/65 backdrop-blur-md overflow-hidden animate-fade-in">
       <div 
-        className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-6xl h-[94vh] max-h-[900px] flex flex-col shadow-2xl overflow-hidden my-auto"
+        className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-6xl h-[94vh] max-h-[900px] flex flex-col overflow-hidden my-auto"
         id="changelog-modal-container"
       >
         {/* Top Header Bar */}
@@ -509,7 +509,7 @@ export default function ChangelogModal({
             <div className="flex-1 overflow-y-auto p-3 space-y-2.5 custom-scrollbar relative">
               {filteredChangelogs.length === 0 ? (
                 <div className="p-8 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center mx-auto text-[var(--text-muted)]">
+                  <div className="w-12 h-12 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center mx-auto text-[var(--text-muted)]">
                     <Search className="w-5 h-5" />
                   </div>
                   <div>
@@ -672,10 +672,10 @@ export default function ChangelogModal({
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => handleCopySummary(selectedChangelog)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border shadow-xs ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border whitespace-nowrap shrink-0 ${
                           isCopied
-                            ? 'bg-emerald-600 text-white border-emerald-600'
-                            : 'bg-[var(--bg-surface)] hover:bg-[var(--border-lighter)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border-[var(--border-light)]'
+                            ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)] border-[var(--primary-color)]'
+                            : 'bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border-[var(--border-light)]'
                         }`}
                         title="คัดลอกสรุปสำหรับส่งใน LINE หรืออีเมลแจ้งเตือน"
                       >
@@ -902,7 +902,7 @@ export default function ChangelogModal({
               </div>
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-3">
-                <div className="w-14 h-14 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center text-[var(--text-muted)]">
+                <div className="w-14 h-14 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center text-[var(--text-muted)]">
                   <AlertCircle className="w-7 h-7" />
                 </div>
                 <h4 className="text-base font-bold text-[var(--text-primary)]">ไม่พบบันทึกข้อมูลเวอร์ชัน</h4>
@@ -993,7 +993,7 @@ export default function ChangelogModal({
             </div>
 
             {/* Main Image with Prev/Next Buttons */}
-            <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black/60 max-h-[75vh] flex items-center justify-center w-full">
+            <div className="relative rounded-[10px] overflow-hidden border border-white/20 bg-black/60 max-h-[75vh] flex items-center justify-center w-full">
               <img
                 src={normalizedImages[lightboxIndex].url}
                 alt={normalizedImages[lightboxIndex].caption || 'Expanded preview'}
@@ -1042,7 +1042,7 @@ export default function ChangelogModal({
       {/* Delete Confirmation Modal */}
       {deletingId && (
         <div className="fixed inset-0 z-60 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 max-w-md w-full shadow-2xl space-y-4">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 max-w-md w-full space-y-4">
             <div className="w-11 h-11 rounded-lg bg-rose-500/10 text-rose-500 border border-rose-500/20 flex items-center justify-center mx-auto">
               <Trash2 className="w-5 h-5" />
             </div>

@@ -209,22 +209,22 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                 await registerDynamicQr();
               }
             }}
-            className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between gap-1.5 ${
+            className={`p-3.5 rounded-lg border text-left transition-colors flex flex-col justify-between gap-1.5 cursor-pointer ${
               generationMode === 'dynamic'
-                ? 'border-blue-600 bg-blue-50/30 dark:bg-blue-950/40 shadow-sm ring-2 ring-blue-500/20'
-                : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                ? 'border-[var(--primary-color)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+                : 'border-[var(--border-light)] bg-[var(--bg-card)]/60 hover:bg-[var(--bg-elevated)]'
             }`}
           >
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-xs text-blue-700 dark:text-blue-400 flex items-center gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-xs text-[var(--text-primary)] flex items-center gap-1.5">
                 <Sparkles className={`w-3.5 h-3.5 ${isRegisteringDynamic ? 'animate-spin' : ''}`} />
                 <span>Dynamic QR + Verify Page</span>
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
+              <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] whitespace-nowrap">
                 แนะนำสำหรับ ปภ.
               </span>
             </div>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            <span className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
               ผ่านหน้าตรวจสอบความปลอดภัยของสารบรรณ ปภ. ระยอง พร้อมบันทึกสถิติสแกนเรียลไทม์
             </span>
           </button>
@@ -235,21 +235,21 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
               setGenerationMode('static');
               setRegisteredSlug('');
             }}
-            className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between gap-1.5 ${
+            className={`p-3.5 rounded-lg border text-left transition-colors flex flex-col justify-between gap-1.5 cursor-pointer ${
               generationMode === 'static'
-                ? 'border-amber-500 bg-amber-50/30 dark:bg-amber-950/40 shadow-sm ring-2 ring-amber-500/20'
-                : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                ? 'border-[var(--primary-color)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+                : 'border-[var(--border-light)] bg-[var(--bg-card)]/60 hover:bg-[var(--bg-elevated)]'
             }`}
           >
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-xs text-slate-800 dark:text-slate-200">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-xs text-[var(--text-primary)]">
                 Static QR Code (ตรงตัว)
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+              <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] whitespace-nowrap">
                 สแกนตรง
               </span>
             </div>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            <span className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
               ฝังข้อมูลโดยตรงลงภาพ QR Code สแกนแล้วเปิดทันที ไม่บันทึกสถิติ
             </span>
           </button>
@@ -257,12 +257,12 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
 
         {/* Dynamic Registered Link Banner */}
         {generationMode === 'dynamic' && registeredSlug && (
-          <div className="p-3 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs text-emerald-800 dark:text-emerald-300">
+          <div className="p-3 bg-emerald-500/5 border border-emerald-500/20 rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs text-emerald-700 dark:text-emerald-300">
             <div className="flex items-center gap-2 min-w-0">
               <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <div className="min-w-0">
-                <div className="font-bold text-[11px]">ลิงก์สั้น Dynamic พร้อมใช้งาน:</div>
-                <div className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 truncate">
+                <div className="font-semibold text-[11px]">ลิงก์สั้น Dynamic พร้อมใช้งาน:</div>
+                <div className="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 truncate">
                   {window.location.origin}/qr/{registeredSlug}
                 </div>
               </div>
@@ -279,7 +279,7 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                     showToast('info', `URL สั้น: ${shortUrl}`);
                   }
                 }}
-                className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] rounded-lg shadow-xs flex items-center gap-1 transition-colors"
+                className="px-2.5 py-1 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] font-semibold text-[11px] rounded-md flex items-center gap-1 transition-opacity whitespace-nowrap cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>คัดลอก</span>
@@ -291,7 +291,7 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                   setGenerationMode('static');
                   showToast('info', 'ยกเลิกการลงทะเบียน Dynamic Link แล้ว');
                 }}
-                className="text-[10px] text-slate-500 hover:text-rose-600 underline px-1"
+                className="text-[10px] text-[var(--text-muted)] hover:text-rose-600 underline px-1 cursor-pointer"
               >
                 ยกเลิก
               </button>
@@ -403,7 +403,7 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
         </div>
 
         {/* Content Type Forms */}
-        <div className="p-4 bg-slate-50/70 dark:bg-slate-950/40 rounded-xl border border-slate-200/80 dark:border-slate-800 space-y-3.5 text-xs">
+        <div className="p-4 bg-[var(--bg-card)] rounded-lg border border-[var(--border-light)] space-y-3.5 text-xs">
           {/* EDMS Selection Mode */}
           {qrType === 'edms' && (
             <div className="space-y-3">
@@ -420,10 +420,10 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                     key={f.id}
                     type="button"
                     onClick={() => setDocCategoryFilter(f.id as any)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors ${
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors border cursor-pointer ${
                       docCategoryFilter === f.id
-                        ? 'bg-blue-600 text-white shadow-xs'
-                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:bg-slate-100'
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)] border-[var(--primary-color)]'
+                        : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-[var(--border-light)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     {f.label}
@@ -433,19 +433,19 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
 
               {/* Search Bar */}
               <div className="relative">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" />
                 <input
                   type="text"
                   placeholder="ค้นหาตามเลขที่หนังสือ, เรื่อง หรือชื่อหน่วยงาน..."
                   value={docSearchQuery}
                   onChange={(e) => setDocSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-8 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs text-slate-900 dark:text-slate-100"
+                  className="w-full pl-9 pr-8 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg focus:outline-none focus:border-[var(--border-strong)] text-xs text-[var(--text-primary)]"
                 />
                 {docSearchQuery && (
                   <button
                     type="button"
                     onClick={() => setDocSearchQuery('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-[11px]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] text-[11px] cursor-pointer"
                   >
                     ✕
                   </button>
@@ -453,9 +453,9 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
               </div>
 
               {/* Document List */}
-              <div className="max-h-44 overflow-y-auto space-y-1.5 border border-slate-200 dark:border-slate-800 rounded-xl p-2 bg-white dark:bg-slate-900">
+              <div className="max-h-44 overflow-y-auto space-y-1.5 border border-[var(--border-light)] rounded-lg p-2 bg-[var(--bg-secondary)]">
                 {filteredDocuments.length === 0 ? (
-                  <div className="p-4 text-center text-slate-400 dark:text-slate-500 text-xs italic">
+                  <div className="p-4 text-center text-[var(--text-muted)] text-xs italic">
                     ไม่พบหนังสือที่ตรงกับคำค้นหา
                   </div>
                 ) : (
@@ -472,29 +472,29 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                             setFrameText(`ตรวจเลขหนังสือ: ${doc.docNumber || doc.id}`);
                           }
                         }}
-                        className={`w-full text-left p-2.5 rounded-xl transition-all flex items-start justify-between gap-2 ${
+                        className={`w-full text-left p-2.5 rounded-lg transition-colors flex items-start justify-between gap-2 cursor-pointer border ${
                           isSelected
-                            ? 'bg-blue-50 dark:bg-blue-900/30 border-2 border-blue-500 shadow-xs'
-                            : 'hover:bg-slate-50 dark:hover:bg-slate-800 border border-transparent'
+                            ? 'bg-[var(--bg-card)] border-[var(--primary-color)]'
+                            : 'hover:bg-[var(--bg-elevated)] border-transparent'
                         }`}
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-bold text-slate-900 dark:text-slate-100 text-xs">
+                            <span className="font-mono tabular-nums font-bold text-[var(--text-primary)] text-xs">
                               {doc.docNumber || 'ไม่มีเลขหนังสือ'}
                             </span>
                             {doc.priority && doc.priority !== 'ปกติ' && (
-                              <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
+                              <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300">
                                 {doc.priority}
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-slate-600 dark:text-slate-400 truncate mt-0.5">
+                          <div className="text-[11px] text-[var(--text-secondary)] truncate mt-0.5">
                             {doc.title}
                           </div>
                         </div>
                         {isSelected && (
-                          <div className="p-1 rounded-full bg-blue-600 text-white shrink-0">
+                          <div className="p-1 rounded-md bg-[var(--primary-color)] text-[var(--primary-foreground)] shrink-0">
                             <Check className="w-3 h-3" />
                           </div>
                         )}
@@ -556,21 +556,21 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
           {qrType === 'url' && (
             <div className="space-y-3">
               <div className="space-y-1">
-                <label className="block font-bold text-slate-700 dark:text-slate-300">
+                <label className="block font-semibold text-[var(--text-primary)]">
                   ระบุลิงก์ปลายทาง (Target URL):
                 </label>
                 <input
                   type="url"
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
-                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 font-mono text-xs"
+                  className="w-full px-3 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] font-mono text-xs"
                   placeholder="https://rayong.popt.go.th"
                 />
               </div>
 
               {/* Preset URLs */}
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[10px] text-slate-500">ลิงก์ด่วน:</span>
+                <span className="text-[10px] text-[var(--text-muted)]">ลิงก์ด่วน:</span>
                 {[
                   { l: 'สนง.ปภ.ระยอง', u: 'https://rayong.popt.go.th' },
                   { l: 'ศาลากลาง จ.ระยอง', u: 'https://www.rayong.go.th' },
@@ -584,7 +584,7 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                       setCustomTitle(item.l);
                       setFrameTextBottom(item.l);
                     }}
-                    className="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:border-blue-400"
+                    className="px-2 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] cursor-pointer"
                   >
                     {item.l}
                   </button>
@@ -592,14 +592,14 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
               </div>
 
               <div className="space-y-1">
-                <label className="block font-bold text-slate-700 dark:text-slate-300">
+                <label className="block font-semibold text-[var(--text-primary)]">
                   หัวข้อ / รายละเอียดเรื่อง (Title):
                 </label>
                 <input
                   type="text"
                   value={customTitle}
                   onChange={(e) => setCustomTitle(e.target.value)}
-                  className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                  className="w-full px-3 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] text-xs"
                   placeholder="เช่น สนง.ปภ.ระยอง หรือ ข่าวสารประชาสัมพันธ์"
                 />
               </div>
@@ -609,14 +609,14 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
           {/* Text Mode */}
           {qrType === 'text' && (
             <div className="space-y-2">
-              <label className="block font-bold text-slate-700 dark:text-slate-300">
+              <label className="block font-semibold text-[var(--text-primary)]">
                 ข้อความที่ต้องการฝังในรหัส:
               </label>
               <textarea
                 rows={3}
                 value={textInput}
                 onChange={(e) => setTextInput(e.target.value)}
-                className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg font-sans outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                className="w-full px-3 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg font-sans outline-none focus:border-[var(--border-strong)] text-xs"
                 placeholder="พิมพ์ประกาศหรือรายละเอียดข้อความ..."
               />
             </div>
@@ -626,48 +626,48 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
           {qrType === 'vcard' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div className="space-y-1">
-                <label className="block font-bold text-slate-600 dark:text-slate-400">ชื่อ-นามสกุล:</label>
+                <label className="block font-semibold text-[var(--text-secondary)]">ชื่อ-นามสกุล:</label>
                 <input
                   type="text"
                   value={vcard.name}
                   onChange={(e) => setVcard({ ...vcard, name: e.target.value })}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                  className="w-full p-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] text-xs"
                 />
               </div>
               <div className="space-y-1">
-                <label className="block font-bold text-slate-600 dark:text-slate-400">ตำแหน่งงาน:</label>
+                <label className="block font-semibold text-[var(--text-secondary)]">ตำแหน่งงาน:</label>
                 <input
                   type="text"
                   value={vcard.title}
                   onChange={(e) => setVcard({ ...vcard, title: e.target.value })}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                  className="w-full p-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] text-xs"
                 />
               </div>
               <div className="space-y-1 sm:col-span-2">
-                <label className="block font-bold text-slate-600 dark:text-slate-400">สังกัดหน่วยงาน:</label>
+                <label className="block font-semibold text-[var(--text-secondary)]">สังกัดหน่วยงาน:</label>
                 <input
                   type="text"
                   value={vcard.org}
                   onChange={(e) => setVcard({ ...vcard, org: e.target.value })}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                  className="w-full p-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] text-xs"
                 />
               </div>
               <div className="space-y-1">
-                <label className="block font-bold text-slate-600 dark:text-slate-400">เบอร์โทรศัพท์:</label>
+                <label className="block font-semibold text-[var(--text-secondary)]">เบอร์โทรศัพท์:</label>
                 <input
                   type="text"
                   value={vcard.phone}
                   onChange={(e) => setVcard({ ...vcard, phone: e.target.value })}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                  className="w-full p-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] font-mono text-xs"
                 />
               </div>
               <div className="space-y-1">
-                <label className="block font-bold text-slate-600 dark:text-slate-400">อีเมล:</label>
+                <label className="block font-semibold text-[var(--text-secondary)]">อีเมล:</label>
                 <input
                   type="email"
                   value={vcard.email}
                   onChange={(e) => setVcard({ ...vcard, email: e.target.value })}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                  className="w-full p-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] text-xs"
                 />
               </div>
             </div>
@@ -677,20 +677,20 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
           {qrType === 'wifi' && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div className="sm:col-span-2 space-y-1">
-                <label className="block font-bold text-slate-600 dark:text-slate-400">ชื่อ Wi-Fi (SSID):</label>
+                <label className="block font-semibold text-[var(--text-secondary)]">ชื่อ Wi-Fi (SSID):</label>
                 <input
                   type="text"
                   value={wifi.ssid}
                   onChange={(e) => setWifi({ ...wifi, ssid: e.target.value })}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                  className="w-full p-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] text-xs"
                 />
               </div>
               <div className="space-y-1">
-                <label className="block font-bold text-slate-600 dark:text-slate-400">การเข้ารหัส:</label>
+                <label className="block font-semibold text-[var(--text-secondary)]">การเข้ารหัส:</label>
                 <select
                   value={wifi.encryption}
                   onChange={(e) => setWifi({ ...wifi, encryption: e.target.value as any })}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                  className="w-full p-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] text-xs"
                 >
                   <option value="WPA">WPA / WPA2</option>
                   <option value="WEP">WEP</option>
@@ -698,12 +698,12 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                 </select>
               </div>
               <div className="sm:col-span-3 space-y-1">
-                <label className="block font-bold text-slate-600 dark:text-slate-400">รหัสผ่าน Wi-Fi:</label>
+                <label className="block font-semibold text-[var(--text-secondary)]">รหัสผ่าน Wi-Fi:</label>
                 <input
                   type="password"
                   value={wifi.password}
                   onChange={(e) => setWifi({ ...wifi, password: e.target.value })}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+                  className="w-full p-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] text-xs"
                 />
               </div>
             </div>
@@ -713,25 +713,25 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
           {qrType === 'promptpay' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div className="space-y-1">
-                <label className="block font-bold text-slate-600 dark:text-slate-400">
+                <label className="block font-semibold text-[var(--text-secondary)]">
                   หมายเลขพร้อมเพย์ / เบอร์โทรศัพท์:
                 </label>
                 <input
                   type="text"
                   value={promptPay.id}
                   onChange={(e) => setPromptPay({ ...promptPay, id: e.target.value })}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-xs font-mono"
+                  className="w-full p-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] text-xs font-mono"
                 />
               </div>
               <div className="space-y-1">
-                <label className="block font-bold text-slate-600 dark:text-slate-400">
+                <label className="block font-semibold text-[var(--text-secondary)]">
                   จำนวนเงิน (บาท):
                 </label>
                 <input
                   type="number"
                   value={promptPay.amount}
                   onChange={(e) => setPromptPay({ ...promptPay, amount: e.target.value })}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 text-xs font-mono"
+                  className="w-full p-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] text-xs font-mono tabular-nums"
                 />
               </div>
             </div>
@@ -759,7 +759,7 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
 
         {/* Brand Palette Preset Cards */}
         <div className="space-y-1.5">
-          <label className="font-semibold text-slate-700 dark:text-slate-300 text-xs">
+          <label className="font-semibold text-[var(--text-primary)] text-xs">
             จานสีทางการ (Official Color Palettes):
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
@@ -774,14 +774,14 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                   setGradientType(p.gradType as any);
                   setGradientColor2(p.col2);
                 }}
-                className="p-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl hover:border-purple-400 dark:hover:border-purple-500 flex flex-col items-center gap-1.5 transition-all shadow-2xs hover:scale-102"
+                className="p-2 border border-[var(--border-light)] bg-[var(--bg-card)] rounded-lg hover:border-[var(--border-strong)] flex flex-col items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <div className="flex gap-0.5 w-full h-4 rounded-md overflow-hidden border border-slate-200/60 dark:border-slate-700">
+                <div className="flex gap-0.5 w-full h-4 rounded overflow-hidden border border-[var(--border-light)]">
                   <div className="flex-1" style={{ backgroundColor: p.fg }} />
                   <div className="flex-1" style={{ backgroundColor: p.col2 }} />
                   <div className="flex-1" style={{ backgroundColor: p.bg }} />
                 </div>
-                <span className="text-[10px] font-bold text-slate-700 dark:text-slate-300 truncate max-w-full">
+                <span className="text-[10px] font-semibold text-[var(--text-primary)] truncate max-w-full">
                   {p.name}
                 </span>
               </button>
@@ -792,11 +792,11 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
         {/* Color Fill Mode & Pickers */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs">
           <div className="space-y-1">
-            <label className="font-semibold text-slate-600 dark:text-slate-400">รูปแบบสีรหัส:</label>
+            <label className="font-semibold text-[var(--text-secondary)]">รูปแบบสีรหัส:</label>
             <select
               value={gradientType}
               onChange={(e) => setGradientType(e.target.value as any)}
-              className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg outline-none focus:ring-2 focus:ring-purple-500 text-xs font-medium"
+              className="w-full p-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border-strong)] text-xs font-medium"
             >
               <option value="solid">สีเดี่ยว (Solid Color)</option>
               <option value="linear">ไล่เฉดเส้นตรง (Linear)</option>
@@ -805,38 +805,38 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
           </div>
 
           <div className="space-y-1">
-            <label className="font-semibold text-slate-600 dark:text-slate-400">สีหลัก (Foreground):</label>
+            <label className="font-semibold text-[var(--text-secondary)]">สีหลัก (Foreground):</label>
             <div className="flex items-center gap-2">
               <input
                 type="color"
                 value={fgColor}
                 onChange={(e) => setFgColor(e.target.value)}
-                className="w-9 h-8 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer p-0.5"
+                className="w-9 h-8 rounded-lg border border-[var(--border-light)] cursor-pointer p-0.5 bg-[var(--bg-card)]"
               />
               <input
                 type="text"
                 value={fgColor}
                 onChange={(e) => setFgColor(e.target.value)}
-                className="w-full px-2 py-1.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg font-mono text-xs"
+                className="w-full px-2 py-1.5 border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-lg font-mono text-xs"
               />
             </div>
           </div>
 
           {gradientType !== 'solid' && (
             <div className="space-y-1">
-              <label className="font-semibold text-slate-600 dark:text-slate-400">สีเฉดสอง (Gradient 2):</label>
+              <label className="font-semibold text-[var(--text-secondary)]">สีเฉดสอง (Gradient 2):</label>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
                   value={gradientColor2}
                   onChange={(e) => setGradientColor2(e.target.value)}
-                  className="w-9 h-8 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer p-0.5"
+                  className="w-9 h-8 rounded-lg border border-[var(--border-light)] cursor-pointer p-0.5 bg-[var(--bg-card)]"
                 />
                 <input
                   type="text"
                   value={gradientColor2}
                   onChange={(e) => setGradientColor2(e.target.value)}
-                  className="w-full px-2 py-1.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg font-mono text-xs"
+                  className="w-full px-2 py-1.5 border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-lg font-mono text-xs"
                 />
               </div>
             </div>
@@ -846,7 +846,7 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
         {/* Gradient Angle Buttons */}
         {gradientType === 'linear' && (
           <div className="space-y-1.5 text-xs">
-            <label className="font-semibold text-slate-600 dark:text-slate-400">ทิศทางการไล่เฉด:</label>
+            <label className="font-semibold text-[var(--text-secondary)]">ทิศทางการไล่เฉด:</label>
             <div className="flex gap-2 flex-wrap">
               {[
                 { l: 'ซ้ายไปขวา (0°)', v: 0 },
@@ -858,10 +858,10 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                   key={ang.v}
                   type="button"
                   onClick={() => setGradientAngle(ang.v)}
-                  className={`px-2.5 py-1 rounded-lg border text-[10px] font-semibold transition-colors ${
+                  className={`px-2.5 py-1 rounded-lg border text-[10px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     gradientAngle === ang.v
-                      ? 'bg-purple-600 text-white border-purple-600 shadow-2xs'
-                      : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                      ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)] border-[var(--primary-color)]'
+                      : 'bg-[var(--bg-card)] border-[var(--border-light)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                   }`}
                 >
                   {ang.l}
@@ -874,23 +874,23 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
         {/* Background & Quiet Zone */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-1">
           <div className="space-y-1">
-            <label className="font-semibold text-slate-600 dark:text-slate-400">สีพื้นหลังคิวอาร์ (Background):</label>
+            <label className="font-semibold text-[var(--text-secondary)]">สีพื้นหลังคิวอาร์ (Background):</label>
             <div className="flex items-center gap-2.5">
               <input
                 type="color"
                 value={bgColor}
                 disabled={transparentBg}
                 onChange={(e) => setBgColor(e.target.value)}
-                className="w-9 h-8 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer p-0.5 disabled:opacity-40"
+                className="w-9 h-8 rounded-lg border border-[var(--border-light)] cursor-pointer p-0.5 bg-[var(--bg-card)] disabled:opacity-40"
               />
               <label className="flex items-center gap-1.5 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={transparentBg}
                   onChange={(e) => setTransparentBg(e.target.checked)}
-                  className="rounded text-purple-600 focus:ring-purple-500"
+                  className="rounded accent-[var(--primary-color)]"
                 />
-                <span className="text-[11px] text-slate-700 dark:text-slate-300 font-medium">
+                <span className="text-[11px] text-[var(--text-primary)] font-medium">
                   พื้นหลังโปร่งใส (Transparent)
                 </span>
               </label>
@@ -898,9 +898,9 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
           </div>
 
           {/* Live Contrast Meter */}
-          <div className="p-3 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1">
+          <div className="p-3 bg-[var(--bg-card)] rounded-lg border border-[var(--border-light)] space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-slate-600 dark:text-slate-400">
+              <span className="text-[10px] font-semibold text-[var(--text-secondary)]">
                 คะแนนความคมชัด (Contrast):
               </span>
               <span
@@ -913,7 +913,7 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                 {contrastInfo.score} ({contrastInfo.ratio}:1)
               </span>
             </div>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400">
+            <p className="text-[10px] text-[var(--text-muted)]">
               {contrastInfo.label}
             </p>
           </div>
@@ -943,23 +943,23 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
           <button
             type="button"
             onClick={() => setLogoType('none')}
-            className={`p-3 border rounded-xl text-center font-bold transition-all flex flex-col items-center justify-center gap-1.5 ${
+            className={`p-3 border rounded-lg text-center font-semibold transition-colors flex flex-col items-center justify-center gap-1.5 cursor-pointer ${
               logoType === 'none'
-                ? 'border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 ring-2 ring-indigo-500/20 shadow-xs'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                ? 'border-[var(--primary-color)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+                : 'border-[var(--border-light)] bg-[var(--bg-card)]/60 text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
             }`}
           >
             <span className="text-xs">ไม่มีโลโก้</span>
-            <span className="text-[10px] text-slate-400 font-normal">รหัสเรียบง่าย</span>
+            <span className="text-[10px] text-[var(--text-muted)] font-normal">รหัสเรียบง่าย</span>
           </button>
 
           <button
             type="button"
             onClick={() => setLogoType('garuda')}
-            className={`p-3 border rounded-xl text-center font-bold transition-all flex flex-col items-center justify-center gap-1.5 ${
+            className={`p-3 border rounded-lg text-center font-semibold transition-colors flex flex-col items-center justify-center gap-1.5 cursor-pointer ${
               logoType === 'garuda'
-                ? 'border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 ring-2 ring-indigo-500/20 shadow-xs'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                ? 'border-[var(--primary-color)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+                : 'border-[var(--border-light)] bg-[var(--bg-card)]/60 text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
             }`}
           >
             <img src={GARUDA_LOGO_URL} className="w-6 h-6 object-contain" alt="ครุฑ" />
@@ -969,10 +969,10 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
           <button
             type="button"
             onClick={() => setLogoType('ddpm')}
-            className={`p-3 border rounded-xl text-center font-bold transition-all flex flex-col items-center justify-center gap-1.5 ${
+            className={`p-3 border rounded-lg text-center font-semibold transition-colors flex flex-col items-center justify-center gap-1.5 cursor-pointer ${
               logoType === 'ddpm'
-                ? 'border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 ring-2 ring-indigo-500/20 shadow-xs'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                ? 'border-[var(--primary-color)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+                : 'border-[var(--border-light)] bg-[var(--bg-card)]/60 text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
             }`}
           >
             <img src={DDPM_LOGO_URL} className="w-6 h-6 object-contain" alt="ปภ" />
@@ -987,10 +987,10 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                 setCustomLogoUrl('https://upload.wikimedia.org/wikipedia/commons/0/0a/Seal_Rayong_Province.png');
               }
             }}
-            className={`p-3 border rounded-xl text-center font-bold transition-all flex flex-col items-center justify-center gap-1.5 ${
+            className={`p-3 border rounded-lg text-center font-semibold transition-colors flex flex-col items-center justify-center gap-1.5 cursor-pointer ${
               logoType === 'custom'
-                ? 'border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 ring-2 ring-indigo-500/20 shadow-xs'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                ? 'border-[var(--primary-color)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+                : 'border-[var(--border-light)] bg-[var(--bg-card)]/60 text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
             }`}
           >
             <img
@@ -1013,10 +1013,10 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                 const fileInput = document.getElementById('logo-file-input');
                 if (fileInput) fileInput.click();
               }}
-              className={`border-2 border-dashed rounded-2xl p-5 text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-2 ${
+              className={`border border-dashed rounded-[10px] p-5 text-center cursor-pointer transition-colors flex flex-col items-center justify-center gap-2 ${
                 isDragging
-                  ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30 scale-[1.01]'
-                  : 'border-slate-200 hover:border-indigo-400 hover:bg-slate-50 dark:border-slate-700 dark:hover:border-indigo-500/50'
+                  ? 'border-[var(--primary-color)] bg-[var(--bg-elevated)]'
+                  : 'border-[var(--border-medium)] bg-[var(--bg-card)] hover:border-[var(--border-strong)]'
               }`}
             >
               <input
@@ -1031,22 +1031,22 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                   <img
                     src={customLogoUrl}
                     alt="Logo"
-                    className="w-12 h-12 object-contain rounded-lg border border-slate-200 dark:border-slate-700 bg-white p-1"
+                    className="w-12 h-12 object-contain rounded-lg border border-[var(--border-light)] bg-white p-1"
                   />
                   <div className="text-left">
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">
+                    <span className="text-xs font-bold text-[var(--text-primary)] block">
                       อัปโหลดโลโก้สำเร็จ
                     </span>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-[var(--text-muted)]">
                       คลิกเพื่อเปลี่ยนรูป หรือลากไฟล์ใหม่มาวางที่นี่
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-col items-center gap-1 text-slate-500">
-                  <Upload className="w-6 h-6 text-indigo-500" />
+                <div className="flex flex-col items-center gap-1 text-[var(--text-secondary)]">
+                  <Upload className="w-6 h-6 text-[var(--text-primary)]" />
                   <span className="text-xs font-semibold">ลากและวางรูปภาพตราสัญลักษณ์ที่นี่</span>
-                  <span className="text-[10px] text-slate-400">รองรับ PNG, JPG, WebP และ SVG</span>
+                  <span className="text-[10px] text-[var(--text-muted)]">รองรับ PNG, JPG, WebP และ SVG</span>
                 </div>
               )}
             </div>
@@ -1055,12 +1055,12 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
 
         {/* Logo Scale Slider */}
         {logoType !== 'none' && (
-          <div className="p-3 bg-slate-50 dark:bg-slate-950/50 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
+          <div className="p-3 bg-[var(--bg-card)] rounded-lg border border-[var(--border-light)] space-y-1.5 text-xs">
             <div className="flex items-center justify-between">
-              <label className="font-semibold text-slate-700 dark:text-slate-300">
+              <label className="font-semibold text-[var(--text-primary)]">
                 ขนาดสัดส่วนโลโก้ตรงกลาง (Logo Scale):
               </label>
-              <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">
+              <span className="font-mono tabular-nums font-bold text-[var(--text-primary)]">
                 {Math.round(logoScale * 100)}%
               </span>
             </div>
@@ -1071,9 +1071,9 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
               step="0.01"
               value={logoScale}
               onChange={(e) => setLogoScale(parseFloat(e.target.value))}
-              className="w-full accent-indigo-600"
+              className="w-full accent-[var(--primary-color)]"
             />
-            <p className="text-[10px] text-slate-400">
+            <p className="text-[10px] text-[var(--text-muted)]">
               * สัดส่วนแนะนำ 20% - 24% เพื่อให้กล้องมือถือสแกนติดง่าย 100%
             </p>
           </div>
@@ -1115,16 +1115,16 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                 key={f.id}
                 type="button"
                 onClick={() => setFrameType(f.id as any)}
-                className={`p-2.5 rounded-xl border text-left transition-all ${
+                className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
                   isSelected
-                    ? 'border-emerald-600 bg-emerald-50/40 dark:bg-emerald-950/40 ring-2 ring-emerald-500/20 shadow-xs'
-                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50'
+                    ? 'border-[var(--primary-color)] bg-[var(--bg-card)]'
+                    : 'border-[var(--border-light)] bg-[var(--bg-card)]/60 hover:bg-[var(--bg-elevated)]'
                 }`}
               >
-                <div className={`text-xs font-bold ${isSelected ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-200'}`}>
+                <div className="text-xs font-bold text-[var(--text-primary)]">
                   {f.label}
                 </div>
-                <div className="text-[10px] text-slate-400 mt-0.5">{f.desc}</div>
+                <div className="text-[10px] text-[var(--text-muted)] mt-0.5">{f.desc}</div>
               </button>
             );
           })}
@@ -1135,7 +1135,7 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
           <div className="space-y-3 pt-2 text-xs">
             {/* Quick Text Preset Chips */}
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] text-slate-500">ข้อความด่วน:</span>
+              <span className="text-[10px] text-[var(--text-muted)]">ข้อความด่วน:</span>
               {[
                 'สแกนเพื่อตรวจสอบเอกสาร EDMS',
                 'หนังสือราชการฉบับจริง ตรวจสอบได้',
@@ -1146,7 +1146,7 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                   key={txt}
                   type="button"
                   onClick={() => setFrameText(txt)}
-                  className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-600 dark:text-slate-400 hover:text-emerald-600 border border-slate-200/80 dark:border-slate-700"
+                  className="px-2 py-0.5 rounded bg-[var(--bg-card)] text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-light)] cursor-pointer"
                 >
                   {txt}
                 </button>
@@ -1155,33 +1155,33 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="font-semibold text-slate-700 dark:text-slate-300">
+                <label className="font-semibold text-[var(--text-primary)]">
                   ข้อความหัวกรอบ (Top Text):
                 </label>
                 <input
                   type="text"
                   value={frameText}
                   onChange={(e) => setFrameText(e.target.value)}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg font-bold text-xs outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full p-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg font-semibold text-xs outline-none focus:border-[var(--border-strong)]"
                   placeholder="เช่น สแกนเพื่อตรวจสอบเอกสาร EDMS"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-slate-700 dark:text-slate-300">
+                <label className="font-semibold text-[var(--text-primary)]">
                   ข้อความท้ายกรอบ (Bottom Text):
                 </label>
                 <input
                   type="text"
                   value={frameTextBottom}
                   onChange={(e) => setFrameTextBottom(e.target.value)}
-                  className="w-full p-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-lg text-xs outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full p-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg text-xs outline-none focus:border-[var(--border-strong)]"
                   placeholder="เช่น สำนักงาน ปภ. จังหวัดระยอง"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-slate-600 dark:text-slate-400">
+                <label className="font-semibold text-[var(--text-secondary)]">
                   สีแถบกรอบ (Frame Color):
                 </label>
                 <div className="flex items-center gap-2">
@@ -1189,19 +1189,19 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                     type="color"
                     value={frameColor}
                     onChange={(e) => setFrameColor(e.target.value)}
-                    className="w-9 h-8 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer p-0.5"
+                    className="w-9 h-8 rounded-lg border border-[var(--border-light)] cursor-pointer p-0.5 bg-[var(--bg-card)]"
                   />
                   <input
                     type="text"
                     value={frameColor}
                     onChange={(e) => setFrameColor(e.target.value)}
-                    className="w-full px-2 py-1.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg font-mono text-xs"
+                    className="w-full px-2 py-1.5 border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-lg font-mono text-xs"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-slate-600 dark:text-slate-400">
+                <label className="font-semibold text-[var(--text-secondary)]">
                   สีตัวอักษรในกรอบ (Text Color):
                 </label>
                 <div className="flex items-center gap-2">
@@ -1209,13 +1209,13 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                     type="color"
                     value={frameTextColor}
                     onChange={(e) => setFrameTextColor(e.target.value)}
-                    className="w-9 h-8 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer p-0.5"
+                    className="w-9 h-8 rounded-lg border border-[var(--border-light)] cursor-pointer p-0.5 bg-[var(--bg-card)]"
                   />
                   <input
                     type="text"
                     value={frameTextColor}
                     onChange={(e) => setFrameTextColor(e.target.value)}
-                    className="w-full px-2 py-1.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-lg font-mono text-xs"
+                    className="w-full px-2 py-1.5 border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-lg font-mono text-xs"
                   />
                 </div>
               </div>
@@ -1245,7 +1245,7 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           {/* Error Correction */}
           <div className="space-y-1.5">
-            <label className="font-semibold text-slate-700 dark:text-slate-300">
+            <label className="font-semibold text-[var(--text-primary)]">
               ระดับการกู้คืนข้อผิดพลาด (Error Correction):
             </label>
             <div className="grid grid-cols-4 gap-1.5">
@@ -1259,14 +1259,14 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
                   key={item.lvl}
                   type="button"
                   onClick={() => setErrorCorrection(item.lvl as any)}
-                  className={`p-2 rounded-xl border text-center transition-all ${
+                  className={`p-2 rounded-lg border text-center transition-colors cursor-pointer ${
                     errorCorrection === item.lvl
-                      ? 'border-blue-600 bg-blue-50/40 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-bold ring-2 ring-blue-500/20'
-                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                      ? 'border-[var(--primary-color)] bg-[var(--primary-color)] text-[var(--primary-foreground)] font-bold'
+                      : 'border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
                   }`}
                 >
-                  <div className="text-xs font-bold">{item.lvl}</div>
-                  <div className="text-[9px] text-slate-400">{item.cap}</div>
+                  <div className="text-xs font-mono font-bold">{item.lvl}</div>
+                  <div className={`text-[9px] font-mono tabular-nums ${errorCorrection === item.lvl ? 'opacity-80' : 'text-[var(--text-muted)]'}`}>{item.cap}</div>
                 </button>
               ))}
             </div>
@@ -1275,10 +1275,10 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
           {/* Quiet Zone Margin */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="font-semibold text-slate-700 dark:text-slate-300">
+              <label className="font-semibold text-[var(--text-primary)]">
                 ขนาดขอบเว้นว่าง (Quiet Zone Margin):
               </label>
-              <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
+              <span className="font-mono tabular-nums font-bold text-[var(--text-primary)]">
                 {qrMargin} ช่อง
               </span>
             </div>
@@ -1289,7 +1289,7 @@ export default function QrDesignControls(props: QrDesignControlsProps) {
               step="1"
               value={qrMargin}
               onChange={(e) => setQrMargin(parseInt(e.target.value))}
-              className="w-full accent-blue-600 mt-2"
+              className="w-full accent-[var(--primary-color)] mt-2"
             />
           </div>
         </div>

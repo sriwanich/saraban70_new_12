@@ -426,7 +426,7 @@ export default function RecycleBinView({ user, onRefreshMainData }: { user?: any
       {/* Restore Confirm Modal */}
       {selectedItemForRestore && (
         <div id="restore-confirm-modal" className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] shadow-xl max-w-md w-full overflow-hidden p-5 space-y-4">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] max-w-md w-full overflow-hidden p-5 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 border border-amber-500/20">
                 <Undo className="w-5 h-5" />
@@ -453,7 +453,7 @@ export default function RecycleBinView({ user, onRefreshMainData }: { user?: any
               </button>
               <button
                 onClick={() => handleRestore(selectedItemForRestore)}
-                className="px-4 py-2 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-lg transition-colors flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-medium text-[var(--primary-foreground)] bg-[var(--primary-color)] hover:opacity-90 rounded-lg transition-opacity flex items-center gap-1.5 cursor-pointer"
               >
                 <Undo className="w-3.5 h-3.5" />
                 <span>ยืนยันกู้คืน</span>
@@ -466,7 +466,7 @@ export default function RecycleBinView({ user, onRefreshMainData }: { user?: any
       {/* Delete Permanent Confirm Modal */}
       {selectedItemForDelete && (
         <div id="delete-permanent-modal" className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] shadow-xl max-w-md w-full overflow-hidden p-5 space-y-4">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] max-w-md w-full overflow-hidden p-5 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-600 dark:text-rose-400 shrink-0 border border-rose-500/20">
                 <AlertTriangle className="w-5 h-5" />

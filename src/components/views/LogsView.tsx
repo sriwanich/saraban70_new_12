@@ -782,7 +782,7 @@ export default function LogsView({ user }: { user?: any }) {
       {/* Confirmation Modal for Clearing Logs */}
       {showClearConfirmModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-xl p-6 max-w-md w-full shadow-2xl space-y-5">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 max-w-md w-full space-y-5">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-rose-500/10 border border-rose-500/20 text-rose-500 rounded-lg flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />

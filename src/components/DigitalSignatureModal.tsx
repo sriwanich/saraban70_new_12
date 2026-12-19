@@ -325,7 +325,7 @@ export default function DigitalSignatureModal({ doc, user, onClose, onSignedSucc
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-[2px] p-0 sm:p-4 overflow-y-auto animate-fade-in">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-light)] sm:rounded-[10px] rounded-none shadow-2xl w-full max-w-5xl overflow-hidden my-0 sm:my-6 flex flex-col h-[100dvh] sm:h-auto sm:max-h-[92vh]">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-light)] sm:rounded-[10px] rounded-none w-full max-w-5xl overflow-hidden my-0 sm:my-6 flex flex-col h-[100dvh] sm:h-auto sm:max-h-[92vh]">
         
         {/* TOP HEADER */}
         <div className="bg-[var(--bg-secondary)] p-4 sm:p-5 flex items-center justify-between border-b border-[var(--border-light)] shrink-0">
@@ -629,7 +629,7 @@ export default function DigitalSignatureModal({ doc, user, onClose, onSignedSucc
                 {/* UPLOAD MODE */}
                 {signatureMode === 'upload' && (
                   <div className="space-y-3">
-                    <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 rounded-2xl p-6 text-center bg-slate-50 dark:bg-slate-900/40 transition-colors">
+                    <div className="border border-dashed border-[var(--border-medium)] hover:border-[var(--primary-color)] rounded-[10px] p-6 text-center bg-[var(--bg-secondary)] transition-colors">
                       <input
                         type="file"
                         accept="image/png,image/jpeg,image/svg+xml"
@@ -638,11 +638,11 @@ export default function DigitalSignatureModal({ doc, user, onClose, onSignedSucc
                         id="sig-file-input"
                       />
                       <label htmlFor="sig-file-input" className="cursor-pointer flex flex-col items-center gap-2.5">
-                        <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                          <Upload className="w-7 h-7" />
+                        <div className="p-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)]">
+                          <Upload className="w-6 h-6" />
                         </div>
                         <div>
-                          <span className="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 block">
+                          <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] block">
                             คลิกเพื่อเลือกไฟล์รูปภาพลายเซ็น (PNG / JPG / SVG)
                           </span>
                           <span className="text-[11px] text-[var(--text-muted)] mt-0.5 block">
@@ -699,7 +699,7 @@ export default function DigitalSignatureModal({ doc, user, onClose, onSignedSucc
                       ))}
                     </div>
 
-                    <div className="p-4 bg-white dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 text-center space-y-1 shadow-inner">
+                    <div className="p-4 bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-light)] text-center space-y-1">
                       <div
                         className={`text-2xl font-bold tracking-wide ${
                           fontStyle === 'cursive'

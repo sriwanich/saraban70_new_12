@@ -265,7 +265,7 @@ export default function DigitalSealStamper({ doc, user, onClose, onSaveStamp }: 
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4 animate-in fade-in duration-200">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="px-6 py-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
           <div className="flex items-center gap-3">
@@ -308,21 +308,25 @@ export default function DigitalSealStamper({ doc, user, onClose, onSaveStamp }: 
                         setSelectedSeal(p.id);
                         setIsDrawingMode(false);
                       }}
-                      className={`flex items-center justify-between p-3 rounded-2xl border transition-all text-left cursor-pointer ${
+                      className={`flex items-center justify-between p-3 rounded-lg border transition-colors text-left cursor-pointer ${
                         isSelected
-                          ? `border-2 ${p.borderColor} ${p.bgColor} shadow-sm ring-2 ring-[var(--primary-color)]/20`
+                          ? 'border-[var(--primary-color)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                           : 'border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                       }`}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
                         <Icon className="w-5 h-5 shrink-0" style={{ color: p.color }} />
-                        <div>
+                        <div className="min-w-0">
                           <div className="font-semibold text-sm">{p.title}</div>
-                          <div className="text-xs opacity-80">{p.subtitle}</div>
+                          <div className="text-xs text-[var(--text-secondary)] truncate">{p.subtitle}</div>
                         </div>
                       </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-md border border-current opacity-70">
-                        คลิกเพื่อปั๊ม
+                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded-md border shrink-0 whitespace-nowrap ${
+                        isSelected
+                          ? 'border-[var(--primary-color)] bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                          : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
+                      }`}>
+                        {isSelected ? 'เลือกอยู่' : 'คลิกเพื่อปั๊ม'}
                       </span>
                     </button>
                   );
@@ -333,18 +337,22 @@ export default function DigitalSealStamper({ doc, user, onClose, onSaveStamp }: 
                   onClick={() => setIsDrawingMode(!isDrawingMode)}
                   className={`flex items-center justify-between p-3 rounded-lg border transition-colors text-left cursor-pointer ${
                     isDrawingMode
-                      ? 'border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
+                      ? 'border-[var(--primary-color)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                       : 'border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <PenTool className="w-5 h-5 shrink-0 text-blue-600" />
-                    <div>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <PenTool className="w-5 h-5 shrink-0 text-[var(--text-primary)]" />
+                    <div className="min-w-0">
                       <div className="font-semibold text-sm">ปากกาเขียนเกษียนสั่งการ (Stylus)</div>
-                      <div className="text-xs opacity-80">วาดลายเซ็นหรือเขียนข้อความด้วยมือ</div>
+                      <div className="text-xs text-[var(--text-secondary)] truncate">วาดลายเซ็นหรือเขียนข้อความด้วยมือ</div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md border border-current">
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-md border shrink-0 whitespace-nowrap ${
+                    isDrawingMode
+                      ? 'border-[var(--primary-color)] bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                      : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]'
+                  }`}>
                     {isDrawingMode ? 'โหมดวาด' : 'เปิดโหมดปากกา'}
                   </span>
                 </button>
@@ -361,7 +369,7 @@ export default function DigitalSealStamper({ doc, user, onClose, onSaveStamp }: 
                       <button
                         key={c}
                         onClick={() => setBrushColor(c)}
-                        className={`w-5 h-5 rounded-full border-2 transition-transform ${brushColor === c ? 'scale-125 border-white shadow-sm' : 'border-transparent'}`}
+                        className={`w-5 h-5 rounded-full border-2 transition-transform cursor-pointer ${brushColor === c ? 'scale-110 border-[var(--text-primary)]' : 'border-transparent'}`}
                         style={{ backgroundColor: c }}
                       />
                     ))}
@@ -386,7 +394,7 @@ export default function DigitalSealStamper({ doc, user, onClose, onSaveStamp }: 
             <div className="space-y-2 pt-2">
               <button
                 onClick={() => setStampedList([])}
-                className="w-full py-2.5 px-4 rounded-xl border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 ล้างตราประทับทั้งหมด

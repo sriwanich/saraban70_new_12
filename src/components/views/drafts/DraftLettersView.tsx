@@ -1056,24 +1056,24 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
             {/* Right: AI Assistant Tools & Document Actions */}
             <div className="flex flex-wrap items-center gap-2">
               {/* AI Auto-Format to Saraban Standards */}
-              <div className="flex items-center rounded-lg overflow-hidden border border-amber-500/30">
+              <div className="flex items-center rounded-lg overflow-hidden border border-[var(--border-light)] bg-[var(--bg-card)]">
                 <button
                   onClick={() => handleAutoFormatSaraban(false)}
                   disabled={isAutoFormatting}
-                  className="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-3 py-1.5 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                   title="ตรวจทานและจัดหน้าตามระเบียบสารบรรณอัตโนมัติด้วย AI"
                 >
                   {isAutoFormatting ? (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                   ) : (
-                    <Wand2 className="w-3.5 h-3.5" />
+                    <Wand2 className="w-3.5 h-3.5 text-amber-500" />
                   )}
                   <span>{isAutoFormatting ? 'กำลังจัดหน้า...' : 'AI จัดหน้าสารบรรณ'}</span>
                 </button>
                 <button
                   onClick={() => handleAutoFormatSaraban(true)}
                   disabled={isAutoFormatting}
-                  className="px-2 py-1.5 bg-amber-600 hover:bg-amber-500 text-slate-950 text-[11px] font-bold border-l border-amber-700/30 transition-colors cursor-pointer disabled:opacity-50"
+                  className="px-2 py-1.5 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-[11px] font-semibold border-l border-[var(--border-light)] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                   title="จัดหน้าตามระเบียบสารบรรณทันทีใน 1 คลิก (1-Click Auto Format)"
                 >
                   ด่วน
@@ -1083,20 +1083,20 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               {/* AI Smart Draft Modal */}
               <button
                 onClick={() => setShowAiDraftModal(true)}
-                className="px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                 title="สร้างเนื้อหาหนังสือตามโครงสร้าง ๓ ย่อหน้าด้วย AI"
               >
-                <Sparkles className="w-3.5 h-3.5" /> AI ช่วยร่าง
+                <Sparkles className="w-3.5 h-3.5 text-[var(--text-secondary)]" /> AI ช่วยร่าง
               </button>
 
               {/* AI Rule & Spelling Audit */}
               <button
                 onClick={handleAuditDocument}
                 disabled={isAuditing}
-                className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-50"
+                className="px-3 py-1.5 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                 title="ตรวจสอบความถูกต้องตามระเบียบสารบรรณ คำผิด และราชาศัพท์"
               >
-                <FileCheck className="w-3.5 h-3.5" /> {isAuditing ? 'กำลังตรวจ...' : 'ตรวจระเบียบ'}
+                <FileCheck className="w-3.5 h-3.5 text-[var(--text-secondary)]" /> {isAuditing ? 'กำลังตรวจ...' : 'ตรวจระเบียบ'}
               </button>
 
               <div className="h-5 w-px bg-[var(--border-light)] mx-0.5 hidden sm:block" />
@@ -1104,7 +1104,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               {/* Save Draft Button */}
               <button
                 onClick={handleSaveDraft}
-                className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
+                className="px-3.5 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg transition-opacity flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                 title="บันทึกแบบร่างลงระบบ"
               >
                 <Save className="w-3.5 h-3.5" /> {editingDraftDbId ? 'อัปเดตร่าง' : 'บันทึกร่าง'}
@@ -1113,19 +1113,19 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               {/* Print Document */}
               <button
                 onClick={handlePrintDoc}
-                className="p-1.5 bg-[var(--bg-overlay)] hover:bg-[var(--border-lighter)] text-[var(--text-primary)] border border-[var(--border-light)] rounded-xl transition-colors cursor-pointer"
+                className="p-1.5 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] rounded-lg transition-colors cursor-pointer"
                 title="สั่งพิมพ์เอกสารขนาดจริง"
               >
-                <Printer className="w-4 h-4 text-violet-500" />
+                <Printer className="w-4 h-4 text-[var(--text-secondary)]" />
               </button>
 
               {/* Export Word */}
               <button
                 onClick={() => downloadAsDoc(getCurrentDocHtml(), `ร่างหนังสือ_${subject || 'ราชการ'}`)}
-                className="p-1.5 bg-[var(--bg-overlay)] hover:bg-[var(--border-lighter)] text-[var(--text-primary)] border border-[var(--border-light)] rounded-xl transition-colors cursor-pointer"
+                className="p-1.5 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] rounded-lg transition-colors cursor-pointer"
                 title="ส่งออกไฟล์ Word (.docx)"
               >
-                <FileDown className="w-4 h-4 text-blue-500" />
+                <FileDown className="w-4 h-4 text-[var(--text-secondary)]" />
               </button>
             </div>
           </div>
@@ -1136,14 +1136,14 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
             {(viewMode === 'split' || viewMode === 'editor') && (
               <div className={`${viewMode === 'split' ? 'lg:col-span-6 xl:col-span-7' : 'lg:col-span-12'} space-y-4`}>
                 {/* Card 1: Form Metadata Section */}
-                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-5 shadow-sm space-y-4">
+                <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 space-y-4">
                   {/* Header & Quick Template Select */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-lighter)] pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-light)] pb-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xs">
+                      <div className="w-6 h-6 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] flex items-center justify-center font-mono font-semibold text-xs">
                         ๑
                       </div>
-                      <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                      <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                         ข้อมูลและหัวหนังสือราชการ
                       </h3>
                     </div>
@@ -1157,7 +1157,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           setDocType(val);
                           setSelectedTypeTitle(val);
                         }}
-                        className="bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none cursor-pointer"
+                        className="bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none cursor-pointer"
                       >
                         <option value="หนังสือส่ง">หนังสือส่ง (หนังสือภายนอก)</option>
                         <option value="บันทึกข้อความ">บันทึกข้อความ (หนังสือภายใน)</option>
@@ -1178,7 +1178,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           e.target.value = '';
                         }}
                         defaultValue=""
-                        className="bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 rounded-lg px-2.5 py-1.5 text-xs font-semibold focus:border-indigo-500 outline-none cursor-pointer"
+                        className="bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs font-semibold focus:border-[var(--border-strong)] outline-none cursor-pointer"
                       >
                         <option value="" disabled>⚡ โหลดเทมเพลตตัวอย่าง...</option>
                         {PRESET_OFFICIAL_TEMPLATES.map(p => (
@@ -1193,10 +1193,10 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                     {/* Doc Number */}
                     <div className="sm:col-span-2">
                       <div className="flex items-center justify-between mb-1.5">
-                        <label className="text-xs font-bold text-[var(--text-secondary)] flex items-center gap-1.5">
+                        <label className="text-xs font-semibold text-[var(--text-secondary)] flex items-center gap-1.5">
                           <span>เลขที่หนังสือ (ที่)</span>
                           {/[0-9]/.test(docNum) && (
-                            <span className="text-[10px] bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold px-1.5 py-0.2 rounded-full border border-amber-500/30">
+                            <span className="text-[10px] bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold px-1.5 py-0.5 rounded-md border border-amber-500/30">
                               มีเลขอารบิก
                             </span>
                           )}
@@ -1205,9 +1205,9 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           <button
                             type="button"
                             onClick={() => setAutoThaiDocNum(!autoThaiDocNum)}
-                            className={`text-[10px] px-2 py-0.5 rounded cursor-pointer transition-colors ${
+                            className={`text-[10px] px-2 py-0.5 rounded-md cursor-pointer transition-colors ${
                               autoThaiDocNum 
-                                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/30' 
+                                ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30' 
                                 : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)] border border-transparent'
                             }`}
                             title="แปลงเลขอัตโนมัติเป็นเลขไทยทันทีขณะพิมพ์"
@@ -1221,15 +1221,15 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                               setDocNum(converted);
                               showToast(`แปลงเลขที่หนังสือเป็น "${converted}" แล้ว`);
                             }}
-                            className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20 cursor-pointer"
+                            className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 px-1.5 py-0.5 rounded-md border border-emerald-500/20 cursor-pointer"
                             title="แปลงเลขที่หนังสือเป็นเลขไทยทันที"
                           >
-                            🇹🇭 ๐-๙
+                            ๐-๙
                           </button>
                           <button
                             type="button"
                             onClick={() => setDocNum(prev => toArabicNumeral(prev))}
-                            className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text-secondary)] px-1 py-0.5 rounded cursor-pointer"
+                            className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text-secondary)] px-1 py-0.5 rounded-md cursor-pointer"
                             title="แปลงกลับเป็นเลขอารบิก 0-9"
                           >
                             0-9
@@ -1257,12 +1257,12 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           }
                         }}
                         placeholder="รย ๐๐๒๑.๑/..."
-                        className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] font-mono font-medium focus:border-[var(--primary-color)] outline-none transition-colors"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] font-mono tabular-nums font-medium focus:border-[var(--border-strong)] outline-none transition-colors"
                       />
                       {docNum && (
                         <div className="flex flex-wrap gap-1 mt-1.5">
                           {parseDocNumberStructure(docNum, docType).tags.map((tag, idx) => (
-                            <span key={idx} className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
+                            <span key={idx} className="text-[9px] font-mono px-1.5 py-0.5 rounded-md bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-light)]">
                               {tag.label}: <strong>{tag.value}</strong>
                             </span>
                           ))}
@@ -1272,14 +1272,14 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
 
                     {/* Date */}
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
                         ลงวันที่
                       </label>
                       <input
                         type="date"
                         value={date}
                         onChange={e => setDate(e.target.value)}
-                        className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none cursor-pointer"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs font-mono tabular-nums text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none cursor-pointer"
                       />
                       <div className="text-[11px] text-[var(--text-secondary)] mt-1.5 font-medium flex items-center gap-1">
                         <span className="text-[var(--text-muted)]">รูปแบบทางการ:</span>
@@ -1289,15 +1289,15 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
 
                     {/* Urgency */}
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
                         ชั้นความเร็ว / ความเร่งด่วน
                       </label>
                       <select
                         value={urgency}
                         onChange={e => setUrgency(e.target.value)}
-                        className={`w-full bg-[var(--bg-overlay)] border rounded-xl px-3 py-2 text-xs font-bold outline-none cursor-pointer transition-colors ${
+                        className={`w-full bg-[var(--bg-secondary)] border rounded-lg px-3 py-2 text-xs font-semibold outline-none cursor-pointer transition-colors ${
                           urgency !== 'ปกติ' 
-                            ? 'border-red-500 text-red-600 dark:text-red-400 bg-red-500/5' 
+                            ? 'border-rose-500/40 text-rose-600 dark:text-rose-400 bg-rose-500/5' 
                             : 'border-[var(--border-light)] text-[var(--text-primary)]'
                         }`}
                       >
@@ -1310,15 +1310,15 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
 
                     {/* Secrecy */}
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
                         ชั้นความลับ
                       </label>
                       <select
                         value={secrecy}
                         onChange={e => setSecrecy(e.target.value)}
-                        className={`w-full bg-[var(--bg-overlay)] border rounded-xl px-3 py-2 text-xs font-bold outline-none cursor-pointer transition-colors ${
+                        className={`w-full bg-[var(--bg-secondary)] border rounded-lg px-3 py-2 text-xs font-semibold outline-none cursor-pointer transition-colors ${
                           secrecy !== 'ไม่ลับ' && secrecy 
-                            ? 'border-amber-500 text-amber-600 dark:text-amber-400 bg-amber-500/5' 
+                            ? 'border-amber-500/40 text-amber-600 dark:text-amber-400 bg-amber-500/5' 
                             : 'border-[var(--border-light)] text-[var(--text-primary)]'
                         }`}
                       >
@@ -1331,8 +1331,8 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
 
                     {/* Recipient */}
                     <div className="sm:col-span-4">
-                      <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">
-                        เรียน / ถึง <span className="text-red-500">*</span>
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                        เรียน / ถึง <span className="text-rose-500">*</span>
                       </label>
                       <input
                         type="text"
@@ -1342,14 +1342,14 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           setTo(val);
                         }}
                         placeholder="เช่น ผู้ว่าราชการจังหวัดระยอง / นายอำเภอทุกอำเภอ / หัวหน้าส่วนราชการประจำจังหวัด"
-                        className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl px-3.5 py-2 text-xs text-[var(--text-primary)] font-medium focus:border-[var(--primary-color)] outline-none transition-colors"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3.5 py-2 text-xs text-[var(--text-primary)] font-medium focus:border-[var(--border-strong)] outline-none transition-colors"
                       />
                     </div>
 
                     {/* Subject (Key Title) */}
                     <div className="sm:col-span-4">
-                      <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5 flex items-center justify-between">
-                        <span>เรื่อง <span className="text-red-500">*</span></span>
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5 flex items-center justify-between">
+                        <span>เรื่อง <span className="text-rose-500">*</span></span>
                         <span className="text-[11px] text-[var(--text-muted)]">ระบุสาระสำคัญให้ชัดเจน กระชับ ไม่เกิน ๒ บรรทัด</span>
                       </label>
                       <input
@@ -1360,13 +1360,13 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           setSubject(val);
                         }}
                         placeholder="กรอกชื่อเรื่องของหนังสือราชการ..."
-                        className="w-full bg-[var(--bg-overlay)] border-2 border-[var(--border-light)] focus:border-[var(--primary-color)] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[var(--text-primary)] outline-none transition-all"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] focus:border-[var(--border-strong)] rounded-lg px-3.5 py-2.5 text-sm font-semibold text-[var(--text-primary)] outline-none transition-colors"
                       />
                     </div>
 
                     {/* Reference */}
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
                         อ้างถึง (ถ้ามี)
                       </label>
                       <input
@@ -1377,13 +1377,13 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           setRefText(val);
                         }}
                         placeholder="หนังสือที่อ้างถึง เช่น หนังสือจังหวัดระยอง ที่..."
-                        className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                       />
                     </div>
 
                     {/* Attachment */}
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
                         สิ่งที่ส่งมาด้วย (ถ้ามี)
                       </label>
                       <input
@@ -1394,44 +1394,44 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           setAttText(val);
                         }}
                         placeholder="กำหนดการ / บัญชีรายชื่อ / เอกสารแนบ..."
-                        className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Card 2: Rich Text Editor Body */}
-                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] overflow-hidden flex flex-col">
                   {/* Editor Header Bar */}
-                  <div className="bg-[var(--bg-elevated)] border-b border-[var(--border-light)] p-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="bg-[var(--bg-secondary)] border-b border-[var(--border-light)] p-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xs">
+                      <div className="w-6 h-6 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] flex items-center justify-center font-mono font-semibold text-xs">
                         ๒
                       </div>
-                      <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                      <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                         เนื้อความหนังสือราชการ
                       </h3>
                     </div>
 
                     {/* Live Word & Paragraph Stats */}
-                    <div className="flex items-center gap-2 text-[11px] text-[var(--text-secondary)]">
-                      <span className="px-2 py-0.5 rounded-full bg-[var(--bg-overlay)] border border-[var(--border-lighter)]">
+                    <div className="flex items-center gap-2 text-[11px] font-mono tabular-nums text-[var(--text-secondary)]">
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)]">
                         ย่อหน้า: <strong>{(editorContent || '').match(/<p\b/gi)?.length || (editorContent ? 1 : 0)}</strong>
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-[var(--bg-overlay)] border border-[var(--border-lighter)]">
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)]">
                         คำ: <strong>{(editorContent || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length}</strong>
                       </span>
                     </div>
                   </div>
 
                   {/* Editor Toolbar */}
-                  <div className="bg-[var(--bg-overlay)] border-b border-[var(--border-lighter)] p-2 flex flex-wrap items-center gap-1.5">
+                  <div className="bg-[var(--bg-secondary)] border-b border-[var(--border-light)] p-2 flex flex-wrap items-center gap-1.5">
                     {/* Basic text style */}
-                    <div className="flex items-center bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-lg p-0.5">
+                    <div className="flex items-center bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg p-0.5">
                       <button
                         type="button"
                         onClick={() => execCommand('bold')}
-                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--border-lighter)] rounded transition-colors cursor-pointer"
+                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-md transition-colors cursor-pointer"
                         title="ตัวหนา (Ctrl+B)"
                       >
                         <Bold className="w-4 h-4" />
@@ -1439,7 +1439,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                       <button
                         type="button"
                         onClick={() => execCommand('italic')}
-                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--border-lighter)] rounded transition-colors cursor-pointer"
+                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-md transition-colors cursor-pointer"
                         title="ตัวเอียง (Ctrl+I)"
                       >
                         <Italic className="w-4 h-4" />
@@ -1447,7 +1447,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                       <button
                         type="button"
                         onClick={() => execCommand('underline')}
-                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--border-lighter)] rounded transition-colors cursor-pointer"
+                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-md transition-colors cursor-pointer"
                         title="ขีดเส้นใต้ (Ctrl+U)"
                       >
                         <Underline className="w-4 h-4" />
@@ -1455,11 +1455,11 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                     </div>
 
                     {/* Alignment */}
-                    <div className="flex items-center bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-lg p-0.5">
+                    <div className="flex items-center bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg p-0.5">
                       <button
                         type="button"
                         onClick={() => execCommand('justifyLeft')}
-                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--border-lighter)] rounded transition-colors cursor-pointer"
+                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-md transition-colors cursor-pointer"
                         title="จัดชิดซ้าย"
                       >
                         <AlignLeft className="w-4 h-4" />
@@ -1467,7 +1467,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                       <button
                         type="button"
                         onClick={() => execCommand('justifyCenter')}
-                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--border-lighter)] rounded transition-colors cursor-pointer"
+                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-md transition-colors cursor-pointer"
                         title="จัดกึ่งกลาง"
                       >
                         <AlignCenter className="w-4 h-4" />
@@ -1475,7 +1475,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                       <button
                         type="button"
                         onClick={() => execCommand('justifyRight')}
-                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--border-lighter)] rounded transition-colors cursor-pointer"
+                        className="p-1.5 text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-md transition-colors cursor-pointer"
                         title="จัดชิดขวา"
                       >
                         <AlignRight className="w-4 h-4" />
@@ -1483,7 +1483,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                       <button
                         type="button"
                         onClick={() => execCommand('justifyFull')}
-                        className="p-1.5 text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 hover:bg-indigo-500/20 rounded font-semibold transition-colors cursor-pointer"
+                        className="p-1.5 text-[var(--primary-foreground)] bg-[var(--primary-color)] hover:opacity-90 rounded-md font-semibold transition-opacity cursor-pointer"
                         title="จัดเต็มแนว (Justify - มาตรฐานราชการ)"
                       >
                         <AlignJustify className="w-4 h-4" />
@@ -1497,27 +1497,27 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                       <button
                         type="button"
                         onClick={() => setShowPhrasesDropdown(!showPhrasesDropdown)}
-                        className="px-2.5 py-1 text-xs bg-[var(--bg-surface)] border border-[var(--border-light)] hover:border-indigo-500 rounded-lg font-semibold text-[var(--text-primary)] transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 text-xs bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] rounded-lg font-semibold text-[var(--text-primary)] transition-colors flex items-center gap-1 cursor-pointer"
                       >
-                        <span>📌 แทรกวลีราชการ</span>
+                        <span>แทรกวลีราชการ</span>
                         <ChevronDown className="w-3 h-3 text-[var(--text-muted)]" />
                       </button>
 
                       {showPhrasesDropdown && (
-                        <div className="absolute top-full left-0 mt-1.5 w-80 p-3 bg-[var(--bg-surface)] border border-indigo-500/30 rounded-2xl shadow-2xl z-30 space-y-2 animate-fade-in">
-                          <div className="flex items-center justify-between border-b border-[var(--border-lighter)] pb-1.5">
-                            <span className="text-xs font-bold text-[var(--text-primary)]">เลือกวลีมาตรฐานตามระเบียบ</span>
-                            <button onClick={() => setShowPhrasesDropdown(false)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+                        <div className="absolute top-full left-0 mt-1.5 w-80 p-3 bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] z-30 space-y-2 animate-fade-in">
+                          <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-1.5">
+                            <span className="text-xs font-semibold text-[var(--text-primary)]">เลือกวลีมาตรฐานตามระเบียบ</span>
+                            <button onClick={() => setShowPhrasesDropdown(false)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer">
                               <X className="w-3.5 h-3.5" />
                             </button>
                           </div>
 
-                          <div className="flex gap-1 border-b border-[var(--border-lighter)] pb-1.5">
+                          <div className="flex gap-1 border-b border-[var(--border-light)] pb-1.5">
                             <button
                               type="button"
                               onClick={() => setPhraseCategory('openings')}
-                              className={`px-2 py-1 text-[11px] rounded-lg font-medium cursor-pointer ${
-                                phraseCategory === 'openings' ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold' : 'text-[var(--text-secondary)]'
+                              className={`px-2 py-1 text-[11px] rounded-md font-semibold cursor-pointer ${
+                                phraseCategory === 'openings' ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]'
                               }`}
                             >
                               ภาคเหตุ (ต้น)
@@ -1525,8 +1525,8 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                             <button
                               type="button"
                               onClick={() => setPhraseCategory('transitions')}
-                              className={`px-2 py-1 text-[11px] rounded-lg font-medium cursor-pointer ${
-                                phraseCategory === 'transitions' ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold' : 'text-[var(--text-secondary)]'
+                              className={`px-2 py-1 text-[11px] rounded-md font-semibold cursor-pointer ${
+                                phraseCategory === 'transitions' ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]'
                               }`}
                             >
                               ภาคประสงค์ (กลาง)
@@ -1534,8 +1534,8 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                             <button
                               type="button"
                               onClick={() => setPhraseCategory('closings')}
-                              className={`px-2 py-1 text-[11px] rounded-lg font-medium cursor-pointer ${
-                                phraseCategory === 'closings' ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold' : 'text-[var(--text-secondary)]'
+                              className={`px-2 py-1 text-[11px] rounded-md font-semibold cursor-pointer ${
+                                phraseCategory === 'closings' ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]'
                               }`}
                             >
                               ภาคสรุป (ท้าย)
@@ -1548,9 +1548,9 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                                 key={idx}
                                 type="button"
                                 onClick={() => handleInsertPhrase(phrase.text)}
-                                className="w-full text-left p-2 rounded-xl hover:bg-[var(--bg-overlay)] text-xs text-[var(--text-primary)] transition-colors border border-transparent hover:border-[var(--border-light)] cursor-pointer"
+                                className="w-full text-left p-2 rounded-lg hover:bg-[var(--bg-secondary)] text-xs text-[var(--text-primary)] transition-colors border border-transparent hover:border-[var(--border-light)] cursor-pointer"
                               >
-                                <div className="font-bold text-indigo-600 dark:text-indigo-400 text-[11px]">{phrase.label}</div>
+                                <div className="font-semibold text-[var(--text-primary)] text-[11px]">{phrase.label}</div>
                                 <div className="text-[11px] text-[var(--text-secondary)] line-clamp-2 mt-0.5">{phrase.text}</div>
                               </button>
                             ))}
@@ -1564,17 +1564,17 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                       <button
                         type="button"
                         onClick={() => setShowGarudaPanel(!showGarudaPanel)}
-                        className="px-2.5 py-1 text-xs bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 rounded-lg font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+                        className="px-2.5 py-1 text-xs bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                       >
-                        <Crown className="w-3.5 h-3.5" /> <span>ตราครุฑ</span>
-                        <ChevronDown className="w-3 h-3 text-amber-500/70" />
+                        <Crown className="w-3.5 h-3.5 text-amber-500" /> <span>ตราครุฑ</span>
+                        <ChevronDown className="w-3 h-3 text-[var(--text-muted)]" />
                       </button>
 
                       {showGarudaPanel && (
-                        <div className="absolute top-full left-0 mt-1.5 w-64 p-3.5 bg-[var(--bg-surface)] border border-amber-500/40 rounded-2xl shadow-2xl z-30 space-y-3 animate-fade-in">
-                          <div className="text-xs font-bold text-[var(--text-primary)] flex items-center justify-between border-b border-[var(--border-lighter)] pb-1.5">
+                        <div className="absolute top-full left-0 mt-1.5 w-64 p-3.5 bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] z-30 space-y-3 animate-fade-in">
+                          <div className="text-xs font-semibold text-[var(--text-primary)] flex items-center justify-between border-b border-[var(--border-light)] pb-1.5">
                             <span>แทรกตราครุฑในเนื้อหา</span>
-                            <button onClick={() => setShowGarudaPanel(false)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+                            <button onClick={() => setShowGarudaPanel(false)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer">
                               <X className="w-3.5 h-3.5" />
                             </button>
                           </div>
@@ -1609,7 +1609,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           <button
                             type="button"
                             onClick={insertGaruda}
-                            className="w-full bg-amber-500 text-slate-950 text-xs font-bold py-1.5 rounded-xl hover:bg-amber-400 transition-colors shadow-sm cursor-pointer"
+                            className="w-full bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-semibold py-1.5 rounded-lg hover:opacity-90 transition-opacity cursor-pointer"
                           >
                             แทรกลงในเนื้อหา
                           </button>
@@ -1619,9 +1619,9 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                   </div>
 
                   {/* Indentation Visual Hint Bar */}
-                  <div className="bg-[var(--bg-elevated)] border-b border-[var(--border-lighter)] px-5 py-1 text-[10px] text-[var(--text-muted)] flex items-center justify-between">
+                  <div className="bg-[var(--bg-secondary)] border-b border-[var(--border-light)] px-5 py-1 text-[10px] text-[var(--text-muted)] flex items-center justify-between">
                     <span className="flex items-center gap-1">
-                      <span className="inline-block w-4 h-0.5 bg-indigo-500/40"></span>
+                      <span className="inline-block w-4 h-0.5 bg-[var(--border-strong)]"></span>
                       <span>ระยะร่นย่อหน้าตามระเบียบ: <strong>๒.๕ ซม.</strong> (Text Indent 2.5em)</span>
                     </span>
                     <span className="font-mono">TH SarabunPSK ๑๖pt</span>
@@ -1632,7 +1632,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                     ref={editorRef}
                     contentEditable
                     onInput={handleEditorInput}
-                    className="p-6 sm:p-8 min-h-[380px] text-base text-slate-900 dark:text-slate-100 leading-relaxed outline-none focus:ring-0 custom-scrollbar bg-white dark:bg-slate-900 border-none select-text"
+                    className="p-6 sm:p-8 min-h-[380px] text-base text-[var(--text-primary)] leading-relaxed outline-none focus:ring-0 custom-scrollbar bg-[var(--bg-card)] border-none select-text"
                     style={{ 
                       fontFamily: "'Sarabun', 'TH SarabunPSK', sans-serif",
                       fontSize: '16pt',
@@ -1642,13 +1642,13 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                 </div>
 
                 {/* Card 3: Signer & Contact Details */}
-                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-5 shadow-sm space-y-4">
-                  <div className="flex items-center justify-between border-b border-[var(--border-lighter)] pb-3">
+                <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 space-y-4">
+                  <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xs">
+                      <div className="w-6 h-6 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] flex items-center justify-center font-mono font-semibold text-xs">
                         ๓
                       </div>
-                      <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                      <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                         ผู้ลงนามและส่วนราชการเจ้าของเรื่อง
                       </h3>
                     </div>
@@ -1656,7 +1656,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                     <button
                       type="button"
                       onClick={() => setShowContactDetails(!showContactDetails)}
-                      className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1 cursor-pointer"
                     >
                       <span>{showContactDetails ? 'ย่อข้อมูลติดต่อ' : 'แก้ไขข้อมูลติดต่อส่วนท้าย'}</span>
                       {showContactDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -1666,36 +1666,36 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                   {/* Signer Main Inputs */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">
-                        ชื่อ-สกุล ผู้ลงนาม <span className="text-red-500">*</span>
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                        ชื่อ-สกุล ผู้ลงนาม <span className="text-rose-500">*</span>
                       </label>
                       <input
                         type="text"
                         value={signer}
                         onChange={e => setSigner(e.target.value)}
                         placeholder="เช่น นายสมชาย มุ่งมั่นพัฒนา"
-                        className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">
-                        ตำแหน่งผู้ลงนาม <span className="text-red-500">*</span>
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
+                        ตำแหน่งผู้ลงนาม <span className="text-rose-500">*</span>
                       </label>
                       <input
                         type="text"
                         value={signerPos}
                         onChange={e => setSignerPos(e.target.value)}
                         placeholder="เช่น หัวหน้าสำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง"
-                        className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                       />
                     </div>
                   </div>
 
                   {/* Expandable Contact Details */}
                   {showContactDetails && (
-                    <div className="pt-3 border-t border-[var(--border-lighter)] space-y-3 animate-fade-in">
-                      <div className="text-[11px] font-bold text-[var(--text-secondary)] flex items-center gap-1.5">
-                        <Building className="w-3.5 h-3.5 text-indigo-500" /> ข้อมูลส่วนราชการเจ้าของเรื่อง (มุมล่างซ้ายของหนังสือ)
+                    <div className="pt-3 border-t border-[var(--border-light)] space-y-3 animate-fade-in">
+                      <div className="text-[11px] font-semibold text-[var(--text-secondary)] flex items-center gap-1.5">
+                        <Building className="w-3.5 h-3.5 text-[var(--text-muted)]" /> ข้อมูลส่วนราชการเจ้าของเรื่อง (มุมล่างซ้ายของหนังสือ)
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <div>
@@ -1704,7 +1704,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                             type="text"
                             value={orgName}
                             onChange={e => setOrgName(e.target.value)}
-                            className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
+                            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                           />
                         </div>
                         <div>
@@ -1716,7 +1716,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                               const val = autoThaiDocNum ? toThaiNumeral(e.target.value) : e.target.value;
                               setDeptContact(val);
                             }}
-                            className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
+                            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                           />
                         </div>
                         <div>
@@ -1728,7 +1728,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                               const val = autoThaiDocNum ? toThaiNumeral(e.target.value) : e.target.value;
                               setPhone(val);
                             }}
-                            className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none font-mono"
+                            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none font-mono tabular-nums focus:border-[var(--border-strong)]"
                           />
                         </div>
                         <div>
@@ -1737,7 +1737,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                             type="text"
                             value={email}
                             onChange={e => setEmail(e.target.value)}
-                            className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none"
+                            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                           />
                         </div>
                       </div>
@@ -1765,11 +1765,11 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
 
       {/* VIEW: DRAFT HISTORY TAB */}
       {activeTab === 'history' && (
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-5 shadow-sm space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-lighter)] pb-4">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-light)] pb-4">
             <div>
-              <h3 className="text-base font-bold text-[var(--text-primary)] flex items-center gap-2">
-                <History className="w-4 h-4 text-indigo-500" /> ประวัติหนังสือร่างในระบบ
+              <h3 className="text-base font-semibold text-[var(--text-primary)] flex items-center gap-2">
+                <History className="w-4 h-4 text-[var(--text-secondary)]" /> ประวัติหนังสือร่างในระบบ
               </h3>
               <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 รายการแบบร่างที่บันทึกไว้ สามารถกด "แก้ไข" เพื่อดึงข้อมูลกลับมาพิมพ์ต่อได้ทันที
@@ -1785,14 +1785,14 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                   value={historySearch}
                   onChange={e => setHistorySearch(e.target.value)}
                   placeholder="ค้นหาชื่อเรื่อง / เลขที่ / ผู้รับ..."
-                  className="bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none w-56"
+                  className="bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none w-56"
                 />
               </div>
 
               <select
                 value={historyFilterType}
                 onChange={e => setHistoryFilterType(e.target.value)}
-                className="bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none cursor-pointer"
+                className="bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none cursor-pointer"
               >
                 <option value="all">ทุกประเภท</option>
                 <option value="หนังสือส่ง">หนังสือส่ง</option>
@@ -1806,14 +1806,14 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
 
           {filteredHistory.length === 0 ? (
             <div className="text-center py-16 text-[var(--text-muted)] text-sm space-y-2">
-              <History className="w-10 h-10 mx-auto text-slate-400 opacity-40" />
+              <History className="w-10 h-10 mx-auto text-[var(--text-muted)] opacity-40" />
               <p>ยังไม่พบประวัติการร่างหนังสือตามเงื่อนไข</p>
             </div>
           ) : (
             <div className="overflow-x-auto custom-scrollbar">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-lighter)] font-semibold text-[var(--text-secondary)]">
+                  <tr className="bg-[var(--bg-secondary)] border-b border-[var(--border-light)] font-semibold text-[var(--text-secondary)]">
                     <th className="p-3 w-12 text-center">ลำดับ</th>
                     <th className="p-3 w-36">เลขที่หนังสือ</th>
                     <th className="p-3 w-28">วันที่</th>
@@ -1823,17 +1823,17 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                     <th className="p-3 w-44 text-right">การจัดการ</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--border-lighter)]">
+                <tbody className="divide-y divide-[var(--border-light)]">
                   {filteredHistory.map((item, idx) => (
-                    <tr key={item.id} className="hover:bg-[var(--border-lighter)]/30 transition-colors">
-                      <td className="p-3 text-center text-[var(--text-muted)]">{idx + 1}</td>
-                      <td className="p-3 font-mono font-bold text-[var(--text-primary)]">{item.docNum || '-'}</td>
-                      <td className="p-3 text-[var(--text-secondary)]">{thDate(item.date)}</td>
+                    <tr key={item.id} className="hover:bg-[var(--bg-secondary)]/60 transition-colors">
+                      <td className="p-3 text-center font-mono tabular-nums text-[var(--text-muted)]">{idx + 1}</td>
+                      <td className="p-3 font-mono tabular-nums font-semibold text-[var(--text-primary)]">{item.docNum || '-'}</td>
+                      <td className="p-3 font-mono tabular-nums text-[var(--text-secondary)]">{thDate(item.date)}</td>
                       <td className="p-3 font-semibold text-[var(--text-primary)] max-w-xs truncate" title={item.subject}>
                         {item.subject || '-'}
                       </td>
                       <td className="p-3">
-                        <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-blue-500/10 text-blue-500 border border-blue-500/20">
+                        <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-light)]">
                           {item.docType}
                         </span>
                       </td>
@@ -1843,7 +1843,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           {/* Load & Edit */}
                           <button
                             onClick={() => handleLoadDraftToEdit(item)}
-                            className="px-2 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-500 rounded font-semibold transition-colors flex items-center gap-1 cursor-pointer"
+                            className="px-2 py-1 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-md font-semibold transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                             title="โหลดมาทำงานต่อในหน้าจอแก้ไข"
                           >
                             <PenTool className="w-3 h-3" /> แก้ไข
@@ -1852,7 +1852,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           {/* Duplicate */}
                           <button
                             onClick={() => handleDuplicateDraft(item)}
-                            className="p-1.5 text-slate-400 hover:text-indigo-400 hover:bg-indigo-400/10 rounded transition-colors cursor-pointer"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-md transition-colors cursor-pointer"
                             title="ทำสำเนาแบบร่าง"
                           >
                             <Copy className="w-3.5 h-3.5" />
@@ -1880,7 +1880,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                               });
                               setPreviewHtml(html);
                             }}
-                            className="p-1.5 text-blue-400 hover:bg-blue-400/10 rounded transition-colors cursor-pointer"
+                            className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-md transition-colors cursor-pointer"
                             title="ดูตัวอย่างเต็มหน้า"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -1908,7 +1908,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                               });
                               downloadAsDoc(html, `ร่างหนังสือ_${item.subject}`);
                             }}
-                            className="p-1.5 text-emerald-400 hover:bg-emerald-400/10 rounded transition-colors cursor-pointer"
+                            className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-md transition-colors cursor-pointer"
                             title="ส่งออก Word (.docx)"
                           >
                             <FileDown className="w-3.5 h-3.5" />
@@ -1917,7 +1917,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           {/* Delete */}
                           <button
                             onClick={() => handleDeleteDraft(item)}
-                            className="p-1.5 text-red-400 hover:bg-red-400/10 rounded transition-colors cursor-pointer"
+                            className="p-1.5 text-rose-500 hover:bg-rose-500/10 rounded-md transition-colors cursor-pointer"
                             title="ลบแบบร่าง"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1936,8 +1936,8 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
       {/* VIEW: OFFICIAL TEMPLATES LIBRARY TAB */}
       {activeTab === 'templates' && (
         <div className="space-y-6">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-5 shadow-sm">
-            <h3 className="text-base font-bold text-[var(--text-primary)] mb-1">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5">
+            <h3 className="text-base font-semibold text-[var(--text-primary)] mb-1">
               คลังเทมเพลตหนังสือราชการพร้อมใช้งาน (Official Templates Library)
             </h3>
             <p className="text-xs text-[var(--text-secondary)] mb-4">
@@ -1948,20 +1948,20 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               {PRESET_OFFICIAL_TEMPLATES.map(preset => (
                 <div
                   key={preset.id}
-                  className="bg-[var(--bg-overlay)] border border-[var(--border-light)] hover:border-indigo-500/50 rounded-2xl p-4 transition-all duration-200 flex flex-col justify-between group shadow-sm"
+                  className="bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:border-[var(--border-medium)] rounded-[10px] p-4 transition-colors flex flex-col justify-between group"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border-light)]">
                         {preset.category}
                       </span>
                       {preset.urgency !== 'ปกติ' && (
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-red-500/10 text-red-500 border border-red-500/20">
+                        <span className="px-1.5 py-0.5 rounded-md text-[9px] font-semibold bg-rose-500/10 text-rose-500 border border-rose-500/20">
                           {preset.urgency}
                         </span>
                       )}
                     </div>
-                    <h4 className="font-bold text-sm text-[var(--text-primary)] group-hover:text-indigo-500 transition-colors">
+                    <h4 className="font-semibold text-sm text-[var(--text-primary)]">
                       {preset.name}
                     </h4>
                     <p className="text-xs text-[var(--text-secondary)] line-clamp-2">
@@ -1969,11 +1969,11 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[var(--border-lighter)] mt-4 flex items-center justify-between">
+                  <div className="pt-4 border-t border-[var(--border-light)] mt-4 flex items-center justify-between">
                     <span className="text-[11px] text-[var(--text-muted)]">ถึง: {preset.to.split('/')[0]}</span>
                     <button
                       onClick={() => handleLoadPresetTemplate(preset)}
-                      className="px-3 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg transition-opacity flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg transition-opacity flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       โหลดเทมเพลตนี้ <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
@@ -1988,11 +1988,11 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
       {/* AI SMART DRAFT GENERATOR MODAL */}
       {showAiDraftModal && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-elevated)]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-purple-500" />
-                <h3 className="font-bold text-sm text-[var(--text-primary)]">
+                <Sparkles className="w-4 h-4 text-[var(--text-secondary)]" />
+                <h3 className="font-semibold text-sm text-[var(--text-primary)]">
                   ผู้ช่วย AI ร่างหนังสือราชการอัจฉริยะ
                 </h3>
               </div>
@@ -2008,25 +2008,25 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               {!aiDraftResult ? (
                 <>
                   <div>
-                    <label className="block text-xs font-bold text-[var(--text-primary)] mb-1">
-                      ระบุวัตถุประสงค์หรือเรื่องที่ต้องการร่าง <span className="text-red-500">*</span>
+                    <label className="block text-xs font-semibold text-[var(--text-primary)] mb-1">
+                      ระบุวัตถุประสงค์หรือเรื่องที่ต้องการร่าง <span className="text-rose-500">*</span>
                     </label>
                     <input
                       type="text"
                       value={aiTopic}
                       onChange={e => setAiTopic(e.target.value)}
                       placeholder="เช่น ขอเชิญประชุมเตรียมความพร้อมรับมือน้ำท่วมฉับพลัน หรือ ขอความอนุเคราะห์วิทยากร..."
-                      className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:border-indigo-500 outline-none"
+                      className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">ประเภทหนังสือ</label>
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">ประเภทหนังสือ</label>
                       <select
                         value={docType}
                         onChange={e => setDocType(e.target.value)}
-                        className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)] outline-none"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)] outline-none"
                       >
                         <option value="หนังสือส่ง">หนังสือส่ง (หนังสือภายนอก)</option>
                         <option value="บันทึกข้อความ">บันทึกข้อความ (หนังสือภายใน)</option>
@@ -2036,11 +2036,11 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">ความเร่งด่วน</label>
+                      <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">ความเร่งด่วน</label>
                       <select
                         value={urgency}
                         onChange={e => setUrgency(e.target.value)}
-                        className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)] outline-none"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)] outline-none"
                       >
                         <option value="ปกติ">ปกติ</option>
                         <option value="ด่วน">ด่วน</option>
@@ -2051,7 +2051,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
                       สิ่งที่ต้องการให้ผู้รับดำเนินการ (ข้อเสนอ)
                     </label>
                     <input
@@ -2059,12 +2059,12 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                       value={aiObjective}
                       onChange={e => setAiObjective(e.target.value)}
                       placeholder="เช่น เข้าร่วมการประชุมพร้อมมอบหมายผู้แทน ๑ ท่าน หรือ อนุเคราะห์วิทยากร ๒ ท่าน..."
-                      className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:border-indigo-500 outline-none"
+                      className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[var(--text-secondary)] mb-1">
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
                       รายละเอียดเพิ่มเติม / วันเวลา / สถานที่ (ถ้ามี)
                     </label>
                     <textarea
@@ -2072,29 +2072,29 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                       onChange={e => setAiDetails(e.target.value)}
                       placeholder="เช่น วันที่ ๒๐ มีนาคม ๒๕๖๙ เวลา ๐๙.๓๐ น. ณ ห้องประชุมศาลากลางจังหวัด..."
                       rows={2}
-                      className="w-full bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:border-indigo-500 outline-none custom-scrollbar"
+                      className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none custom-scrollbar"
                     />
                   </div>
                 </>
               ) : (
                 <div className="space-y-4">
-                  <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl">
-                    <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
+                  <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+                    <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold text-sm">
                       <CheckCircle2 className="w-4 h-4" /> AI ได้ร่างหนังสือราชการตามโครงสร้าง ๓ ย่อหน้าเรียบร้อยแล้ว
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="text-xs font-bold text-[var(--text-secondary)]">เรื่อง:</div>
-                    <div className="p-2.5 bg-[var(--bg-overlay)] rounded-lg text-xs font-bold text-[var(--text-primary)]">
+                    <div className="text-xs font-semibold text-[var(--text-secondary)]">เรื่อง:</div>
+                    <div className="p-2.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs font-semibold text-[var(--text-primary)]">
                       {aiDraftResult.subject}
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="text-xs font-bold text-[var(--text-secondary)]">เนื้อหาหนังสือ (๓ ย่อหน้า):</div>
+                    <div className="text-xs font-semibold text-[var(--text-secondary)]">เนื้อหาหนังสือ (๓ ย่อหน้า):</div>
                     <div
-                      className="p-4 bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl text-xs leading-relaxed text-[var(--text-primary)] max-h-56 overflow-y-auto custom-scrollbar"
+                      className="p-4 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs leading-relaxed text-[var(--text-primary)] max-h-56 overflow-y-auto custom-scrollbar"
                       dangerouslySetInnerHTML={{ __html: sanitizeHtml(aiDraftResult.bodyHtml) }}
                     />
                   </div>
@@ -2107,19 +2107,19 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               )}
             </div>
 
-            <div className="p-4 border-t border-[var(--border-light)] flex justify-end gap-2 bg-[var(--bg-elevated)]">
+            <div className="p-4 border-t border-[var(--border-light)] flex justify-end gap-2 bg-[var(--bg-secondary)]">
               {!aiDraftResult ? (
                 <>
                   <button
                     onClick={() => setShowAiDraftModal(false)}
-                    className="px-4 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--border-lighter)] cursor-pointer"
+                    className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer"
                   >
                     ยกเลิก
                   </button>
                   <button
                     onClick={handleGenerateAiDraft}
                     disabled={isGeneratingAi}
-                    className="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs font-bold rounded-lg hover:from-purple-500 hover:to-indigo-500 flex items-center gap-1.5 cursor-pointer shadow-sm disabled:opacity-50"
+                    className="px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-semibold rounded-lg hover:opacity-90 flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                   >
                     <Sparkles className="w-4 h-4" /> {isGeneratingAi ? 'กำลังประมวลผลร่าง...' : 'สร้างเนื้อหาด้วย AI'}
                   </button>
@@ -2128,13 +2128,13 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                 <>
                   <button
                     onClick={() => setAiDraftResult(null)}
-                    className="px-4 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--border-lighter)] cursor-pointer"
+                    className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer"
                   >
                     ร่างใหม่อีกครั้ง
                   </button>
                   <button
                     onClick={handleApplyAiDraft}
-                    className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 cursor-pointer shadow-sm"
+                    className="px-5 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <CheckCircle2 className="w-4 h-4" /> นำไปใส่ในแบบร่างทันที
                   </button>
@@ -2148,11 +2148,11 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
       {/* AI AUDIT RESULT DRAWER / MODAL */}
       {showAuditPanel && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-elevated)]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-indigo-500" />
-                <h3 className="font-bold text-sm text-[var(--text-primary)]">
+                <Sparkles className="w-4 h-4 text-[var(--text-secondary)]" />
+                <h3 className="font-semibold text-sm text-[var(--text-primary)]">
                   ผลการตรวจสอบความสมบูรณ์และระเบียบสารบรรณด้วย AI
                 </h3>
               </div>
@@ -2167,7 +2167,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
             <div className="p-6 overflow-y-auto space-y-4 custom-scrollbar">
               {isAuditing && (
                 <div className="flex flex-col items-center justify-center py-12 text-center space-y-3">
-                  <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+                  <div className="w-8 h-8 border-2 border-[var(--text-primary)] border-t-transparent rounded-full animate-spin" />
                   <p className="text-xs text-[var(--text-secondary)]">กำลังตรวจสอบคำผิด ระเบียบสารบรรณ คำราชาศัพท์ และคำลงท้ายอย่างละเอียด...</p>
                 </div>
               )}
@@ -2175,17 +2175,17 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               {!isAuditing && auditResult && (
                 <div className="space-y-4">
                   {/* Score */}
-                  <div className="p-4 bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-lg flex items-center justify-between">
+                  <div className="p-4 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg flex items-center justify-between">
                     <div>
                       <div className="text-xs text-[var(--text-secondary)] font-semibold mb-1">คะแนนความสมบูรณ์ตามระเบียบ</div>
-                      <div className="text-2xl font-black font-mono tabular-nums text-indigo-500">
+                      <div className="text-2xl font-bold font-mono tabular-nums text-[var(--text-primary)]">
                         {auditResult.overallScore} <span className="text-xs text-[var(--text-muted)] font-normal">/ 100</span>
                       </div>
                     </div>
-                    <div className="w-1/2 bg-[var(--border-lighter)] rounded-full h-2.5 overflow-hidden">
+                    <div className="w-1/2 bg-[var(--border-light)] rounded-full h-2 overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${
-                          auditResult.overallScore >= 80 ? 'bg-emerald-500' : auditResult.overallScore >= 50 ? 'bg-amber-500' : 'bg-red-500'
+                          auditResult.overallScore >= 80 ? 'bg-emerald-500' : auditResult.overallScore >= 50 ? 'bg-amber-500' : 'bg-rose-500'
                         }`}
                         style={{ width: `${auditResult.overallScore}%` }}
                       />
@@ -2193,14 +2193,14 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                   </div>
 
                   {/* Summary */}
-                  <p className="text-xs text-[var(--text-secondary)] italic bg-[var(--bg-elevated)] p-3 rounded-lg border border-[var(--border-lighter)]">
+                  <p className="text-xs text-[var(--text-secondary)] italic bg-[var(--bg-secondary)] p-3 rounded-lg border border-[var(--border-light)]">
                     "{auditResult.summary}"
                   </p>
 
                   {/* Closing Word Recommendation */}
                   {auditResult.closingSuggestion && auditResult.closingSuggestion.found && (
                     <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-lg space-y-1.5">
-                      <div className="font-bold text-xs flex items-center gap-1.5 text-amber-800 dark:text-amber-300">
+                      <div className="font-semibold text-xs flex items-center gap-1.5 text-amber-800 dark:text-amber-300">
                         <AlertCircle className="w-4 h-4 text-amber-500" />
                         คำลงท้ายที่ควรปรับปรุงตามหลักระเบียบราชการ
                       </div>
@@ -2224,14 +2224,14 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                           showToast('ปรับปรุงเนื้อหาตามข้อเสนอแนะ AI แล้ว');
                         }
                       }}
-                      className="w-full py-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold rounded-xl hover:from-indigo-500 hover:to-purple-500 shadow transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" /> นำข้อเสนอแนะทั้งหมดไปปรับปรุงแบบร่างทันที
                     </button>
                   )}
 
                   {/* Audit Tabs */}
-                  <div className="flex gap-1 border-b border-[var(--border-lighter)] pb-1">
+                  <div className="flex gap-1 border-b border-[var(--border-light)] pb-1">
                     {([
                       { id: 'all', label: 'ทั้งหมด' },
                       { id: 'spelling', label: `คำผิด (${auditResult.spellingIssues?.length || 0})` },
@@ -2242,9 +2242,9 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                       <button
                         key={tab.id}
                         onClick={() => setActiveAuditTab(tab.id)}
-                        className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-colors cursor-pointer ${
+                        className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors cursor-pointer ${
                           activeAuditTab === tab.id
-                            ? 'bg-indigo-500/10 text-indigo-500 border border-indigo-500/20'
+                            ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                             : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                         }`}
                       >
@@ -2258,15 +2258,15 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                     {/* Spelling issues */}
                     {(activeAuditTab === 'all' || activeAuditTab === 'spelling') && auditResult.spellingIssues && (
                       <div className="space-y-1.5">
-                        <div className="text-xs font-bold text-[var(--text-primary)]">✍️ คำผิดที่ตรวจพบ:</div>
+                        <div className="text-xs font-semibold text-[var(--text-primary)]">คำผิดที่ตรวจพบ:</div>
                         {auditResult.spellingIssues.length === 0 ? (
                           <div className="text-[11px] text-[var(--text-muted)] italic">ไม่พบคำผิดสะกด</div>
                         ) : (
                           auditResult.spellingIssues.map((issue: any, idx: number) => (
-                            <div key={idx} className="p-2.5 bg-[var(--bg-overlay)] border border-[var(--border-lighter)] rounded-xl text-xs flex items-center justify-between">
-                              <span className="line-through text-red-500">"{issue.word}"</span>
-                              <span>➡️</span>
-                              <span className="font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded">"{issue.suggested}"</span>
+                            <div key={idx} className="p-2.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs flex items-center justify-between">
+                              <span className="line-through text-rose-500">"{issue.word}"</span>
+                              <span className="text-[var(--text-muted)]">→</span>
+                              <span className="font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">"{issue.suggested}"</span>
                             </div>
                           ))
                         )}
@@ -2276,13 +2276,13 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                     {/* Format issues */}
                     {(activeAuditTab === 'all' || activeAuditTab === 'format') && auditResult.formatIssues && (
                       <div className="space-y-1.5">
-                        <div className="text-xs font-bold text-[var(--text-primary)]">📐 โครงสร้างและระเบียบ:</div>
+                        <div className="text-xs font-semibold text-[var(--text-primary)]">โครงสร้างและระเบียบ:</div>
                         {auditResult.formatIssues.length === 0 ? (
                           <div className="text-[11px] text-[var(--text-muted)] italic">โครงสร้างถูกต้องตามมาตรฐาน</div>
                         ) : (
                           auditResult.formatIssues.map((issue: any, idx: number) => (
-                            <div key={idx} className="p-2.5 bg-[var(--bg-overlay)] border border-[var(--border-lighter)] rounded-xl text-xs space-y-1">
-                              <div className="font-bold text-[var(--text-primary)]">{issue.issue}</div>
+                            <div key={idx} className="p-2.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs space-y-1">
+                              <div className="font-semibold text-[var(--text-primary)]">{issue.issue}</div>
                               <div className="text-[11px] text-[var(--text-secondary)]">คำแนะนำ: {issue.suggestion}</div>
                             </div>
                           ))
@@ -2294,10 +2294,10 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               )}
             </div>
 
-            <div className="p-4 border-t border-[var(--border-light)] flex justify-end bg-[var(--bg-elevated)]">
+            <div className="p-4 border-t border-[var(--border-light)] flex justify-end bg-[var(--bg-secondary)]">
               <button
                 onClick={() => setShowAuditPanel(false)}
-                className="px-4 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--border-lighter)] cursor-pointer"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer"
               >
                 ปิด
               </button>
@@ -2309,19 +2309,19 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
       {/* AI SARABAN AUTO-FORMAT MODAL */}
       {showAutoFormatModal && autoFormatResult && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] max-w-4xl w-full overflow-hidden flex flex-col max-h-[92vh]">
             {/* Modal Header */}
-            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-gradient-to-r from-amber-500/10 via-[var(--bg-elevated)] to-[var(--bg-elevated)]">
+            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-500 border border-amber-500/30 flex items-center justify-center shrink-0">
-                  <Wand2 className="w-5 h-5" />
+                <div className="w-9 h-9 rounded-lg bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-light)] flex items-center justify-center shrink-0">
+                  <Wand2 className="w-4 h-4 text-amber-500" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-sm text-[var(--text-primary)]">
+                    <h3 className="font-semibold text-sm text-[var(--text-primary)]">
                       AI จัดหน้าตามระเบียบสารบรรณอัตโนมัติ
                     </h3>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                       ระเบียบสำนักนายกรัฐมนตรีฯ
                     </span>
                   </div>
@@ -2332,7 +2332,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               </div>
               <button
                 onClick={() => setShowAutoFormatModal(false)}
-                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 rounded-lg hover:bg-[var(--bg-overlay)] cursor-pointer"
+                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2342,66 +2342,66 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
             <div className="p-5 overflow-y-auto space-y-4 custom-scrollbar flex-1">
               {/* Highlights 4-Box Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <div className="p-3 bg-[var(--bg-overlay)] border border-[var(--border-lighter)] rounded-xl">
+                <div className="p-3 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg">
                   <div className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center gap-1.5">
                     <AlignJustify className="w-3.5 h-3.5 text-amber-500" /> ระยะร่นย่อหน้า
                   </div>
-                  <div className="text-xs font-bold text-[var(--text-primary)] mt-1">๒.๕ ซม. (Indent 2.5em)</div>
-                  <div className="text-[10px] text-emerald-500 mt-0.5 flex items-center gap-1">
+                  <div className="text-xs font-semibold text-[var(--text-primary)] mt-1">๒.๕ ซม. (Indent 2.5em)</div>
+                  <div className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" /> ชิดขอบสองข้าง (Justify)
                   </div>
                 </div>
 
-                <div className="p-3 bg-[var(--bg-overlay)] border border-[var(--border-lighter)] rounded-xl">
+                <div className="p-3 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg">
                   <div className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5 text-indigo-500" /> โครงสร้างเนื้อความ
+                    <BookOpen className="w-3.5 h-3.5 text-[var(--text-secondary)]" /> โครงสร้างเนื้อความ
                   </div>
-                  <div className="text-xs font-bold text-[var(--text-primary)] mt-1">๓ ภาคมาตรฐาน</div>
-                  <div className="text-[10px] text-emerald-500 mt-0.5 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" /> เหตุ • ประสงค์ • สรุป
+                  <div className="text-xs font-semibold text-[var(--text-primary)] mt-1">๓ ภาคมาตรฐาน</div>
+                  <div className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3" /> เหตุ · ประสงค์ · สรุป
                   </div>
                 </div>
 
-                <div className="p-3 bg-[var(--bg-overlay)] border border-[var(--border-lighter)] rounded-xl">
+                <div className="p-3 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg">
                   <div className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-blue-500" /> ตัวเลขไทย
+                    <FileText className="w-3.5 h-3.5 text-[var(--text-secondary)]" /> ตัวเลขไทย
                   </div>
-                  <div className="text-xs font-bold text-[var(--text-primary)] mt-1">๐ - ๙ สารบรรณ</div>
-                  <div className="text-[10px] text-emerald-500 mt-0.5 flex items-center gap-1">
+                  <div className="text-xs font-semibold text-[var(--text-primary)] mt-1">๐ - ๙ สารบรรณ</div>
+                  <div className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" /> แปลงอัตโนมัติครบทุกจุด
                   </div>
                 </div>
 
-                <div className="p-3 bg-[var(--bg-overlay)] border border-[var(--border-lighter)] rounded-xl">
+                <div className="p-3 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg">
                   <div className="text-[11px] font-semibold text-[var(--text-muted)] flex items-center gap-1.5">
-                    <PenTool className="w-3.5 h-3.5 text-purple-500" /> วรรคตอนราชการ
+                    <PenTool className="w-3.5 h-3.5 text-[var(--text-secondary)]" /> วรรคตอนราชการ
                   </div>
-                  <div className="text-xs font-bold text-[var(--text-primary)] mt-1">๑ เคาะ / "นั้น" ๒ เคาะ</div>
-                  <div className="text-[10px] text-emerald-500 mt-0.5 flex items-center gap-1">
+                  <div className="text-xs font-semibold text-[var(--text-primary)] mt-1">๑ เคาะ / "นั้น" ๒ เคาะ</div>
+                  <div className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" /> ถูกต้องตามระเบียบ
                   </div>
                 </div>
               </div>
 
               {/* View Switcher Tabs */}
-              <div className="flex items-center justify-between border-b border-[var(--border-lighter)] pb-2">
+              <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-2">
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setFormatModalTab('compare')}
-                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer flex items-center gap-1.5 ${
                       formatModalTab === 'compare'
-                        ? 'bg-amber-500 text-slate-950 shadow-sm'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-overlay)]'
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]'
                     }`}
                   >
                     <Split className="w-3.5 h-3.5" /> เปรียบเทียบ ก่อน - หลัง
                   </button>
                   <button
                     onClick={() => setFormatModalTab('preview')}
-                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer flex items-center gap-1.5 ${
                       formatModalTab === 'preview'
-                        ? 'bg-amber-500 text-slate-950 shadow-sm'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-overlay)]'
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]'
                     }`}
                   >
                     <Eye className="w-3.5 h-3.5" /> พรีวิวหน้ากระดาษ A4 จริง
@@ -2420,31 +2420,31 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               {formatModalTab === 'compare' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Left: Original */}
-                  <div className="border border-[var(--border-light)] rounded-xl bg-[var(--bg-canvas)] overflow-hidden flex flex-col">
-                    <div className="p-2.5 bg-[var(--bg-overlay)] border-b border-[var(--border-lighter)] flex items-center justify-between">
-                      <span className="text-xs font-bold text-[var(--text-secondary)] flex items-center gap-1.5">
-                        <FileText className="w-3.5 h-3.5 text-slate-400" /> ต้นฉบับเดิม (ก่อนจัดหน้า)
+                  <div className="border border-[var(--border-light)] rounded-lg bg-[var(--bg-secondary)] overflow-hidden flex flex-col">
+                    <div className="p-2.5 bg-[var(--bg-secondary)] border-b border-[var(--border-light)] flex items-center justify-between">
+                      <span className="text-xs font-semibold text-[var(--text-secondary)] flex items-center gap-1.5">
+                        <FileText className="w-3.5 h-3.5 text-[var(--text-muted)]" /> ต้นฉบับเดิม (ก่อนจัดหน้า)
                       </span>
                       <span className="text-[10px] text-[var(--text-muted)]">แบบร่างเดิม</span>
                     </div>
                     <div
-                      className="p-4 text-xs text-[var(--text-secondary)] leading-relaxed max-h-72 overflow-y-auto custom-scrollbar flex-1 bg-white/40 dark:bg-black/20"
+                      className="p-4 text-xs text-[var(--text-secondary)] leading-relaxed max-h-72 overflow-y-auto custom-scrollbar flex-1 bg-[var(--bg-card)]"
                       dangerouslySetInnerHTML={{ __html: sanitizeHtml(originalContentBeforeFormat || 'ไม่มีเนื้อหาเดิม') }}
                     />
                   </div>
 
                   {/* Right: AI Saraban Formatted */}
-                  <div className="border-2 border-amber-500/50 rounded-xl bg-[var(--bg-canvas)] overflow-hidden flex flex-col shadow-md">
-                    <div className="p-2.5 bg-amber-500/15 border-b border-amber-500/30 flex items-center justify-between">
-                      <span className="text-xs font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
+                  <div className="border border-[var(--border-strong)] rounded-lg bg-[var(--bg-secondary)] overflow-hidden flex flex-col">
+                    <div className="p-2.5 bg-[var(--bg-secondary)] border-b border-[var(--border-light)] flex items-center justify-between">
+                      <span className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-amber-500" /> จัดหน้าตามระเบียบสารบรรณแล้ว (AI Formatted)
                       </span>
-                      <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                      <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-md border border-emerald-500/20">
                         พร้อมใช้งาน
                       </span>
                     </div>
                     <div
-                      className="p-4 text-sm text-[var(--text-primary)] leading-relaxed max-h-72 overflow-y-auto custom-scrollbar flex-1 bg-white dark:bg-slate-900"
+                      className="p-4 text-sm text-[var(--text-primary)] leading-relaxed max-h-72 overflow-y-auto custom-scrollbar flex-1 bg-[var(--bg-card)]"
                       style={{ fontFamily: "'Sarabun', 'TH SarabunPSK', sans-serif" }}
                       dangerouslySetInnerHTML={{ __html: sanitizeHtml(autoFormatResult.formattedHtml) }}
                     />
@@ -2454,9 +2454,9 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
 
               {/* View 2: A4 Real Paper Preview */}
               {formatModalTab === 'preview' && (
-                <div className="border border-[var(--border-light)] rounded-xl bg-slate-200 dark:bg-slate-950 p-6 flex justify-center max-h-80 overflow-y-auto custom-scrollbar">
+                <div className="border border-[var(--border-light)] rounded-lg bg-[var(--bg-secondary)] p-6 flex justify-center max-h-80 overflow-y-auto custom-scrollbar">
                   <div
-                    className="bg-white text-black p-8 shadow-xl max-w-[650px] w-full text-sm leading-relaxed"
+                    className="bg-white text-black p-8 max-w-[650px] w-full text-sm leading-relaxed border border-[var(--border-light)]"
                     style={{ fontFamily: "'TH SarabunPSK', 'Sarabun', sans-serif", fontSize: '15pt' }}
                     dangerouslySetInnerHTML={{
                       __html: sanitizeHtml(buildOfficialDoc({
@@ -2485,15 +2485,15 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
 
               {/* Summary of Changes Applied */}
               {autoFormatResult.summaryOfChanges && autoFormatResult.summaryOfChanges.length > 0 && (
-                <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/20 rounded-xl space-y-1.5">
-                  <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/20 rounded-lg space-y-1.5">
+                  <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                     รายการจัดระเบียบสารบรรณที่ดำเนินการ:
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
                     {autoFormatResult.summaryOfChanges.map((change: string, idx: number) => (
                       <div key={idx} className="text-[11px] text-[var(--text-primary)] flex items-start gap-1.5">
-                        <span className="text-emerald-500 mt-0.5">•</span>
+                        <span className="text-emerald-500 mt-0.5">·</span>
                         <span>{change}</span>
                       </div>
                     ))}
@@ -2503,8 +2503,8 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
 
               {/* Applied Rules References */}
               {autoFormatResult.appliedRules && autoFormatResult.appliedRules.length > 0 && (
-                <div className="p-3 bg-[var(--bg-overlay)] border border-[var(--border-lighter)] rounded-xl">
-                  <div className="text-[11px] font-bold text-[var(--text-secondary)] mb-1 flex items-center gap-1.5">
+                <div className="p-3 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg">
+                  <div className="text-[11px] font-semibold text-[var(--text-secondary)] mb-1 flex items-center gap-1.5">
                     <BookOpen className="w-3.5 h-3.5 text-amber-500" /> ข้อกำหนดระเบียบที่ใช้อ้างอิง:
                   </div>
                   <div className="space-y-0.5">
@@ -2519,9 +2519,9 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               )}
 
               {/* Selective Apply Checkboxes */}
-              <div className="p-3.5 bg-[var(--bg-elevated)] border border-[var(--border-light)] rounded-xl space-y-2">
-                <div className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-indigo-500" /> เลือกข้อมูลที่ต้องการนำไปใส่ในแบบร่าง:
+              <div className="p-3.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg space-y-2">
+                <div className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[var(--text-secondary)]" /> เลือกข้อมูลที่ต้องการนำไปใส่ในแบบร่าง:
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <label className="flex items-center gap-2 text-[var(--text-primary)] cursor-pointer">
@@ -2529,7 +2529,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                       type="checkbox"
                       checked={formatOptions.applyBody}
                       onChange={e => setFormatOptions({ ...formatOptions, applyBody: e.target.checked })}
-                      className="rounded text-amber-500 focus:ring-amber-500"
+                      className="rounded text-[var(--primary-color)] focus:ring-0"
                     />
                     <span>นำเนื้อความที่จัดหน้าแล้วไปใส่ในแบบร่าง (Body Content)</span>
                   </label>
@@ -2540,10 +2540,10 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                         type="checkbox"
                         checked={formatOptions.applyDocNum}
                         onChange={e => setFormatOptions({ ...formatOptions, applyDocNum: e.target.checked })}
-                        className="rounded text-amber-500 focus:ring-amber-500"
+                        className="rounded text-[var(--primary-color)] focus:ring-0"
                       />
                       <span>
-                        แปลงเลขที่หนังสือเป็นเลขไทย: <span className="font-bold text-amber-600 dark:text-amber-400 font-mono">"{autoFormatResult.docNumFormatted}"</span>
+                        แปลงเลขที่หนังสือเป็นเลขไทย: <span className="font-semibold text-amber-600 dark:text-amber-400 font-mono">"{autoFormatResult.docNumFormatted}"</span>
                       </span>
                     </label>
                   )}
@@ -2554,7 +2554,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                         type="checkbox"
                         checked={formatOptions.applySubject}
                         onChange={e => setFormatOptions({ ...formatOptions, applySubject: e.target.checked })}
-                        className="rounded text-amber-500 focus:ring-amber-500"
+                        className="rounded text-[var(--primary-color)] focus:ring-0"
                       />
                       <span>ปรับปรุงชื่อเรื่องให้สมบูรณ์ขึ้น: "{autoFormatResult.subjectFormatted}"</span>
                     </label>
@@ -2566,7 +2566,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
                         type="checkbox"
                         checked={formatOptions.applyTo}
                         onChange={e => setFormatOptions({ ...formatOptions, applyTo: e.target.checked })}
-                        className="rounded text-amber-500 focus:ring-amber-500"
+                        className="rounded text-[var(--primary-color)] focus:ring-0"
                       />
                       <span>ปรับปรุงคำขึ้นต้น/ผู้รับ (เรียน): "{autoFormatResult.toFormatted}"</span>
                     </label>
@@ -2576,10 +2576,10 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 border-t border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-elevated)]">
+            <div className="p-4 border-t border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
               <button
                 onClick={() => setShowAutoFormatModal(false)}
-                className="px-4 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-medium rounded-xl hover:bg-[var(--border-lighter)] transition-colors cursor-pointer"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
               >
                 ยกเลิก
               </button>
@@ -2587,7 +2587,7 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
               <div className="flex items-center gap-2">
                 <button
                   onClick={applyAutoFormatChanges}
-                  className="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-bold rounded-xl transition-all shadow-md flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg transition-opacity flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>ยืนยันนำการจัดหน้าสารบรรณไปใช้ในเอกสาร</span>
@@ -2601,10 +2601,10 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
       {/* FULL PREVIEW MODAL */}
       {previewHtml && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-elevated)]">
-              <h3 className="font-bold text-sm text-[var(--text-primary)] flex items-center gap-2">
-                <Eye className="w-4 h-4 text-[var(--primary-color)]" /> ตัวอย่างหนังสือราชการ
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
+              <h3 className="font-semibold text-sm text-[var(--text-primary)] flex items-center gap-2">
+                <Eye className="w-4 h-4 text-[var(--text-secondary)]" /> ตัวอย่างหนังสือราชการ
               </h3>
               <button onClick={() => setPreviewHtml(null)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer">
                 <X className="w-5 h-5" />
@@ -2613,16 +2613,16 @@ export default function DraftLettersView({ user, onSendToSignQueue, prefillData 
             <div className="p-6 sm:p-10 overflow-y-auto flex-1 bg-white text-slate-900 custom-scrollbar flex justify-center">
               <div className="max-w-[760px] w-full" dangerouslySetInnerHTML={{ __html: sanitizeHtml(previewHtml) }} />
             </div>
-            <div className="p-4 border-t border-[var(--border-light)] flex justify-end gap-2 bg-[var(--bg-elevated)]">
+            <div className="p-4 border-t border-[var(--border-light)] flex justify-end gap-2 bg-[var(--bg-secondary)]">
               <button
                 onClick={() => setPreviewHtml(null)}
-                className="px-4 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--border-lighter)] cursor-pointer"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer"
               >
                 ปิด
               </button>
               <button
                 onClick={() => downloadAsDoc(previewHtml, `หนังสือราชการ_${subject || 'ร่าง'}`)}
-                className="px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-medium rounded-lg hover:opacity-90 flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-semibold rounded-lg hover:opacity-90 flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <FileDown className="w-4 h-4" /> ดาวน์โหลด Word (.docx)
               </button>

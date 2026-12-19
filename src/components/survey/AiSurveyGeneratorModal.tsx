@@ -470,7 +470,7 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in text-left">
-      <div className="bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-[10px] w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-2xl overflow-hidden flex flex-col">
         {/* Header */}
         <div className="p-5 bg-[var(--bg-card)] border-b border-[var(--border-light)] text-[var(--text-primary)] flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -496,10 +496,10 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
 
         {/* Body */}
         <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto custom-scrollbar">
-          {/* Preset Prompts Pill Selector */}
+          {/* Preset Prompts Selector */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-[var(--text-secondary)] flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-amber-500" />
+            <label className="text-xs font-semibold text-[var(--text-secondary)] flex items-center gap-1.5">
+              <Layers className="w-4 h-4 text-[var(--text-muted)]" />
               <span>ตัวอย่างหัวข้อแบบสำรวจยอดนิยมสำหรับงาน ปภ. และราชการ:</span>
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -510,16 +510,16 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
                     key={idx}
                     type="button"
                     onClick={() => handleApplyPreset(item)}
-                    className="p-3 text-left rounded-2xl bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] border border-[var(--border-lighter)] hover:border-blue-500/40 transition-all group flex items-start gap-2.5 cursor-pointer shadow-xs"
+                    className="p-3 text-left rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] hover:border-[var(--border-strong)] transition-colors group flex items-start gap-2.5 cursor-pointer"
                   >
-                    <div className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0 group-hover:scale-110 transition-transform">
+                    <div className="p-2 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h4 className="text-xs font-bold text-[var(--text-primary)] group-hover:text-blue-600 transition-colors line-clamp-1">
+                      <h4 className="text-xs font-semibold text-[var(--text-primary)] line-clamp-1">
                         {item.title}
                       </h4>
-                      <p className="text-[10px] text-[var(--text-muted)] line-clamp-2 mt-0.5 leading-relaxed">
+                      <p className="text-[11px] text-[var(--text-muted)] line-clamp-2 mt-0.5 leading-relaxed">
                         {item.desc}
                       </p>
                     </div>
@@ -531,7 +531,7 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
 
           {/* Prompt Input */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-[var(--text-primary)] block">
+            <label className="text-xs font-semibold text-[var(--text-primary)] block">
               ระบุหัวข้อ หรือสิ่งที่ต้องการสำรวจ/ประเมินผล:
             </label>
             <textarea
@@ -539,7 +539,7 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="เช่น แบบประเมินความพึงพอใจการให้บริการประชาชน ณ ศาลากลางจังหวัดระยอง หรือ แบบสำรวจความพร้อมศูนย์พักพิงอุทกภัย..."
-              className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-2xl p-4 text-xs sm:text-sm text-[var(--text-primary)] focus:border-blue-500 outline-none resize-none leading-relaxed shadow-inner"
+              className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-3.5 text-xs sm:text-sm text-[var(--text-primary)] focus:border-[var(--border-strong)] outline-none resize-none leading-relaxed"
             />
           </div>
 
@@ -550,7 +550,7 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
+                className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
               >
                 <option value="satisfaction">ความพึงพอใจการบริการ (Satisfaction - มาตรฐาน ก.พ.ร.)</option>
                 <option value="disaster_readiness">ความพร้อมรับมือสาธารณภัย (Disaster Preparedness)</option>
@@ -561,13 +561,13 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
             </div>
 
             {/* Question Count Selector (1 - 100) */}
-            <div className="space-y-2.5 p-4 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)]">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-                  <Hash className="w-4 h-4 text-blue-500" />
+            <div className="space-y-2.5 p-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                  <Hash className="w-4 h-4 text-[var(--text-muted)]" />
                   <span>จำนวนคำถามที่ต้องการสร้าง (รองรับสูงสุด 100 ข้อ):</span>
                 </label>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <input
                     type="number"
                     min={1}
@@ -577,9 +577,9 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
                       const val = parseInt(e.target.value) || 1;
                       setQuestionCount(Math.min(Math.max(val, 1), 100));
                     }}
-                    className="w-20 px-2.5 py-1 text-center text-sm font-bold bg-[var(--bg-surface)] border border-blue-500/40 rounded-xl text-blue-600 dark:text-blue-400 outline-none"
+                    className="w-20 px-2.5 py-1 text-center text-sm font-mono tabular-nums font-semibold bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                   />
-                  <span className="text-xs font-bold text-[var(--text-muted)]">ข้อ</span>
+                  <span className="text-xs font-medium text-[var(--text-muted)]">ข้อ</span>
                 </div>
               </div>
 
@@ -592,14 +592,14 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
                   step={1}
                   value={questionCount}
                   onChange={(e) => setQuestionCount(Number(e.target.value))}
-                  className="w-full accent-blue-600 h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+                  className="w-full accent-[var(--primary-color)] h-1.5 bg-[var(--bg-elevated)] rounded-lg cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-[var(--text-muted)] font-mono">
+                <div className="flex justify-between text-[10px] text-[var(--text-muted)] font-mono tabular-nums">
                   <span>1 ข้อ</span>
                   <span>25 ข้อ</span>
                   <span>50 ข้อ</span>
                   <span>75 ข้อ</span>
-                  <span className="font-bold text-blue-600 dark:text-blue-400">100 ข้อ</span>
+                  <span className="font-semibold text-[var(--text-primary)]">100 ข้อ</span>
                 </div>
               </div>
 
@@ -611,10 +611,10 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
                     key={cnt}
                     type="button"
                     onClick={() => setQuestionCount(cnt)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-mono tabular-nums font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       questionCount === cnt
-                        ? 'bg-blue-600 text-white shadow-xs'
-                        : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-lighter)]'
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                        : 'bg-[var(--bg-card)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)]'
                     }`}
                   >
                     {cnt} ข้อ {cnt === 10 ? '(ก.พ.ร.)' : ''}
@@ -625,13 +625,13 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
           </div>
 
           {/* Toggles */}
-          <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-[var(--border-lighter)]">
+          <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[var(--border-light)]">
             <label className="flex items-center gap-2 cursor-pointer text-xs text-[var(--text-secondary)]">
               <input
                 type="checkbox"
                 checked={includeMatrix}
                 onChange={(e) => setIncludeMatrix(e.target.checked)}
-                className="rounded text-blue-600 focus:ring-0 cursor-pointer"
+                className="rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
               />
               <span>แทรกตารางเมทริกซ์ให้คะแนน 5 ระดับ (Likert Scale)</span>
             </label>
@@ -641,7 +641,7 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
                 type="checkbox"
                 checked={includeRating}
                 onChange={(e) => setIncludeRating(e.target.checked)}
-                className="rounded text-blue-600 focus:ring-0 cursor-pointer"
+                className="rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
               />
               <span>แทรกคำถามให้คะแนนดาว (Star Rating)</span>
             </label>
@@ -649,10 +649,10 @@ export const AiSurveyGeneratorModal: React.FC<AiSurveyGeneratorModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-6 border-t border-[var(--border-lighter)] bg-[var(--bg-surface)] flex items-center justify-between">
+        <div className="p-5 border-t border-[var(--border-light)] bg-[var(--bg-secondary)] flex items-center justify-between">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-lg text-xs font-medium text-[var(--text-secondary)] bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             ยกเลิก
           </button>

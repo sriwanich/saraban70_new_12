@@ -286,22 +286,22 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
         </div>
       )}
       {/* Top Header & Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-[var(--bg-card)] border border-[var(--border-light)] p-4 rounded-[10px]">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onCancel}
-            className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl transition-colors"
+            className="p-2 hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg transition-colors cursor-pointer"
             title="กลับไปหน้ารายการ"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Shield className="w-5 h-5 text-blue-600" />
+            <h2 className="text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
+              <Shield className="w-5 h-5 text-[var(--text-primary)]" />
               {initialData?.id ? 'แก้ไขประกาศเขตภัยพิบัติ' : 'ออกประกาศเขตพื้นที่ประสบสาธารณภัย & ให้ความช่วยเหลือ'}
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[var(--text-muted)]">
               กองอำนวยการป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง (กปภ.จ.ระยอง)
             </p>
           </div>
@@ -312,21 +312,21 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
           <button
             type="button"
             onClick={handleOpenIncidentModal}
-            className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/30 dark:hover:bg-rose-900/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-semibold rounded-xl flex items-center gap-2 transition-all shadow-sm"
+            className="px-3.5 py-2 bg-rose-500/10 hover:bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20 text-xs font-semibold rounded-lg flex items-center gap-2 transition-colors cursor-pointer"
           >
-            <AlertTriangle className="w-4 h-4 text-rose-600" />
+            <AlertTriangle className="w-4 h-4 text-rose-500" />
             <span>ดึงจากรายงานเหตุด่วน</span>
           </button>
 
           {/* View Mode Toggle */}
-          <div className="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+          <div className="hidden lg:flex items-center bg-[var(--bg-secondary)] border border-[var(--border-light)] p-1 rounded-lg">
             <button
               type="button"
               onClick={() => setActiveTab('editor')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === 'editor' 
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' 
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' 
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               แก้ไขข้อมูล
@@ -334,10 +334,10 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
             <button
               type="button"
               onClick={() => setActiveTab('split')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === 'split' 
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' 
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' 
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               แก้ไขควบคู่ตัวอย่าง (Split)
@@ -345,10 +345,10 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
             <button
               type="button"
               onClick={() => setActiveTab('preview')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === 'preview' 
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs' 
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' 
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               ตัวอย่างกระดาษ A4
@@ -374,8 +374,8 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
         {(activeTab === 'editor' || activeTab === 'split') && (
           <div className={`${activeTab === 'split' ? 'lg:col-span-6 xl:col-span-5' : 'max-w-4xl mx-auto w-full'} flex flex-col gap-6`}>
             {/* 1. Announcement Type Selector */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2.5">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5">
+              <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider mb-2.5">
                 ๑. ประเภทประกาศสาธารณภัย (ระเบียบ/กฎหมายที่เกี่ยวข้อง)
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -387,14 +387,14 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                       key={tKey}
                       type="button"
                       onClick={() => handleTypeChange(tKey)}
-                      className={`text-left p-3 rounded-xl border text-xs transition-all ${
+                      className={`text-left p-3 rounded-lg border text-xs transition-colors cursor-pointer ${
                         isSelected 
-                          ? 'bg-blue-50/70 dark:bg-blue-950/40 border-blue-500 text-blue-900 dark:text-blue-200 shadow-xs' 
-                          : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
+                          ? 'bg-[var(--bg-elevated)] border-[var(--primary-color)] text-[var(--text-primary)]' 
+                          : 'border-[var(--border-light)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
                       }`}
                     >
-                      <div className="font-bold mb-0.5">{meta.label}</div>
-                      <div className="text-[10px] text-slate-500 dark:text-slate-400">{meta.description}</div>
+                      <div className="font-bold mb-0.5 text-[var(--text-primary)]">{meta.label}</div>
+                      <div className="text-[10px] text-[var(--text-muted)]">{meta.description}</div>
                     </button>
                   );
                 })}
@@ -402,14 +402,14 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
             </div>
 
             {/* 2. Disaster Type & Cause Details */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 flex flex-col gap-4">
+              <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                 ๒. ข้อมูลประเภทภัย และสาเหตุการเกิดเหตุ
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                     ประเภทภัยพิบัติหลัก
                   </label>
                   <select
@@ -422,7 +422,7 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                         title: updateAutoTitle(dt, prev.affectedAreas, prev.announcementType)
                       }));
                     }}
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-blue-500"
+                    className="w-full text-xs p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] outline-none focus:border-[var(--border-medium)]"
                   >
                     {DISASTER_TYPES.map(dt => (
                       <option key={dt} value={dt}>{dt}</option>
@@ -431,7 +431,7 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                     ประเภทย่อย / ลักษณะภัย (ถ้ามี)
                   </label>
                   <input
@@ -439,13 +439,13 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                     value={formData.disasterTypeSub || ''}
                     onChange={(e) => setFormData(prev => ({ ...prev, disasterTypeSub: e.target.value }))}
                     placeholder="เช่น น้ำท่วมขังและน้ำป่าไหลหลาก"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-blue-500"
+                    className="w-full text-xs p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] outline-none focus:border-[var(--border-medium)]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                   สาเหตุการเกิดภัย (จะนำไปเติมในย่อหน้าที่ ๑)
                 </label>
                 <textarea
@@ -453,13 +453,13 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                   value={formData.incidentCause}
                   onChange={(e) => setFormData(prev => ({ ...prev, incidentCause: e.target.value }))}
                   placeholder="เช่น หย่อมความกดอากาศต่ำกำลังแรงบริเวณชายฝั่งประเทศเวียดนามตอนกลางจะเคลื่อนเข้าปกคลุม ภาคตะวันออก ทำให้ฝนตกหนักหลายพื้นที่และเกิดน้ำท่วมขัง"
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-blue-500"
+                  className="w-full text-xs p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] outline-none focus:border-[var(--border-medium)]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                     วันที่เริ่มเกิดเหตุ
                   </label>
                   <input
@@ -467,11 +467,11 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                     value={formData.incidentStartDate}
                     onChange={(e) => setFormData(prev => ({ ...prev, incidentStartDate: e.target.value }))}
                     placeholder="๒๕ กันยายน ๒๕๖๙"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200"
+                    className="w-full text-xs p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] outline-none focus:border-[var(--border-medium)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                     เวลาที่เริ่มเกิดเหตุ
                   </label>
                   <input
@@ -479,22 +479,22 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                     value={formData.incidentStartTime || ''}
                     onChange={(e) => setFormData(prev => ({ ...prev, incidentStartTime: e.target.value }))}
                     placeholder="๐๗.๐๐ น."
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200"
+                    className="w-full text-xs p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] outline-none focus:border-[var(--border-medium)]"
                   />
                 </div>
               </div>
             </div>
 
             {/* 3. Affected Areas Breakdown (Amphoe, Tambon, Muban) */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 flex flex-col gap-4">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                   ๓. พื้นที่ประสบภัย (อำเภอในจังหวัดระยอง)
                 </label>
                 <button
                   type="button"
                   onClick={handleAddArea}
-                  className="px-2.5 py-1 bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 rounded-lg text-xs font-semibold flex items-center gap-1 hover:bg-blue-100 transition-colors"
+                  className="px-2.5 py-1 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   เพิ่มอำเภอ
@@ -502,17 +502,17 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
               </div>
 
               {formData.affectedAreas.map((area, index) => (
-                <div key={index} className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 flex flex-col gap-3">
+                <div key={index} className="p-3.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] flex flex-col gap-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-blue-600" />
+                    <span className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                       พื้นที่อันดับที่ {index + 1}: อำเภอ{area.amphoe}
                     </span>
                     {formData.affectedAreas.length > 1 && (
                       <button
                         type="button"
                         onClick={() => handleRemoveArea(index)}
-                        className="text-rose-500 hover:text-rose-700 p-1 rounded-md transition-colors"
+                        className="text-rose-500 hover:text-rose-600 p-1 rounded-md transition-colors cursor-pointer"
                         title="ลบอำเภอนี้"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -522,11 +522,11 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <div>
-                      <label className="text-[11px] text-slate-500 block mb-0.5">เลือกอำเภอ</label>
+                      <label className="text-[11px] text-[var(--text-muted)] block mb-0.5">เลือกอำเภอ</label>
                       <select
                         value={area.amphoe}
                         onChange={(e) => handleUpdateArea(index, 'amphoe', e.target.value)}
-                        className="w-full text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                        className="w-full text-xs p-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)]"
                       >
                         {RAYONG_DISTRICTS.map(d => (
                           <option key={d.name} value={d.name}>{d.name}</option>
@@ -535,71 +535,71 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                     </div>
 
                     <div>
-                      <label className="text-[11px] text-slate-500 block mb-0.5">จำนวนตำบล</label>
+                      <label className="text-[11px] text-[var(--text-muted)] block mb-0.5">จำนวนตำบล</label>
                       <input
                         type="text"
                         value={area.tambonsCount || ''}
                         onChange={(e) => handleUpdateArea(index, 'tambonsCount', e.target.value)}
                         placeholder="๑๕"
-                        className="w-full text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                        className="w-full text-xs p-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)]"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[11px] text-slate-500 block mb-0.5">จำนวนหมู่บ้าน</label>
+                      <label className="text-[11px] text-[var(--text-muted)] block mb-0.5">จำนวนหมู่บ้าน</label>
                       <input
                         type="text"
                         value={area.mubansCount || ''}
                         onChange={(e) => handleUpdateArea(index, 'mubansCount', e.target.value)}
                         placeholder="๑๔๗"
-                        className="w-full text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                        className="w-full text-xs p-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)]"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[11px] text-slate-500 block mb-0.5">จำนวนชุมชน</label>
+                      <label className="text-[11px] text-[var(--text-muted)] block mb-0.5">จำนวนชุมชน</label>
                       <input
                         type="text"
                         value={area.communitiesCount || ''}
                         onChange={(e) => handleUpdateArea(index, 'communitiesCount', e.target.value)}
                         placeholder="๑๖"
-                        className="w-full text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                        className="w-full text-xs p-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[11px] text-slate-500 block mb-0.5">ระบุตำบล/หมู่บ้านละเอียด (ถ้ามี)</label>
+                      <label className="text-[11px] text-[var(--text-muted)] block mb-0.5">ระบุตำบล/หมู่บ้านละเอียด (ถ้ามี)</label>
                       <input
                         type="text"
                         value={area.mubansDetail || ''}
                         onChange={(e) => handleUpdateArea(index, 'mubansDetail', e.target.value)}
                         placeholder="เช่น (หมู่ที่ ๑ - ๑๖ ตำบลตะพง)"
-                        className="w-full text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                        className="w-full text-xs p-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)]"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[11px] text-slate-500 block mb-0.5">วันเวลาเกิดเหตุของพื้นที่นี้</label>
+                      <label className="text-[11px] text-[var(--text-muted)] block mb-0.5">วันเวลาเกิดเหตุของพื้นที่นี้</label>
                       <input
                         type="text"
                         value={area.incidentDateText || ''}
                         onChange={(e) => handleUpdateArea(index, 'incidentDateText', e.target.value)}
                         placeholder="เมื่อวันที่ ๒๕ กันยายน ๒๕๖๙ เวลา ๐๗.๐๐ น."
-                        className="w-full text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                        className="w-full text-xs p-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-[11px] text-slate-500 block mb-0.5">สถานะภัยในพื้นที่นี้</label>
+                    <label className="text-[11px] text-[var(--text-muted)] block mb-0.5">สถานะภัยในพื้นที่นี้</label>
                     <input
                       type="text"
                       value={area.statusText || ''}
                       onChange={(e) => handleUpdateArea(index, 'statusText', e.target.value)}
                       placeholder="ภัยยังไม่สิ้นสุด หรือ สถานการณ์คลี่คลายแล้ว"
-                      className="w-full text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+                      className="w-full text-xs p-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)]"
                     />
                   </div>
                 </div>
@@ -607,40 +607,40 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
             </div>
 
             {/* 4. Document Heading & Signer Customization */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 flex flex-col gap-4">
+              <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                 ๔. ข้อมูลหัวประกาศ วันที่ประกาศ และผู้ลงนาม
               </label>
 
               <div>
-                <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                   หัวข้อเรื่องประกาศ (แสดงใต้หัวประกาศ)
                 </label>
                 <input
                   type="text"
                   value={formData.title}
                   onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200"
+                  className="w-full text-xs p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="text-[11px] text-slate-500 block mb-0.5">วันที่ประกาศ ณ</label>
+                  <label className="text-[11px] text-[var(--text-muted)] block mb-0.5">วันที่ประกาศ ณ</label>
                   <input
                     type="text"
                     value={formData.announcementDay}
                     onChange={(e) => setFormData(prev => ({ ...prev, announcementDay: e.target.value }))}
                     placeholder="๒๖"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                    className="w-full text-xs p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-500 block mb-0.5">เดือน</label>
+                  <label className="text-[11px] text-[var(--text-muted)] block mb-0.5">เดือน</label>
                   <select
                     value={formData.announcementMonth}
                     onChange={(e) => setFormData(prev => ({ ...prev, announcementMonth: e.target.value }))}
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                    className="w-full text-xs p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
                   >
                     {thaiMonths.map(m => (
                       <option key={m} value={m}>{m}</option>
@@ -648,62 +648,62 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                   </select>
                 </div>
                 <div>
-                  <label className="text-[11px] text-slate-500 block mb-0.5">พ.ศ.</label>
+                  <label className="text-[11px] text-[var(--text-muted)] block mb-0.5">พ.ศ.</label>
                   <input
                     type="text"
                     value={formData.announcementYear}
                     onChange={(e) => setFormData(prev => ({ ...prev, announcementYear: e.target.value }))}
                     placeholder="๒๕๖๙"
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                    className="w-full text-xs p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                     ชื่อผู้มีอำนาจลงนาม
                   </label>
                   <input
                     type="text"
                     value={formData.signerName}
                     onChange={(e) => setFormData(prev => ({ ...prev, signerName: e.target.value }))}
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                    className="w-full text-xs p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                  <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">
                     ตำแหน่งหลัก
                   </label>
                   <input
                     type="text"
                     value={formData.signerPosition}
                     onChange={(e) => setFormData(prev => ({ ...prev, signerPosition: e.target.value }))}
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                    className="w-full text-xs p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-[var(--bg-secondary)] rounded-lg border border-[var(--border-light)] text-xs">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={formData.showSignatureImage}
                     onChange={(e) => setFormData(prev => ({ ...prev, showSignatureImage: e.target.checked }))}
-                    className="rounded text-blue-600 focus:ring-blue-500"
+                    className="rounded accent-[var(--primary-color)]"
                   />
-                  <span className="font-medium text-slate-700 dark:text-slate-300">แสดงลายมือชื่อสแกนน้ำเงินต้นฉบับ</span>
+                  <span className="font-medium text-[var(--text-primary)]">แสดงลายมือชื่อสแกนน้ำเงินต้นฉบับ</span>
                 </label>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-500">สีข้อความชื่อผู้ลงนาม:</span>
+                  <span className="text-[var(--text-muted)]">สีข้อความชื่อผู้ลงนาม:</span>
                   <button
                     type="button"
                     onClick={() => setFormData(prev => ({ ...prev, signerInkColor: 'blue' }))}
-                    className={`px-2.5 py-1 rounded-md font-medium text-[11px] ${
+                    className={`px-2.5 py-1 rounded-md font-medium text-[11px] cursor-pointer ${
                       formData.signerInkColor === 'blue' 
-                        ? 'bg-blue-600 text-white' 
-                        : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' 
+                        : 'bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)]'
                     }`}
                   >
                     น้ำเงิน (หมึกจริง)
@@ -711,10 +711,10 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                   <button
                     type="button"
                     onClick={() => setFormData(prev => ({ ...prev, signerInkColor: 'black' }))}
-                    className={`px-2.5 py-1 rounded-md font-medium text-[11px] ${
+                    className={`px-2.5 py-1 rounded-md font-medium text-[11px] cursor-pointer ${
                       formData.signerInkColor === 'black' 
-                        ? 'bg-slate-900 text-white' 
-                        : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]' 
+                        : 'bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)]'
                     }`}
                   >
                     ดำล้วน
@@ -724,16 +724,16 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
             </div>
 
             {/* 5. Signed Official PDF Attachment */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col gap-3">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-5 flex flex-col gap-3">
+              <label className="block text-xs font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                 ๕. แนบไฟล์ PDF ประกาศต้นฉบับที่ลงนามแล้ว (ถ้ามี)
               </label>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[var(--text-muted)]">
                 เมื่อผู้ว่าราชการจังหวัดหรือผู้อำนวยการจังหวัดลงนามจริงแล้ว สามารถสแกนและอัปโหลดไฟล์ PDF เพื่อให้ประชาชนและหน่วยงานดาวน์โหลดฉบับประทับตราได้
               </p>
 
               <div className="flex items-center gap-3">
-                <label className="cursor-pointer px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium rounded-xl border border-slate-300 dark:border-slate-700 flex items-center gap-2 transition-colors">
+                <label className="cursor-pointer px-4 py-2 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] text-xs font-medium rounded-lg border border-[var(--border-light)] flex items-center gap-2 transition-colors">
                   <Upload className="w-4 h-4" />
                   <span>{uploadingPdf ? 'กำลังอัปโหลด...' : 'เลือกไฟล์ PDF ต้นฉบับ'}</span>
                   <input
@@ -746,14 +746,14 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                 </label>
 
                 {formData.signedPdfUrl && (
-                  <div className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800">
+                  <div className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-500/20">
                     <FileCheck className="w-4 h-4" />
                     <span className="truncate max-w-[200px]">{formData.signedPdfFileName || 'ไฟล์ PDF แนบสำเร็จ'}</span>
                     <a
                       href={formData.signedPdfUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-blue-600 underline ml-1"
+                      className="text-[var(--text-primary)] underline ml-1"
                     >
                       เปิดดู
                     </a>
@@ -766,9 +766,9 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
 
         {/* Paper Preview Column */}
         {(activeTab === 'preview' || activeTab === 'split') && (
-          <div className={`${activeTab === 'split' ? 'lg:col-span-6 xl:col-span-7' : 'w-full'} flex flex-col items-center overflow-x-auto p-2 bg-slate-100/60 dark:bg-slate-950/40 rounded-2xl border border-slate-200/80 dark:border-slate-800`}>
-            <div className="text-xs font-medium text-slate-500 mb-3 flex items-center gap-1.5">
-              <Eye className="w-4 h-4 text-blue-600" />
+          <div className={`${activeTab === 'split' ? 'lg:col-span-6 xl:col-span-7' : 'w-full'} flex flex-col items-center overflow-x-auto p-3 bg-[var(--bg-secondary)] rounded-[10px] border border-[var(--border-light)]`}>
+            <div className="text-xs font-medium text-[var(--text-muted)] mb-3 flex items-center gap-1.5">
+              <Eye className="w-4 h-4 text-[var(--text-primary)]" />
               <span>ตัวอย่างหน้ากระดาษ A4 เหมือนต้นฉบับราชการ (Auto Render)</span>
             </div>
             <DisasterAnnouncementPaper data={formData} />
@@ -779,35 +779,35 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
       {/* Modal: Pull Data from Urgent Incident Report */}
       {showIncidentModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-6 shadow-2xl animate-scale-in max-h-[85vh] flex flex-col">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] max-w-2xl w-full p-6 animate-scale-in max-h-[85vh] flex flex-col">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-light)]">
               <div className="flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-rose-600" />
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <AlertTriangle className="w-5 h-5 text-rose-500" />
+                <h3 className="text-base font-bold text-[var(--text-primary)]">
                   เลือกรายงานเหตุด่วนเพื่อออกประกาศ
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowIncidentModal(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 text-lg font-bold"
+                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 text-lg font-bold cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
-            <p className="text-xs text-slate-500 dark:text-slate-400 my-3">
+            <p className="text-xs text-[var(--text-muted)] my-3">
               ระบบจะดึงชนิดภัย สถานที่เกิดภัย (อำเภอ/ตำบล/หมู่บ้าน) วันเวลา และความเสียหายเบื้องต้นมาเติมลงในร่างประกาศอัตโนมัติ
             </p>
 
             <div className="flex-1 overflow-y-auto space-y-2.5 pr-1">
               {loadingIncidents ? (
-                <div className="p-8 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
-                  <RefreshCw className="w-4 h-4 animate-spin text-blue-600" />
+                <div className="p-8 text-center text-xs text-[var(--text-muted)] flex items-center justify-center gap-2">
+                  <RefreshCw className="w-4 h-4 animate-spin text-[var(--text-primary)]" />
                   กำลังโหลดรายการเหตุด่วน...
                 </div>
               ) : urgentIncidents.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-400">
+                <div className="p-8 text-center text-xs text-[var(--text-muted)]">
                   ไม่พบรายงานเหตุด่วนในระบบ สามารถกรอกข้อมูลลงในฟอร์มประกาศได้โดยตรง
                 </div>
               ) : (
@@ -815,26 +815,26 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
                   <div
                     key={inc.id}
                     onClick={() => handleSelectUrgentIncident(inc)}
-                    className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:bg-blue-50/50 dark:hover:bg-blue-950/30 cursor-pointer transition-all flex items-start justify-between gap-3 group"
+                    className="p-3.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] hover:border-[var(--border-medium)] hover:bg-[var(--bg-elevated)] cursor-pointer transition-colors flex items-start justify-between gap-3 group"
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-blue-600">
+                        <span className="font-bold text-xs text-[var(--text-primary)]">
                           {inc.docNumber || 'เหตุด่วนสาธารณภัย'}
                         </span>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
                           {Array.isArray(inc.incidentTypes) ? inc.incidentTypes.join(', ') : inc.incidentTypes || 'สาธารณภัย'}
                         </span>
                         {inc.severity && (
-                          <span className="text-[10px] text-slate-500">
+                          <span className="text-[10px] text-[var(--text-muted)]">
                             ระดับ: {inc.severity}
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1 mb-1">
+                      <div className="text-xs text-[var(--text-secondary)] line-clamp-1 mb-1">
                         {inc.location || 'ไม่ระบุสถานที่'}
                       </div>
-                      <div className="text-[11px] text-slate-400 flex items-center gap-3">
+                      <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-3">
                         <span>วันที่เกิดเหตุ: {inc.startDate || '-'} {inc.startTime ? `(${inc.startTime} น.)` : ''}</span>
                         {inc.affectedPeople && <span>ผู้เดือดร้อน: {inc.affectedPeople} คน</span>}
                       </div>
@@ -842,7 +842,7 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
 
                     <button
                       type="button"
-                      className="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs font-semibold shrink-0 group-hover:bg-blue-700 shadow-xs"
+                      className="px-3 py-1.5 bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90 rounded-lg text-xs font-semibold shrink-0 cursor-pointer transition-opacity"
                     >
                       เลือกรายการนี้
                     </button>
@@ -851,11 +851,11 @@ export const DisasterAnnouncementEditor: React.FC<DisasterAnnouncementEditorProp
               )}
             </div>
 
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+            <div className="pt-3 border-t border-[var(--border-light)] flex justify-end">
               <button
                 type="button"
                 onClick={() => setShowIncidentModal(false)}
-                className="py-1.5 px-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold rounded-xl"
+                className="py-1.5 px-4 bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-semibold rounded-lg cursor-pointer transition-colors"
               >
                 ปิดหน้าต่าง
               </button>

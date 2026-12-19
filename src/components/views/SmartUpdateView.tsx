@@ -39,11 +39,11 @@ interface SmartUpdateViewProps {
 }
 
 const CATEGORY_META: Record<string, { label: string; badge: string; tone: string }> = {
-  A_STATIC_NO_BUILD: { label: 'A · Static', badge: 'ไม่ต้อง Build', tone: 'text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10' },
-  B_PARTIAL_BUILD: { label: 'B · Frontend', badge: 'Vite Build', tone: 'text-sky-600 dark:text-sky-400 border-sky-500/30 bg-sky-500/10' },
-  C_RUNTIME_PLUGIN: { label: 'C · Plugin', badge: 'Runtime', tone: 'text-violet-600 dark:text-violet-400 border-violet-500/30 bg-violet-500/10' },
-  D_CORE_WORKER: { label: 'D · Core', badge: 'Restart', tone: 'text-amber-600 dark:text-amber-400 border-amber-500/30 bg-amber-500/10' },
-  E_CONFIG_RELOAD: { label: 'E · Config', badge: 'Hot Reload', tone: 'text-[var(--text-primary)] border-[var(--border-light)] bg-[var(--bg-elevated)]' },
+  A_STATIC_NO_BUILD: { label: 'A · Static', badge: 'ไม่ต้อง Build', tone: 'text-emerald-700 dark:text-emerald-400 border-[var(--border-light)] bg-[var(--bg-elevated)]' },
+  B_PARTIAL_BUILD: { label: 'B · Frontend', badge: 'Vite Build', tone: 'text-[var(--text-primary)] border-[var(--border-light)] bg-[var(--bg-elevated)]' },
+  C_RUNTIME_PLUGIN: { label: 'C · Plugin', badge: 'Runtime', tone: 'text-[var(--text-primary)] border-[var(--border-light)] bg-[var(--bg-elevated)]' },
+  D_CORE_WORKER: { label: 'D · Core', badge: 'Hot-Reload', tone: 'text-amber-700 dark:text-amber-400 border-[var(--border-light)] bg-[var(--bg-elevated)]' },
+  E_CONFIG_RELOAD: { label: 'E · Config', badge: 'Hot-Reload', tone: 'text-[var(--text-secondary)] border-[var(--border-light)] bg-[var(--bg-elevated)]' },
   F_PROTECTED: { label: 'F · Protected', badge: 'ป้องกันแก้ไข', tone: 'text-rose-600 dark:text-rose-400 border-rose-500/30 bg-rose-500/10' },
 };
 
@@ -1195,23 +1195,28 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
 
       {notice && (
         <div
-          className={`flex items-center justify-between gap-3 px-4 py-3 rounded-lg border text-xs ${
-            notice.type === 'success'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-              : notice.type === 'error'
-              ? 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-              : 'border-[var(--border-light)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+          className={`flex items-center justify-between gap-3 px-4 py-3 rounded-[10px] border text-xs bg-[var(--bg-card)] ${
+            notice.type === 'error'
+              ? 'border-rose-500/40 text-rose-700 dark:text-rose-300'
+              : 'border-[var(--border-light)] text-[var(--text-primary)]'
           }`}
         >
-          <span className="flex items-center gap-2">
+          <span className="flex items-center gap-2.5 min-w-0">
             {notice.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            ) : notice.type === 'error' ? (
+              <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
             ) : (
-              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[var(--text-secondary)] shrink-0" />
             )}
-            {notice.text}
+            <span className="leading-relaxed">{notice.text}</span>
           </span>
-          <button type="button" onClick={() => setNotice(null)} className="p-0.5 hover:opacity-70">
+          <button
+            type="button"
+            onClick={() => setNotice(null)}
+            className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors shrink-0 cursor-pointer"
+            aria-label="ปิดการแจ้งเตือน"
+          >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -1284,7 +1289,7 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
 
       {/* Horizontal Tab Bar */}
       {!authRequired && (
-      <div className="flex items-center gap-1 border-b border-[var(--border-light)] overflow-x-auto">
+      <div className="flex items-center gap-1 border-b border-[var(--border-light)] overflow-x-auto custom-scrollbar -mx-1 px-1">
         {tabs.map((t) => {
           const Icon = t.icon;
           const active = subTab === t.id;
@@ -1293,14 +1298,14 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
               key={t.id}
               type="button"
               onClick={() => setSubTab(t.id)}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium border-b-2 transition-colors ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium border-b-2 transition-colors cursor-pointer ${
                 active
                   ? 'border-[var(--primary-color)] text-[var(--text-primary)]'
                   : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
-              {t.label}
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span>{t.label}</span>
             </button>
           );
         })}
@@ -1450,31 +1455,29 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
 
         return (
         <div className="space-y-5">
-          {/* GitHub Command Center (matches screenshot layout, uses system theme) */}
+          {/* GitHub Command Center (Vercel × Obsidian Monochrome Style) */}
           {gh?.enabled && (
             <div className="space-y-3">
-              {/* 1. Status Banner */}
+              {/* 1. Clean Hairline Status Banner */}
               <div
-                className={`rounded-xl border px-4 py-3.5 flex items-center justify-between gap-4 transition-colors ${
+                className={`rounded-[10px] border bg-[var(--bg-card)] px-4 py-4 flex items-center justify-between gap-4 transition-colors ${
                   ghHasError
-                    ? 'border-rose-500/35 bg-rose-500/10'
+                    ? 'border-rose-500/40'
                     : ghHasUpdate
-                    ? 'border-amber-500/35 bg-amber-500/10'
-                    : gh?.lastRemoteCommitSha
-                    ? 'border-emerald-500/30 bg-emerald-500/10'
-                    : 'border-[var(--border-light)] bg-[var(--bg-card)]'
+                    ? 'border-amber-500/40'
+                    : 'border-[var(--border-light)]'
                 }`}
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div
-                    className={`w-11 h-11 rounded-full shrink-0 flex items-center justify-center ${
+                    className={`w-10 h-10 rounded-lg shrink-0 flex items-center justify-center border ${
                       ghHasError
-                        ? 'bg-rose-500 text-white'
+                        ? 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400'
                         : ghHasUpdate
-                        ? 'bg-amber-500 text-white'
+                        ? 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400'
                         : gh?.lastRemoteCommitSha
-                        ? 'bg-emerald-500 text-white'
-                        : 'bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)]'
+                        ? 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-emerald-600 dark:text-emerald-400'
+                        : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)]'
                     }`}
                   >
                     {ghHasError ? (
@@ -1486,120 +1489,118 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                     )}
                   </div>
                   <div className="min-w-0 space-y-0.5">
-                    <div
-                      className={`text-sm font-bold leading-snug ${
-                        ghHasError
-                          ? 'text-rose-700 dark:text-rose-300'
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span
+                        className={`text-sm font-semibold leading-snug ${
+                          ghHasError
+                            ? 'text-rose-700 dark:text-rose-300'
+                            : ghHasUpdate
+                            ? 'text-amber-700 dark:text-amber-300'
+                            : 'text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {ghHasError
+                          ? 'ไม่สามารถตรวจสอบ GitHub ได้'
                           : ghHasUpdate
-                          ? 'text-amber-700 dark:text-amber-300'
+                          ? 'พบ Commit ใหม่บน GitHub'
                           : gh?.lastRemoteCommitSha
-                          ? 'text-emerald-700 dark:text-emerald-300'
-                          : 'text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {ghHasError
-                        ? 'ไม่สามารถตรวจสอบ GitHub ได้'
-                        : ghHasUpdate
-                        ? 'พบ Commit ใหม่บน GitHub'
-                        : gh?.lastRemoteCommitSha
-                        ? 'โค้ดบนเครื่องตรงกับ GitHub ล่าสุดแล้ว'
-                        : 'พร้อมตรวจสอบอัปเดตจาก GitHub'}
+                          ? 'โค้ดบนเครื่องตรงกับ GitHub ล่าสุดแล้ว'
+                          : 'พร้อมตรวจสอบอัปเดตจาก GitHub'}
+                      </span>
+                      {ghShortSha && !ghHasError && (
+                        <span className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
+                          · {ghShortSha}
+                        </span>
+                      )}
                     </div>
                     <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                       {ghHasError
                         ? gh.lastError
-                        : 'กด "ดู Diff การเปลี่ยนแปลงล่าสุด" หรือ "ซิงค์และอัปเดตทันที"'}
+                        : 'กด "ดู Diff การเปลี่ยนแปลงล่าสุด" เพื่อตรวจสอบไฟล์ หรือ "ซิงค์และอัปเดตทันที"'}
                     </p>
                   </div>
                 </div>
 
-                {/* Laptop + GitHub themed vector illustration */}
-                <div className="hidden sm:flex shrink-0 items-center justify-center" aria-hidden="true">
-                  <div className="relative w-20 h-14 flex items-center justify-center">
-                    <svg viewBox="0 0 88 56" className="w-20 h-14">
-                      <rect x="14" y="6" width="60" height="38" rx="4" fill="var(--bg-card)" stroke="var(--border-medium)" strokeWidth="2.5" />
-                      <rect x="18" y="10" width="52" height="30" rx="2" fill="var(--bg-elevated)" />
-                      <path
-                        d="M44 16c-5.5 0-10 4.5-10 10 0 4.4 2.9 8.2 6.8 9.5.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.7-4.6 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 54 26c0-5.5-4.5-10-10-10z"
-                        fill="var(--text-primary)"
-                      />
-                      <path d="M6 46h76l-4 5H10l-4-5z" fill="var(--border-medium)" />
-                    </svg>
-                    <span className="absolute -top-0.5 right-0 w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center shadow border-2 border-[var(--bg-card)]">
-                      <ArrowRight className="w-3.5 h-3.5 -rotate-90" />
-                    </span>
-                    <span className="absolute bottom-0.5 right-1 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow border-2 border-[var(--bg-card)]">
-                      <Check className="w-3 h-3 stroke-[3]" />
-                    </span>
-                  </div>
+                {/* Minimalist monochrome laptop + GitHub emblem on desktop */}
+                <div className="hidden sm:flex shrink-0 items-center justify-center opacity-80" aria-hidden="true">
+                  <svg viewBox="0 0 84 52" className="w-16 h-11">
+                    <rect x="12" y="5" width="60" height="36" rx="4" fill="var(--bg-secondary)" stroke="var(--border-medium)" strokeWidth="1.5" />
+                    <path
+                      d="M42 13.5c-5.2 0-9.5 4.3-9.5 9.5 0 4.2 2.7 7.8 6.5 9 .5.1.6-.2.6-.5v-1.6c-2.6.6-3.2-1.2-3.2-1.2-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6.9.1 1.4 1 1.4 1 .9 1.4 2.2 1 2.8.8.1-.6.3-1 .6-1.3-2.1-.2-4.3-1-4.3-4.6 0-1 .4-1.9 1-2.5-.1-.3-.4-1.3.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.7 0c1.8-1.3 2.6-1 2.6-1 .5 1.2.2 2.2.1 2.5.6.6 1 1.5 1 2.5 0 3.6-2.2 4.4-4.3 4.6.3.3.6.9.6 1.8v2.6c0 .3.2.6.7.5a9.5 9.5 0 0 0 6.5-9c0-5.2-4.3-9.5-9.5-9.5z"
+                      fill="var(--text-primary)"
+                    />
+                    <path d="M5 44h74l-3 4H8l-3-4z" fill="var(--border-medium)" />
+                  </svg>
                 </div>
               </div>
 
-              {/* 2. Three Full-Width Stacked Primary Action Buttons */}
-              <div className="space-y-2.5">
+              {/* 2. Monochrome 3-Action Command Bar */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <button
                   type="button"
                   onClick={handleCheckGithub}
                   disabled={anyGhActionBusy}
-                  className="w-full h-11 rounded-xl border border-[var(--border-medium)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-card)] text-[var(--text-primary)] text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                  className="w-full h-10 px-4 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] hover:border-[var(--border-medium)] text-[var(--text-primary)] text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-colors whitespace-nowrap disabled:opacity-50 cursor-pointer"
                 >
-                  <RefreshCw className={`w-4 h-4 ${busyAction === 'gh-check' ? 'animate-spin' : ''}`} />
-                  {busyAction === 'gh-check' ? 'กำลังตรวจ Commit ใหม่...' : 'ตรวจ Commit ใหม่'}
+                  <RefreshCw className={`w-4 h-4 shrink-0 ${busyAction === 'gh-check' ? 'animate-spin' : ''}`} />
+                  <span>{busyAction === 'gh-check' ? 'กำลังตรวจ Commit ใหม่...' : 'ตรวจ Commit ใหม่'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleQuickSyncLatest}
                   disabled={anyGhActionBusy}
-                  className="w-full h-11 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50 shadow-sm"
+                  className="w-full h-10 px-4 rounded-lg bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-opacity whitespace-nowrap disabled:opacity-50 cursor-pointer"
                 >
-                  <DownloadCloud className={`w-4 h-4 ${busyAction === 'gh-quick-sync' || (busyAction && busyAction.startsWith('gh-sync')) ? 'animate-pulse' : ''}`} />
-                  {busyAction === 'gh-quick-sync' || (busyAction && busyAction.startsWith('gh-sync'))
-                    ? 'กำลังซิงค์และอัปเดต...'
-                    : 'ซิงค์และอัปเดตทันที'}
+                  <DownloadCloud className={`w-4 h-4 shrink-0 ${busyAction === 'gh-quick-sync' || (busyAction && busyAction.startsWith('gh-sync')) ? 'animate-pulse' : ''}`} />
+                  <span>
+                    {busyAction === 'gh-quick-sync' || (busyAction && busyAction.startsWith('gh-sync'))
+                      ? 'กำลังซิงค์และอัปเดต...'
+                      : 'ซิงค์และอัปเดตทันที'}
+                  </span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleStageGithub(undefined, true)}
                   disabled={anyGhActionBusy}
-                  className="w-full h-11 px-4 rounded-xl bg-[var(--primary-color)] text-[var(--primary-foreground)] hover:opacity-90 text-sm font-semibold flex items-center justify-center relative transition-opacity disabled:opacity-50"
+                  className="w-full h-10 px-4 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] hover:border-[var(--border-medium)] text-[var(--text-primary)] text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-colors whitespace-nowrap disabled:opacity-50 cursor-pointer"
                 >
-                  <span className="inline-flex items-center gap-2">
-                    <FileDiff className={`w-4 h-4 ${busyAction && busyAction.startsWith('gh-stage') ? 'animate-pulse' : ''}`} />
+                  <FileDiff className={`w-4 h-4 shrink-0 ${busyAction && busyAction.startsWith('gh-stage') ? 'animate-pulse' : ''}`} />
+                  <span>
                     {busyAction && busyAction.startsWith('gh-stage')
                       ? 'กำลังวิเคราะห์ความต่าง...'
                       : 'ดู Diff การเปลี่ยนแปลงล่าสุด'}
                   </span>
-                  <ChevronRight className="w-4 h-4 absolute right-4 opacity-80" />
+                  <ChevronRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
                 </button>
               </div>
 
-              {/* 3. Live Progress & Result Tracker Card */}
+              {/* 3. Clean Vercel Progress & Result Tracker */}
               {showTracker && (
                 <Card className="p-4 sm:p-5 space-y-4">
                   {/* Tracker Header */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">
                       <div
-                        className={`w-10 h-10 rounded-xl shrink-0 flex items-center justify-center border ${
+                        className={`w-9 h-9 rounded-lg shrink-0 flex items-center justify-center border ${
                           trackerFailed
                             ? 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400'
                             : trackerDone
-                            ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                            : 'border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-400'
+                            ? 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-emerald-600 dark:text-emerald-400'
+                            : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)]'
                         }`}
                       >
                         {trackerFailed ? (
-                          <AlertTriangle className="w-5 h-5" />
+                          <AlertTriangle className="w-4 h-4" />
                         ) : trackerDone ? (
-                          <CheckCircle2 className="w-5 h-5" />
+                          <CheckCircle2 className="w-4 h-4" />
                         ) : (
-                          <RefreshCw className="w-5 h-5 animate-spin" />
+                          <RefreshCw className="w-4 h-4 animate-spin" />
                         )}
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-sm font-bold text-[var(--text-primary)] leading-snug">
+                        <h3 className="text-sm font-semibold text-[var(--text-primary)] leading-snug">
                           {progress?.title ||
                             (progress?.operation === 'github-diff'
                               ? 'ดู Diff การเปลี่ยนแปลงล่าสุด'
@@ -1613,21 +1614,24 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span
-                        className={`hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+                    <div className="flex items-center gap-3 shrink-0">
+                      <div className="text-right hidden sm:block">
+                        <div className={`text-xs font-medium ${
                           trackerFailed
-                            ? 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                            ? 'text-rose-600 dark:text-rose-400'
                             : trackerDone
-                            ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                            : 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300'
-                        }`}
-                      >
-                        {trackerFailed ? 'ไม่สำเร็จ' : trackerDone ? 'เสร็จสิ้น' : 'กำลังทำงาน'}
-                      </span>
+                            ? 'text-emerald-600 dark:text-emerald-400'
+                            : 'text-[var(--text-secondary)]'
+                        }`}>
+                          {trackerFailed ? 'ไม่สำเร็จ' : trackerDone ? 'เสร็จสิ้น' : 'กำลังทำงาน'}
+                        </div>
+                        <div className="text-xs font-mono tabular-nums text-[var(--text-muted)]">
+                          {trackerPct}%
+                        </div>
+                      </div>
 
-                      <div className="relative w-11 h-11 flex items-center justify-center">
-                        <svg className="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
+                      <div className="relative w-9 h-9 flex items-center justify-center sm:hidden">
+                        <svg className="w-9 h-9 -rotate-90" viewBox="0 0 44 44">
                           <circle
                             cx="22"
                             cy="22"
@@ -1641,7 +1645,7 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                             cy="22"
                             r={trackerRadius}
                             fill="none"
-                            stroke={trackerFailed ? '#e11d48' : trackerDone ? '#10b981' : '#0ea5e9'}
+                            stroke={trackerFailed ? '#dc2626' : 'var(--primary-color)'}
                             strokeWidth="3.5"
                             strokeLinecap="round"
                             strokeDasharray={trackerCircumference}
@@ -1649,7 +1653,7 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                             className="transition-all duration-300"
                           />
                         </svg>
-                        <span className="absolute text-[10px] font-bold font-mono tabular-nums text-[var(--text-primary)]">
+                        <span className="absolute text-[9px] font-semibold font-mono tabular-nums text-[var(--text-primary)]">
                           {trackerPct}%
                         </span>
                       </div>
@@ -1657,7 +1661,7 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                       <button
                         type="button"
                         onClick={() => setTrackerDismissed(true)}
-                        className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
+                        className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
                         title="ซ่อนหน้าต่างสถานะ"
                       >
                         <X className="w-4 h-4" />
@@ -1665,102 +1669,70 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                     </div>
                   </div>
 
-                  {/* Striped Animated Progress Bar */}
-                  <div className="h-2.5 w-full rounded-full bg-[var(--bg-elevated)] overflow-hidden border border-[var(--border-light)]/60">
+                  {/* Clean Monochrome Progress Bar */}
+                  <div className="h-1.5 w-full rounded-full bg-[var(--bg-elevated)] overflow-hidden">
                     <div
-                      className={`h-full transition-all duration-300 progress-stripes ${
-                        trackerFailed
-                          ? 'bg-rose-500'
-                          : trackerDone
-                          ? 'bg-emerald-500'
-                          : 'bg-sky-500'
+                      className={`h-full transition-all duration-300 ${
+                        trackerFailed ? 'bg-rose-600' : 'bg-[var(--primary-color)]'
                       }`}
                       style={{ width: `${trackerPct}%` }}
                     />
                   </div>
 
-                  {/* Inner Result Card */}
-                  <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-secondary)] p-4 space-y-3">
-                    <div className="flex items-start gap-3">
-                      <div className="w-9 h-9 rounded-full shrink-0 bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center">
-                        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="var(--text-primary)" aria-hidden="true">
-                          <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
-                        </svg>
-                      </div>
-                      <div className="min-w-0 space-y-0.5">
-                        <div className="text-sm font-bold text-[var(--text-primary)] leading-snug break-words">
-                          {progress?.resultHeadline || progress?.message}
-                        </div>
-                        <div className="text-xs text-[var(--text-secondary)]">
-                          จาก GitHub Repository:{' '}
-                          <span className="font-mono font-medium text-[var(--text-primary)]">
-                            {progress?.repoName || gh.repo}
-                          </span>
-                        </div>
-                      </div>
+                  {/* Summary Result Strip */}
+                  <div className="rounded-lg bg-[var(--bg-secondary)] px-4 py-3 space-y-2 border border-[var(--border-light)]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-semibold text-[var(--text-primary)] break-words">
+                        {progress?.resultHeadline || progress?.message}
+                      </span>
+                      <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                        {progress?.repoName || gh.repo}
+                      </span>
                     </div>
-
-                    <div className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] px-3.5 py-2.5 flex items-start gap-2.5">
-                      {trackerFailed ? (
-                        <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                      ) : trackerRunning ? (
-                        <RefreshCw className="w-4 h-4 text-sky-500 shrink-0 mt-0.5 animate-spin" />
-                      ) : (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                      )}
-                      <div className="min-w-0 space-y-0.5">
-                        <div className="text-[11px] font-medium text-[var(--text-secondary)]">ผลลัพธ์</div>
-                        <div className="text-xs font-mono text-[var(--text-primary)] break-words leading-relaxed">
-                          {progress?.resultDetail || progress?.message}
-                        </div>
-                      </div>
+                    <div className="text-xs font-mono text-[var(--text-secondary)] break-words leading-relaxed">
+                      {progress?.resultDetail || progress?.message}
                     </div>
                   </div>
 
-                  {/* 3 Clickable Pipeline Steps */}
-                  <div className="space-y-2">
+                  {/* 3 Clickable Pipeline Steps (Hairline Divided List, No Nested Card Boxes) */}
+                  <div className="rounded-lg border border-[var(--border-light)] divide-y divide-[var(--border-light)] overflow-hidden bg-[var(--bg-card)]">
                     {trackerSteps.map((step: any, idx: number) => {
                       const isExpanded = expandedStepId === step.id;
                       const st = step.status || 'pending';
                       return (
-                        <div
-                          key={step.id || idx}
-                          className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-secondary)] overflow-hidden transition-colors"
-                        >
+                        <div key={step.id || idx}>
                           <button
                             type="button"
                             onClick={() => setExpandedStepId(isExpanded ? null : step.id)}
-                            className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[var(--bg-elevated)]/60 transition-colors"
+                            className="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[var(--bg-elevated)]/60 transition-colors cursor-pointer"
                           >
                             <div className="flex items-center gap-3 min-w-0">
                               <div
-                                className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center border ${
+                                className={`w-6 h-6 rounded-md shrink-0 flex items-center justify-center border text-[11px] font-mono tabular-nums ${
                                   st === 'completed'
-                                    ? 'bg-emerald-500 border-emerald-500 text-white'
+                                    ? 'bg-[var(--primary-color)] border-transparent text-[var(--primary-foreground)]'
                                     : st === 'failed'
-                                    ? 'bg-rose-500 border-rose-500 text-white'
+                                    ? 'bg-rose-600 border-transparent text-white'
                                     : st === 'running'
-                                    ? 'bg-sky-500/15 border-sky-500/40 text-sky-600 dark:text-sky-400'
-                                    : 'bg-[var(--bg-card)] border-[var(--border-light)] text-[var(--text-secondary)]'
+                                    ? 'bg-[var(--bg-elevated)] border-[var(--border-medium)] text-[var(--text-primary)]'
+                                    : 'bg-[var(--bg-secondary)] border-[var(--border-light)] text-[var(--text-muted)]'
                                 }`}
                               >
                                 {st === 'completed' ? (
-                                  <Check className="w-4 h-4 stroke-[2.5]" />
+                                  <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                                 ) : st === 'failed' ? (
-                                  <X className="w-4 h-4 stroke-[2.5]" />
+                                  <X className="w-3.5 h-3.5 stroke-[2.5]" />
                                 ) : st === 'running' ? (
-                                  <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                                  <RefreshCw className="w-3 h-3 animate-spin" />
                                 ) : (
-                                  <span className="text-xs font-mono font-semibold">{idx + 1}</span>
+                                  <span>{idx + 1}</span>
                                 )}
                               </div>
                               <div className="min-w-0">
                                 <div
-                                  className={`text-xs font-semibold truncate ${
-                                    st === 'completed'
-                                      ? 'text-emerald-700 dark:text-emerald-300'
-                                      : st === 'failed'
-                                      ? 'text-rose-700 dark:text-rose-300'
+                                  className={`text-xs font-medium truncate ${
+                                    st === 'failed'
+                                      ? 'text-rose-600 dark:text-rose-400'
                                       : 'text-[var(--text-primary)]'
                                   }`}
                                 >
@@ -1770,13 +1742,13 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                               </div>
                             </div>
                             {isExpanded ? (
-                              <ChevronDown className="w-4 h-4 text-[var(--text-secondary)] shrink-0" />
+                              <ChevronDown className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
                             ) : (
-                              <ChevronRight className="w-4 h-4 text-[var(--text-secondary)] shrink-0" />
+                              <ChevronRight className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
                             )}
                           </button>
                           {isExpanded && (
-                            <div className="px-4 py-2.5 border-t border-[var(--border-light)] bg-[var(--bg-card)] text-[11px] font-mono text-[var(--text-secondary)] break-words">
+                            <div className="px-4 py-2.5 border-t border-[var(--border-lighter)] bg-[var(--bg-secondary)] text-[11px] font-mono text-[var(--text-secondary)] break-words">
                               {step.detail || (st === 'completed' ? 'ดำเนินการเรียบร้อยแล้ว' : st === 'running' ? 'กำลังดำเนินการ...' : 'รอขั้นตอนก่อนหน้า')}
                             </div>
                           )}
@@ -1787,20 +1759,32 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                 </Card>
               )}
 
-              {/* 4. Compact Bottom Summary Bar */}
-              <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-card)] px-4 py-2.5 text-center text-xs font-medium text-[var(--text-secondary)] tabular-nums">
-                Commit <span className="font-mono font-semibold text-[var(--text-primary)]">{ghShortSha || '-'}</span>{' '}
-                ({gh.sourceMode === 'release' ? gh.lastRemoteReleaseTag || 'latest' : gh.branch || 'main'})
+              {/* 4. Clean Non-Wrapping Summary Bar */}
+              <div className="rounded-[10px] border border-[var(--border-light)] bg-[var(--bg-secondary)] px-4 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-1 text-xs text-[var(--text-secondary)] tabular-nums">
+                <span className="whitespace-nowrap">
+                  Commit <span className="font-mono font-semibold text-[var(--text-primary)]">{ghShortSha || '-'}</span>{' '}
+                  ({gh.sourceMode === 'release' ? gh.lastRemoteReleaseTag || 'latest' : gh.branch || 'main'})
+                </span>
                 {ghPreview ? (
-                  <>
-                    {' '}· เปลี่ยน <span className="font-semibold text-[var(--text-primary)]">{footerChangedCount}</span> ไฟล์
-                    {' '}· ตรงกันแล้ว <span className="font-semibold text-emerald-600 dark:text-emerald-400">{footerUnchangedCount}</span> ไฟล์
-                    {footerBlockedCount > 0 ? (
-                      <> · ป้องกัน {footerBlockedCount} ไฟล์</>
-                    ) : null}
-                  </>
+                  <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                    <span className="whitespace-nowrap">
+                      เปลี่ยน <span className="font-mono font-semibold text-[var(--text-primary)]">{footerChangedCount}</span> ไฟล์
+                    </span>
+                    <span className="text-[var(--text-muted)]" aria-hidden="true">·</span>
+                    <span className="whitespace-nowrap">
+                      ตรงกันแล้ว <span className="font-mono font-semibold text-[var(--text-primary)]">{footerUnchangedCount}</span> ไฟล์
+                    </span>
+                    {footerBlockedCount > 0 && (
+                      <>
+                        <span className="text-[var(--text-muted)]" aria-hidden="true">·</span>
+                        <span className="whitespace-nowrap">
+                          ป้องกัน <span className="font-mono font-semibold text-[var(--text-primary)]">{footerBlockedCount}</span> ไฟล์
+                        </span>
+                      </>
+                    )}
+                  </div>
                 ) : (
-                  <> · กด “ดู Diff การเปลี่ยนแปลงล่าสุด” เพื่อเปรียบเทียบไฟล์</>
+                  <span className="whitespace-nowrap">กด “ดู Diff การเปลี่ยนแปลงล่าสุด” เพื่อเปรียบเทียบไฟล์</span>
                 )}
               </div>
             </div>
@@ -2050,28 +2034,28 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                         return (
                           <div
                             key={c.sha}
-                            className={`px-3 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-colors ${
-                              isSelected ? 'bg-sky-500/10' : 'hover:bg-[var(--bg-elevated)]/60'
+                            className={`px-3.5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-colors ${
+                              isSelected ? 'bg-[var(--bg-elevated)]' : 'hover:bg-[var(--bg-elevated)]/60'
                             }`}
                           >
                             <div className="min-w-0 flex-1 space-y-1">
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-light)]">
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]">
+                                <span className="font-mono font-semibold text-[var(--text-primary)] tabular-nums">
                                   {c.shortSha || String(c.sha).slice(0, 7)}
                                 </span>
                                 {c.isSynced && (
-                                  <span className="text-[10px] font-medium px-1.5 py-0.5 rounded border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
-                                    ใช้งานอยู่
+                                  <span className="font-medium text-emerald-600 dark:text-emerald-400">
+                                    · ใช้งานอยู่
                                   </span>
                                 )}
                                 {c.isLatest && (
-                                  <span className="text-[10px] font-medium px-1.5 py-0.5 rounded border border-[var(--border-light)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]">
-                                    ล่าสุด
+                                  <span className="text-[var(--text-secondary)]">
+                                    · ล่าสุด
                                   </span>
                                 )}
                                 {isSelected && (
-                                  <span className="text-[10px] font-medium px-1.5 py-0.5 rounded border border-sky-500/30 bg-sky-500/15 text-sky-700 dark:text-sky-300">
-                                    เลือกอยู่
+                                  <span className="font-medium text-[var(--text-primary)]">
+                                    · กำลังเลือก
                                   </span>
                                 )}
                               </div>
@@ -2080,8 +2064,8 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                               </div>
                               <div className="text-[11px] text-[var(--text-secondary)] flex flex-wrap items-center gap-x-2 gap-y-0.5">
                                 <span>{c.author || 'unknown'}</span>
-                                <span>·</span>
-                                <span className="tabular-nums">{formatCommitDate(c.date)}</span>
+                                <span aria-hidden="true">·</span>
+                                <span className="tabular-nums font-mono">{formatCommitDate(c.date)}</span>
                               </div>
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 shrink-0">
@@ -2286,7 +2270,7 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                     <Th>Release ID</Th>
                     <Th>Version</Th>
                     <Th>Scope</Th>
-                    <Th>ไฟล์</Th>
+                    <Th className="text-right">ไฟล์</Th>
                     <Th>Signature</Th>
                     <Th>สร้างเมื่อ</Th>
                     <Th className="text-right">ตรวจสอบ</Th>
@@ -2298,9 +2282,9 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                       <Td className="font-mono text-[11px]">{m.release_id}</Td>
                       <Td className="font-mono tabular-nums">v{m.version}</Td>
                       <Td className="font-mono text-[11px]">{m.scope}</Td>
-                      <Td className="font-mono tabular-nums text-[11px]">{m.counts?.total ?? 0}</Td>
+                      <Td className="text-right font-mono tabular-nums text-[11px]">{m.counts?.total ?? 0}</Td>
                       <Td className="font-mono text-[11px] text-[var(--text-secondary)]">{m.signaturePreview || '-'}</Td>
-                      <Td className="font-mono text-[11px] text-[var(--text-secondary)]">{m.created_at}</Td>
+                      <Td className="font-mono tabular-nums text-[11px] text-[var(--text-secondary)]">{m.created_at}</Td>
                       <Td className="text-right">
                         <Button variant="secondary" size="sm" onClick={() => handleVerifyManifest(m.release_id)}>
                           <ShieldCheck className="w-3.5 h-3.5" />
@@ -2531,8 +2515,8 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                   <tr>
                     <Th>Backup ID</Th>
                     <Th>ขอบเขต</Th>
-                    <Th>ไฟล์</Th>
-                    <Th>ขนาด</Th>
+                    <Th className="text-right">ไฟล์</Th>
+                    <Th className="text-right">ขนาด</Th>
                     <Th>สร้างเมื่อ</Th>
                     <Th className="text-right">จัดการ</Th>
                   </tr>
@@ -2542,9 +2526,9 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
                     <tr key={b.backupId}>
                       <Td className="font-mono text-[11px]">{b.backupId}</Td>
                       <Td className="font-mono text-[11px]">{b.scopeTag}</Td>
-                      <Td className="font-mono tabular-nums text-[11px]">{b.filesCount}</Td>
-                      <Td className="font-mono tabular-nums text-[11px]">{formatBytes(b.sizeBytes)}</Td>
-                      <Td className="font-mono text-[11px] text-[var(--text-secondary)]">{b.createdAt}</Td>
+                      <Td className="text-right font-mono tabular-nums text-[11px]">{b.filesCount}</Td>
+                      <Td className="text-right font-mono tabular-nums text-[11px]">{formatBytes(b.sizeBytes)}</Td>
+                      <Td className="font-mono tabular-nums text-[11px] text-[var(--text-secondary)]">{b.createdAt}</Td>
                       <Td className="text-right">
                         <div className="inline-flex items-center gap-1">
                           <Button
@@ -2690,7 +2674,7 @@ export default function SmartUpdateView({ user }: SmartUpdateViewProps) {
       {/* DIFF VIEWER MODAL */}
       {diffModal && (
         <div className="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4">
-          <div className="w-full max-w-5xl max-h-[88vh] flex flex-col rounded-xl border border-[var(--border-light)] bg-[var(--bg-card)] overflow-hidden shadow-2xl">
+          <div className="w-full max-w-5xl max-h-[88vh] flex flex-col rounded-[10px] border border-[var(--border-medium)] bg-[var(--bg-card)] overflow-hidden">
             <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-light)]">
               <div className="min-w-0">
                 <div className="text-xs font-mono font-semibold truncate">{diffModal.path}</div>

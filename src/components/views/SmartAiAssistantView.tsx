@@ -716,7 +716,7 @@ export default function SmartAiAssistantView({
                 </span>
                 <button
                   onClick={() => setAttachedDoc(null)}
-                  className="p-1 rounded-full hover:bg-red-500/10 text-red-500 hover:text-red-700 transition-colors cursor-pointer"
+                  className="p-1 rounded-md hover:bg-red-500/10 text-red-500 hover:text-red-700 transition-colors cursor-pointer"
                   title="ปลดเอกสารที่แนบ"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -735,7 +735,7 @@ export default function SmartAiAssistantView({
                 </span>
                 <button
                   onClick={() => setAttachedIncident(null)}
-                  className="p-1 rounded-full hover:bg-red-500/10 text-red-500 hover:text-red-700 transition-colors cursor-pointer"
+                  className="p-1 rounded-md hover:bg-red-500/10 text-red-500 hover:text-red-700 transition-colors cursor-pointer"
                   title="ปลดรายงานที่แนบ"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -793,26 +793,26 @@ export default function SmartAiAssistantView({
 
         {/* Collapsible Document & Incident Selector Dropdown */}
         {isDocSelectorOpen && !attachedDoc && !attachedIncident && (
-          <div className="p-3 rounded-2xl bg-[var(--bg-elevated)] border border-indigo-500/30 shadow-lg space-y-2 animate-fade-in">
+          <div className="p-3 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-medium)] space-y-2 animate-fade-in">
             {/* Tabs for choosing between Documents and Incidents */}
             <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-2">
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setSelectorTab('docs')}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     selectorTab === 'docs'
-                      ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'bg-[var(--bg-overlay)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                      : 'bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   📄 หนังสือราชการ ({documents.length})
                 </button>
                 <button
                   onClick={() => setSelectorTab('incidents')}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     selectorTab === 'incidents'
-                      ? 'bg-red-600 text-white shadow-xs'
-                      : 'bg-[var(--bg-overlay)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                      : 'bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   🚨 แบบรายงานเหตุด่วนสาธารณภัย ({urgentIncidents.length})
@@ -820,7 +820,7 @@ export default function SmartAiAssistantView({
               </div>
               <button
                 onClick={() => setIsDocSelectorOpen(false)}
-                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 rounded-lg"
+                className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 rounded-md cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -837,20 +837,20 @@ export default function SmartAiAssistantView({
                       setAttachedIncident(null);
                       setIsDocSelectorOpen(false);
                     }}
-                    className="p-2 rounded-xl bg-[var(--bg-overlay)] hover:bg-indigo-500/10 border border-[var(--border-light)] hover:border-indigo-500/40 cursor-pointer flex items-center justify-between gap-3 text-xs transition-all"
+                    className="p-2 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] hover:border-[var(--border-medium)] cursor-pointer flex items-center justify-between gap-3 text-xs transition-colors"
                   >
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">
+                        <span className="font-mono tabular-nums font-bold text-[var(--text-primary)]">
                           {doc.docNumber || doc.receiveNumber || 'ไม่ระบุเลข'}
                         </span>
-                        <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[var(--border-light)] text-[var(--text-secondary)]">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)]">
                           {doc.department || 'ฝ่ายงาน'}
                         </span>
                       </div>
                       <p className="font-medium text-[var(--text-primary)] truncate">{doc.title}</p>
                     </div>
-                    <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold shrink-0">
+                    <span className="text-[10px] text-[var(--text-primary)] font-semibold shrink-0">
                       แนบหนังสือนี้ ➔
                     </span>
                   </div>
@@ -876,14 +876,14 @@ export default function SmartAiAssistantView({
                           setAttachedDoc(null);
                           setIsDocSelectorOpen(false);
                         }}
-                        className="p-2 rounded-xl bg-[var(--bg-overlay)] hover:bg-red-500/10 border border-[var(--border-light)] hover:border-red-500/40 cursor-pointer flex items-center justify-between gap-3 text-xs transition-all"
+                        className="p-2 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] hover:border-red-500/40 cursor-pointer flex items-center justify-between gap-3 text-xs transition-colors"
                       >
                         <div className="min-w-0 flex-1 space-y-0.5">
                           <div className="flex items-center gap-2">
                             <span className="font-mono font-bold text-red-600 dark:text-red-400">
                               {inc.reportNumber || inc.id}
                             </span>
-                            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-red-500/10 text-red-600 font-semibold">
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-red-500/10 text-red-600 dark:text-red-400 font-semibold">
                               {types}
                             </span>
                             <span className="text-[10px] text-[var(--text-muted)]">
@@ -915,16 +915,16 @@ export default function SmartAiAssistantView({
                 key={prompt.id}
                 onClick={() => handleSend(prompt.label)}
                 disabled={isLoading}
-                className={`p-2.5 rounded-xl border bg-gradient-to-r ${prompt.color} hover:scale-[1.01] active:scale-[0.99] transition-all text-left flex items-start gap-2.5 group shadow-xs disabled:opacity-50`}
+                className="p-2.5 rounded-[10px] border border-[var(--border-light)] bg-[var(--bg-card)] hover:border-[var(--border-medium)] hover:bg-[var(--bg-secondary)] transition-colors text-left flex items-start gap-2.5 group disabled:opacity-50 cursor-pointer"
               >
-                <div className="p-1.5 rounded-lg bg-white/60 dark:bg-black/20 shrink-0 mt-0.5">
+                <div className="p-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] shrink-0 mt-0.5">
                   <IconComp className="w-3.5 h-3.5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <span className="text-[10px] uppercase tracking-wider font-bold opacity-75 block">
+                  <span className="text-[10px] uppercase tracking-wider font-semibold text-[var(--text-muted)] block">
                     {prompt.categoryName}
                   </span>
-                  <p className="text-xs font-medium line-clamp-2 mt-0.5 text-[var(--text-primary)] group-hover:text-indigo-600 dark:group-hover:text-indigo-300">
+                  <p className="text-xs font-medium line-clamp-2 mt-0.5 text-[var(--text-primary)]">
                     "{prompt.label}"
                   </p>
                 </div>
@@ -936,7 +936,7 @@ export default function SmartAiAssistantView({
       </div>
 
       {/* Chat Messages Console */}
-      <div className={`flex-1 overflow-y-auto custom-scrollbar bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-4 sm:p-5 space-y-5 shadow-inner ${isFloatingDrawer ? 'max-h-[480px]' : 'min-h-[420px]'}`}>
+      <div className={`flex-1 overflow-y-auto custom-scrollbar bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-5 space-y-5 ${isFloatingDrawer ? 'max-h-[480px]' : 'min-h-[420px]'}`}>
         {messages.map((msg) => (
           <div
             key={msg.id}
@@ -945,25 +945,25 @@ export default function SmartAiAssistantView({
             {/* Sender Meta Info */}
             <div className="flex items-center gap-2 mb-1 px-1">
               {msg.sender === 'assistant' ? (
-                <span className="flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400">
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+                <span className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-primary)]">
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                   Smart AI Assistant
                 </span>
               ) : (
                 <span className="flex items-center gap-1.5 text-xs font-bold text-[var(--text-secondary)]">
-                  <User className="w-3.5 h-3.5 text-indigo-500" />
+                  <User className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   {user?.firstName || 'ผู้ใช้งาน'}
                 </span>
               )}
-              <span className="text-[10px] text-[var(--text-muted)]">{msg.timestamp}</span>
+              <span className="text-[10px] font-mono tabular-nums text-[var(--text-muted)]">{msg.timestamp}</span>
             </div>
 
             {/* Bubble Container */}
             <div
-              className={`max-w-[95%] sm:max-w-[88%] rounded-2xl p-4 shadow-sm text-sm leading-relaxed ${
+              className={`max-w-[95%] sm:max-w-[88%] rounded-[10px] p-4 text-sm leading-relaxed ${
                 msg.sender === 'user'
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-tr-none'
-                  : 'bg-[var(--bg-overlay)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-tl-none space-y-4'
+                  ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)] rounded-tr-none'
+                  : 'bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-tl-none space-y-4'
               }`}
             >
               {/* Attached Doc Pill on User Message */}
@@ -981,10 +981,10 @@ export default function SmartAiAssistantView({
 
               {/* Action Controls for Assistant Message */}
               {msg.sender === 'assistant' && (
-                <div className="flex items-center gap-2 pt-2 border-t border-[var(--border-lighter)] text-xs">
+                <div className="flex items-center gap-2 pt-2 border-t border-[var(--border-light)] text-xs">
                   <button
                     onClick={() => handleCopyText(msg.text, msg.id)}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--border-light)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                     title="คัดลอกข้อความ"
                   >
                     {copiedDraftId === msg.id ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -993,10 +993,10 @@ export default function SmartAiAssistantView({
 
                   <button
                     onClick={() => handleSpeak(msg.text, msg.id)}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--border-light)] text-[var(--text-secondary)] hover:text-indigo-600 transition-colors"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                     title="อ่านออกเสียง"
                   >
-                    {isSpeaking === msg.id ? <VolumeX className="w-3.5 h-3.5 text-red-500" /> : <Volume2 className="w-3.5 h-3.5 text-indigo-500" />}
+                    {isSpeaking === msg.id ? <VolumeX className="w-3.5 h-3.5 text-red-500" /> : <Volume2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
                     <span>{isSpeaking === msg.id ? 'หยุดอ่าน' : 'อ่านออกเสียง'}</span>
                   </button>
                 </div>
@@ -1008,7 +1008,7 @@ export default function SmartAiAssistantView({
                   
                   {/* 0. ERROR & RETRY (Error Intent) */}
                   {msg.payload.intentType === 'error' && (
-                    <div className="mt-2 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div className="mt-2 p-3.5 rounded-[10px] bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                       <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300">
                         <AlertTriangle className="w-4 h-4 shrink-0 text-amber-500" />
                         <span>ท่านสามารถกดปุ่มลองส่งใหม่อีกครั้ง หรือพิมพ์คำถามใหม่ได้ทันที</span>
@@ -1017,7 +1017,7 @@ export default function SmartAiAssistantView({
                         <button
                           onClick={() => handleSend(msg.payload.failedPrompt)}
                           disabled={isLoading}
-                          className="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-medium flex items-center justify-center gap-1.5 transition-colors shadow-sm cursor-pointer shrink-0 disabled:opacity-50"
+                          className="px-3.5 py-1.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] font-semibold flex items-center justify-center gap-1.5 transition-opacity cursor-pointer shrink-0 disabled:opacity-50"
                         >
                           <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
                           <span>ลองส่งใหม่อีกครั้ง</span>
@@ -1030,23 +1030,23 @@ export default function SmartAiAssistantView({
                   {msg.payload.intentType === 'search' && msg.payload.matchedDocs && msg.payload.matchedDocs.length > 0 && (
                     <div className="space-y-2 mt-2">
                       <div className="flex items-center justify-between text-xs font-bold text-[var(--text-primary)]">
-                        <span className="flex items-center gap-1.5 text-indigo-500">
-                          <Search className="w-3.5 h-3.5" />
-                          รายการหนังสือราชการที่ค้นพบ ({msg.payload.matchedDocs.length} รายการ):
+                        <span className="flex items-center gap-1.5">
+                          <Search className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
+                          รายการหนังสือราชการที่ค้นพบ (<span className="font-mono tabular-nums">{msg.payload.matchedDocs.length}</span> รายการ):
                         </span>
                       </div>
                       <div className="grid grid-cols-1 gap-2.5">
                         {msg.payload.matchedDocs.map((doc: any, idx: number) => (
                           <div
                             key={doc.id || idx}
-                            className="p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-medium)] hover:border-indigo-500/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm"
+                            className="p-3.5 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] hover:border-[var(--border-medium)] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                           >
                             <div className="space-y-1 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                                <span className="text-xs font-mono tabular-nums font-bold px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-light)]">
                                   {doc.docNumber || doc.receiveNumber || 'ไม่ระบุเลข'}
                                 </span>
-                                <span className="text-[11px] px-2 py-0.5 rounded-full bg-[var(--border-lighter)] text-[var(--text-secondary)]">
+                                <span className="text-[11px] px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-light)]">
                                   {doc.department || doc.type || 'ฝ่ายงาน'}
                                 </span>
                                 <span className="text-[11px] text-[var(--text-muted)] flex items-center gap-1">
@@ -1061,7 +1061,7 @@ export default function SmartAiAssistantView({
                                 จาก: <span className="font-medium text-[var(--text-primary)]">{doc.from || '-'}</span> | ถึง: <span className="font-medium text-[var(--text-primary)]">{doc.to || '-'}</span>
                               </p>
                               {doc.matchReason && (
-                                <p className="text-[11px] text-indigo-500 font-medium">
+                                <p className="text-[11px] text-[var(--text-secondary)] font-medium">
                                   💡 {doc.matchReason}
                                 </p>
                               )}
@@ -1073,14 +1073,14 @@ export default function SmartAiAssistantView({
                                   const realDoc = documents.find(d => d.id === doc.id || d.docNumber === doc.docNumber);
                                   onViewDoc(realDoc || doc.id);
                                 }}
-                                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+                                className="px-3 py-1.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold flex items-center gap-1.5 transition-opacity cursor-pointer"
                               >
                                 <ExternalLink className="w-3.5 h-3.5" />
                                 <span>ดูเอกสาร</span>
                               </button>
                               <button
                                 onClick={() => handleSend(`สรุปสาระสำคัญของหนังสือ "${doc.title}" (${doc.docNumber || doc.receiveNumber})`)}
-                                className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-overlay)] hover:bg-[var(--border-light)] border border-[var(--border-light)] text-xs text-[var(--text-secondary)] font-medium transition-colors cursor-pointer"
+                                className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs text-[var(--text-secondary)] font-medium transition-colors cursor-pointer"
                                 title="สั่ง AI สรุปหนังสือเรื่องนี้"
                               >
                                 📝 สรุป
@@ -1094,11 +1094,11 @@ export default function SmartAiAssistantView({
 
                   {/* 1.5 MATCHED URGENT INCIDENTS (Disaster / Incident Reports) */}
                   {msg.payload.matchedIncidents && msg.payload.matchedIncidents.length > 0 && (
-                    <div className="space-y-2 mt-3 p-3.5 rounded-2xl bg-gradient-to-br from-red-500/5 via-orange-500/5 to-transparent border border-red-500/30">
-                      <div className="flex items-center justify-between text-xs font-bold text-red-600 dark:text-red-400 pb-1.5 border-b border-red-500/20">
+                    <div className="space-y-2 mt-3 p-3.5 rounded-[10px] bg-[var(--bg-card)] border border-red-500/25">
+                      <div className="flex items-center justify-between text-xs font-bold text-red-600 dark:text-red-400 pb-1.5 border-b border-[var(--border-light)]">
                         <span className="flex items-center gap-1.5">
                           <ShieldAlert className="w-4 h-4" />
-                          แบบรายงานเหตุด่วนสาธารณภัยที่เกี่ยวข้อง ({msg.payload.matchedIncidents.length} เหตุการณ์):
+                          แบบรายงานเหตุด่วนสาธารณภัยที่เกี่ยวข้อง (<span className="font-mono tabular-nums">{msg.payload.matchedIncidents.length}</span> เหตุการณ์):
                         </span>
                         {onNavigateToTab && (
                           <button
@@ -1117,14 +1117,14 @@ export default function SmartAiAssistantView({
                           return (
                             <div
                               key={inc.id || incIdx}
-                              className="p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-medium)] hover:border-red-500/40 transition-all space-y-2.5 shadow-sm"
+                              className="p-3.5 rounded-[10px] bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:border-red-500/40 transition-colors space-y-2.5"
                             >
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
+                                  <span className="text-xs font-mono tabular-nums font-bold px-2 py-0.5 rounded-md bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
                                     {inc.reportNumber || inc.id}
                                   </span>
-                                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 font-semibold">
+                                  <span className="text-[11px] px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold">
                                     {inc.status || 'กำลังเผชิญเหตุ'}
                                   </span>
                                   <span className="text-[11px] text-[var(--text-muted)] flex items-center gap-1">
@@ -1142,14 +1142,14 @@ export default function SmartAiAssistantView({
                                 {types.map((t: string, tIdx: number) => (
                                   <span
                                     key={tIdx}
-                                    className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-red-600 text-white shadow-xs flex items-center gap-1"
+                                    className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-red-600 text-white flex items-center gap-1"
                                   >
                                     <Flame className="w-3 h-3" />
                                     {t}
                                   </span>
                                 ))}
                                 {inc.village && (
-                                  <span className="text-[11px] px-2 py-0.5 rounded bg-[var(--bg-overlay)] border border-[var(--border-light)] text-[var(--text-secondary)]">
+                                  <span className="text-[11px] px-2 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)]">
                                     {inc.village}
                                   </span>
                                 )}
@@ -1157,7 +1157,7 @@ export default function SmartAiAssistantView({
 
                               {/* Incident Circumstances */}
                               {inc.circumstances && (
-                                <p className="text-xs text-[var(--text-primary)] bg-[var(--bg-overlay)] p-2 rounded-lg border border-[var(--border-light)] leading-relaxed">
+                                <p className="text-xs text-[var(--text-primary)] bg-[var(--bg-card)] p-2 rounded-lg border border-[var(--border-light)] leading-relaxed">
                                   <span className="font-bold text-red-600 dark:text-red-400">พฤติการณ์เหตุการณ์: </span>
                                   {inc.circumstances}
                                 </p>
@@ -1165,27 +1165,27 @@ export default function SmartAiAssistantView({
 
                               {/* Impact Stats Grid */}
                               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-                                <div className="p-2 rounded-lg bg-red-500/5 border border-red-500/10">
+                                <div className="p-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)]">
                                   <span className="text-[10px] text-[var(--text-muted)] block">ผู้ประสบภัย</span>
-                                  <span className="font-bold text-red-600 dark:text-red-400">
+                                  <span className="font-mono tabular-nums font-bold text-red-600 dark:text-red-400">
                                     {inc.affectedPeople || 0} คน / {inc.affectedHouseholds || 0} ครัวเรือน
                                   </span>
                                 </div>
-                                <div className="p-2 rounded-lg bg-orange-500/5 border border-orange-500/10">
+                                <div className="p-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)]">
                                   <span className="text-[10px] text-[var(--text-muted)] block">บาดเจ็บ</span>
-                                  <span className="font-bold text-orange-600 dark:text-orange-400">
+                                  <span className="font-mono tabular-nums font-bold text-amber-600 dark:text-amber-400">
                                     {inc.injuredCount || 0} ราย
                                   </span>
                                 </div>
-                                <div className="p-2 rounded-lg bg-rose-500/5 border border-rose-500/10">
+                                <div className="p-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)]">
                                   <span className="text-[10px] text-[var(--text-muted)] block">เสียชีวิต/สูญหาย</span>
-                                  <span className="font-bold text-rose-700 dark:text-rose-400">
+                                  <span className="font-mono tabular-nums font-bold text-rose-600 dark:text-rose-400">
                                     {inc.deceasedCount || 0} / {inc.missingCount || 0} ราย
                                   </span>
                                 </div>
-                                <div className="p-2 rounded-lg bg-emerald-500/5 border border-emerald-500/10">
+                                <div className="p-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)]">
                                   <span className="text-[10px] text-[var(--text-muted)] block">ประเมินความเสียหาย</span>
-                                  <span className="font-bold text-emerald-600 dark:text-emerald-400 truncate block">
+                                  <span className="font-mono tabular-nums font-bold text-emerald-600 dark:text-emerald-400 truncate block">
                                     {inc.estimatedDamage ? `${Number(inc.estimatedDamage).toLocaleString()} บ.` : 'อยู่ระหว่างสำรวจ'}
                                   </span>
                                 </div>
@@ -1193,37 +1193,37 @@ export default function SmartAiAssistantView({
 
                               {/* Actions Taken */}
                               {inc.actionsTaken && (
-                                <div className="text-[11px] text-[var(--text-secondary)] bg-emerald-500/5 p-2 rounded-lg border border-emerald-500/10">
+                                <div className="text-[11px] text-[var(--text-secondary)] bg-emerald-500/5 p-2 rounded-lg border border-emerald-500/15">
                                   <span className="font-bold text-emerald-600 dark:text-emerald-400">การให้ความช่วยเหลือเบื้องต้น: </span>
                                   {inc.actionsTaken}
                                 </div>
                               )}
 
                               {/* Action Buttons */}
-                              <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--border-light)]">
+                              <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-[var(--border-light)]">
                                 <button
                                   onClick={() => setSelectedIncidentModal(inc)}
-                                  className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+                                  className="px-3 py-1.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold flex items-center gap-1.5 transition-opacity cursor-pointer"
                                 >
                                   <Eye className="w-3.5 h-3.5" />
                                   <span>เปิดดูแบบรายงานเต็ม (A4)</span>
                                 </button>
                                 <button
                                   onClick={() => handleSend(`สรุปภาพรวมความเสียหายและข้อเสนอแนะในการช่วยเหลือของรายงานเหตุด่วน ${inc.reportNumber || inc.id}`)}
-                                  className="px-2.5 py-1.5 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 text-xs font-medium transition-colors cursor-pointer"
+                                  className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] text-xs font-medium transition-colors cursor-pointer"
                                 >
                                   📝 สรุปความเสียหาย
                                 </button>
                                 <button
                                   onClick={() => handleSend(`ยกร่างหนังสือรายงานเหตุด่วนสาธารณภัยถึงผู้ว่าราชการจังหวัดระยอง จากเหตุ ${types.join(', ')} ในพื้นที่ ต.${inc.subdistrict || ''} อ.${inc.district || ''} เลขที่ ${inc.reportNumber || inc.id}`)}
-                                  className="px-2.5 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-medium transition-colors cursor-pointer"
+                                  className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] text-xs font-medium transition-colors cursor-pointer"
                                 >
                                   ✍️ ยกร่างรายงาน ผวจ.
                                 </button>
                                 {onNavigateToTab && (
                                   <button
                                     onClick={() => onNavigateToTab('urgent_incidents')}
-                                    className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-overlay)] hover:bg-[var(--border-light)] border border-[var(--border-light)] text-xs text-[var(--text-secondary)] font-medium transition-colors cursor-pointer ml-auto"
+                                    className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs text-[var(--text-secondary)] font-medium transition-colors cursor-pointer ml-auto"
                                   >
                                     🚀 โมดูลเหตุด่วน
                                   </button>
@@ -1238,13 +1238,13 @@ export default function SmartAiAssistantView({
 
                   {/* 2. DOCUMENT SUMMARY CARD (Summary Intent) */}
                   {msg.payload.intentType === 'summary' && msg.payload.summaryResult && (
-                    <div className="p-4 rounded-xl bg-gradient-to-br from-purple-500/5 via-indigo-500/5 to-transparent border border-purple-500/30 space-y-3 shadow-sm">
-                      <div className="flex items-center justify-between pb-2 border-b border-purple-500/20">
-                        <span className="text-xs font-bold text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
-                          <BookOpen className="w-4 h-4" />
+                    <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
+                      <div className="flex items-center justify-between pb-2 border-b border-[var(--border-light)]">
+                        <span className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                          <BookOpen className="w-4 h-4 text-[var(--text-secondary)]" />
                           สรุปสาระสำคัญงานสารบรรณ (Executive Summary)
                         </span>
-                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 font-bold">
+                        <span className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-light)] font-bold">
                           {msg.payload.summaryResult.docNumber || 'หนังสือรับ'}
                         </span>
                       </div>
@@ -1254,17 +1254,17 @@ export default function SmartAiAssistantView({
                           <span className="font-bold text-[var(--text-primary)]">📌 เรื่อง: </span>
                           <span className="text-[var(--text-secondary)] font-medium">{msg.payload.summaryResult.title}</span>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[var(--text-muted)] bg-[var(--bg-elevated)] p-2 rounded-lg border border-[var(--border-light)]">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[var(--text-muted)] bg-[var(--bg-secondary)] p-2.5 rounded-lg border border-[var(--border-light)]">
                           <div><span className="font-semibold text-[var(--text-primary)]">จาก:</span> {msg.payload.summaryResult.fromDept || '-'}</div>
                           <div><span className="font-semibold text-[var(--text-primary)]">ถึง:</span> {msg.payload.summaryResult.toDept || '-'}</div>
                         </div>
-                        <div className="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-light)] space-y-1">
-                          <span className="font-bold text-indigo-600 dark:text-indigo-400 block">📝 สาระสำคัญ:</span>
+                        <div className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-1">
+                          <span className="font-bold text-[var(--text-primary)] block">📝 สาระสำคัญ:</span>
                           <p className="text-[var(--text-primary)] leading-relaxed">{msg.payload.summaryResult.coreContent}</p>
                         </div>
                         {msg.payload.summaryResult.governingRule && (
-                          <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-800 dark:text-blue-300">
-                            <span className="font-bold block mb-0.5">⚖️ กฎหมาย/ระเบียบที่เกี่ยวข้อง:</span>
+                          <div className="p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)]">
+                            <span className="font-bold text-[var(--text-primary)] block mb-0.5">⚖️ กฎหมาย/ระเบียบที่เกี่ยวข้อง:</span>
                             <p>{msg.payload.summaryResult.governingRule}</p>
                           </div>
                         )}
@@ -1282,7 +1282,7 @@ export default function SmartAiAssistantView({
                         )}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-purple-500/20">
+                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border-light)]">
                         <button
                           onClick={() => {
                             if (msg.payload.summaryResult.docId) {
@@ -1290,21 +1290,21 @@ export default function SmartAiAssistantView({
                               onViewDoc(realDoc || msg.payload.summaryResult.docId);
                             }
                           }}
-                          className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-medium flex items-center gap-1.5 shadow-sm transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold flex items-center gap-1.5 transition-opacity cursor-pointer"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>เปิดดูแฟ้มต้นฉบับ</span>
                         </button>
                         <button
                           onClick={() => handleSend(`ยกร่างหนังสือตอบกลับเรื่อง ${msg.payload.summaryResult.title}`)}
-                          className="px-3 py-1.5 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--border-light)] border border-[var(--border-medium)] text-xs font-medium flex items-center gap-1.5 transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
-                          <FileEdit className="w-3.5 h-3.5 text-indigo-500" />
+                          <FileEdit className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                           <span>ยกร่างหนังสือตอบกลับ</span>
                         </button>
                         <button
                           onClick={() => handleCopyText(`สรุปสาระสำคัญ: ${msg.payload.summaryResult.title}\n${msg.payload.summaryResult.coreContent}\n\nข้อเสนอแนะ:\n${msg.payload.summaryResult.recommendation}`, msg.id)}
-                          className="px-3 py-1.5 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--border-light)] border border-[var(--border-medium)] text-xs font-medium flex items-center gap-1.5 transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <Copy className="w-3.5 h-3.5" />
                           <span>คัดลอกสรุป</span>
@@ -1315,20 +1315,20 @@ export default function SmartAiAssistantView({
 
                   {/* 3. DRAFT LETTER CARD (Draft Intent) */}
                   {msg.payload.intentType === 'draft' && msg.payload.draftLetter && (
-                    <div className="p-4 rounded-xl bg-gradient-to-br from-emerald-500/5 via-teal-500/5 to-transparent border border-emerald-500/30 space-y-3 shadow-sm">
-                      <div className="flex items-center justify-between pb-2 border-b border-emerald-500/20">
-                        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                          <FileEdit className="w-4 h-4" />
+                    <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border-light)]">
+                        <span className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                          <FileEdit className="w-4 h-4 text-[var(--text-secondary)]" />
                           ร่างหนังสือราชการตามระเบียบสารบรรณ พ.ศ. 2526
                         </span>
                         
                         {/* Mode Switcher */}
-                        <div className="flex items-center gap-1 bg-[var(--bg-elevated)] p-1 rounded-lg border border-[var(--border-light)] text-[10px]">
+                        <div className="flex items-center gap-1 bg-[var(--bg-secondary)] p-1 rounded-lg border border-[var(--border-light)] text-[10px]">
                           <button
                             onClick={() => setDraftViewMode(prev => ({ ...prev, [msg.id]: 'official' }))}
-                            className={`px-2 py-0.5 rounded font-bold transition-all ${
+                            className={`px-2 py-0.5 rounded-md font-semibold transition-colors cursor-pointer ${
                               (draftViewMode[msg.id] || 'official') === 'official'
-                                ? 'bg-emerald-600 text-white shadow-xs'
+                                ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                                 : 'text-[var(--text-secondary)]'
                             }`}
                           >
@@ -1336,9 +1336,9 @@ export default function SmartAiAssistantView({
                           </button>
                           <button
                             onClick={() => setDraftViewMode(prev => ({ ...prev, [msg.id]: 'raw' }))}
-                            className={`px-2 py-0.5 rounded font-bold transition-all ${
+                            className={`px-2 py-0.5 rounded-md font-semibold transition-colors cursor-pointer ${
                               draftViewMode[msg.id] === 'raw'
-                                ? 'bg-emerald-600 text-white shadow-xs'
+                                ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                                 : 'text-[var(--text-secondary)]'
                             }`}
                           >
@@ -1349,7 +1349,7 @@ export default function SmartAiAssistantView({
 
                       {/* Official Formatted Thai Letter View */}
                       {(draftViewMode[msg.id] || 'official') === 'official' ? (
-                        <div className="p-5 rounded-xl bg-white dark:bg-slate-900 border border-[var(--border-medium)] text-[var(--text-primary)] font-sans text-xs leading-relaxed space-y-3 shadow-inner">
+                        <div className="p-5 rounded-[10px] bg-white dark:bg-slate-900 border border-[var(--border-light)] text-[var(--text-primary)] font-sans text-xs leading-relaxed space-y-3">
                           {/* Official Garuda Emblem */}
                           <div className="text-center">
                             <img src={getGarudaUrl()} className="w-12 h-12 object-contain mx-auto mb-1" alt="ตราครุฑ" />
@@ -1358,7 +1358,7 @@ export default function SmartAiAssistantView({
                             </div>
                           </div>
 
-                          <div className="flex justify-between items-center text-[11px] text-[var(--text-muted)] border-b pb-2">
+                          <div className="flex justify-between items-center text-[11px] text-[var(--text-muted)] border-b border-[var(--border-light)] pb-2">
                             <span>ที่ {msg.payload.draftLetter.docNumber || 'รย ๐๐๒๑/ว...'}</span>
                             <span>วันที่ {msg.payload.draftLetter.dateStr || '...'}</span>
                           </div>
@@ -1370,7 +1370,7 @@ export default function SmartAiAssistantView({
                             {msg.payload.draftLetter.attachment && <p><span className="font-bold">สิ่งที่ส่งมาด้วย:</span> {msg.payload.draftLetter.attachment}</p>}
                           </div>
 
-                          <div className="space-y-2 py-2 text-justify indent-8 border-y border-[var(--border-lighter)]">
+                          <div className="space-y-2 py-2 text-justify indent-8 border-y border-[var(--border-light)]">
                             {msg.payload.draftLetter.bodyParagraphs ? (
                               msg.payload.draftLetter.bodyParagraphs.map((p: string, idx: number) => (
                                 <p key={idx}>{p}</p>
@@ -1386,39 +1386,39 @@ export default function SmartAiAssistantView({
                             <p className="text-[11px] text-[var(--text-muted)]">{msg.payload.draftLetter.signatoryPosition || 'หัวหน้าสำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง'}</p>
                           </div>
 
-                          <div className="text-[10px] text-[var(--text-muted)] pt-2 border-t border-[var(--border-lighter)]">
+                          <div className="text-[10px] text-[var(--text-muted)] pt-2 border-t border-[var(--border-light)]">
                             <p>ฝ่ายยุทธศาสตร์และการจัดการ</p>
                             <p>โทรศัพท์ ๐ ๓๘๖๙ ๔๑๕๔ | โทรสาร ๐ ๓๘๖๙ ๔๑๕๕</p>
                           </div>
                         </div>
                       ) : (
-                        <div className="p-4 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs leading-relaxed overflow-x-auto whitespace-pre-wrap max-h-60 custom-scrollbar border border-slate-800">
+                        <div className="p-4 rounded-[10px] bg-slate-950 text-slate-100 font-mono text-xs leading-relaxed overflow-x-auto whitespace-pre-wrap max-h-60 custom-scrollbar border border-[var(--border-light)]">
                           {msg.payload.draftLetter.fullDraftText}
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-emerald-500/20">
+                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border-light)]">
                         <button
                           onClick={() => handleCopyText(msg.payload.draftLetter.fullDraftText || '', msg.id)}
-                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium flex items-center gap-1.5 shadow-sm transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold flex items-center gap-1.5 transition-opacity cursor-pointer"
                         >
-                          {copiedDraftId === msg.id ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5" />}
+                          {copiedDraftId === msg.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                           <span>{copiedDraftId === msg.id ? 'คัดลอกเรียบร้อย!' : 'คัดลอกร่างหนังสือ'}</span>
                         </button>
 
                         <button
                           onClick={() => handleSaveToDrafts(msg.payload.draftLetter, msg.id)}
-                          className="px-3 py-1.5 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--border-light)] border border-[var(--border-medium)] text-xs font-medium flex items-center gap-1.5 transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
-                          {savedDraftSuccess === msg.id ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> : <BookmarkPlus className="w-3.5 h-3.5 text-emerald-500" />}
+                          {savedDraftSuccess === msg.id ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> : <BookmarkPlus className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
                           <span>{savedDraftSuccess === msg.id ? 'บันทึกลงระบบร่างสำเร็จ!' : 'บันทึกลงระบบร่าง (Draft)'}</span>
                         </button>
 
                         <button
                           onClick={() => handlePrintDraft(msg.payload.draftLetter.fullDraftText, msg.payload.draftLetter.subject)}
-                          className="px-3 py-1.5 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--border-light)] border border-[var(--border-medium)] text-xs font-medium flex items-center gap-1.5 transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
-                          <Printer className="w-3.5 h-3.5 text-indigo-500" />
+                          <Printer className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                           <span>พิมพ์ / พรีวิว PDF</span>
                         </button>
                       </div>
@@ -1427,30 +1427,30 @@ export default function SmartAiAssistantView({
 
                   {/* 4. PENDING TASKS SUMMARY (Pending Intent) */}
                   {msg.payload.intentType === 'pending_tasks' && msg.payload.pendingTasksSummary && (
-                    <div className="p-4 rounded-xl bg-gradient-to-br from-amber-500/5 via-orange-500/5 to-transparent border border-amber-500/30 space-y-3 shadow-sm">
-                      <div className="flex items-center justify-between pb-2 border-b border-amber-500/20">
-                        <span className="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-                          <Clock className="w-4 h-4" />
+                    <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
+                      <div className="flex items-center justify-between pb-2 border-b border-[var(--border-light)]">
+                        <span className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                          <Clock className="w-4 h-4 text-amber-500" />
                           รายงานสรุปงานค้างดำเนินการ ({msg.payload.pendingTasksSummary.departmentName})
                         </span>
-                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                        <span className="text-[11px] font-mono tabular-nums font-bold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                           ค้างทั้งหมด {msg.payload.pendingTasksSummary.totalPendingCount || 0} รายการ
                         </span>
                       </div>
 
                       {/* Stats overview row */}
                       <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                        <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
-                          <span className="text-[10px] text-amber-700 dark:text-amber-300 block">ค้างทั้งหมด</span>
-                          <span className="text-base font-bold text-amber-700 dark:text-amber-300">{msg.payload.pendingTasksSummary.totalPendingCount}</span>
+                        <div className="p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
+                          <span className="text-[10px] text-[var(--text-muted)] block">ค้างทั้งหมด</span>
+                          <span className="text-base font-mono tabular-nums font-bold text-amber-600 dark:text-amber-400">{msg.payload.pendingTasksSummary.totalPendingCount}</span>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/20">
-                          <span className="text-[10px] text-red-600 dark:text-red-400 block">เรื่องด่วน/ด่วนที่สุด</span>
-                          <span className="text-base font-bold text-red-600 dark:text-red-400">{msg.payload.pendingTasksSummary.urgentCount}</span>
+                        <div className="p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
+                          <span className="text-[10px] text-[var(--text-muted)] block">เรื่องด่วน/ด่วนที่สุด</span>
+                          <span className="text-base font-mono tabular-nums font-bold text-red-600 dark:text-red-400">{msg.payload.pendingTasksSummary.urgentCount}</span>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/20">
-                          <span className="text-[10px] text-purple-600 dark:text-purple-400 block">เกินกำหนด SLA</span>
-                          <span className="text-base font-bold text-purple-600 dark:text-purple-400">{msg.payload.pendingTasksSummary.overdueCount}</span>
+                        <div className="p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
+                          <span className="text-[10px] text-[var(--text-muted)] block">เกินกำหนด SLA</span>
+                          <span className="text-base font-mono tabular-nums font-bold text-[var(--text-primary)]">{msg.payload.pendingTasksSummary.overdueCount}</span>
                         </div>
                       </div>
 
@@ -1464,17 +1464,17 @@ export default function SmartAiAssistantView({
                             {msg.payload.pendingTasksSummary.items.map((item: any, idx: number) => (
                               <div
                                 key={item.id || idx}
-                                className="p-2.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-light)] hover:border-amber-500/40 flex items-center justify-between gap-2 text-xs"
+                                className="p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:border-[var(--border-medium)] flex items-center justify-between gap-2 text-xs"
                               >
                                 <div className="min-w-0 flex-1 space-y-0.5">
                                   <div className="flex items-center gap-2">
-                                    <span className="font-mono font-bold text-amber-600 dark:text-amber-400">
+                                    <span className="font-mono tabular-nums font-bold text-[var(--text-primary)]">
                                       {item.docNumber}
                                     </span>
-                                    <span className={`text-[10px] px-1.5 py-0.2 rounded font-medium ${item.priority !== 'ปกติ' ? 'bg-red-500/10 text-red-500' : 'bg-gray-500/10 text-gray-500'}`}>
+                                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-medium ${item.priority !== 'ปกติ' ? 'bg-red-500/10 text-red-600 dark:text-red-400' : 'bg-[var(--bg-card)] text-[var(--text-muted)] border border-[var(--border-light)]'}`}>
                                       {item.priority}
                                     </span>
-                                    <span className="text-[10px] text-[var(--text-muted)]">
+                                    <span className="text-[10px] font-mono tabular-nums text-[var(--text-muted)]">
                                       (ค้าง {item.daysPending || 1} วัน)
                                     </span>
                                   </div>
@@ -1485,7 +1485,7 @@ export default function SmartAiAssistantView({
                                     const realDoc = documents.find(d => d.id === item.id || d.docNumber === item.docNumber);
                                     onViewDoc(realDoc || item.id);
                                   }}
-                                  className="px-2.5 py-1 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[11px] font-medium flex items-center gap-1 shrink-0 transition-colors"
+                                  className="px-2.5 py-1 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] text-[11px] font-medium flex items-center gap-1 shrink-0 transition-colors cursor-pointer"
                                 >
                                   <span>ดูเอกสาร</span>
                                   <ChevronRight className="w-3 h-3" />
@@ -1500,13 +1500,13 @@ export default function SmartAiAssistantView({
 
                   {/* 5. REWRITE / TONE POLISH (Rewrite Intent) */}
                   {msg.payload.intentType === 'rewrite' && msg.payload.rewriteResult && (
-                    <div className="p-4 rounded-xl bg-gradient-to-br from-indigo-500/5 via-violet-500/5 to-transparent border border-indigo-500/30 space-y-3 shadow-sm">
-                      <div className="flex items-center justify-between pb-2 border-b border-indigo-500/20">
-                        <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
-                          <Wand2 className="w-4 h-4" />
+                    <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
+                      <div className="flex items-center justify-between pb-2 border-b border-[var(--border-light)]">
+                        <span className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                          <Wand2 className="w-4 h-4 text-[var(--text-secondary)]" />
                           ผลการขัดเกลาสำนวนภาษาราชการ (Tone & Polish)
                         </span>
-                        <span className="text-[11px] px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-500/20">
+                        <span className="text-[11px] px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)] font-semibold border border-[var(--border-light)]">
                           {msg.payload.rewriteResult.toneStyle || 'ภาษาราชการ'}
                         </span>
                       </div>
@@ -1536,19 +1536,19 @@ export default function SmartAiAssistantView({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-2 pt-2 border-t border-indigo-500/20">
+                      <div className="flex items-center gap-2 pt-2 border-t border-[var(--border-light)]">
                         <button
                           onClick={() => handleCopyText(msg.payload.rewriteResult.polishedText, msg.id)}
-                          className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium flex items-center gap-1.5 shadow-sm transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold flex items-center gap-1.5 transition-opacity cursor-pointer"
                         >
                           <Copy className="w-3.5 h-3.5" />
                           <span>คัดลอกสำนวนภาษาราชการ</span>
                         </button>
                         <button
                           onClick={() => handleSend(`ยกร่างหนังสือราชการโดยใช้เนื้อหา: ${msg.payload.rewriteResult.polishedText}`)}
-                          className="px-3 py-1.5 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--border-light)] border border-[var(--border-medium)] text-xs font-medium flex items-center gap-1.5 transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
-                          <FileEdit className="w-3.5 h-3.5 text-indigo-500" />
+                          <FileEdit className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                           <span>นำไปยกร่างหนังสือ</span>
                         </button>
                       </div>
@@ -1557,13 +1557,13 @@ export default function SmartAiAssistantView({
 
                   {/* 6. REGULATION Q&A (Regulation Intent) */}
                   {msg.payload.intentType === 'regulation_qa' && msg.payload.regulationResult && (
-                    <div className="p-4 rounded-xl bg-gradient-to-br from-rose-500/5 via-red-500/5 to-transparent border border-rose-500/30 space-y-3 shadow-sm">
-                      <div className="flex items-center justify-between pb-2 border-b border-rose-500/20">
-                        <span className="text-xs font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
-                          <Scale className="w-4 h-4" />
+                    <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
+                      <div className="flex items-center justify-between pb-2 border-b border-[var(--border-light)]">
+                        <span className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                          <Scale className="w-4 h-4 text-[var(--text-secondary)]" />
                           ระเบียบงานสารบรรณ & ข้อกฎหมาย
                         </span>
-                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400 font-bold border border-rose-500/20">
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] text-[var(--text-primary)] font-semibold border border-[var(--border-light)]">
                           พ.ศ. ๒๕๒๖
                         </span>
                       </div>
@@ -1573,8 +1573,8 @@ export default function SmartAiAssistantView({
                           <span className="font-bold text-[var(--text-primary)]">📖 หัวข้อ: </span>
                           <span className="text-[var(--text-secondary)]">{msg.payload.regulationResult.topic}</span>
                         </div>
-                        <div className="p-2.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-light)] space-y-1">
-                          <span className="font-bold text-rose-600 dark:text-rose-400 block text-[11px]">{msg.payload.regulationResult.ruleArticle}</span>
+                        <div className="p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-1">
+                          <span className="font-bold text-[var(--text-primary)] block text-[11px]">{msg.payload.regulationResult.ruleArticle}</span>
                           <p className="text-[var(--text-primary)] whitespace-pre-line leading-relaxed">{msg.payload.regulationResult.explanation}</p>
                         </div>
                         {msg.payload.regulationResult.practicalGuide && (
@@ -1595,9 +1595,9 @@ export default function SmartAiAssistantView({
 
                   {/* Dynamic Suggested Follow-Up Prompts */}
                   {msg.payload.suggestedFollowUps && msg.payload.suggestedFollowUps.length > 0 && (
-                    <div className="pt-2 border-t border-[var(--border-lighter)] space-y-1.5">
+                    <div className="pt-2 border-t border-[var(--border-light)] space-y-1.5">
                       <span className="text-[11px] font-bold text-[var(--text-muted)] flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-indigo-500" />
+                        <Sparkles className="w-3 h-3 text-[var(--text-muted)]" />
                         คำถามแนะนำถัดไป:
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -1605,7 +1605,7 @@ export default function SmartAiAssistantView({
                           <button
                             key={sIdx}
                             onClick={() => handleSend(suggest)}
-                            className="text-left text-xs px-2.5 py-1 rounded-full bg-[var(--bg-elevated)] hover:bg-indigo-500/10 border border-[var(--border-light)] hover:border-indigo-500/40 text-[var(--text-secondary)] hover:text-indigo-600 dark:hover:text-indigo-400 font-medium transition-colors"
+                            className="text-left text-xs px-2.5 py-1 rounded-md bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] hover:border-[var(--border-medium)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium transition-colors cursor-pointer"
                           >
                             + {suggest}
                           </button>
@@ -1623,12 +1623,12 @@ export default function SmartAiAssistantView({
 
         {/* Loading Indicator */}
         {isLoading && (
-          <div className="flex items-center gap-3 p-4 rounded-2xl bg-[var(--bg-overlay)] border border-indigo-500/30 max-w-sm shadow-md animate-pulse">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-3 p-4 rounded-[10px] bg-[var(--bg-secondary)] border border-[var(--border-light)] max-w-sm">
+            <div className="w-8 h-8 rounded-lg bg-[var(--primary-color)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4 animate-spin" />
             </div>
             <div className="space-y-1">
-              <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400">Smart AI กำลังประมวลผลคำตอบ...</p>
+              <p className="text-xs font-bold text-[var(--text-primary)]">Smart AI กำลังประมวลผลคำตอบ...</p>
               <p className="text-[10px] text-[var(--text-muted)]">สแกนระเบียบสารบรรณ 2526 และฐานข้อมูลหนังสือราชการ</p>
             </div>
           </div>
@@ -1644,12 +1644,12 @@ export default function SmartAiAssistantView({
             e.preventDefault();
             handleSend();
           }}
-          className="relative rounded-2xl bg-[var(--bg-overlay)] border border-[var(--border-medium)] focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all shadow-md overflow-hidden"
+          className="relative rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-medium)] focus-within:border-[var(--primary-color)] transition-colors overflow-hidden"
         >
           {attachedDoc ? (
-            <div className="flex items-center justify-between px-3 py-1.5 bg-indigo-500/10 border-b border-indigo-500/20 text-xs">
-              <span className="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 font-semibold truncate">
-                <Paperclip className="w-3.5 h-3.5 shrink-0" />
+            <div className="flex items-center justify-between px-3 py-1.5 bg-[var(--bg-secondary)] border-b border-[var(--border-light)] text-xs">
+              <span className="flex items-center gap-1.5 text-[var(--text-primary)] font-semibold truncate">
+                <Paperclip className="w-3.5 h-3.5 shrink-0 text-[var(--text-muted)]" />
                 กำลังสอบถามเกี่ยวกับหนังสือ: {attachedDoc.docNumber || attachedDoc.receiveNumber} - {attachedDoc.title}
               </span>
               <button
@@ -1740,18 +1740,18 @@ export default function SmartAiAssistantView({
       {/* A4 Incident Preview Modal */}
       {selectedIncidentModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="relative w-full max-w-4xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-[var(--border-medium)] flex flex-col overflow-hidden">
+          <div className="relative w-full max-w-4xl max-h-[90vh] bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-medium)] flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-light)] bg-[var(--bg-overlay)]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-light)] bg-[var(--bg-secondary)]">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-red-600 text-white">
+                <div className="p-2 rounded-lg bg-red-600 text-white">
                   <ShieldAlert className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-[var(--text-primary)]">
                     แบบรายงานเหตุด่วนสาธารณภัย (A4 Official Preview)
                   </h3>
-                  <p className="text-xs text-[var(--text-muted)]">
+                  <p className="text-xs text-[var(--text-muted)] font-mono">
                     เลขที่รายงาน: {selectedIncidentModal.reportNumber || selectedIncidentModal.id} | จังหวัดระยอง
                   </p>
                 </div>
@@ -1759,7 +1759,7 @@ export default function SmartAiAssistantView({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => window.print()}
-                  className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold flex items-center gap-1.5 transition-opacity cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   <span>พิมพ์รายงาน</span>
@@ -1895,13 +1895,13 @@ export default function SmartAiAssistantView({
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-between px-6 py-3 border-t border-[var(--border-light)] bg-[var(--bg-overlay)] text-xs">
+            <div className="flex items-center justify-between px-6 py-3 border-t border-[var(--border-light)] bg-[var(--bg-secondary)] text-xs">
               <span className="text-[var(--text-muted)]">
                 ข้อมูลเชื่อมโยงตรงกับฐานข้อมูลศูนย์บัญชาการเหตุการณ์จังหวัดระยอง (EOC)
               </span>
               <button
                 onClick={() => setSelectedIncidentModal(null)}
-                className="px-4 py-1.5 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--border-light)] border border-[var(--border-medium)] text-[var(--text-primary)] font-medium cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] font-medium cursor-pointer transition-colors"
               >
                 ปิดหน้าต่าง
               </button>

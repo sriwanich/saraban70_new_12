@@ -2196,9 +2196,9 @@ export default function Settings(props: SettingsProps) {
         {/* Content Section */}
         <div className="space-y-5">
           {/* Active Section Banner */}
-          <div className="bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-xl bg-[var(--primary-color)]/10 text-[var(--primary-color)] flex items-center justify-center shrink-0 border border-[var(--primary-color)]/20">
+              <div className="w-10 h-10 rounded-lg bg-[var(--bg-elevated)] text-[var(--primary-color)] flex items-center justify-center shrink-0 border border-[var(--border-light)]">
                 <currentTabMeta.icon className="w-5 h-5" />
               </div>
               <div>
@@ -2411,28 +2411,28 @@ export default function Settings(props: SettingsProps) {
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between pt-1">
-                    <span className="text-2xl font-black font-mono text-slate-900 dark:text-blue-100">
-                      {systemHealth?.database?.latencyMs || 1} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">ms Latency</span>
+                    <span className="text-2xl font-bold font-mono tabular-nums text-[var(--text-primary)]">
+                      {systemHealth?.database?.latencyMs || 1} <span className="text-xs font-normal text-[var(--text-muted)]">ms Latency</span>
                     </span>
                   </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate pt-1.5 border-t border-slate-100 dark:border-slate-800">
+                  <p className="text-[10px] text-[var(--text-muted)] truncate pt-1.5 border-t border-[var(--border-lighter)] font-mono tabular-nums">
                     รวมเอกสารทั้งหมด: {systemHealth?.database?.counts?.totalDocs || 0} ฉบับ ({systemHealth?.database?.counts?.users || 0} ผู้ใช้งาน)
                   </p>
                 </div>
               </div>
 
               {/* Interactive Server Diagnostic Action Toolbar */}
-              <div className="relative z-10 bg-slate-50/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs">
+              <div className="relative z-10 bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-5 space-y-3.5">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 dark:text-amber-400">
+                    <div className="w-6 h-6 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-light)] flex items-center justify-center text-[var(--primary-color)]">
                       <Sparkles className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+                    <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
                       เครื่องมือทดสอบ & ตรวจสอบความพร้อมเครื่องแม่ข่าย (Interactive Server Diagnostics)
                     </span>
                   </div>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">คลิกเพื่อสั่งการทดสอบระบบจริงในทันที</span>
+                  <span className="text-[11px] text-[var(--text-muted)] font-medium">คลิกเพื่อสั่งการทดสอบระบบจริงในทันที</span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -2440,9 +2440,9 @@ export default function Settings(props: SettingsProps) {
                     type="button"
                     onClick={handleTestDbConnection}
                     disabled={diagRunningAction !== null}
-                    className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-emerald-800 dark:text-emerald-300 text-xs font-bold transition-all cursor-pointer disabled:opacity-50 shadow-2xs hover:shadow-xs"
+                    className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
                   >
-                    <Database className={`w-4 h-4 text-emerald-600 dark:text-emerald-400 ${diagRunningAction === 'db' ? 'animate-spin' : ''}`} />
+                    <Database className={`w-4 h-4 text-[var(--text-secondary)] ${diagRunningAction === 'db' ? 'animate-spin' : ''}`} />
                     <span>{diagRunningAction === 'db' ? 'กำลังทดสอบ...' : 'ทดสอบ MySQL Ping'}</span>
                   </button>
 
@@ -2450,9 +2450,9 @@ export default function Settings(props: SettingsProps) {
                     type="button"
                     onClick={handleTestAiEngine}
                     disabled={diagRunningAction !== null}
-                    className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-indigo-800 dark:text-indigo-300 text-xs font-bold transition-all cursor-pointer disabled:opacity-50 shadow-2xs hover:shadow-xs"
+                    className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
                   >
-                    <Zap className={`w-4 h-4 text-indigo-600 dark:text-indigo-400 ${diagRunningAction === 'ai' ? 'animate-spin' : ''}`} />
+                    <Zap className={`w-4 h-4 text-[var(--text-secondary)] ${diagRunningAction === 'ai' ? 'animate-spin' : ''}`} />
                     <span>{diagRunningAction === 'ai' ? 'กำลังทดสอบ...' : 'ทดสอบเอนจิน AI'}</span>
                   </button>
 
@@ -2460,9 +2460,9 @@ export default function Settings(props: SettingsProps) {
                     type="button"
                     onClick={handleCleanMemoryCache}
                     disabled={diagRunningAction !== null}
-                    className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-blue-50 dark:hover:bg-blue-950/40 border border-slate-200 dark:border-slate-700 hover:border-blue-400 text-blue-800 dark:text-blue-300 text-xs font-bold transition-all cursor-pointer disabled:opacity-50 shadow-2xs hover:shadow-xs"
+                    className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
                   >
-                    <Gauge className={`w-4 h-4 text-blue-600 dark:text-blue-400 ${diagRunningAction === 'memory' ? 'animate-spin' : ''}`} />
+                    <Gauge className={`w-4 h-4 text-[var(--text-secondary)] ${diagRunningAction === 'memory' ? 'animate-spin' : ''}`} />
                     <span>{diagRunningAction === 'memory' ? 'กำลังล้าง...' : 'ล้างแคช Heap RAM'}</span>
                   </button>
 
@@ -2470,21 +2470,21 @@ export default function Settings(props: SettingsProps) {
                     type="button"
                     onClick={handleVerifyFileStorage}
                     disabled={diagRunningAction !== null}
-                    className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800/90 hover:bg-teal-50 dark:hover:bg-teal-950/40 border border-slate-200 dark:border-slate-700 hover:border-teal-400 text-teal-800 dark:text-teal-300 text-xs font-bold transition-all cursor-pointer disabled:opacity-50 shadow-2xs hover:shadow-xs"
+                    className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
                   >
-                    <HardDrive className={`w-4 h-4 text-teal-600 dark:text-teal-400 ${diagRunningAction === 'storage' ? 'animate-spin' : ''}`} />
+                    <HardDrive className={`w-4 h-4 text-[var(--text-secondary)] ${diagRunningAction === 'storage' ? 'animate-spin' : ''}`} />
                     <span>{diagRunningAction === 'storage' ? 'กำลังตรวจ...' : 'ตรวจไฟล์แนบดิสก์'}</span>
                   </button>
                 </div>
 
                 {/* Diagnostic Result Callout Message */}
                 {diagActionMsg && (
-                  <div className={`p-3.5 rounded-xl border text-xs flex items-start justify-between gap-3 animate-fade-in ${
+                  <div className={`p-3.5 rounded-lg border text-xs flex items-start justify-between gap-3 animate-fade-in ${
                     diagActionMsg.type === 'success' 
-                      ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200' 
+                      ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300' 
                       : diagActionMsg.type === 'error'
-                        ? 'bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-200'
-                        : 'bg-blue-50 dark:bg-blue-950/60 border-blue-300 dark:border-blue-700 text-blue-900 dark:text-blue-200'
+                        ? 'bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300'
+                        : 'bg-[var(--bg-elevated)] border-[var(--border-light)] text-[var(--text-primary)]'
                   }`}>
                     <div className="flex items-start gap-2.5">
                       {diagActionMsg.type === 'success' ? (
@@ -2493,14 +2493,14 @@ export default function Settings(props: SettingsProps) {
                         <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                       )}
                       <div>
-                        <strong className="block font-bold text-xs">{diagActionMsg.title}</strong>
+                        <strong className="block font-semibold text-xs">{diagActionMsg.title}</strong>
                         <span className="text-[11px] opacity-90">{diagActionMsg.detail}</span>
                       </div>
                     </div>
                     <button 
                       type="button" 
                       onClick={() => setDiagActionMsg(null)}
-                      className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition p-1 cursor-pointer"
+                      className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition p-1 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -2509,304 +2509,304 @@ export default function Settings(props: SettingsProps) {
               </div>
 
               {/* Detailed 6-Panel Diagnostic Cards Grid */}
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4">
                 
                 {/* Panel 1: CPU Hardware & OS Kernel */}
-                <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs backdrop-blur-sm">
-                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2 text-blue-900 dark:text-blue-400 font-bold text-sm">
-                      <Cpu className="w-4 h-4" />
-                      <span>ขุมพลังฮาร์ดแวร์ CPU & โฮสต์ OS (Hardware Core)</span>
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-5 space-y-3.5">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border-lighter)]">
+                    <div className="flex items-center gap-2 text-[var(--text-primary)] font-semibold text-sm">
+                      <Cpu className="w-4 h-4 text-[var(--primary-color)]" />
+                      <span>ขุมพลังฮาร์ดแวร์ CPU & โฮสต์ OS</span>
                     </div>
-                    <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-mono font-bold border border-blue-200 dark:border-blue-800/40">
-                      {systemHealth?.cpu?.cores || 1} Cores @ {systemHealth?.cpu?.speedGhz || '2.40'} GHz
+                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--bg-elevated)] text-[var(--text-secondary)] font-mono tabular-nums font-medium border border-[var(--border-light)] whitespace-nowrap">
+                      {systemHealth?.cpu?.cores || 1} Cores · {systemHealth?.cpu?.speedGhz || '2.40'} GHz
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div>
-                      <span className="text-slate-500 dark:text-slate-400 block text-[11px]">รุ่นหน่วยประมวลผล</span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200 text-[11px] truncate block" title={systemHealth?.cpu?.model || 'Generic CPU'}>
+                      <span className="text-[var(--text-muted)] block text-[11px]">รุ่นหน่วยประมวลผล</span>
+                      <span className="font-semibold text-[var(--text-primary)] text-[11px] truncate block" title={systemHealth?.cpu?.model || 'Generic CPU'}>
                         {systemHealth?.cpu?.model || 'Intel / AMD Cloud Instance'}
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-500 dark:text-slate-400 block text-[11px]">ระบบปฏิบัติการ Kernel</span>
-                      <span className="font-mono font-bold text-slate-800 dark:text-slate-200 text-[11px]">
+                      <span className="text-[var(--text-muted)] block text-[11px]">ระบบปฏิบัติการ Kernel</span>
+                      <span className="font-mono tabular-nums font-semibold text-[var(--text-primary)] text-[11px]">
                         {systemHealth?.server?.osType || 'Linux'} ({systemHealth?.server?.osRelease || '6.x'})
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-500 dark:text-slate-400 block text-[11px]">ค่าเฉลี่ยภาระ CPU (Load Avg)</span>
-                      <span className="font-mono font-bold text-amber-700 dark:text-amber-400 text-[11px]">
-                        1m: {systemHealth?.cpu?.loadAvg1Min || '0.00'} | 5m: {systemHealth?.cpu?.loadAvg5Min || '0.00'}
+                      <span className="text-[var(--text-muted)] block text-[11px]">ค่าเฉลี่ยภาระ CPU (Load Avg)</span>
+                      <span className="font-mono tabular-nums font-semibold text-[var(--text-primary)] text-[11px]">
+                        1m: {systemHealth?.cpu?.loadAvg1Min || '0.00'} · 5m: {systemHealth?.cpu?.loadAvg5Min || '0.00'}
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-500 dark:text-slate-400 block text-[11px]">ความเร็วตอบสนอง (Benchmark)</span>
-                      <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400 text-[11px]">
+                      <span className="text-[var(--text-muted)] block text-[11px]">ความเร็วตอบสนอง (Benchmark)</span>
+                      <span className="font-mono tabular-nums font-semibold text-emerald-600 dark:text-emerald-400 text-[11px]">
                         {systemHealth?.cpu?.benchmarkUs ? `${systemHealth?.cpu?.benchmarkUs} µs` : '< 1ms'}
                       </span>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 text-[11px]">
-                    <div className="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="text-slate-500 dark:text-slate-400 block text-[10px]">ระยะเวลาทำงานกระบวนการ (Process Uptime)</span>
-                      <span className="font-bold text-blue-900 dark:text-blue-300 text-[11px]">{systemHealth?.server?.processUptimeFormatted || 'กำลังวิเคราะห์...'}</span>
+                  <div className="pt-2 border-t border-[var(--border-lighter)] grid grid-cols-2 gap-2 text-[11px]">
+                    <div className="bg-[var(--bg-card)] p-2.5 rounded-lg border border-[var(--border-light)]">
+                      <span className="text-[var(--text-muted)] block text-[10px]">Process Uptime</span>
+                      <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)] text-[11px]">{systemHealth?.server?.processUptimeFormatted || 'กำลังวิเคราะห์...'}</span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="text-slate-500 dark:text-slate-400 block text-[10px]">ระยะเวลาทำงานแม่ข่าย (Host Uptime)</span>
-                      <span className="font-bold text-slate-700 dark:text-slate-300 text-[11px]">{systemHealth?.server?.sysUptimeFormatted || 'กำลังวิเคราะห์...'}</span>
+                    <div className="bg-[var(--bg-card)] p-2.5 rounded-lg border border-[var(--border-light)]">
+                      <span className="text-[var(--text-muted)] block text-[10px]">Host Uptime</span>
+                      <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)] text-[11px]">{systemHealth?.server?.sysUptimeFormatted || 'กำลังวิเคราะห์...'}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Panel 2: Host RAM & V8 Heap Memory */}
-                <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs backdrop-blur-sm">
-                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2 text-indigo-900 dark:text-indigo-400 font-bold text-sm">
-                      <Gauge className="w-4 h-4" />
-                      <span>หน่วยความจำ RAM & V8 Engine (Memory Diagnostics)</span>
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-5 space-y-3.5">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border-lighter)]">
+                    <div className="flex items-center gap-2 text-[var(--text-primary)] font-semibold text-sm">
+                      <Gauge className="w-4 h-4 text-[var(--primary-color)]" />
+                      <span>หน่วยความจำ RAM & V8 Engine</span>
                     </div>
                     <button
                       type="button"
                       onClick={handleCleanMemoryCache}
-                      className="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition font-bold border border-indigo-200 dark:border-indigo-800/40 cursor-pointer"
+                      className="text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] font-medium border border-[var(--border-light)] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       ล้างแคช RAM
                     </button>
                   </div>
 
                   {/* OS RAM Progress Bar */}
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-slate-500 dark:text-slate-400">หน่วยความจำเครื่องแม่ข่าย (OS RAM Used):</span>
-                      <span className="font-mono text-indigo-900 dark:text-indigo-300 font-bold">
+                      <span className="text-[var(--text-secondary)]">OS RAM Used</span>
+                      <span className="font-mono tabular-nums text-[var(--text-primary)] font-semibold">
                         {systemHealth?.systemRam?.usedGb || '0'} GB ({systemHealth?.systemRam?.usedPercent || '0'}%)
                       </span>
                     </div>
-                    <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-500 dark:to-indigo-400 transition-all duration-500"
+                        className="h-full bg-[var(--primary-color)] transition-all duration-500"
                         style={{ width: `${Math.min(100, Math.max(5, parseFloat(systemHealth?.systemRam?.usedPercent || '0')))}%` }}
                       ></div>
                     </div>
                   </div>
 
                   {/* V8 Node Process Heap Progress Bar */}
-                  <div className="space-y-1 pt-1">
+                  <div className="space-y-1.5 pt-1">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-slate-500 dark:text-slate-400">Node Heap Memory (Used / Max Limit):</span>
-                      <span className="font-mono text-indigo-900 dark:text-indigo-300 font-bold">
-                        {systemHealth?.memory?.heapUsedMb || '0'} MB / {systemHealth?.v8Engine?.heapSizeLimitMb || '4096'} MB
+                      <span className="text-[var(--text-secondary)]">Node Heap Memory</span>
+                      <span className="font-mono tabular-nums text-[var(--text-primary)] font-semibold">
+                        {systemHealth?.memory?.heapUsedMb || '0'} / {systemHealth?.v8Engine?.heapSizeLimitMb || '4096'} MB
                       </span>
                     </div>
-                    <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-gradient-to-r from-indigo-500 to-indigo-700 dark:from-indigo-400 dark:to-indigo-600 transition-all duration-500"
+                        className="h-full bg-[var(--primary-color)] transition-all duration-500"
                         style={{ width: `${Math.min(100, Math.max(5, parseFloat(systemHealth?.memory?.heapPercent || '0')))}%` }}
                       ></div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-1.5 text-[10px] text-slate-600 dark:text-slate-300 pt-1 text-center">
-                    <div className="bg-slate-50 dark:bg-slate-950/40 py-2 px-1 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="block text-slate-500 dark:text-slate-400">RSS Allocated</span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200">{systemHealth?.memory?.rssMb || '0'} MB</span>
+                  <div className="grid grid-cols-3 gap-2 text-[10px] text-[var(--text-secondary)] pt-1 text-center">
+                    <div className="bg-[var(--bg-card)] py-2 px-1 rounded-lg border border-[var(--border-light)]">
+                      <span className="block text-[var(--text-muted)]">RSS Allocated</span>
+                      <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)]">{systemHealth?.memory?.rssMb || '0'} MB</span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/40 py-2 px-1 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="block text-slate-500 dark:text-slate-400">Malloced Mem</span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200">{systemHealth?.v8Engine?.mallocedMemoryMb || '0'} MB</span>
+                    <div className="bg-[var(--bg-card)] py-2 px-1 rounded-lg border border-[var(--border-light)]">
+                      <span className="block text-[var(--text-muted)]">Malloced Mem</span>
+                      <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)]">{systemHealth?.v8Engine?.mallocedMemoryMb || '0'} MB</span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/40 py-2 px-1 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="block text-slate-500 dark:text-slate-400">V8 Heap Limit</span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200">{systemHealth?.v8Engine?.heapSizeLimitMb || '4096'} MB</span>
+                    <div className="bg-[var(--bg-card)] py-2 px-1 rounded-lg border border-[var(--border-light)]">
+                      <span className="block text-[var(--text-muted)]">V8 Heap Limit</span>
+                      <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)]">{systemHealth?.v8Engine?.heapSizeLimitMb || '4096'} MB</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Panel 3: Database & MySQL Storage */}
-                <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs backdrop-blur-sm">
-                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-400 font-bold text-sm">
-                      <Database className="w-4 h-4" />
-                      <span>คลังข้อมูล MySQL & สถิติสารบรรณ (Database Engine)</span>
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-5 space-y-3.5">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border-lighter)]">
+                    <div className="flex items-center gap-2 text-[var(--text-primary)] font-semibold text-sm">
+                      <Database className="w-4 h-4 text-[var(--primary-color)]" />
+                      <span>คลังข้อมูล MySQL & สถิติสารบรรณ</span>
                     </div>
                     <button
                       type="button"
                       onClick={handleTestDbConnection}
-                      className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition font-bold border border-emerald-200 dark:border-emerald-800/40 cursor-pointer"
+                      className="text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] font-mono tabular-nums font-medium border border-[var(--border-light)] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       {systemHealth?.database?.status === 'healthy' ? `Latency ${systemHealth?.database?.latencyMs || 1}ms` : 'ทดสอบ Ping'}
                     </button>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="text-slate-500 dark:text-slate-400 block text-[10px]">หนังสือรับสารบรรณ</span>
-                      <span className="font-bold text-emerald-700 dark:text-emerald-400 text-sm">{systemHealth?.database?.counts?.inboxDocs || 0} <span className="text-[10px] text-slate-400 font-normal">ฉบับ</span></span>
+                    <div className="bg-[var(--bg-card)] p-2.5 rounded-lg border border-[var(--border-light)]">
+                      <span className="text-[var(--text-muted)] block text-[10px]">หนังสือรับสารบรรณ</span>
+                      <span className="font-bold font-mono tabular-nums text-[var(--text-primary)] text-sm">{systemHealth?.database?.counts?.inboxDocs || 0} <span className="text-[10px] text-[var(--text-muted)] font-normal font-sans">ฉบับ</span></span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="text-slate-500 dark:text-slate-400 block text-[10px]">หนังสือส่งสารบรรณ</span>
-                      <span className="font-bold text-blue-700 dark:text-blue-400 text-sm">{systemHealth?.database?.counts?.outboxDocs || 0} <span className="text-[10px] text-slate-400 font-normal">ฉบับ</span></span>
+                    <div className="bg-[var(--bg-card)] p-2.5 rounded-lg border border-[var(--border-light)]">
+                      <span className="text-[var(--text-muted)] block text-[10px]">หนังสือส่งสารบรรณ</span>
+                      <span className="font-bold font-mono tabular-nums text-[var(--text-primary)] text-sm">{systemHealth?.database?.counts?.outboxDocs || 0} <span className="text-[10px] text-[var(--text-muted)] font-normal font-sans">ฉบับ</span></span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="text-slate-500 dark:text-slate-400 block text-[10px]">หนังสือเวียน</span>
-                      <span className="font-bold text-indigo-700 dark:text-indigo-400 text-sm">{systemHealth?.database?.counts?.circularDocs || 0} <span className="text-[10px] text-slate-400 font-normal">ฉบับ</span></span>
+                    <div className="bg-[var(--bg-card)] p-2.5 rounded-lg border border-[var(--border-light)]">
+                      <span className="text-[var(--text-muted)] block text-[10px]">หนังสือเวียน</span>
+                      <span className="font-bold font-mono tabular-nums text-[var(--text-primary)] text-sm">{systemHealth?.database?.counts?.circularDocs || 0} <span className="text-[10px] text-[var(--text-muted)] font-normal font-sans">ฉบับ</span></span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="text-slate-500 dark:text-slate-400 block text-[10px]">คำสั่ง & ประกาศ</span>
-                      <span className="font-bold text-amber-700 dark:text-amber-400 text-sm">{systemHealth?.database?.counts?.adminDocs || 0} <span className="text-[10px] text-slate-400 font-normal">ฉบับ</span></span>
+                    <div className="bg-[var(--bg-card)] p-2.5 rounded-lg border border-[var(--border-light)]">
+                      <span className="text-[var(--text-muted)] block text-[10px]">คำสั่ง & ประกาศ</span>
+                      <span className="font-bold font-mono tabular-nums text-[var(--text-primary)] text-sm">{systemHealth?.database?.counts?.adminDocs || 0} <span className="text-[10px] text-[var(--text-muted)] font-normal font-sans">ฉบับ</span></span>
                     </div>
                   </div>
 
-                  <div className="pt-1 flex items-center justify-between text-[11px] bg-slate-50 dark:bg-slate-950/70 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800">
-                    <span className="text-slate-600 dark:text-slate-300 font-medium">รวมเอกสารสารบรรณทั้งหมด:</span>
-                    <span className="font-extrabold text-blue-900 dark:text-blue-300 text-sm">
-                      {systemHealth?.database?.counts?.totalDocs || 0} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">ฉบับ</span>
+                  <div className="pt-1 flex items-center justify-between text-[11px] bg-[var(--bg-card)] p-2.5 rounded-lg border border-[var(--border-light)]">
+                    <span className="text-[var(--text-secondary)] font-medium">รวมเอกสารสารบรรณทั้งหมด</span>
+                    <span className="font-bold font-mono tabular-nums text-[var(--text-primary)] text-sm">
+                      {systemHealth?.database?.counts?.totalDocs || 0} <span className="text-xs font-normal font-sans text-[var(--text-muted)]">ฉบับ</span>
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-4 gap-1 text-[10px] text-slate-600 dark:text-slate-300 pt-1 text-center">
-                    <div className="bg-slate-50 dark:bg-slate-950/40 py-1.5 px-1 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="block text-slate-500 dark:text-slate-400">บุคลากร</span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200">{systemHealth?.database?.counts?.users || 0} คน</span>
+                  <div className="grid grid-cols-4 gap-1.5 text-[10px] text-[var(--text-secondary)] pt-1 text-center">
+                    <div className="bg-[var(--bg-card)] py-1.5 px-1 rounded-lg border border-[var(--border-light)]">
+                      <span className="block text-[var(--text-muted)]">บุคลากร</span>
+                      <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)]">{systemHealth?.database?.counts?.users || 0}</span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/40 py-1.5 px-1 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="block text-slate-500 dark:text-slate-400">ฝ่าย/กลุ่มงาน</span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200">{systemHealth?.database?.counts?.departments || 0} ฝ่าย</span>
+                    <div className="bg-[var(--bg-card)] py-1.5 px-1 rounded-lg border border-[var(--border-light)]">
+                      <span className="block text-[var(--text-muted)]">ฝ่าย/กลุ่มงาน</span>
+                      <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)]">{systemHealth?.database?.counts?.departments || 0}</span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/40 py-1.5 px-1 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="block text-slate-500 dark:text-slate-400">ตำแหน่ง</span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200">{systemHealth?.database?.counts?.positions || 0} ตำแหน่ง</span>
+                    <div className="bg-[var(--bg-card)] py-1.5 px-1 rounded-lg border border-[var(--border-light)]">
+                      <span className="block text-[var(--text-muted)]">ตำแหน่ง</span>
+                      <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)]">{systemHealth?.database?.counts?.positions || 0}</span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/40 py-1.5 px-1 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="block text-slate-500 dark:text-slate-400">ประวัติระบบ</span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200">{systemHealth?.database?.counts?.systemLogs || 0} แถว</span>
+                    <div className="bg-[var(--bg-card)] py-1.5 px-1 rounded-lg border border-[var(--border-light)]">
+                      <span className="block text-[var(--text-muted)]">ประวัติระบบ</span>
+                      <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)]">{systemHealth?.database?.counts?.systemLogs || 0}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Panel 4: Disk Space & File Storage */}
-                <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs backdrop-blur-sm">
-                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-400 font-bold text-sm">
-                      <HardDrive className="w-4 h-4" />
-                      <span>พื้นที่จัดเก็บข้อมูลดิสก์ & คลังไฟล์ (Disk Space & Storage)</span>
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-5 space-y-3.5">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border-lighter)]">
+                    <div className="flex items-center gap-2 text-[var(--text-primary)] font-semibold text-sm">
+                      <HardDrive className="w-4 h-4 text-[var(--primary-color)]" />
+                      <span>พื้นที่จัดเก็บข้อมูลดิสก์ & คลังไฟล์</span>
                     </div>
                     <button
                       type="button"
                       onClick={handleVerifyFileStorage}
-                      className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition font-bold border border-emerald-200 dark:border-emerald-800/40 cursor-pointer"
+                      className="text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] font-medium border border-[var(--border-light)] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       ตรวจไฟล์แนบ
                     </button>
                   </div>
 
                   {/* Disk Used Progress Bar */}
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-slate-500 dark:text-slate-400">พื้นที่ใช้ไป (Used Disk Space):</span>
-                      <span className="font-mono text-emerald-800 dark:text-emerald-300 font-bold">
+                      <span className="text-[var(--text-secondary)]">พื้นที่ใช้ไป (Used Disk Space)</span>
+                      <span className="font-mono tabular-nums text-[var(--text-primary)] font-semibold">
                         {systemHealth?.storage?.diskSpace?.usedGb || '0'} GB ({systemHealth?.storage?.diskSpace?.usedPercent || '0'}%)
                       </span>
                     </div>
-                    <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
                       <div 
                         className={`h-full transition-all duration-500 ${
                           parseFloat(systemHealth?.storage?.diskSpace?.usedPercent || '0') > 85 
-                            ? 'bg-gradient-to-r from-amber-500 to-rose-600' 
-                            : 'bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-500 dark:to-teal-400'
+                            ? 'bg-rose-500' 
+                            : 'bg-[var(--primary-color)]'
                         }`}
                         style={{ width: `${Math.min(100, Math.max(3, parseFloat(systemHealth?.storage?.diskSpace?.usedPercent || '0')))}%` }}
                       ></div>
                     </div>
-                    <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-0.5">
-                      <span>คงเหลือใช้งานได้: <strong className="text-emerald-700 dark:text-emerald-400 font-bold">{systemHealth?.storage?.diskSpace?.freeGb || '0'} GB</strong></span>
+                    <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)] pt-0.5 font-mono tabular-nums">
+                      <span>คงเหลือ: <strong className="text-emerald-600 dark:text-emerald-400 font-semibold">{systemHealth?.storage?.diskSpace?.freeGb || '0'} GB</strong></span>
                       <span>ทั้งหมด: {systemHealth?.storage?.diskSpace?.totalGb || '0'} GB</span>
                     </div>
                   </div>
 
                   {/* Metric Sub-blocks */}
-                  <div className="grid grid-cols-3 gap-1.5 text-[10px] text-slate-600 dark:text-slate-300 pt-1 text-center">
-                    <div className="bg-slate-50 dark:bg-slate-950/40 py-2 px-1 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="block text-slate-500 dark:text-slate-400">พื้นที่ใช้งานไป</span>
-                      <span className="font-bold text-amber-700 dark:text-amber-400">{systemHealth?.storage?.diskSpace?.usedGb || '0'} GB</span>
+                  <div className="grid grid-cols-3 gap-2 text-[10px] text-[var(--text-secondary)] pt-1 text-center">
+                    <div className="bg-[var(--bg-card)] py-2 px-1 rounded-lg border border-[var(--border-light)]">
+                      <span className="block text-[var(--text-muted)]">ใช้งานไป</span>
+                      <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)]">{systemHealth?.storage?.diskSpace?.usedGb || '0'} GB</span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/40 py-2 px-1 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="block text-slate-500 dark:text-slate-400">พื้นที่คงเหลือ</span>
-                      <span className="font-bold text-emerald-700 dark:text-emerald-400">{systemHealth?.storage?.diskSpace?.freeGb || '0'} GB</span>
+                    <div className="bg-[var(--bg-card)] py-2 px-1 rounded-lg border border-[var(--border-light)]">
+                      <span className="block text-[var(--text-muted)]">คงเหลือ</span>
+                      <span className="font-semibold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">{systemHealth?.storage?.diskSpace?.freeGb || '0'} GB</span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/40 py-2 px-1 rounded-xl border border-slate-200/80 dark:border-slate-800/80">
-                      <span className="block text-slate-500 dark:text-slate-400">ขนาดไฟล์แนบ (/uploads)</span>
-                      <span className="font-bold text-blue-900 dark:text-blue-300">{systemHealth?.storage?.diskSpace?.uploadDirSizeFormatted || '0 KB'}</span>
+                    <div className="bg-[var(--bg-card)] py-2 px-1 rounded-lg border border-[var(--border-light)]">
+                      <span className="block text-[var(--text-muted)]">ขนาด /uploads</span>
+                      <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)]">{systemHealth?.storage?.diskSpace?.uploadDirSizeFormatted || '0 KB'}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Panel 5: Node Process, File I/O & Network Stack */}
-                <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs backdrop-blur-sm">
-                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2 text-indigo-900 dark:text-indigo-400 font-bold text-sm">
-                      <Server className="w-4 h-4" />
-                      <span>เครือข่ายเซิร์ฟเวอร์ & File I/O (Network & I/O Stack)</span>
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-5 space-y-3.5">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border-lighter)]">
+                    <div className="flex items-center gap-2 text-[var(--text-primary)] font-semibold text-sm">
+                      <Server className="w-4 h-4 text-[var(--primary-color)]" />
+                      <span>เครือข่ายเซิร์ฟเวอร์ & File I/O</span>
                     </div>
-                    <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-mono font-bold border border-indigo-200 dark:border-indigo-800/40">
-                      Port 3000 (0.0.0.0)
+                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--bg-elevated)] text-[var(--text-secondary)] font-mono tabular-nums font-medium border border-[var(--border-light)]">
+                      Port 3000
                     </span>
                   </div>
 
                   <div className="space-y-2 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500 dark:text-slate-400">กระบวนการ Process ID (PID):</span>
-                      <span className="font-mono font-bold text-indigo-800 dark:text-indigo-300">PID {systemHealth?.server?.pid || 'N/A'}</span>
+                      <span className="text-[var(--text-muted)]">Process ID (PID)</span>
+                      <span className="font-mono tabular-nums font-semibold text-[var(--text-primary)]">PID {systemHealth?.server?.pid || 'N/A'}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500 dark:text-slate-400">โซนเวลาเซิร์ฟเวอร์ (Timezone):</span>
-                      <span className="font-mono font-bold text-slate-800 dark:text-slate-200">{systemHealth?.server?.timezone || 'Asia/Bangkok (GMT+7)'}</span>
+                      <span className="text-[var(--text-muted)]">โซนเวลา (Timezone)</span>
+                      <span className="font-mono font-semibold text-[var(--text-primary)]">{systemHealth?.server?.timezone || 'Asia/Bangkok (GMT+7)'}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500 dark:text-slate-400">ไฟล์แนบในระบบ (Uploaded Attachments):</span>
-                      <span className="font-bold text-emerald-700 dark:text-emerald-400">
+                      <span className="text-[var(--text-muted)]">ไฟล์แนบในระบบ</span>
+                      <span className="font-mono tabular-nums font-semibold text-[var(--text-primary)]">
                         {systemHealth?.storage?.uploadedFilesCount || 0} ไฟล์ (/uploads)
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500 dark:text-slate-400">เครือข่ายการเชื่อมต่อ (Active Network IF):</span>
-                      <span className="font-mono text-slate-700 dark:text-slate-300 text-[11px]">
-                        {systemHealth?.network?.interfaces?.join(', ') || 'eth0, lo'} ({systemHealth?.network?.activeInterfacesCount || 2} interfaces)
+                      <span className="text-[var(--text-muted)]">Active Network IF</span>
+                      <span className="font-mono tabular-nums text-[var(--text-secondary)] text-[11px]">
+                        {systemHealth?.network?.interfaces?.join(', ') || 'eth0, lo'} ({systemHealth?.network?.activeInterfacesCount || 2})
                       </span>
                     </div>
                     {systemHealth?.resourceUsage && (
-                      <div className="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800">
-                        <span className="text-slate-500 dark:text-slate-400">เวลาการประมวลผลสะสม (CPU Time):</span>
-                        <span className="font-mono text-amber-700 dark:text-amber-400 text-[11px]">
-                          User: {systemHealth?.resourceUsage?.userCpuTimeSec}s | Sys: {systemHealth?.resourceUsage?.systemCpuTimeSec}s
+                      <div className="flex items-center justify-between pt-1.5 border-t border-[var(--border-lighter)]">
+                        <span className="text-[var(--text-muted)]">CPU Time</span>
+                        <span className="font-mono tabular-nums text-[var(--text-secondary)] text-[11px]">
+                          User: {systemHealth?.resourceUsage?.userCpuTimeSec}s · Sys: {systemHealth?.resourceUsage?.systemCpuTimeSec}s
                         </span>
                       </div>
                     )}
                   </div>
 
-                  <div className="p-3 rounded-xl bg-blue-50/80 dark:bg-indigo-950/30 border border-blue-200 dark:border-indigo-800/40 text-[11px] text-blue-900 dark:text-indigo-200 flex items-center justify-between">
-                    <span>การทำงานผ่าน Nginx Reverse Proxy Container:</span>
-                    <span className="font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> บายพาสพอร์ต 3000 สมบูรณ์
+                  <div className="p-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[11px] text-[var(--text-secondary)] flex items-center justify-between">
+                    <span>Reverse Proxy Container</span>
+                    <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5" /> พอร์ต 3000 ปกติ
                     </span>
                   </div>
                 </div>
 
                 {/* Panel 6: AI Vision & Gemini */}
-                <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs backdrop-blur-sm">
-                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2 text-indigo-900 dark:text-indigo-400 font-bold text-sm">
-                      <Zap className="w-4 h-4" />
-                      <span>เอนจินปัญญาประดิษฐ์ (AI Vision & OCR Engine)</span>
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-5 space-y-3.5">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border-lighter)]">
+                    <div className="flex items-center gap-2 text-[var(--text-primary)] font-semibold text-sm">
+                      <Zap className="w-4 h-4 text-[var(--primary-color)]" />
+                      <span>เอนจินปัญญาประดิษฐ์ (AI Vision & OCR)</span>
                     </div>
                     <button
                       type="button"
                       onClick={handleTestAiEngine}
-                      className="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition font-bold border border-indigo-200 dark:border-indigo-800/40 cursor-pointer"
+                      className="text-[11px] px-2.5 py-1 rounded-md bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] font-medium border border-[var(--border-light)] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       ทดสอบ AI
                     </button>
@@ -2814,69 +2814,69 @@ export default function Settings(props: SettingsProps) {
 
                   <div className="space-y-2 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500 dark:text-slate-400">โมเดลประมวลผลหลัก:</span>
-                      <span className="font-bold text-indigo-800 dark:text-indigo-300 font-mono">AI Engine</span>
+                      <span className="text-[var(--text-muted)]">โมเดลประมวลผลหลัก</span>
+                      <span className="font-semibold text-[var(--text-primary)] font-mono">AI Engine</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500 dark:text-slate-400">ลำดับการ Fallback สำรอง:</span>
-                      <span className="text-[11px] text-slate-700 dark:text-slate-300 font-mono">2.0 Flash &rarr; 1.5 Flash</span>
+                      <span className="text-[var(--text-muted)]">ลำดับการ Fallback สำรอง</span>
+                      <span className="text-[11px] text-[var(--text-secondary)] font-mono">2.0 Flash &rarr; 1.5 Flash</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500 dark:text-slate-400">การตั้งค่า Gemini API Key:</span>
+                      <span className="text-[var(--text-muted)]">การตั้งค่า Gemini API Key</span>
                       {systemHealth?.aiEngine?.apiKeyConfigured ? (
-                        <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
+                        <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> พร้อมใช้งานใน DB
                         </span>
                       ) : (
-                        <span className="text-amber-700 dark:text-amber-400 font-bold flex items-center gap-1">
+                        <span className="text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1">
                           <AlertTriangle className="w-3.5 h-3.5" /> พร้อมใช้งาน (Secrets)
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-purple-50/80 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800/40 text-[11px] text-purple-900 dark:text-purple-200">
+                  <div className="p-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[11px] text-[var(--text-secondary)]">
                     รองรับการสแกนเอกสาร ปภ.๑, OCR อ่านข้อความตราครุฑ, ตัดแยกภาพถ่ายความเสียหาย และสกัดลายเซ็นอัตโนมัติ
                   </div>
                 </div>
 
-                {/* Panel 7: Enterprise Security & Auth */}
-                <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xs backdrop-blur-sm md:col-span-2">
-                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2 text-amber-800 dark:text-amber-400 font-bold text-sm">
-                      <ShieldCheck className="w-4 h-4" />
-                      <span>ความปลอดภัยและการรักษาสภาพ (Security & Compliance)</span>
+                {/* Panel 7: Security & Auth */}
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-4 sm:p-5 space-y-3.5 md:col-span-2">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border-lighter)]">
+                    <div className="flex items-center gap-2 text-[var(--text-primary)] font-semibold text-sm">
+                      <ShieldCheck className="w-4 h-4 text-[var(--primary-color)]" />
+                      <span>ความปลอดภัยและมาตรฐานสารสนเทศ (Security & Compliance)</span>
                     </div>
-                    <span className="text-[10px] px-3 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-bold border border-amber-300 dark:border-amber-700/50">
-                      e-Government Security Compliance
+                    <span className="text-[10px] px-2.5 py-0.5 rounded-md bg-[var(--bg-elevated)] text-[var(--text-secondary)] font-medium border border-[var(--border-light)] whitespace-nowrap">
+                      e-Government Compliance
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                    <div className="bg-slate-50 dark:bg-slate-950/40 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800/80 space-y-0.5">
-                      <span className="text-slate-500 dark:text-slate-400 text-[10px] block">การเข้ารหัสรหัสผ่าน</span>
-                      <span className="font-bold text-emerald-700 dark:text-emerald-400 font-mono text-[11px]">Argon2id Salted Hash</span>
+                    <div className="bg-[var(--bg-card)] p-3 rounded-lg border border-[var(--border-light)] space-y-0.5">
+                      <span className="text-[var(--text-muted)] text-[10px] block">การเข้ารหัสรหัสผ่าน</span>
+                      <span className="font-semibold text-emerald-600 dark:text-emerald-400 font-mono text-[11px]">Argon2id Salted Hash</span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/40 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800/80 space-y-0.5">
-                      <span className="text-slate-500 dark:text-slate-400 text-[10px] block">การยืนยันตัวตน & เซสชัน</span>
-                      <span className="font-bold text-slate-800 dark:text-slate-200 text-[11px]">HTTP-Only Cookie + Bearer</span>
+                    <div className="bg-[var(--bg-card)] p-3 rounded-lg border border-[var(--border-light)] space-y-0.5">
+                      <span className="text-[var(--text-muted)] text-[10px] block">การยืนยันตัวตน & เซสชัน</span>
+                      <span className="font-semibold text-[var(--text-primary)] text-[11px]">HTTP-Only Cookie + Bearer</span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/40 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800/80 space-y-0.5">
-                      <span className="text-slate-500 dark:text-slate-400 text-[10px] block">การควบคุมสิทธิ์ใช้งาน (RBAC)</span>
-                      <span className="font-bold text-blue-800 dark:text-blue-300 text-[11px]">4 Roles + Dept 2D Matrix</span>
+                    <div className="bg-[var(--bg-card)] p-3 rounded-lg border border-[var(--border-light)] space-y-0.5">
+                      <span className="text-[var(--text-muted)] text-[10px] block">การควบคุมสิทธิ์ (RBAC)</span>
+                      <span className="font-semibold text-[var(--text-primary)] text-[11px]">4 Roles + Dept 2D Matrix</span>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-950/40 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800/80 space-y-0.5">
-                      <span className="text-slate-500 dark:text-slate-400 text-[10px] block">มาตรฐานลายมือชื่อดิจิทัล</span>
-                      <span className="font-bold text-amber-800 dark:text-amber-300 text-[11px]">SHA-256 + TSA ETDA B.E. 2544</span>
+                    <div className="bg-[var(--bg-card)] p-3 rounded-lg border border-[var(--border-light)] space-y-0.5">
+                      <span className="text-[var(--text-muted)] text-[10px] block">มาตรฐานลายมือชื่อดิจิทัล</span>
+                      <span className="font-semibold text-[var(--text-primary)] text-[11px]">SHA-256 + TSA ETDA 2544</span>
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/40 text-[11px] text-amber-900 dark:text-amber-200 flex items-center justify-between flex-wrap gap-2">
+                  <div className="p-3 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-[11px] text-[var(--text-secondary)] flex items-center justify-between flex-wrap gap-2">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <span>ระบบตรวจเช็กการเข้าถึงเอกสารและบันทึกร่องรอยการใช้งาน (Audit Trail Security Log)</span>
                     </div>
-                    <span className="font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
+                    <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" /> ตรวจสอบเรียบร้อย
                     </span>
                   </div>
@@ -2884,18 +2884,15 @@ export default function Settings(props: SettingsProps) {
               </div>
 
               {/* Footer status line */}
-              <div className="pt-3.5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 gap-2">
+              <div className="pt-3.5 border-t border-[var(--border-light)] flex flex-col sm:flex-row items-center justify-between text-[11px] text-[var(--text-muted)] gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
-                  <span>อัปเดตข้อมูลล่าสุดเมื่อ: {systemHealth?.timestampThai || new Date().toLocaleString('th-TH')}</span>
+                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span className="tabular-nums">อัปเดตข้อมูลล่าสุดเมื่อ: {systemHealth?.timestampThai || new Date().toLocaleString('th-TH')}</span>
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-slate-500 dark:text-slate-400 text-[10px]">
-                    Node.js {systemHealth?.server?.nodeVersion || 'v20'} ({systemHealth?.server?.platform || 'Linux'})
-                  </span>
-                  <span className="font-mono text-slate-600 dark:text-slate-400 text-[10px] bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
-                    RAYONG-EDMS {systemHealth?.version ? `v${String(systemHealth.version).replace(/^v/i, '')}` : 'v3.0.0'}
-                  </span>
+                <div className="flex items-center gap-3 font-mono tabular-nums text-[10px]">
+                  <span>Node.js {systemHealth?.server?.nodeVersion || 'v20'} ({systemHealth?.server?.platform || 'Linux'})</span>
+                  <span className="text-[var(--text-secondary)]">·</span>
+                  <span>RAYONG-EDMS {systemHealth?.version ? `v${String(systemHealth.version).replace(/^v/i, '')}` : 'v3.0.0'}</span>
                 </div>
               </div>
             </div>
@@ -3375,7 +3372,7 @@ export default function Settings(props: SettingsProps) {
                 </div>
                 <button
                   onClick={() => setShowOtpPreviewModal(true)}
-                  className="px-3.5 py-1.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors border border-blue-500/20 cursor-pointer"
+                  className="px-3.5 py-1.5 bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors border border-[var(--border-light)] cursor-pointer whitespace-nowrap"
                 >
                   <Eye className="w-3.5 h-3.5" /> ดูตัวอย่างรูปแบบอีเมล
                 </button>
@@ -3392,10 +3389,10 @@ export default function Settings(props: SettingsProps) {
                 <button
                   onClick={handleSendTestEmail}
                   disabled={isSendingTestEmail}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shrink-0"
+                  className="px-4 py-2 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shrink-0 whitespace-nowrap"
                 >
                   {isSendingTestEmail ? (
-                    <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <Send className="w-3.5 h-3.5" />
                   )}
@@ -3524,7 +3521,7 @@ export default function Settings(props: SettingsProps) {
               <h3 className="text-lg font-sans font-medium text-[var(--text-primary)]">รายชื่อแผนก/กลุ่มงาน</h3>
               <button 
                 onClick={() => setShowAddDeptModal(true)}
-                className="flex items-center gap-2 bg-[var(--primary-dark)] hover:bg-[var(--primary-hover)] border border-[var(--primary-color)]/30 text-[var(--primary-color)] px-4 py-2 rounded-lg font-medium transition-colors text-sm"
+                className="flex items-center gap-2 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] px-4 py-2 rounded-lg font-medium transition-colors text-sm cursor-pointer whitespace-nowrap"
               >
                 <Plus className="w-4 h-4" /> เพิ่มแผนก
               </button>
@@ -3617,8 +3614,8 @@ export default function Settings(props: SettingsProps) {
               <div className="overflow-x-auto rounded-lg border border-[var(--border-light)]">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[var(--bg-surface)] border-b border-[var(--border-light)] text-[var(--text-secondary)] text-sm">
-                      <th className="py-3 px-4 font-medium w-16">#</th>
+                      <tr className="bg-[var(--bg-surface)] border-b border-[var(--border-light)] text-[var(--text-secondary)] text-sm">
+                      <th className="py-3 px-4 font-medium w-16 text-right tabular-nums">#</th>
                       <th className="py-3 px-4 font-medium min-w-[220px]">ชื่อตำแหน่งงาน</th>
                       <th className="py-3 px-4 font-medium">รายละเอียด / กลุ่มงาน</th>
                       <th className="py-3 px-4 font-medium text-right w-28">การจัดการ</th>
@@ -3631,7 +3628,7 @@ export default function Settings(props: SettingsProps) {
                       </tr>
                     ) : positions.map((pos, index) => (
                       <tr key={pos.id} className="border-b border-[var(--border-lighter)] hover:bg-[var(--border-lighter)] transition-colors group">
-                        <td className="py-3 px-4 text-xs font-mono text-[var(--text-muted)]">
+                        <td className="py-3 px-4 text-xs font-mono tabular-nums text-right text-[var(--text-muted)]">
                           {index + 1}
                         </td>
                         <td className="py-3 px-4">
@@ -4492,11 +4489,9 @@ export default function Settings(props: SettingsProps) {
             const isProtected = (role === 'admin' && (key === 'system_settings' || key === 'manage_users'))
               || (role !== 'admin' && key === 'manage_users');
 
-            const roleColorClass = role === 'admin' 
-              ? 'bg-amber-500' 
-              : role === 'moderator' 
-                ? 'bg-indigo-600' 
-                : 'bg-emerald-500';
+            const roleColorClass = isAllowed
+              ? 'bg-[var(--primary-color)]'
+              : 'bg-[var(--border-medium)]';
 
             const toggleTitle = isProtected
               ? (role === 'admin' ? 'สงวนสิทธิ์ขั้นต่ำสำหรับ Admin (ห้ามปิด)' : 'สงวนสิทธิ์เฉพาะผู้ดูแลระบบ (Admin Only) เท่านั้น ไม่อนุญาตให้ Moderator ใช้งาน')
@@ -4510,18 +4505,16 @@ export default function Settings(props: SettingsProps) {
                   <button
                     disabled={!isAdmin || isProtected || isLoadingPermissions || isUpdating}
                     onClick={() => handleTogglePermission(role, key, isAllowed ? 1 : 0)}
-                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                      isAllowed ? roleColorClass : 'bg-slate-300 dark:bg-slate-700'
-                    } ${(!isAdmin || isProtected) ? 'opacity-70 cursor-not-allowed' : 'transition-opacity hover:opacity-90'}`}
+                    className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${roleColorClass} ${(!isAdmin || isProtected) ? 'opacity-60 cursor-not-allowed' : 'hover:opacity-90'}`}
                     title={toggleTitle}
                   >
                     <span
-                      className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                        isAllowed ? 'translate-x-5' : 'translate-x-0'
+                      className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-[var(--primary-foreground)] transition duration-200 ease-in-out ${
+                        isAllowed ? 'translate-x-4' : 'translate-x-0'
                       }`}
                     />
                   </button>
-                  <span className={`text-[11px] font-bold tracking-tight ${isAllowed ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'}`}>
+                  <span className={`text-[11px] font-semibold tracking-tight ${isAllowed ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--text-muted)]'}`}>
                     {isUpdating ? 'บันทึก...' : isAllowed ? (isExplicit ? 'เปิด' : 'เปิด (Default)') : (isExplicit ? 'ปิด' : 'ปิด (Default)')}
                   </span>
                 </div>
@@ -4533,18 +4526,16 @@ export default function Settings(props: SettingsProps) {
                 <button
                   disabled={!isAdmin || isProtected || isLoadingPermissions || isUpdating}
                   onClick={() => handleTogglePermission(role, key, isAllowed ? 1 : 0)}
-                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                    isAllowed ? roleColorClass : 'bg-slate-200 dark:bg-slate-700'
-                  } ${(!isAdmin || isProtected) ? 'opacity-70 cursor-not-allowed' : 'transition-opacity hover:opacity-90'}`}
+                  className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${roleColorClass} ${(!isAdmin || isProtected) ? 'opacity-60 cursor-not-allowed' : 'hover:opacity-90'}`}
                   title={toggleTitle}
                 >
                   <span
-                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                      isAllowed ? 'translate-x-5' : 'translate-x-0'
+                    className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-[var(--primary-foreground)] transition duration-200 ease-in-out ${
+                      isAllowed ? 'translate-x-4' : 'translate-x-0'
                     }`}
                   />
                 </button>
-                <span className={`text-[10px] font-bold tracking-tight ${isAllowed ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'}`}>
+                <span className={`text-[10px] font-semibold tracking-tight ${isAllowed ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--text-muted)]'}`}>
                   {isUpdating ? 'บันทึก...' : isAllowed ? (isExplicit ? 'เปิด' : 'เปิด (Default)') : (isExplicit ? 'ปิด' : 'ปิด (Default)')}
                 </span>
               </div>
@@ -4566,33 +4557,27 @@ export default function Settings(props: SettingsProps) {
                       </h3>
                     </div>
                     <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-3xl pt-1">
-                      ระบบบริหารจัดการสิทธิ์อัตโนมัติ (Automated Role-Based Permission Engine) แบ่งตามบทบาทผู้ใช้ (Admin, Moderator, User) อย่างแม่นยำ ปราศจากการกำหนดเจาะจงรายฝ่าย/กลุ่มงาน มีผลทันทีทั่วทั้งองค์กร
+                      ระบบบริหารจัดการสิทธิ์อัตโนมัติ (Automated Role-Based Permission Engine) แบ่งตามบทบาทผู้ใช้ (Admin, Moderator, User) อย่างแม่นยำ มีผลทันทีทั่วทั้งองค์กร
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                     {props.user?.role === 'admin' && (
                       <button
                         onClick={handleResetLogicalDefaults}
                         disabled={isLoadingPermissions || isResettingDefaults}
-                        className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] font-semibold text-xs transition-colors disabled:opacity-50 cursor-pointer"
+                        className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] font-semibold text-xs transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                         title="คลิกเพื่อรีเซ็ตและปรับปรุงสิทธิ์ Admin (21), Moderator (16), User (10) ตามมาตรฐานตรรกะอัตโนมัติ"
                       >
                         <Sparkles className={`w-4 h-4 ${isResettingDefaults ? 'animate-spin' : ''}`} />
                         <span>{isResettingDefaults ? 'กำลังจัดสรรสิทธิ์...' : 'ปรับใช้สิทธิ์ตามตรรกะระบบอัตโนมัติ'}</span>
                       </button>
                     )}
-                    <div className="flex flex-wrap items-center gap-2 bg-slate-950/60 p-2.5 rounded-xl border border-white/10 shrink-0">
-                      <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold">
-                        <Crown className="w-3.5 h-3.5 text-amber-400" /> Admin ({adminActiveCount}/{totalKeysCount})
-                      </div>
-                      <span className="text-slate-500 text-xs">&gt;</span>
-                      <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold">
-                        <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" /> Moderator ({modActiveCount}/{totalKeysCount})
-                      </div>
-                      <span className="text-slate-500 text-xs">&gt;</span>
-                      <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold">
-                        <UserIcon className="w-3.5 h-3.5 text-emerald-400" /> User ({userActiveCount}/{totalKeysCount})
-                      </div>
+                    <div className="flex flex-wrap items-center gap-2 bg-[var(--bg-card)] px-3 py-1.5 rounded-lg border border-[var(--border-light)] text-xs font-mono tabular-nums text-[var(--text-secondary)] shrink-0">
+                      <span>Admin {adminActiveCount}/{totalKeysCount}</span>
+                      <span className="text-[var(--text-muted)]">·</span>
+                      <span>Moderator {modActiveCount}/{totalKeysCount}</span>
+                      <span className="text-[var(--text-muted)]">·</span>
+                      <span>User {userActiveCount}/{totalKeysCount}</span>
                     </div>
                   </div>
                 </div>
@@ -4601,20 +4586,19 @@ export default function Settings(props: SettingsProps) {
               {/* Summary Cards View */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {/* Admin Card */}
-                  <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-amber-500/30 shadow-sm space-y-3.5 relative overflow-hidden flex flex-col justify-between">
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-bl-full pointer-events-none" />
+                  <div className="p-5 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-light)] space-y-3.5 flex flex-col justify-between">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
-                          <div className="p-2 bg-amber-500/10 text-amber-500 rounded-xl">
-                            <Crown className="w-5 h-5" />
+                          <div className="p-2 bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg">
+                            <Crown className="w-4 h-4 text-amber-500" />
                           </div>
                           <div>
-                            <h4 className="font-bold text-[var(--text-primary)]">Admin (ผู้ดูแลระบบ)</h4>
+                            <h4 className="font-semibold text-[var(--text-primary)]">Admin (ผู้ดูแลระบบ)</h4>
                             <span className="text-xs text-[var(--text-muted)]">สิทธิ์สูงสุดควบคุมโครงสร้างระบบ</span>
                           </div>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-500 border border-amber-500/30">
+                        <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
                           Level 1
                         </span>
                       </div>
@@ -4625,18 +4609,18 @@ export default function Settings(props: SettingsProps) {
 
                     <div className="space-y-2 pt-2 border-t border-[var(--border-lighter)]">
                       <div className="flex items-center justify-between text-xs font-semibold">
-                        <span className="text-[var(--text-muted)]">สถานะสิทธิ์ในระบบ:</span>
-                        <span className="text-amber-500">{adminActiveCount} / {totalKeysCount} ฟังก์ชัน</span>
+                        <span className="text-[var(--text-muted)]">สถานะสิทธิ์ในระบบ</span>
+                        <span className="font-mono tabular-nums text-[var(--text-primary)]">{adminActiveCount} / {totalKeysCount}</span>
                       </div>
-                      <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
-                        <div className="bg-amber-500 h-full transition-all duration-300" style={{ width: `${(adminActiveCount / totalKeysCount) * 100}%` }} />
+                      <div className="w-full bg-[var(--bg-elevated)] h-1.5 rounded-full overflow-hidden">
+                        <div className="bg-[var(--primary-color)] h-full transition-all duration-300" style={{ width: `${(adminActiveCount / totalKeysCount) * 100}%` }} />
                       </div>
                       {props.user?.role === 'admin' && (
                         <div className="flex items-center gap-2 pt-1">
                           <button
                             onClick={() => handleBatchToggleRole('admin', 1)}
                             disabled={isLoadingPermissions}
-                            className="w-full py-1 px-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-700 dark:text-amber-300 text-[11px] font-semibold border border-amber-200 dark:border-amber-800 transition-colors"
+                            className="w-full py-1.5 px-2.5 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] text-[11px] font-medium border border-[var(--border-light)] transition-colors cursor-pointer"
                           >
                             เปิดสิทธิ์ Admin ทั้งหมด (100%)
                           </button>
@@ -4646,51 +4630,50 @@ export default function Settings(props: SettingsProps) {
                   </div>
 
                   {/* Moderator Card */}
-                  <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-indigo-500/30 shadow-sm space-y-3.5 relative overflow-hidden flex flex-col justify-between">
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-500/5 rounded-bl-full pointer-events-none" />
+                  <div className="p-5 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-light)] space-y-3.5 flex flex-col justify-between">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
-                          <div className="p-2 bg-indigo-500/10 text-indigo-500 rounded-xl">
-                            <ShieldCheck className="w-5 h-5" />
+                          <div className="p-2 bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg">
+                            <ShieldCheck className="w-4 h-4 text-[var(--primary-color)]" />
                           </div>
                           <div>
-                            <h4 className="font-bold text-[var(--text-primary)]">Moderator (ผู้ตรวจสอบ)</h4>
+                            <h4 className="font-semibold text-[var(--text-primary)]">Moderator (ผู้ตรวจสอบ)</h4>
                             <span className="text-xs text-[var(--text-muted)]">สารบรรณกลาง / ผู้ตรวจสอบ</span>
                           </div>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-500 border border-indigo-500/30">
+                        <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
                           Level 2
                         </span>
                       </div>
                       <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                        สำหรับสารบรรณกลางและผู้ตรวจสอบ: เข้าถึงสารบรรณกลาง ตรวจร่าง อนุมัติเอกสาร ลงนามดิจิทัล กู้คืนเอกสาร แบบรายงานเหตุด่วน และเครื่องมือ AI/QR (ไม่เปิดสิทธิ์ตั้งค่าโครงสร้างระบบ)
+                        สำหรับสารบรรณกลางและผู้ตรวจสอบ: เข้าถึงสารบรรณกลาง ตรวจร่าง อนุมัติเอกสาร ลงนามดิจิทัล กู้คืนเอกสาร แบบรายงานเหตุด่วน และเครื่องมือ AI/QR
                       </p>
                     </div>
 
                     <div className="space-y-2 pt-2 border-t border-[var(--border-lighter)]">
                       <div className="flex items-center justify-between text-xs font-semibold">
-                        <span className="text-[var(--text-muted)]">สถานะสิทธิ์ในระบบ:</span>
-                        <span className="text-indigo-500">{modActiveCount} / {totalKeysCount} ฟังก์ชัน</span>
+                        <span className="text-[var(--text-muted)]">สถานะสิทธิ์ในระบบ</span>
+                        <span className="font-mono tabular-nums text-[var(--text-primary)]">{modActiveCount} / {totalKeysCount}</span>
                       </div>
-                      <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
-                        <div className="bg-indigo-600 h-full transition-all duration-300" style={{ width: `${(modActiveCount / totalKeysCount) * 100}%` }} />
+                      <div className="w-full bg-[var(--bg-elevated)] h-1.5 rounded-full overflow-hidden">
+                        <div className="bg-[var(--primary-color)] h-full transition-all duration-300" style={{ width: `${(modActiveCount / totalKeysCount) * 100}%` }} />
                       </div>
                       {props.user?.role === 'admin' && (
                         <div className="flex items-center gap-2 pt-1">
                           <button
                             onClick={() => handleBatchToggleRole('moderator', 1)}
                             disabled={isLoadingPermissions}
-                            className="flex-1 py-1 px-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 text-indigo-600 dark:text-indigo-300 text-[11px] font-semibold border border-indigo-200 dark:border-indigo-800 transition-colors"
+                            className="flex-1 py-1.5 px-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] text-[11px] font-medium border border-[var(--border-light)] transition-colors cursor-pointer"
                           >
-                            เปิดสิทธิ์ทั้งหมด
+                            เปิดทั้งหมด
                           </button>
                           <button
                             onClick={() => handleBatchToggleRole('moderator', 0)}
                             disabled={isLoadingPermissions}
-                            className="flex-1 py-1 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 text-slate-600 dark:text-slate-300 text-[11px] font-semibold border border-slate-200 dark:border-slate-700 transition-colors"
+                            className="flex-1 py-1.5 px-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] text-[11px] font-medium border border-[var(--border-light)] transition-colors cursor-pointer"
                           >
-                            ปิดสิทธิ์ทั้งหมด
+                            ปิดทั้งหมด
                           </button>
                         </div>
                       )}
@@ -4698,51 +4681,50 @@ export default function Settings(props: SettingsProps) {
                   </div>
 
                   {/* User Card */}
-                  <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-emerald-500/30 shadow-sm space-y-3.5 relative overflow-hidden flex flex-col justify-between">
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-bl-full pointer-events-none" />
+                  <div className="p-5 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-light)] space-y-3.5 flex flex-col justify-between">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
-                          <div className="p-2 bg-emerald-500/10 text-emerald-500 rounded-xl">
-                            <UserIcon className="w-5 h-5" />
+                          <div className="p-2 bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg">
+                            <UserIcon className="w-4 h-4 text-emerald-500" />
                           </div>
                           <div>
-                            <h4 className="font-bold text-[var(--text-primary)]">User (ผู้ใช้งานทั่วไป)</h4>
+                            <h4 className="font-semibold text-[var(--text-primary)]">User (ผู้ใช้งานทั่วไป)</h4>
                             <span className="text-xs text-[var(--text-muted)]">เจ้าหน้าที่ผู้ปฏิบัติงาน</span>
                           </div>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+                        <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
                           Level 3
                         </span>
                       </div>
                       <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                        สำหรับเจ้าหน้าที่ผู้ปฏิบัติงาน: สร้าง/ยกร่างเอกสารของตนเอง รายงานเหตุด่วน ขอใช้รถ/ห้องประชุม ใช้งาน AI สารบรรณ แฟ้มงาน และ SLA (สงวนสิทธิ์ลบ/แก้ไขเอกสารผู้อื่น)
+                        สำหรับเจ้าหน้าที่ผู้ปฏิบัติงาน: สร้าง/ยกร่างเอกสารของตนเอง รายงานเหตุด่วน ขอใช้รถ/ห้องประชุม ใช้งาน AI สารบรรณ แฟ้มงาน และ SLA
                       </p>
                     </div>
 
                     <div className="space-y-2 pt-2 border-t border-[var(--border-lighter)]">
                       <div className="flex items-center justify-between text-xs font-semibold">
-                        <span className="text-[var(--text-muted)]">สถานะสิทธิ์ในระบบ:</span>
-                        <span className="text-emerald-500">{userActiveCount} / {totalKeysCount} ฟังก์ชัน</span>
+                        <span className="text-[var(--text-muted)]">สถานะสิทธิ์ในระบบ</span>
+                        <span className="font-mono tabular-nums text-[var(--text-primary)]">{userActiveCount} / {totalKeysCount}</span>
                       </div>
-                      <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
-                        <div className="bg-emerald-500 h-full transition-all duration-300" style={{ width: `${(userActiveCount / totalKeysCount) * 100}%` }} />
+                      <div className="w-full bg-[var(--bg-elevated)] h-1.5 rounded-full overflow-hidden">
+                        <div className="bg-[var(--primary-color)] h-full transition-all duration-300" style={{ width: `${(userActiveCount / totalKeysCount) * 100}%` }} />
                       </div>
                       {props.user?.role === 'admin' && (
                         <div className="flex items-center gap-2 pt-1">
                           <button
                             onClick={() => handleBatchToggleRole('user', 1)}
                             disabled={isLoadingPermissions}
-                            className="flex-1 py-1 px-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 text-emerald-600 dark:text-emerald-300 text-[11px] font-semibold border border-emerald-200 dark:border-emerald-800 transition-colors"
+                            className="flex-1 py-1.5 px-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] text-[11px] font-medium border border-[var(--border-light)] transition-colors cursor-pointer"
                           >
-                            เปิดสิทธิ์ทั้งหมด
+                            เปิดทั้งหมด
                           </button>
                           <button
                             onClick={() => handleBatchToggleRole('user', 0)}
                             disabled={isLoadingPermissions}
-                            className="flex-1 py-1 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 text-slate-600 dark:text-slate-300 text-[11px] font-semibold border border-slate-200 dark:border-slate-700 transition-colors"
+                            className="flex-1 py-1.5 px-2 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] text-[11px] font-medium border border-[var(--border-light)] transition-colors cursor-pointer"
                           >
-                            ปิดสิทธิ์ทั้งหมด
+                            ปิดทั้งหมด
                           </button>
                         </div>
                       )}
@@ -4750,59 +4732,57 @@ export default function Settings(props: SettingsProps) {
                   </div>
                 </div>
 
-
-
               {/* Dynamic Search & Control Header */}
-              <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-2xl overflow-hidden shadow-sm">
-                <div className="p-4 bg-[var(--bg-elevated)] border-b border-[var(--border-lighter)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] overflow-hidden">
+                <div className="p-4 bg-[var(--bg-elevated)] border-b border-[var(--border-light)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
-                      <Layers className="w-5 h-5 text-[var(--primary-color)]" />
-                      <h4 className="font-bold text-[var(--text-primary)] text-sm sm:text-base font-sans">
+                      <Layers className="w-4 h-4 text-[var(--primary-color)]" />
+                      <h4 className="font-semibold text-[var(--text-primary)] text-sm sm:text-base font-sans">
                         แผงตารางควบคุมสิทธิ์ทุกฟังก์ชัน (Role Permission Matrix)
                       </h4>
                     </div>
                     {/* Tier Filter Tabs */}
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                    <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)]">
                       <button
                         onClick={() => setPermissionTierFilter('all')}
-                        className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                        className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                           permissionTierFilter === 'all'
                             ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
-                            : 'bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-lighter)]'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
                         }`}
                       >
                         ทั้งหมด ({totalKeysCount})
                       </button>
                       <button
                         onClick={() => setPermissionTierFilter('admin_only')}
-                        className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                        className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                           permissionTierFilter === 'admin_only'
-                            ? 'bg-amber-500 text-white shadow-xs'
-                            : 'bg-[var(--bg-canvas)] text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 border border-amber-500/20'
+                            ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
                         }`}
                       >
-                        👑 เฉพาะ Admin (5)
+                        เฉพาะ Admin (5)
                       </button>
                       <button
                         onClick={() => setPermissionTierFilter('governance')}
-                        className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                        className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                           permissionTierFilter === 'governance'
-                            ? 'bg-indigo-600 text-white shadow-xs'
-                            : 'bg-[var(--bg-canvas)] text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10 border border-indigo-500/20'
+                            ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
                         }`}
                       >
-                        🛡️ Admin & Moderator (6)
+                        Admin & Moderator (6)
                       </button>
                       <button
                         onClick={() => setPermissionTierFilter('operational')}
-                        className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                        className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                           permissionTierFilter === 'operational'
-                            ? 'bg-emerald-600 text-white shadow-xs'
-                            : 'bg-[var(--bg-canvas)] text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 border border-emerald-500/20'
+                            ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
                         }`}
                       >
-                        👥 ทุกบทบาท (10)
+                        ทุกบทบาท (10)
                       </button>
                     </div>
                   </div>
@@ -5030,20 +5010,20 @@ export default function Settings(props: SettingsProps) {
         })()}
 
         {activeTab === 'backup' && (
-          <div className="space-y-6 sm:space-y-8 animate-fade-in">
+          <div className="space-y-6 animate-fade-in">
             {/* Header section */}
-            <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-2xl p-5 sm:p-7 shadow-sm bg-gradient-to-br from-[var(--bg-surface)] via-[var(--bg-surface)] to-indigo-500/5">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
-                <div className="p-3.5 sm:p-4 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 rounded-2xl border border-indigo-500/20 shrink-0 shadow-sm">
-                  <Database className="w-7 h-7 sm:w-8 sm:h-8" />
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-5 sm:p-6">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div className="p-3 bg-[var(--bg-elevated)] text-[var(--primary-color)] rounded-lg border border-[var(--border-light)] shrink-0">
+                  <Database className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)]">
+                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
                       สำรองและคืนค่าข้อมูลระบบ (Backup & Restore Management)
                     </h3>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                      System Disaster Recovery
+                    <span className="text-[11px] font-medium text-[var(--text-muted)]">
+                      · System Disaster Recovery
                     </span>
                   </div>
                   <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed max-w-4xl">
@@ -5054,17 +5034,17 @@ export default function Settings(props: SettingsProps) {
             </div>
 
             {/* Grid 2 Columns: Backup Panel and Restore Panel */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               
               {/* Backup Card */}
-              <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:border-emerald-500/40 transition-all group">
+              <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-5 sm:p-6 flex flex-col justify-between">
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3.5 border-b border-[var(--border-light)] pb-4">
-                    <div className="p-3 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 rounded-xl border border-emerald-500/20 shrink-0">
-                      <Download className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <div className="flex items-center gap-3.5 border-b border-[var(--border-lighter)] pb-4">
+                    <div className="p-2.5 bg-[var(--bg-elevated)] text-[var(--primary-color)] rounded-lg border border-[var(--border-light)] shrink-0">
+                      <Download className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-base text-[var(--text-primary)] group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                      <h4 className="font-semibold text-base text-[var(--text-primary)]">
                         1. สำรองข้อมูลระบบฉบับเต็ม (Export Full Backup)
                       </h4>
                       <p className="text-xs text-[var(--text-muted)]">
@@ -5077,34 +5057,34 @@ export default function Settings(props: SettingsProps) {
                     ระบบจะทำการอ่านข้อมูลจากตารางฐานข้อมูลทั้งหมด สร้างไฟล์ดัมพ์ JSON และคัดลอกไฟล์เอกสารแนบในระบบ รวบรวมและบีบอัดเป็นไฟล์เดียวในรูปแบบ <strong className="text-[var(--text-primary)] font-mono">.tar</strong> เพื่อความปลอดภัยสูงสุด
                   </p>
 
-                  <div className="bg-[var(--bg-canvas)] border border-[var(--border-light)] rounded-xl p-4 space-y-2.5 text-xs text-[var(--text-secondary)]">
-                    <div className="font-bold text-[var(--text-primary)] flex items-center gap-1.5 mb-1">
+                  <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg p-4 space-y-2.5 text-xs text-[var(--text-secondary)]">
+                    <div className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5 mb-1">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> ข้อมูลที่ครอบคลุมในไฟล์ .tar:
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] sm:text-xs">
-                      <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> ทะเบียนรับ/ส่ง/เวียน/ภายใน
+                      <div className="flex items-center gap-1.5 p-1.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" /> ทะเบียนรับ/ส่ง/เวียน/ภายใน
                       </div>
-                      <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> งานธุรการ/คำสั่ง/ประกาศ
+                      <div className="flex items-center gap-1.5 p-1.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" /> งานธุรการ/คำสั่ง/ประกาศ
                       </div>
-                      <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> บัญชีผู้ใช้และสิทธิ์เข้าระบบ
+                      <div className="flex items-center gap-1.5 p-1.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" /> บัญชีผู้ใช้และสิทธิ์เข้าระบบ
                       </div>
-                      <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> ข้อมูลฝ่ายและตำแหน่งงาน
+                      <div className="flex items-center gap-1.5 p-1.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" /> ข้อมูลฝ่ายและตำแหน่งงาน
                       </div>
-                      <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> การตั้งค่าองค์กรและเลขจอง
+                      <div className="flex items-center gap-1.5 p-1.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" /> การตั้งค่าองค์กรและเลขจอง
                       </div>
-                      <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> ไฟล์เอกสารแนบทั้งหมด
+                      <div className="flex items-center gap-1.5 p-1.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-lighter)]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" /> ไฟล์เอกสารแนบทั้งหมด
                       </div>
                     </div>
                   </div>
 
                   {backupStatusMsg && (
-                    <div className={`p-3.5 rounded-xl text-xs flex items-center gap-2.5 border ${
+                    <div className={`p-3.5 rounded-lg text-xs flex items-center gap-2.5 border ${
                       backupStatusMsg.type === 'success' 
                         ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400' 
                         : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
@@ -5115,12 +5095,12 @@ export default function Settings(props: SettingsProps) {
                   )}
                 </div>
 
-                <div className="pt-5 mt-5 border-t border-[var(--border-light)]">
+                <div className="pt-5 mt-5 border-t border-[var(--border-lighter)]">
                   <button
                     type="button"
                     onClick={handleDownloadBackup}
                     disabled={isBackingUp}
-                    className="w-full py-3.5 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-50 text-white rounded-xl text-xs sm:text-sm font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+                    className="w-full py-2.5 px-4 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] disabled:opacity-50 text-[var(--primary-foreground)] rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                   >
                     {isBackingUp ? (
                       <>
@@ -5138,14 +5118,14 @@ export default function Settings(props: SettingsProps) {
               </div>
 
               {/* Restore Card */}
-              <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:border-amber-500/40 transition-all group">
+              <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-5 sm:p-6 flex flex-col justify-between">
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3.5 border-b border-[var(--border-light)] pb-4">
-                    <div className="p-3 bg-amber-500/15 text-amber-600 dark:text-amber-400 rounded-xl border border-amber-500/20 shrink-0">
-                      <Upload className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <div className="flex items-center gap-3.5 border-b border-[var(--border-lighter)] pb-4">
+                    <div className="p-2.5 bg-[var(--bg-elevated)] text-[var(--primary-color)] rounded-lg border border-[var(--border-light)] shrink-0">
+                      <Upload className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-base text-[var(--text-primary)] group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                      <h4 className="font-semibold text-base text-[var(--text-primary)]">
                         2. คืนค่าข้อมูลระบบ (Import Restore Archive)
                       </h4>
                       <p className="text-xs text-[var(--text-muted)]">
@@ -5158,8 +5138,8 @@ export default function Settings(props: SettingsProps) {
                     เลือกไฟล์สำรองข้อมูล <strong className="text-[var(--text-primary)] font-mono">.tar</strong> ที่คุณเคยดาวน์โหลดไว้ เพื่อคืนค่าระบบทั้งหมด ข้อมูลหนังสือ บัญชี และไฟล์แนบต่างๆ จะถูกอัปเดตตามไฟล์กู้คืน
                   </p>
 
-                  <div className="space-y-3 bg-[var(--bg-canvas)] border border-[var(--border-light)] rounded-xl p-4">
-                    <label className="block text-xs font-bold text-[var(--text-secondary)]">เลือกไฟล์สำรองข้อมูล (.tar)</label>
+                  <div className="space-y-3 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg p-4">
+                    <label className="block text-xs font-semibold text-[var(--text-secondary)]">เลือกไฟล์สำรองข้อมูล (.tar)</label>
                     <div className="flex flex-wrap items-center gap-3">
                       <input
                         type="file"
@@ -5175,14 +5155,14 @@ export default function Settings(props: SettingsProps) {
                       <button
                         type="button"
                         onClick={() => document.getElementById('restore-file-input')?.click()}
-                        className="py-2.5 px-4 bg-[var(--bg-surface)] hover:bg-[var(--border-lighter)] text-[var(--text-primary)] border border-[var(--border-medium)] rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-xs min-h-[40px]"
+                        className="py-2 px-3.5 bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] rounded-lg text-xs font-medium transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap"
                       >
-                        <Files className="w-4 h-4 text-amber-500" />
+                        <Files className="w-4 h-4 text-[var(--text-secondary)]" />
                         <span>เลือกไฟล์ .tar จากเครื่อง...</span>
                       </button>
 
                       {restoreFile && (
-                        <div className="flex items-center gap-2 text-xs text-[var(--text-primary)] bg-amber-500/10 px-3 py-2 rounded-xl border border-amber-500/20 font-mono">
+                        <div className="flex items-center gap-2 text-xs text-[var(--text-primary)] bg-[var(--bg-elevated)] px-3 py-1.5 rounded-lg border border-[var(--border-light)] font-mono">
                           <span className="truncate max-w-[160px] sm:max-w-xs">{restoreFile.name}</span>
                           <button
                             type="button"
@@ -5198,31 +5178,31 @@ export default function Settings(props: SettingsProps) {
                   </div>
 
                   {restoreStatusMsg && (
-                    <div className={`p-3.5 rounded-xl text-xs flex flex-col gap-1.5 border ${
+                    <div className={`p-3.5 rounded-lg text-xs flex flex-col gap-1.5 border ${
                       restoreStatusMsg.type === 'success' 
                         ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400' 
                         : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
                     }`}>
                       <div className="flex items-center gap-2">
                         {restoreStatusMsg.type === 'success' ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertTriangle className="w-4 h-4 shrink-0" />}
-                        <span className="font-bold">{restoreStatusMsg.text}</span>
+                        <span className="font-semibold">{restoreStatusMsg.text}</span>
                       </div>
                       {restoreStatusMsg.details && (
-                        <div className="pl-6 space-y-0.5 text-[11px] opacity-90 font-mono">
-                          <div>• นำเข้าเอกสาร: {restoreStatusMsg.details.documentsCount || 0} รายการ</div>
-                          <div>• คืนค่าไฟล์แนบ: {restoreStatusMsg.details.filesCount || 0} ไฟล์</div>
+                        <div className="pl-6 space-y-0.5 text-[11px] opacity-90 font-mono tabular-nums">
+                          <div>· นำเข้าเอกสาร: {restoreStatusMsg.details.documentsCount || 0} รายการ</div>
+                          <div>· คืนค่าไฟล์แนบ: {restoreStatusMsg.details.filesCount || 0} ไฟล์</div>
                         </div>
                       )}
                     </div>
                   )}
                 </div>
 
-                <div className="pt-5 mt-5 border-t border-[var(--border-light)]">
+                <div className="pt-5 mt-5 border-t border-[var(--border-lighter)]">
                   <button
                     type="button"
                     onClick={() => setShowRestoreConfirmModal(true)}
                     disabled={!restoreFile || isRestoring}
-                    className="w-full py-3.5 px-4 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 disabled:opacity-50 text-white rounded-xl text-xs sm:text-sm font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+                    className="w-full py-2.5 px-4 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] disabled:opacity-50 text-[var(--primary-foreground)] rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                   >
                     {isRestoring ? (
                       <>
@@ -5242,24 +5222,24 @@ export default function Settings(props: SettingsProps) {
             </div>
 
             {/* Automated Backups Section (Automated Daily Backups Engine & Daemon) */}
-            <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl p-5 sm:p-7 shadow-sm space-y-6">
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] p-5 sm:p-6 space-y-6">
               {/* Header Banner & Daemon Status */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-transparent border border-indigo-500/20 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-5">
-                <div className="flex items-start gap-3.5 sm:gap-4">
-                  <div className="p-3 sm:p-3.5 rounded-2xl bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5 border border-indigo-500/30 shadow-xs">
-                    <Database className="w-6 h-6 sm:w-7 sm:h-7" />
+              <div className="p-4 sm:p-5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+                <div className="flex items-start gap-3.5">
+                  <div className="p-2.5 rounded-lg bg-[var(--bg-elevated)] text-[var(--primary-color)] shrink-0 mt-0.5 border border-[var(--border-light)]">
+                    <Database className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                      <h3 className="font-bold text-base sm:text-lg text-[var(--text-primary)]">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h3 className="font-semibold text-base text-[var(--text-primary)]">
                         3. ระบบตั้งเวลาสำรองข้อมูลอัตโนมัติ (Automated Daily Backups Engine)
                       </h3>
-                      <span className={`px-2.5 py-0.5 rounded-md text-[10px] sm:text-xs font-semibold border flex items-center gap-1.5 ${
+                      <span className={`px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-medium border flex items-center gap-1.5 whitespace-nowrap ${
                         isAutomatedBackupEnabled 
-                          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30' 
-                          : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30'
+                          ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25' 
+                          : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/25'
                       }`}>
-                        <span className={`w-2 h-2 rounded-full ${isAutomatedBackupEnabled ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+                        <span className={`w-1.5 h-1.5 rounded-full ${isAutomatedBackupEnabled ? 'bg-emerald-500' : 'bg-amber-500'}`} />
                         {isAutomatedBackupEnabled ? 'DAEMON ACTIVE' : 'DAEMON PAUSED'}
                       </span>
                     </div>
@@ -5269,19 +5249,19 @@ export default function Settings(props: SettingsProps) {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5 w-full xl:w-auto justify-start xl:justify-end pt-2 xl:pt-0 border-t xl:border-t-0 border-indigo-500/10">
+                <div className="flex flex-wrap items-center gap-2 w-full xl:w-auto justify-start xl:justify-end pt-3 xl:pt-0 border-t xl:border-t-0 border-[var(--border-lighter)]">
                   {/* Master Daemon Toggle Switch */}
-                  <div className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-light)]">
-                    <span className="text-xs font-bold text-[var(--text-secondary)]">Daemon หลัก:</span>
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-light)]">
+                    <span className="text-xs font-medium text-[var(--text-secondary)]">Daemon:</span>
                     <button
                       type="button"
                       onClick={() => handleToggleAutomatedBackup(!isAutomatedBackupEnabled)}
-                      className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer ${isAutomatedBackupEnabled ? 'bg-emerald-500' : 'bg-gray-300 dark:bg-gray-600'}`}
+                      className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer ${isAutomatedBackupEnabled ? 'bg-[var(--primary-color)]' : 'bg-[var(--border-medium)]'}`}
                       title="เปิด/ปิดการทำงานของ Daemon สำรองข้อมูลอัตโนมัติทั้งระบบ"
                     >
-                      <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${isAutomatedBackupEnabled ? 'translate-x-4' : 'translate-x-1'}`} />
+                      <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-[var(--primary-foreground)] transition-transform ${isAutomatedBackupEnabled ? 'translate-x-4' : 'translate-x-1'}`} />
                     </button>
-                    <span className="text-xs font-bold text-[var(--text-primary)] w-8">{isAutomatedBackupEnabled ? 'เปิด' : 'ปิด'}</span>
+                    <span className="text-xs font-semibold text-[var(--text-primary)] w-6">{isAutomatedBackupEnabled ? 'เปิด' : 'ปิด'}</span>
                   </div>
 
                   <button
@@ -5291,7 +5271,7 @@ export default function Settings(props: SettingsProps) {
                       fetchAutomatedBackups();
                     }}
                     disabled={isLoadingScheduledBackups || isLoadingAutomatedBackups}
-                    className="p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-surface)] hover:bg-[var(--border-lighter)] text-[var(--text-secondary)] text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 min-h-[38px]"
+                    className="px-3 py-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] text-xs font-medium flex items-center gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap"
                     title="รีเฟรชข้อมูล"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isLoadingScheduledBackups || isLoadingAutomatedBackups ? 'animate-spin' : ''}`} />
@@ -5302,7 +5282,7 @@ export default function Settings(props: SettingsProps) {
                     type="button"
                     onClick={handleManualRunBackup}
                     disabled={isManualRunningBackup}
-                    className="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50 min-h-[38px]"
+                    className="px-3.5 py-2 bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap"
                     title="สั่งให้ระบบรันสำรองข้อมูลฉบับเต็มทันทีโดยไม่ต้องรอรอบเวลา"
                   >
                     {isManualRunningBackup ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5" />}
@@ -5326,7 +5306,7 @@ export default function Settings(props: SettingsProps) {
                       });
                       setShowBackupScheduleModal(true);
                     }}
-                    className="px-4 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-1.5 cursor-pointer min-h-[38px]"
+                    className="px-3.5 py-2 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] text-xs font-medium rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
                     <Plus className="w-4 h-4" />
                     <span>เพิ่มคิวตั้งเวลาใหม่</span>
@@ -5336,42 +5316,42 @@ export default function Settings(props: SettingsProps) {
 
               {/* Status & Feedback Message */}
               {automatedBackupMsg && (
-                <div className={`p-4 rounded-xl text-xs sm:text-sm flex items-center gap-2.5 border shadow-xs animate-fade-in ${
+                <div className={`p-3.5 rounded-lg text-xs sm:text-sm flex items-center gap-2.5 border animate-fade-in ${
                   automatedBackupMsg.type === 'success' 
                     ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400' 
                     : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
                 }`}>
-                  {automatedBackupMsg.type === 'success' ? <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> : <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />}
-                  <span className="font-semibold">{automatedBackupMsg.text}</span>
+                  {automatedBackupMsg.type === 'success' ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertTriangle className="w-4 h-4 shrink-0" />}
+                  <span className="font-medium">{automatedBackupMsg.text}</span>
                 </div>
               )}
 
               {/* Sub-tab Navigation */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--border-light)] pb-3 gap-3">
-                <div className="flex items-center gap-2 p-1 bg-[var(--bg-canvas)] border border-[var(--border-light)] rounded-2xl w-full sm:w-auto">
+                <div className="inline-flex items-center gap-1 p-1 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={() => setBackupSubTab('schedules')}
-                    className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                    className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-md text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                       backupSubTab === 'schedules'
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-lighter)]'
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
                     }`}
                   >
-                    <Clock className="w-4 h-4" />
+                    <Clock className="w-3.5 h-3.5" />
                     <span>คิวตั้งเวลาสำรอง ({scheduledBackups.length})</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setBackupSubTab('files')}
-                    className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                    className={`flex-1 sm:flex-initial px-3.5 py-1.5 rounded-md text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                       backupSubTab === 'files'
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-lighter)]'
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
                     }`}
                   >
-                    <Database className="w-4 h-4" />
+                    <Database className="w-3.5 h-3.5" />
                     <span>คลังไฟล์สำรอง ({automatedBackups.length})</span>
                   </button>
                 </div>
@@ -5380,7 +5360,7 @@ export default function Settings(props: SettingsProps) {
                   <button
                     type="button"
                     onClick={handleDeleteAllAutomatedBackups}
-                    className="px-3.5 py-2 bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 rounded-xl text-xs font-bold hover:bg-rose-500/20 transition-all flex items-center justify-center gap-1.5 cursor-pointer self-end sm:self-auto"
+                    className="px-3.5 py-1.5 bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-400 rounded-lg text-xs font-medium hover:bg-rose-500/20 transition-colors flex items-center justify-center gap-1.5 cursor-pointer self-end sm:self-auto whitespace-nowrap"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>ลบไฟล์สำรองทั้งหมด</span>
@@ -5393,13 +5373,13 @@ export default function Settings(props: SettingsProps) {
                 <div className="space-y-4">
                   {isLoadingScheduledBackups ? (
                     <div className="py-12 text-center text-xs text-[var(--text-muted)] flex flex-col items-center justify-center gap-2.5">
-                      <RefreshCw className="w-7 h-7 animate-spin text-indigo-500" />
+                      <RefreshCw className="w-6 h-6 animate-spin text-[var(--primary-color)]" />
                       <span className="font-medium">กำลังโหลดรายการคิวตั้งเวลาสำรองข้อมูล...</span>
                     </div>
                   ) : scheduledBackups.length === 0 ? (
-                    <div className="py-12 px-4 text-center rounded-2xl bg-[var(--bg-canvas)] border border-dashed border-[var(--border-medium)] space-y-3">
-                      <Clock className="w-12 h-12 text-[var(--text-muted)] mx-auto opacity-40" />
-                      <h4 className="font-bold text-sm sm:text-base text-[var(--text-primary)]">ยังไม่มีคิวตั้งเวลาสำรองข้อมูลอัตโนมัติ</h4>
+                    <div className="py-12 px-4 text-center rounded-[10px] bg-[var(--bg-card)] border border-dashed border-[var(--border-medium)] space-y-3">
+                      <Clock className="w-10 h-10 text-[var(--text-muted)] mx-auto opacity-40" />
+                      <h4 className="font-semibold text-sm sm:text-base text-[var(--text-primary)]">ยังไม่มีคิวตั้งเวลาสำรองข้อมูลอัตโนมัติ</h4>
                       <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto leading-relaxed">
                         กำหนดเวลาสำรองข้อมูล เช่น ทุกวัน เวลา 00:00 น. หรือ ทุกๆ 6 ชั่วโมง เพื่อให้ระบบสำรองข้อมูลอัตโนมัติและเก็บรักษาไฟล์ตามนโยบาย Retention
                       </p>
@@ -5409,13 +5389,13 @@ export default function Settings(props: SettingsProps) {
                           setEditingBackupSchedule(null);
                           setShowBackupScheduleModal(true);
                         }}
-                        className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-md"
+                        className="px-4 py-2 rounded-lg bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Plus className="w-4 h-4" /> เพิ่มตั้งเวลาแรก
                       </button>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                       {scheduledBackups.map((sch) => {
                         const scopeBadge = sch.backupScope === 'documents' 
                           ? { label: 'เฉพาะทะเบียนสารบรรณ', color: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20' }
@@ -5436,38 +5416,35 @@ export default function Settings(props: SettingsProps) {
                         return (
                           <div
                             key={sch.id}
-                            className={`p-5 sm:p-6 rounded-2xl border transition-all space-y-4 shadow-sm ${
+                            className={`p-5 rounded-[10px] border transition-colors space-y-4 ${
                               sch.isActive
-                                ? 'bg-gradient-to-br from-[var(--bg-surface)] to-[var(--bg-canvas)] border-indigo-500/30 hover:border-indigo-500/60 shadow-indigo-500/5'
-                                : 'bg-[var(--bg-overlay)]/40 border-[var(--border-light)] opacity-75'
+                                ? 'bg-[var(--bg-card)] border-[var(--border-light)]'
+                                : 'bg-[var(--bg-surface)] border-[var(--border-light)] opacity-75'
                             }`}
                           >
                             {/* Card Header */}
                             <div className="flex items-start justify-between gap-3">
-                              <div className="space-y-1.5">
-                                <div className="flex flex-wrap items-center gap-2">
-                                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
-                                    sch.isActive 
-                                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30' 
-                                      : 'bg-gray-500/10 text-gray-500 border-gray-500/20'
-                                  }`}>
+                              <div className="space-y-1">
+                                <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                                  <span className={sch.isActive ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-[var(--text-muted)]'}>
                                     {sch.isActive ? '● กำลังทำงาน' : '○ พักการทำงาน'}
                                   </span>
-                                  <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold border ${scopeBadge.color}`}>
+                                  <span className="text-[var(--text-muted)]">·</span>
+                                  <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-medium border ${scopeBadge.color}`}>
                                     {scopeBadge.label}
                                   </span>
                                 </div>
-                                <h4 className="font-bold text-sm sm:text-base text-[var(--text-primary)]">{sch.name}</h4>
+                                <h4 className="font-semibold text-sm sm:text-base text-[var(--text-primary)]">{sch.name}</h4>
                               </div>
 
                               {/* Toggle Button */}
                               <button
                                 type="button"
                                 onClick={() => handleToggleBackupSchedule(sch.id)}
-                                className={`px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer shrink-0 ${
+                                className={`px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer shrink-0 border ${
                                   sch.isActive 
-                                    ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25 border border-emerald-500/30' 
-                                    : 'bg-gray-200 dark:bg-gray-800 text-gray-500 hover:bg-gray-300'
+                                    ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 border-emerald-500/25' 
+                                    : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-light)] hover:text-[var(--text-primary)]'
                                 }`}
                                 title={sch.isActive ? 'คลิกเพื่อพักการทำงาน' : 'คลิกเพื่อเปิดใช้งาน'}
                               >
@@ -5477,40 +5454,40 @@ export default function Settings(props: SettingsProps) {
                             </div>
 
                             {/* Details Box */}
-                            <div className="p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-light)] text-xs space-y-2.5">
+                            <div className="p-3.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs space-y-2">
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                                <span className="text-[var(--text-muted)] flex items-center gap-1.5 font-medium">
-                                  <Clock className="w-3.5 h-3.5 text-indigo-500 shrink-0" /> กำหนดเวลาสำรอง:
+                                <span className="text-[var(--text-muted)] flex items-center gap-1.5">
+                                  <Clock className="w-3.5 h-3.5 shrink-0" /> กำหนดเวลาสำรอง
                                 </span>
-                                <span className="font-bold text-[var(--text-primary)] bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 px-2.5 py-0.5 rounded-lg text-[11px] border border-indigo-500/20 self-start sm:self-auto">
-                                  ⏰ {scheduleText}
+                                <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)] text-[11px]">
+                                  {scheduleText}
                                 </span>
                               </div>
 
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                                <span className="text-[var(--text-muted)] flex items-center gap-1.5 font-medium">
-                                  <Database className="w-3.5 h-3.5 text-purple-500 shrink-0" /> นโยบายการเก็บรักษา:
+                                <span className="text-[var(--text-muted)] flex items-center gap-1.5">
+                                  <Database className="w-3.5 h-3.5 shrink-0" /> นโยบายการเก็บรักษา
                                 </span>
-                                <span className="font-bold text-purple-700 dark:text-purple-300 bg-purple-500/10 px-2.5 py-0.5 rounded-lg text-[11px] border border-purple-500/20 self-start sm:self-auto">
-                                  📦 เก็บย้อนหลัง {sch.retentionDays || 7} วัน (หมุนเวียน)
+                                <span className="font-semibold font-mono tabular-nums text-[var(--text-primary)] text-[11px]">
+                                  เก็บย้อนหลัง {sch.retentionDays || 7} วัน (หมุนเวียน)
                                 </span>
                               </div>
 
                               {sch.description && (
-                                <div className="pt-2 border-t border-[var(--border-light)] text-[11px] text-[var(--text-muted)] leading-relaxed">
-                                  <span className="font-bold text-[var(--text-secondary)]">หมายเหตุ:</span> {sch.description}
+                                <div className="pt-2 border-t border-[var(--border-lighter)] text-[11px] text-[var(--text-muted)] leading-relaxed">
+                                  <span className="font-semibold text-[var(--text-secondary)]">หมายเหตุ:</span> {sch.description}
                                 </div>
                               )}
                             </div>
 
                             {/* Footer Stats & Actions */}
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-1 gap-3 border-t border-[var(--border-light)]">
-                              <div className="text-[10px] text-[var(--text-muted)] space-y-0.5 font-mono">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-2 gap-3 border-t border-[var(--border-lighter)]">
+                              <div className="text-[10px] text-[var(--text-muted)] space-y-0.5 font-mono tabular-nums">
                                 <div>รันล่าสุด: {sch.lastRunAt ? new Date(sch.lastRunAt).toLocaleString('th-TH') : 'ยังไม่เคยรัน'}</div>
                                 {sch.lastRunStatus && (
                                   <div className="flex items-center gap-1">
                                     <span>สถานะ:</span>
-                                    <span className={sch.lastRunStatus === 'success' ? 'text-emerald-500 font-bold' : 'text-rose-500 font-bold'}>
+                                    <span className={sch.lastRunStatus === 'success' ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-rose-500 font-semibold'}>
                                       {sch.lastRunStatus.toUpperCase()}
                                     </span>
                                     {sch.lastBackupFile && (
@@ -5527,7 +5504,7 @@ export default function Settings(props: SettingsProps) {
                                   type="button"
                                   onClick={() => handleRunBackupScheduleNow(sch.id, sch.name)}
                                   disabled={runningBackupScheduleId === sch.id}
-                                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50 min-h-[36px]"
+                                  className="px-3 py-1.5 rounded-lg bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap"
                                   title="ทดสอบรันสำรองข้อมูลตามกำหนดเวลานี้ทันที"
                                 >
                                   {runningBackupScheduleId === sch.id ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5" />}
@@ -5551,7 +5528,7 @@ export default function Settings(props: SettingsProps) {
                                     });
                                     setShowBackupScheduleModal(true);
                                   }}
-                                  className="p-2 rounded-xl border border-[var(--border-light)] hover:bg-[var(--border-lighter)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center shadow-xs"
+                                  className="p-2 rounded-lg border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer flex items-center justify-center"
                                   title="แก้ไขการตั้งเวลา"
                                 >
                                   <Sliders className="w-3.5 h-3.5" />
@@ -5560,7 +5537,7 @@ export default function Settings(props: SettingsProps) {
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteBackupSchedule(sch.id, sch.name)}
-                                  className="p-2 rounded-xl border border-rose-200 dark:border-rose-900/50 hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center shadow-xs"
+                                  className="p-2 rounded-lg border border-[var(--border-light)] hover:border-rose-500/40 hover:bg-rose-500/10 text-rose-500 cursor-pointer flex items-center justify-center"
                                   title="ลบการตั้งเวลา"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -5580,13 +5557,13 @@ export default function Settings(props: SettingsProps) {
                 <div className="space-y-4">
                   {isLoadingAutomatedBackups ? (
                     <div className="py-12 text-center text-xs text-[var(--text-muted)] flex flex-col items-center justify-center gap-2.5">
-                      <RefreshCw className="w-7 h-7 animate-spin text-[var(--primary-color)]" />
+                      <RefreshCw className="w-6 h-6 animate-spin text-[var(--primary-color)]" />
                       <span className="font-medium">กำลังโหลดประวัติและไฟล์สำรองข้อมูลอัตโนมัติ...</span>
                     </div>
                   ) : automatedBackups.length === 0 ? (
-                    <div className="py-12 px-4 text-center text-xs text-[var(--text-muted)] border border-dashed border-[var(--border-medium)] rounded-2xl bg-[var(--bg-canvas)] space-y-2">
+                    <div className="py-12 px-4 text-center text-xs text-[var(--text-muted)] border border-dashed border-[var(--border-medium)] rounded-[10px] bg-[var(--bg-card)] space-y-2">
                       <Database className="w-10 h-10 text-[var(--text-muted)] mx-auto opacity-40" />
-                      <div className="font-bold text-sm text-[var(--text-primary)]">ไม่พบไฟล์สำรองข้อมูลในระบบ</div>
+                      <div className="font-semibold text-sm text-[var(--text-primary)]">ไม่พบไฟล์สำรองข้อมูลในระบบ</div>
                       <p className="max-w-md mx-auto text-[var(--text-muted)]">
                         ระบบจะทำการสำรองข้อมูลอัตโนมัติตามรอบเวลาที่กำหนด หรือคุณสามารถกดปุ่ม "สำรองข้อมูลทันที" ด้านบนเพื่อสร้างไฟล์สำรองแรกได้ทันที
                       </p>
@@ -5607,22 +5584,22 @@ export default function Settings(props: SettingsProps) {
                           const sizeKB = (bk.size / 1024).toFixed(1);
 
                           return (
-                            <div key={bk.filename} className="p-4 rounded-2xl border border-[var(--border-light)] bg-[var(--bg-canvas)] space-y-3 shadow-xs">
+                            <div key={bk.filename} className="p-4 rounded-[10px] border border-[var(--border-light)] bg-[var(--bg-card)] space-y-3">
                               <div className="flex items-start justify-between gap-2">
                                 <div className="space-y-1">
                                   <div className="flex items-center gap-2">
-                                    <span className="text-[10px] font-mono text-[var(--text-muted)]">#{idx + 1}</span>
-                                    <span className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                                    <span className="text-[10px] font-mono tabular-nums text-[var(--text-muted)]">#{idx + 1}</span>
+                                    <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-light)]">
                                       {bk.scope === 'documents' ? 'เอกสารสารบรรณ' : bk.scope === 'system_config' ? 'การตั้งค่าระบบ' : bk.scope === 'logs_audit' ? 'บันทึก Logs' : 'ฉบับเต็ม (Full)'}
                                     </span>
                                   </div>
-                                  <div className="font-mono text-xs font-bold text-[var(--primary-color)] break-all">
+                                  <div className="font-mono text-xs font-semibold text-[var(--text-primary)] break-all">
                                     {bk.filename}
                                   </div>
                                 </div>
                               </div>
 
-                              <div className="flex items-center justify-between text-xs text-[var(--text-secondary)] border-y border-[var(--border-light)] py-2 font-mono">
+                              <div className="flex items-center justify-between text-xs text-[var(--text-secondary)] border-y border-[var(--border-lighter)] py-2 font-mono tabular-nums">
                                 <span>ขนาด: <strong>{sizeKB} KB</strong></span>
                                 <span>วันที่: <strong>{formattedDate}</strong></span>
                               </div>
@@ -5631,17 +5608,17 @@ export default function Settings(props: SettingsProps) {
                                 <a
                                   href={`/api/automated-backups/download/${encodeURIComponent(bk.filename)}?role=${props.user?.role || 'admin'}`}
                                   download={bk.filename}
-                                  className="py-2 px-2 bg-[var(--bg-surface)] border border-[var(--border-light)] hover:bg-[var(--border-lighter)] text-[var(--text-primary)] font-bold rounded-xl text-xs flex items-center justify-center gap-1 shadow-xs"
+                                  className="py-2 px-2 bg-[var(--bg-surface)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] font-medium rounded-lg text-xs flex items-center justify-center gap-1"
                                   title="ดาวน์โหลดไฟล์ .tar"
                                 >
-                                  <Download className="w-3.5 h-3.5 text-indigo-500" />
+                                  <Download className="w-3.5 h-3.5" />
                                   <span>โหลด</span>
                                 </a>
                                 <button
                                   type="button"
                                   disabled={isRestoringAutomated}
                                   onClick={() => handleRestoreAutomatedBackup(bk.filename)}
-                                  className="py-2 px-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1 shadow-xs disabled:opacity-50 cursor-pointer"
+                                  className="py-2 px-2 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] font-medium rounded-lg text-xs flex items-center justify-center gap-1 disabled:opacity-50 cursor-pointer"
                                   title="กู้คืนฐานข้อมูลระบบ"
                                 >
                                   <RefreshCw className={`w-3.5 h-3.5 ${isRestoringAutomated ? 'animate-spin' : ''}`} />
@@ -5651,7 +5628,7 @@ export default function Settings(props: SettingsProps) {
                                   type="button"
                                   disabled={isRestoringAutomated}
                                   onClick={() => handleDeleteAutomatedBackup(bk.filename)}
-                                  className="py-2 px-2 border border-rose-200 dark:border-rose-900/50 bg-rose-500/10 text-rose-600 dark:text-rose-400 font-bold rounded-xl text-xs flex items-center justify-center gap-1 shadow-xs disabled:opacity-50 cursor-pointer"
+                                  className="py-2 px-2 border border-[var(--border-light)] hover:border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400 font-medium rounded-lg text-xs flex items-center justify-center gap-1 disabled:opacity-50 cursor-pointer"
                                   title="ลบไฟล์สำรองนี้"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -5664,14 +5641,14 @@ export default function Settings(props: SettingsProps) {
                       </div>
 
                       {/* Desktop Table View (>= md) */}
-                      <div className="hidden md:block overflow-x-auto rounded-2xl border border-[var(--border-light)] bg-[var(--bg-canvas)] shadow-xs">
+                      <div className="hidden md:block overflow-x-auto rounded-[10px] border border-[var(--border-light)] bg-[var(--bg-card)]">
                         <table className="w-full text-left border-collapse">
                           <thead>
-                            <tr className="bg-[var(--bg-surface)] text-xs font-bold text-[var(--text-secondary)] border-b border-[var(--border-light)]">
-                              <th className="p-3.5 font-sans">#</th>
+                            <tr className="bg-[var(--bg-surface)] text-xs font-medium text-[var(--text-secondary)] border-b border-[var(--border-light)]">
+                              <th className="p-3.5 font-sans text-right w-12 tabular-nums">#</th>
                               <th className="p-3.5 font-sans">ชื่อไฟล์สำรองข้อมูล (.tar)</th>
                               <th className="p-3.5 font-sans">ขอบเขต (Scope)</th>
-                              <th className="p-3.5 font-sans">ขนาดไฟล์</th>
+                              <th className="p-3.5 font-sans text-right tabular-nums">ขนาดไฟล์</th>
                               <th className="p-3.5 font-sans">วันที่สร้างระบบ</th>
                               <th className="p-3.5 font-sans text-right">การจัดการ</th>
                             </tr>
@@ -5690,44 +5667,44 @@ export default function Settings(props: SettingsProps) {
                               const sizeKB = (bk.size / 1024).toFixed(1);
                               
                               return (
-                                <tr key={bk.filename} className="hover:bg-[var(--bg-surface)] transition-colors">
-                                  <td className="p-3.5 font-mono text-[var(--text-muted)]">{idx + 1}</td>
-                                  <td className="p-3.5 font-mono text-[var(--primary-color)] font-bold max-w-[280px] truncate">
+                                <tr key={bk.filename} className="hover:bg-[var(--bg-elevated)]/50 transition-colors">
+                                  <td className="p-3.5 font-mono tabular-nums text-right text-[var(--text-muted)]">{idx + 1}</td>
+                                  <td className="p-3.5 font-mono text-[var(--text-primary)] font-medium max-w-[280px] truncate">
                                     {bk.filename}
                                   </td>
                                   <td className="p-3.5">
-                                    <span className="px-2.5 py-0.5 text-[10px] font-bold rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                                    <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[var(--bg-elevated)] text-[var(--text-secondary)] border border-[var(--border-light)]">
                                       {bk.scope === 'documents' ? 'เอกสารสารบรรณ' : bk.scope === 'system_config' ? 'การตั้งค่าระบบ' : bk.scope === 'logs_audit' ? 'บันทึก Logs' : 'ฉบับเต็ม (Full)'}
                                     </span>
                                   </td>
-                                  <td className="p-3.5 font-mono text-[var(--text-secondary)] font-semibold">{sizeKB} KB</td>
-                                  <td className="p-3.5 text-[var(--text-secondary)]">{formattedDate}</td>
+                                  <td className="p-3.5 font-mono tabular-nums text-right text-[var(--text-secondary)] font-medium">{sizeKB} KB</td>
+                                  <td className="p-3.5 text-[var(--text-secondary)] tabular-nums">{formattedDate}</td>
                                   <td className="p-3.5 text-right">
                                     <div className="flex items-center justify-end gap-2">
                                       <a
                                         href={`/api/automated-backups/download/${encodeURIComponent(bk.filename)}?role=${props.user?.role || 'admin'}`}
                                         download={bk.filename}
-                                        className="px-3 py-1.5 bg-[var(--bg-surface)] border border-[var(--border-light)] hover:bg-[var(--border-lighter)] text-[var(--text-primary)] font-bold rounded-xl text-xs transition-colors inline-flex items-center gap-1 cursor-pointer shadow-xs"
-                                        title="ดาวน์โหลดไฟล์สำรองข้อมูล JSON"
+                                        className="px-3 py-1.5 bg-[var(--bg-surface)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] font-medium rounded-lg text-xs transition-colors inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                                        title="ดาวน์โหลดไฟล์สำรองข้อมูล"
                                       >
-                                        <Download className="w-3.5 h-3.5 text-indigo-500" />
+                                        <Download className="w-3.5 h-3.5" />
                                         <span>ดาวน์โหลด</span>
                                       </a>
                                       <button
                                         type="button"
                                         disabled={isRestoringAutomated}
                                         onClick={() => handleRestoreAutomatedBackup(bk.filename)}
-                                        className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl text-xs transition-colors inline-flex items-center gap-1 cursor-pointer disabled:opacity-50 shadow-xs"
+                                        className="px-3 py-1.5 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] font-medium rounded-lg text-xs transition-colors inline-flex items-center gap-1 cursor-pointer disabled:opacity-50 whitespace-nowrap"
                                         title="กู้คืนฐานข้อมูลระบบกลับไปใช้ข้อมูลจากไฟล์นี้"
                                       >
                                         <RefreshCw className={`w-3 h-3 ${isRestoringAutomated ? 'animate-spin' : ''}`} />
-                                        <span>กู้คืน (Restore)</span>
+                                        <span>กู้คืน</span>
                                       </button>
                                       <button
                                         type="button"
                                         disabled={isRestoringAutomated}
                                         onClick={() => handleDeleteAutomatedBackup(bk.filename)}
-                                        className="p-2 text-rose-500 hover:bg-rose-500/10 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                                        className="p-1.5 text-rose-500 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                                         title="ลบไฟล์สำรองข้อมูลนี้"
                                       >
                                         <Trash2 className="w-4 h-4" />
@@ -5749,18 +5726,18 @@ export default function Settings(props: SettingsProps) {
             {/* MODAL: ADD / EDIT BACKUP SCHEDULE */}
             {showBackupScheduleModal && (
               <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-fade-in">
-                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-scale-up max-h-[92vh] flex flex-col">
-                  <div className="p-4 sm:p-5 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-canvas)] shrink-0">
-                    <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)] flex items-center gap-2">
-                      <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-500" />
+                <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-lg overflow-hidden animate-scale-up max-h-[92vh] flex flex-col">
+                  <div className="p-4 sm:p-5 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-surface)] shrink-0">
+                    <h3 className="text-sm sm:text-base font-semibold text-[var(--text-primary)] flex items-center gap-2">
+                      <Clock className="w-4 h-4 text-[var(--primary-color)]" />
                       {editingBackupSchedule ? 'แก้ไขคิวตั้งเวลาสำรองข้อมูล' : 'เพิ่มคิวตั้งเวลาสำรองข้อมูลอัตโนมัติ'}
                     </h3>
                     <button
                       type="button"
                       onClick={() => setShowBackupScheduleModal(false)}
-                      className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1.5 rounded-xl hover:bg-[var(--border-lighter)] cursor-pointer"
+                      className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1.5 rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer"
                     >
-                      <X className="w-5 h-5" />
+                      <X className="w-4 h-4" />
                     </button>
                   </div>
 
@@ -5912,19 +5889,19 @@ export default function Settings(props: SettingsProps) {
                     </div>
 
                     {/* Active Toggle */}
-                    <div className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-light)]">
+                    <div className="flex items-center justify-between p-3.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-light)]">
                       <div>
-                        <div className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">เปิดใช้งานคิวนี้ทันที</div>
+                        <div className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">เปิดใช้งานคิวนี้ทันที</div>
                         <div className="text-[10px] text-[var(--text-muted)]">Daemon จะตรวจรอบเวลาและสั่งรันอัตโนมัติ</div>
                       </div>
                       <button
                         type="button"
                         onClick={() => setBackupScheduleFormData(prev => ({ ...prev, isActive: !prev.isActive }))}
                         className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer ${
-                          backupScheduleFormData.isActive ? 'bg-indigo-600' : 'bg-gray-300 dark:bg-gray-600'
+                          backupScheduleFormData.isActive ? 'bg-[var(--primary-color)]' : 'bg-[var(--border-medium)]'
                         }`}
                       >
-                        <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
+                        <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-[var(--primary-foreground)] transition-transform ${
                           backupScheduleFormData.isActive ? 'translate-x-4' : 'translate-x-1'
                         }`} />
                       </button>
@@ -5935,13 +5912,13 @@ export default function Settings(props: SettingsProps) {
                       <button
                         type="button"
                         onClick={() => setShowBackupScheduleModal(false)}
-                        className="px-4 py-2.5 rounded-xl border border-[var(--border-light)] hover:bg-[var(--border-lighter)] text-xs font-bold text-[var(--text-secondary)] cursor-pointer"
+                        className="px-4 py-2 rounded-lg border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-xs font-medium text-[var(--text-secondary)] cursor-pointer"
                       >
                         ยกเลิก
                       </button>
                       <button
                         type="submit"
-                        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold shadow-md hover:shadow-lg cursor-pointer"
+                        className="px-4 py-2 rounded-lg bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] text-xs font-medium cursor-pointer"
                       >
                         {editingBackupSchedule ? 'บันทึกการแก้ไข' : 'บันทึกคิวตั้งเวลา'}
                       </button>
@@ -5954,15 +5931,15 @@ export default function Settings(props: SettingsProps) {
             {/* Confirmation Modal for Restore */}
             {showRestoreConfirmModal && (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-fade-in">
-                <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-scale-up">
-                  <div className="flex items-center justify-between p-4 sm:p-5 border-b border-[var(--border-light)] bg-amber-500/10">
-                    <h3 className="font-bold text-base text-amber-500 dark:text-amber-400 flex items-center gap-2">
-                      <AlertTriangle className="w-5 h-5 text-amber-500 dark:text-amber-400" /> ยืนยันการคืนค่าข้อมูลระบบ
+                <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-md overflow-hidden animate-scale-up">
+                  <div className="flex items-center justify-between p-4 border-b border-[var(--border-light)] bg-[var(--bg-surface)]">
+                    <h3 className="font-semibold text-base text-amber-600 dark:text-amber-400 flex items-center gap-2">
+                      <AlertTriangle className="w-5 h-5" /> ยืนยันการคืนค่าข้อมูลระบบ
                     </h3>
                     <button 
                       type="button"
                       onClick={() => setShowRestoreConfirmModal(false)}
-                      className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] p-1.5 rounded-xl hover:bg-amber-500/10 cursor-pointer"
+                      className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] p-1.5 rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -5972,8 +5949,8 @@ export default function Settings(props: SettingsProps) {
                     <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                       คุณกำลังจะทำการคืนค่าข้อมูลระบบจากไฟล์ <strong className="text-[var(--text-primary)] font-mono">{restoreFile?.name}</strong>
                     </p>
-                    <div className="p-3.5 rounded-xl text-xs text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/20 leading-relaxed space-y-1">
-                      <div className="font-bold flex items-center gap-1.5">
+                    <div className="p-3.5 rounded-lg text-xs text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/20 leading-relaxed space-y-1">
+                      <div className="font-semibold flex items-center gap-1.5">
                         <AlertTriangle className="w-4 h-4 shrink-0" /> คำเตือนความปลอดภัย:
                       </div>
                       <div>ข้อมูลหนังสือสารบรรณ, บัญชีผู้ใช้ และการตั้งค่าทั้งหมดในระบบปัจจุบันจะถูกลบและเขียนทับด้วยข้อมูลจากไฟล์สำรองข้อมูลนี้ การดำเนินการนี้ไม่สามารถย้อนกลับได้</div>
@@ -5986,14 +5963,14 @@ export default function Settings(props: SettingsProps) {
                       <button
                         type="button"
                         onClick={() => setShowRestoreConfirmModal(false)}
-                        className="px-4 py-2.5 border border-[var(--border-light)] rounded-xl text-xs font-bold text-[var(--text-secondary)] hover:bg-[var(--border-lighter)] cursor-pointer"
+                        className="px-4 py-2 border border-[var(--border-light)] rounded-lg text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
                       >
                         ยกเลิก
                       </button>
                       <button
                         type="button"
                         onClick={handleRestoreSubmit}
-                        className="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-2 cursor-pointer"
+                        className="px-4 py-2 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] rounded-lg text-xs font-medium transition-colors flex items-center gap-2 cursor-pointer"
                       >
                         <RefreshCw className="w-4 h-4" /> ยืนยันการคืนค่าข้อมูล
                       </button>
@@ -6155,7 +6132,7 @@ export default function Settings(props: SettingsProps) {
                     onChange={handleToggleAutoDedup}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                  <div className="w-11 h-6 bg-[var(--border-medium)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[var(--primary-foreground)] after:border after:border-[var(--border-light)] after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--primary-color)]"></div>
                 </label>
               </div>
             </div>
@@ -6276,7 +6253,7 @@ export default function Settings(props: SettingsProps) {
                               type="button"
                               onClick={() => handleExecuteDedupGroup(group.hash)}
                               disabled={isExecutingDedup || group.duplicates.every((d: any) => d.isHardLinked)}
-                              className="px-3 py-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs h-[36px]"
+                              className="px-3 py-2 bg-[var(--primary-color)] hover:opacity-90 disabled:opacity-40 text-[var(--primary-foreground)] rounded-lg text-xs font-medium transition-opacity flex items-center justify-center gap-1.5 cursor-pointer h-[36px] whitespace-nowrap shrink-0"
                               title="ย้ายสำเนาในกลุ่มนี้ไป Pointer และลบไฟล์ซ้ำออกจากเซิร์ฟเวอร์"
                             >
                               <Layers className="w-3.5 h-3.5" />
@@ -6381,7 +6358,7 @@ export default function Settings(props: SettingsProps) {
       {/* Add User Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl w-full max-w-lg overflow-hidden shadow-xl animate-[scaleIn_0.2s_ease-out]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-lg overflow-hidden animate-[scaleIn_0.2s_ease-out]">
             <div className="flex items-center justify-between p-4 border-b border-[var(--border-light)] bg-[var(--bg-canvas)]">
               <h3 className="font-sans font-semibold text-lg text-[var(--text-primary)] flex items-center gap-2">
                 <UserPlus className="w-5 h-5 text-[var(--primary-color)]" /> เพิ่มเจ้าหน้าที่ในหน่วยงาน
@@ -6530,7 +6507,7 @@ export default function Settings(props: SettingsProps) {
       {/* Reset Password Modal */}
       {resetPassUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl w-full max-w-md overflow-hidden shadow-xl animate-[scaleIn_0.2s_ease-out]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-md overflow-hidden animate-[scaleIn_0.2s_ease-out]">
             <div className="flex items-center justify-between p-4 border-b border-[var(--border-light)] bg-[var(--bg-canvas)]">
               <h3 className="font-sans font-semibold text-base text-[var(--text-primary)] flex items-center gap-2">
                 <Key className="w-4 h-4 text-[var(--primary-color)]" /> เปลี่ยนรหัสผ่านเจ้าหน้าที่
@@ -6584,8 +6561,8 @@ export default function Settings(props: SettingsProps) {
       {/* Confirm Delete Modal */}
       {confirmDeleteModal.isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl w-full max-w-md overflow-hidden shadow-2xl animate-[scaleIn_0.2s_ease-out]">
-            <div className="flex items-center justify-between p-4 border-b border-[var(--border-light)] bg-[var(--bg-canvas)]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-md overflow-hidden animate-[scaleIn_0.2s_ease-out]">
+            <div className="flex items-center justify-between p-4 border-b border-[var(--border-light)] bg-[var(--bg-surface)]">
               <h3 className="font-sans font-semibold text-base text-rose-500 flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-rose-500" /> {confirmDeleteModal.title}
               </h3>
@@ -6602,7 +6579,7 @@ export default function Settings(props: SettingsProps) {
                 {confirmDeleteModal.message}
               </p>
 
-              <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-xs text-rose-400 flex items-center gap-2">
+              <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-lg text-xs text-rose-500 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
                 <span>คำเตือน: ข้อมูลที่ถูกลบจะไม่สามารถกู้คืนกลับมาได้</span>
               </div>
@@ -6611,7 +6588,7 @@ export default function Settings(props: SettingsProps) {
                 <button 
                   type="button"
                   onClick={() => setConfirmDeleteModal({ isOpen: false, type: null, item: null, title: '', message: '' })}
-                  className="px-4 py-2 border border-[var(--border-medium)] rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--border-lighter)] transition-colors cursor-pointer"
+                  className="px-4 py-2 border border-[var(--border-light)] rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
                 >
                   ยกเลิก
                 </button>
@@ -6619,7 +6596,7 @@ export default function Settings(props: SettingsProps) {
                   type="button"
                   onClick={handleExecuteDelete}
                   disabled={isDeletingItem}
-                  className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-medium transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm"
+                  className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-medium transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   <Trash2 className="w-4 h-4" />
                   {isDeletingItem ? 'กำลังลบข้อมูล...' : 'ยืนยันการลบ'}
@@ -6633,8 +6610,8 @@ export default function Settings(props: SettingsProps) {
       {/* Add Department Modal */}
       {showAddDeptModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl w-full max-w-md overflow-hidden shadow-2xl animate-[scaleIn_0.2s_ease-out]">
-            <div className="flex items-center justify-between p-4 border-b border-[var(--border-light)] bg-[var(--bg-canvas)]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-md overflow-hidden animate-[scaleIn_0.2s_ease-out]">
+            <div className="flex items-center justify-between p-4 border-b border-[var(--border-light)] bg-[var(--bg-surface)]">
               <h3 className="font-sans font-semibold text-base text-[var(--text-primary)] flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-[var(--primary-color)]" /> เพิ่มแผนก/กลุ่มงานใหม่
               </h3>
@@ -6654,7 +6631,7 @@ export default function Settings(props: SettingsProps) {
                   required
                   value={newDeptData.name}
                   onChange={(e) => setNewDeptData({ ...newDeptData, name: e.target.value })}
-                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-medium)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
+                  className="w-full bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
                   placeholder="เช่น กลุ่มงานยุทธศาสตร์และการจัดการ"
                 />
               </div>
@@ -6664,7 +6641,7 @@ export default function Settings(props: SettingsProps) {
                 <textarea 
                   value={newDeptData.description}
                   onChange={(e) => setNewDeptData({ ...newDeptData, description: e.target.value })}
-                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-medium)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none resize-none h-20"
+                  className="w-full bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none resize-none h-20"
                   placeholder="รายละเอียดหน้าที่หรือขอบเขตงาน..."
                 />
               </div>
@@ -6673,7 +6650,7 @@ export default function Settings(props: SettingsProps) {
                 <button 
                   type="button"
                   onClick={() => setShowAddDeptModal(false)}
-                  className="px-4 py-2 border border-[var(--border-medium)] rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--border-lighter)] transition-colors"
+                  className="px-4 py-2 border border-[var(--border-light)] rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] transition-colors"
                 >
                   ยกเลิก
                 </button>
@@ -6693,8 +6670,8 @@ export default function Settings(props: SettingsProps) {
       {/* Add Position Modal */}
       {showAddPosModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-xl w-full max-w-md overflow-hidden shadow-2xl animate-[scaleIn_0.2s_ease-out]">
-            <div className="flex items-center justify-between p-4 border-b border-[var(--border-light)] bg-[var(--bg-canvas)]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-md overflow-hidden animate-[scaleIn_0.2s_ease-out]">
+            <div className="flex items-center justify-between p-4 border-b border-[var(--border-light)] bg-[var(--bg-surface)]">
               <h3 className="font-sans font-semibold text-base text-[var(--text-primary)] flex items-center gap-2">
                 <Briefcase className="w-5 h-5 text-[var(--primary-color)]" /> เพิ่มตำแหน่งงานใหม่
               </h3>
@@ -6714,7 +6691,7 @@ export default function Settings(props: SettingsProps) {
                   required
                   value={newPosData.name}
                   onChange={(e) => setNewPosData({ ...newPosData, name: e.target.value })}
-                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-medium)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
+                  className="w-full bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
                   placeholder="เช่น นักป้องกันและบรรเทาสาธารณภัยปฏิบัติการ"
                 />
               </div>
@@ -6725,7 +6702,7 @@ export default function Settings(props: SettingsProps) {
                   type="text" 
                   value={newPosData.description}
                   onChange={(e) => setNewPosData({ ...newPosData, description: e.target.value })}
-                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-medium)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
+                  className="w-full bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--primary-color)] outline-none"
                   placeholder="เช่น กลุ่มงานยุทธศาสตร์ฯ"
                 />
               </div>
@@ -6734,7 +6711,7 @@ export default function Settings(props: SettingsProps) {
                 <button 
                   type="button"
                   onClick={() => setShowAddPosModal(false)}
-                  className="px-4 py-2 border border-[var(--border-medium)] rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--border-lighter)] transition-colors"
+                  className="px-4 py-2 border border-[var(--border-light)] rounded-lg text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] transition-colors"
                 >
                   ยกเลิก
                 </button>
@@ -6754,7 +6731,7 @@ export default function Settings(props: SettingsProps) {
       {/* OTP Email Theme Preview Modal */}
       {showOtpPreviewModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-medium)] rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
             <div className="p-4 border-b border-[var(--border-lighter)] flex items-center justify-between bg-[var(--bg-canvas)]">
               <div className="flex items-center gap-2">
                 <Mail className="w-5 h-5 text-blue-500" />

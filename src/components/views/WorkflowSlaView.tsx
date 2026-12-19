@@ -528,7 +528,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
       {toastMessage && (
         <div 
           id="workflow-toast"
-          className="fixed bottom-6 right-6 z-50 bg-[var(--bg-card)] text-[var(--text-primary)] px-4 py-3 rounded-[10px] shadow-xl flex items-center space-x-2.5 border border-[var(--border-light)]"
+          className="fixed bottom-6 right-6 z-50 bg-[var(--bg-card)] text-[var(--text-primary)] px-4 py-3 rounded-[10px] flex items-center space-x-2.5 border border-[var(--border-medium)]"
         >
           <div className="w-2 h-2 rounded-full bg-emerald-500" />
           <span className="font-semibold text-xs tracking-wide">{toastMessage}</span>
@@ -784,10 +784,10 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
             <button
               id="btn-refresh-workflow"
               onClick={fetchData}
-              className="px-3 py-2 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-lighter)] rounded-xl hover:bg-[var(--bg-canvas)] transition-all flex items-center space-x-1.5 cursor-pointer shadow-xs"
+              className="px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-light)] rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] transition-colors flex items-center space-x-1.5 cursor-pointer whitespace-nowrap shrink-0"
               title="รีเฟรชข้อมูล"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-[var(--primary-color)]' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-[var(--text-primary)]' : ''}`} />
               <span className="font-semibold">อัปเดตข้อมูล</span>
             </button>
           </div>
@@ -797,7 +797,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
         {activeTab === 'instances' && (
           <div className="space-y-5">
             {/* Filter Toolbar */}
-            <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-[var(--bg-canvas)]/60 p-3.5 rounded-2xl border border-[var(--border-lighter)]">
+            <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-[var(--bg-secondary)] p-3.5 rounded-[10px] border border-[var(--border-light)]">
               {/* Search Box */}
               <div className="relative flex-1 min-w-[260px]">
                 <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
@@ -807,7 +807,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                   placeholder="ค้นหาเลขที่หนังสือ, เรื่อง, ฝ่าย, ผู้รับผิดชอบ หรือชื่อเส้นทาง..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-8 py-2 text-xs rounded-xl border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/20 transition-all placeholder:text-[var(--text-muted)]"
+                  className="w-full pl-10 pr-8 py-2 text-xs rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--primary-color)] transition-colors placeholder:text-[var(--text-muted)]"
                 />
                 {searchQuery && (
                   <button
@@ -848,7 +848,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                   id="filter-priority-select"
                   value={priorityFilter}
                   onChange={(e) => setPriorityFilter(e.target.value)}
-                  className="px-2.5 py-1.5 text-xs rounded-xl border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-[var(--text-secondary)] focus:outline-none focus:border-[var(--primary-color)] cursor-pointer"
+                  className="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-secondary)] focus:outline-none focus:border-[var(--primary-color)] cursor-pointer"
                 >
                   <option value="all">ความเร่งด่วน: ทั้งหมด</option>
                   <option value="ด่วนที่สุด">ด่วนที่สุด</option>
@@ -863,7 +863,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                     id="filter-department-select"
                     value={departmentFilter}
                     onChange={(e) => setDepartmentFilter(e.target.value)}
-                    className="px-2.5 py-1.5 text-xs rounded-xl border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-[var(--text-secondary)] focus:outline-none focus:border-[var(--primary-color)] cursor-pointer max-w-[160px] truncate"
+                    className="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-secondary)] focus:outline-none focus:border-[var(--primary-color)] cursor-pointer max-w-[160px] truncate"
                   >
                     <option value="all">ฝ่าย/กลุ่มงาน: ทั้งหมด</option>
                     {departmentsList.map(dep => (
@@ -877,7 +877,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                   id="sort-workflow-select"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="px-2.5 py-1.5 text-xs rounded-xl border border-[var(--border-lighter)] bg-[var(--bg-surface)] text-[var(--text-secondary)] focus:outline-none focus:border-[var(--primary-color)] cursor-pointer"
+                  className="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] text-[var(--text-secondary)] focus:outline-none focus:border-[var(--primary-color)] cursor-pointer"
                 >
                   <option value="sla_urgent">จัดเรียง: ตามความเร่งด่วน SLA</option>
                   <option value="created_desc">จัดเรียง: เสนอล่าสุด</option>
@@ -1001,8 +1001,8 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                         {/* Right: SLA Status & Action Badges */}
                         <div className="flex items-center space-x-2 self-start lg:self-center">
                           {/* SLA Badge */}
-                          <div className={`px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center space-x-1.5 shadow-xs ${sla.badgeClass}`}>
-                            <SLAIcon className="w-4 h-4 shrink-0" />
+                          <div className={`px-2.5 py-1 rounded-md text-xs font-semibold border flex items-center space-x-1.5 whitespace-nowrap tabular-nums ${sla.badgeClass}`}>
+                            <SLAIcon className="w-3.5 h-3.5 shrink-0" />
                             <span>{sla.label}</span>
                           </div>
 
@@ -1011,13 +1011,13 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                             <button
                               id={`btn-escalate-${inst.id}`}
                               onClick={() => handleEscalateSla(inst)}
-                              className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs hover:shadow-md transition-all flex items-center space-x-1.5 cursor-pointer active:scale-95"
+                              className="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors flex items-center space-x-1.5 cursor-pointer whitespace-nowrap shrink-0"
                               title="ส่งใบเตือนเร่งรัด SLA สารบรรณ"
                             >
                               <Bell className="w-3.5 h-3.5" />
                               <span>เร่งรัด SLA</span>
                               {inst.escalationsCount ? (
-                                <span className="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px]">
+                                <span className="px-1.5 py-0.2 rounded bg-white/20 text-[10px] font-mono tabular-nums">
                                   {inst.escalationsCount}
                                 </span>
                               ) : null}
@@ -1027,7 +1027,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                           {/* Delete/Cancel Button */}
                           <button
                             onClick={() => handleDeleteInstance(inst.id, inst.docNumber)}
-                            className="p-2 text-[var(--text-muted)] hover:text-rose-600 hover:bg-rose-500/10 rounded-xl transition-colors cursor-pointer"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-rose-600 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer"
                             title="ยกเลิกการติดตามเรื่องนี้"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -1039,11 +1039,11 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
                           <span>ความคืบหน้ารวมตาม SLA:</span>
-                          <span className="font-semibold text-[var(--text-secondary)]">
+                          <span className="font-semibold font-mono tabular-nums text-[var(--text-secondary)]">
                             {inst.status === 'completed' ? 'ดำเนินการเสร็จสิ้น' : `${sla.percent}% ของกรอบเวลา`}
                           </span>
                         </div>
-                        <div className="w-full h-1.5 rounded-full bg-[var(--bg-canvas)] overflow-hidden">
+                        <div className="w-full h-1.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all duration-500 ${sla.barClass}`}
                             style={{ width: `${sla.percent}%` }}
@@ -1065,7 +1065,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
 
                           {currentStep && inst.status === 'active' && (
                             <div className="text-[var(--primary-color)] text-xs font-normal flex items-center space-x-1">
-                              <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse inline-block mr-1" />
+                              <span className="w-2 h-2 rounded-full bg-amber-500 inline-block mr-1" />
                               <span>ขั้นตอนปัจจุบัน:</span>
                               <strong className="font-bold text-[var(--text-primary)]">{currentStep.assignedRole}</strong>
                               <span className="text-[var(--text-muted)]">({currentStep.department})</span>
@@ -1095,10 +1095,10 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                               >
                                 {/* Step Header */}
                                 <div className="flex items-center justify-between">
-                                  <span className={`font-mono font-semibold text-[10px] px-2 py-0.5 rounded-md ${
-                                    isCurrent ? 'bg-amber-600 text-white' :
-                                    isPast ? 'bg-emerald-600 text-white' :
-                                    'bg-[var(--bg-secondary)] text-[var(--text-muted)] border border-[var(--border-light)]'
+                                  <span className={`font-mono tabular-nums font-semibold text-[10px] px-2 py-0.5 rounded-md border ${
+                                    isCurrent ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30' :
+                                    isPast ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' :
+                                    'bg-[var(--bg-secondary)] text-[var(--text-muted)] border-[var(--border-light)]'
                                   }`}>
                                     ขั้นที่ {st.stepNumber}
                                   </span>
@@ -1156,31 +1156,31 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                           </button>
 
                           {isExpanded && (
-                            <div className="mt-3 p-4 bg-[var(--bg-canvas)]/70 rounded-2xl border border-[var(--border-lighter)] space-y-3 animate-fade-in">
+                            <div className="mt-3 p-4 bg-[var(--bg-secondary)] rounded-[10px] border border-[var(--border-light)] space-y-3 animate-fade-in">
                               <h4 className="text-xs font-bold text-[var(--text-primary)] flex items-center space-x-1.5">
-                                <FileText className="w-3.5 h-3.5 text-indigo-500" />
+                                <FileText className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                                 <span>บันทึกความเห็น / ข้อเกษียณหนังสือตามลำดับชั้น:</span>
                               </h4>
 
                               <div className="space-y-2">
                                 {inst.steps.filter(s => !!s.actionNote).map((st, sIdx) => (
-                                  <div key={sIdx} className="p-3 bg-[var(--bg-surface)] rounded-xl border border-[var(--border-lighter)] text-xs space-y-1">
+                                  <div key={sIdx} className="p-3 bg-[var(--bg-card)] rounded-lg border border-[var(--border-light)] text-xs space-y-1">
                                     <div className="flex items-center justify-between">
                                       <div className="flex items-center space-x-2">
-                                        <span className="font-bold text-indigo-600 dark:text-indigo-400">
-                                          ขั้นที่ {st.stepNumber}: {st.title}
+                                        <span className="font-semibold text-[var(--text-primary)]">
+                                          ขั้นที่ <span className="font-mono tabular-nums">{st.stepNumber}</span>: {st.title}
                                         </span>
                                         <span className="text-[var(--text-muted)] text-[11px]">
                                           โดย {st.actionBy || st.assignedRole}
                                         </span>
                                       </div>
                                       {st.actionAt && (
-                                        <span className="text-[10px] text-[var(--text-muted)] font-mono">
+                                        <span className="text-[10px] text-[var(--text-muted)] font-mono tabular-nums">
                                           {formatThaiDateTime(st.actionAt)}
                                         </span>
                                       )}
                                     </div>
-                                    <p className="text-[var(--text-primary)] pl-2 border-l-2 border-indigo-500 text-xs mt-1">
+                                    <p className="text-[var(--text-primary)] pl-2.5 border-l-2 border-[var(--border-medium)] text-xs mt-1">
                                       {st.actionNote}
                                     </p>
                                   </div>
@@ -1192,13 +1192,13 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                       )}
 
                       {/* Card Action Controls Footer */}
-                      <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-lighter)] text-xs">
+                      <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-light)] text-xs">
                         <div className="flex items-center space-x-2">
                           <button
                             onClick={() => handleOpenDocDetail(inst)}
-                            className="px-3 py-1.5 rounded-xl border border-[var(--border-lighter)] hover:bg-[var(--bg-canvas)] text-[var(--text-secondary)] font-semibold transition-all flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                            className="px-3 py-1.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-semibold transition-colors flex items-center space-x-1.5 cursor-pointer whitespace-nowrap shrink-0"
                           >
-                            <Eye className="w-3.5 h-3.5 text-indigo-500" />
+                            <Eye className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                             <span>ดูหนังสือต้นฉบับ</span>
                           </button>
                         </div>
@@ -1214,7 +1214,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                                 setActionNote('ส่งคืนเพื่อตรวจสอบและแก้ไขข้อมูลให้ถูกต้องตามระเบียบ');
                                 setIsStepModalOpen(true);
                               }}
-                              className="px-3.5 py-1.5 rounded-xl border border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 font-semibold transition-colors flex items-center space-x-1 cursor-pointer"
+                              className="px-3.5 py-1.5 rounded-lg border border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 font-semibold transition-colors flex items-center space-x-1 cursor-pointer whitespace-nowrap shrink-0"
                             >
                               <Undo2 className="w-3.5 h-3.5" />
                               <span>ส่งคืนแก้ไข</span>
@@ -1228,7 +1228,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                                 setActionNote('เห็นชอบตามเสนอ อนุมัติลงนาม');
                                 setIsStepModalOpen(true);
                               }}
-                              className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold shadow-md hover:shadow-lg transition-all flex items-center space-x-1.5 cursor-pointer active:scale-95"
+                              className="px-4 py-1.5 rounded-lg bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] font-semibold transition-colors flex items-center space-x-1.5 cursor-pointer whitespace-nowrap shrink-0"
                             >
                               <CheckCircle2 className="w-4 h-4" />
                               <span>เกษียณหนังสือ / ส่งต่อขั้นตอนถัดไป</span>
@@ -1247,10 +1247,10 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
         {/* TAB 2: WORKFLOW DESIGNER & TEMPLATES */}
         {activeTab === 'designer' && (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--bg-canvas)]/70 p-4 rounded-2xl border border-[var(--border-lighter)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--bg-secondary)] p-4 rounded-[10px] border border-[var(--border-light)]">
               <div>
                 <h2 className="text-base font-bold text-[var(--text-primary)] flex items-center space-x-2">
-                  <FileCheck className="w-5 h-5 text-indigo-500" />
+                  <FileCheck className="w-4 h-4 text-[var(--text-secondary)]" />
                   <span>แม่แบบเส้นทางหนังสือราชการ (Workflow Templates Designer)</span>
                 </h2>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">
@@ -1275,7 +1275,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                   });
                   setIsTemplateModalOpen(true);
                 }}
-                className="px-4 py-2 rounded-lg bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity flex items-center space-x-1.5 cursor-pointer self-start sm:self-auto"
+                className="px-4 py-2 rounded-lg bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] text-xs font-semibold transition-colors flex items-center space-x-1.5 cursor-pointer self-start sm:self-auto whitespace-nowrap shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 <span>สร้างแม่แบบใหม่</span>
@@ -1384,10 +1384,10 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
       {/* MODAL 1: เสนออนุมัติ / มอบหมาย Workflow */}
       {isAssignModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-xl p-5 sm:p-6 shadow-2xl space-y-5">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-xl p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-4">
               <div className="flex items-center space-x-2.5">
-                <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400">
+                <div className="p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)]">
                   <Play className="w-4 h-4 fill-current" />
                 </div>
                 <div>
@@ -1418,7 +1418,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                     placeholder="พิมพ์เลขที่หนังสือ หรือ ชื่อเรื่อง เพื่อค้นหา..."
                     value={docSearchInModal}
                     onChange={(e) => setDocSearchInModal(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-[var(--border-lighter)] bg-[var(--bg-canvas)] text-[var(--text-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--primary-color)]"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--primary-color)]"
                   />
                 </div>
 
@@ -1426,7 +1426,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                   id="select-doc-for-workflow"
                   value={selectedDocId}
                   onChange={(e) => setSelectedDocId(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-[var(--border-lighter)] bg-[var(--bg-canvas)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/20"
+                  className="w-full p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--primary-color)]"
                 >
                   <option value="">-- กรุณาเลือกหนังสือราชการ --</option>
                   {modalFilteredDocs.map(d => (
@@ -1446,7 +1446,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
                   id="select-template-for-workflow"
                   value={selectedTemplateId}
                   onChange={(e) => setSelectedTemplateId(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-[var(--border-lighter)] bg-[var(--bg-canvas)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]/20"
+                  className="w-full p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--primary-color)]"
                 >
                   <option value="">-- กรุณาเลือกแม่แบบเส้นทาง --</option>
                   {workflowTemplates.map(t => (
@@ -1459,20 +1459,20 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
 
               {/* Template Preview */}
               {selectedTemplateId && (
-                <div className="p-4 bg-indigo-500/10 border border-indigo-500/20 rounded-2xl space-y-2">
-                  <p className="font-bold text-indigo-800 dark:text-indigo-300 flex items-center space-x-1.5">
-                    <Workflow className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <div className="p-4 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-[10px] space-y-2">
+                  <p className="font-bold text-[var(--text-primary)] flex items-center space-x-1.5">
+                    <Workflow className="w-4 h-4 text-[var(--text-secondary)]" />
                     <span>ลำดับขั้นตอนการเสนอตามแม่แบบที่เลือก:</span>
                   </p>
                   <div className="space-y-1.5 pl-1">
                     {workflowTemplates.find(t => t.id === selectedTemplateId)?.steps.map((s, idx) => (
                       <div key={idx} className="flex items-center space-x-2 text-[11px] text-[var(--text-secondary)]">
-                        <span className="w-4 h-4 rounded-full bg-indigo-600 text-white font-bold text-[9px] flex items-center justify-center shrink-0">
+                        <span className="w-4 h-4 rounded-md bg-[var(--primary-color)] text-[var(--primary-foreground)] font-mono tabular-nums font-bold text-[9px] flex items-center justify-center shrink-0">
                           {s.stepNumber}
                         </span>
                         <span className="font-semibold text-[var(--text-primary)]">{s.title}</span>
                         <span className="text-[var(--text-muted)]">({s.assignedRole})</span>
-                        <span className="ml-auto font-mono text-indigo-600 dark:text-indigo-400">{s.slaHours} ชม.</span>
+                        <span className="ml-auto font-mono tabular-nums text-[var(--text-secondary)]">{s.slaHours} ชม.</span>
                       </div>
                     ))}
                   </div>
@@ -1480,17 +1480,17 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
               )}
             </div>
 
-            <div className="flex items-center justify-end space-x-2 pt-3 border-t border-[var(--border-lighter)]">
+            <div className="flex items-center justify-end space-x-2 pt-3 border-t border-[var(--border-light)]">
               <button
                 onClick={() => setIsAssignModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-[var(--text-muted)] hover:bg-[var(--bg-canvas)] cursor-pointer"
+                className="px-4 py-2 rounded-lg text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] border border-[var(--border-light)] cursor-pointer"
               >
                 ยกเลิก
               </button>
               <button
                 id="btn-confirm-assign-workflow"
                 onClick={handleAssignWorkflow}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-95"
+                className="px-4 py-2 rounded-lg bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 เริ่มเสนอเรื่อง
               </button>
@@ -1502,7 +1502,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
       {/* MODAL 2: เกษียณหนังสือ / ส่งต่อ หรือ ส่งคืน */}
       {isStepModalOpen && selectedInstance && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-lg p-5 sm:p-6 shadow-2xl space-y-5">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-lg p-5 sm:p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-4">
               <div className="flex items-center space-x-2.5">
                 <div className={`p-2 rounded-lg border ${stepAction === 'approve' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/10 border-rose-500/20 text-rose-600 dark:text-rose-400'}`}>
@@ -1577,10 +1577,10 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
               <button
                 id="btn-confirm-process-step"
                 onClick={handleProcessStep}
-                className={`px-4 py-2 rounded-lg text-white text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   stepAction === 'approve' 
-                    ? 'bg-emerald-600 hover:bg-emerald-700' 
-                    : 'bg-rose-600 hover:bg-rose-700'
+                    ? 'bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)]' 
+                    : 'bg-rose-600 hover:bg-rose-700 text-white'
                 }`}
               >
                 {stepAction === 'approve' ? 'ยืนยันการเกษียณหนังสือ' : 'ยืนยันการส่งคืนแก้ไข'}
@@ -1593,7 +1593,7 @@ export default function WorkflowSlaView({ documents, user, onViewDoc }: Workflow
       {/* MODAL 3: สร้าง/แก้ไข แม่แบบเส้นทางหนังสือ (Workflow Designer Modal) */}
       {isTemplateModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-2xl p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] w-full max-w-2xl p-5 sm:p-6 space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-4">
               <div className="flex items-center space-x-2.5">
                 <div className="p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--accent-color)]">

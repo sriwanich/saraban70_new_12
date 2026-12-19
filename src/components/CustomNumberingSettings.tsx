@@ -747,8 +747,8 @@ export default function CustomNumberingSettings() {
     <div className="space-y-6">
       {/* Toast Notification */}
       {toastMsg && (
-        <div className={`fixed top-5 right-5 z-50 px-4 py-3 rounded-[10px] shadow-lg border flex items-center gap-2 text-sm font-medium ${
-          toastMsg.type === 'success' ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20 bg-[var(--bg-card)]' : 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20 bg-[var(--bg-card)]'
+        <div className={`fixed top-5 right-5 z-50 px-4 py-3 rounded-[10px] bg-[var(--bg-card)] border flex items-center gap-2 text-sm font-medium ${
+          toastMsg.type === 'success' ? 'text-emerald-700 dark:text-emerald-300 border-emerald-500/30' : 'text-rose-700 dark:text-rose-300 border-rose-500/30'
         }`}>
           {toastMsg.type === 'success' ? <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> : <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />}
           {toastMsg.text}
@@ -1056,32 +1056,31 @@ export default function CustomNumberingSettings() {
       {activeSubTab === 'rules' && (
         <div className="space-y-6">
           {/* Government Document Numbering Simulator (จำลองการออกเลขจริง) */}
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs p-5 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div className="rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-light)] pb-3">
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-300">
+                <span className="p-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)]">
                   <Terminal className="w-4 h-4" />
                 </span>
-                <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
+                <h3 className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
                   ระบบจำลองการสร้างเลขที่หนังสือราชการ (Document Number Preview)
                 </h3>
               </div>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 font-mono">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-                ACTIVE RULES ENGINE
+              <span className="text-[11px] text-[var(--text-muted)] font-mono">
+                กลไกออกเลขอัตโนมัติ
               </span>
             </div>
 
             {/* Interactive Selectors */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+                <label className="text-[11px] font-semibold text-[var(--text-secondary)] block mb-1.5">
                   1. เลือกฝ่าย / กอง:
                 </label>
                 <select
                   value={previewDept}
                   onChange={(e) => setPreviewDept(e.target.value)}
-                  className="w-full text-xs p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-medium outline-none focus:border-blue-600 transition-colors shadow-2xs"
+                  className="w-full text-xs p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] font-medium outline-none focus:border-[var(--primary-color)] transition-colors cursor-pointer"
                 >
                   <option value="ฝ่ายยุทธศาสตร์และการจัดการ">ฝ่ายยุทธศาสตร์และการจัดการ (รย 0021.1)</option>
                   <option value="ฝ่ายสงเคราะห์ผู้ประสบภัย">ฝ่ายสงเคราะห์ผู้ประสบภัย (รย 0021.2)</option>
@@ -1091,13 +1090,13 @@ export default function CustomNumberingSettings() {
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+                <label className="text-[11px] font-semibold text-[var(--text-secondary)] block mb-1.5">
                   2. เลือกประเภทเอกสาร:
                 </label>
                 <select
                   value={previewDocType}
                   onChange={(e) => setPreviewDocType(e.target.value)}
-                  className="w-full text-xs p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-medium outline-none focus:border-blue-600 transition-colors shadow-2xs"
+                  className="w-full text-xs p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] font-medium outline-none focus:border-[var(--primary-color)] transition-colors cursor-pointer"
                 >
                   <option value="หนังสือรับ">หนังสือรับ (ทะเบียนรับ)</option>
                   <option value="หนังสือส่ง">หนังสือส่ง (หนังสือภายนอก/ส่งออก)</option>
@@ -1110,22 +1109,22 @@ export default function CustomNumberingSettings() {
 
               <div className="flex flex-col justify-end">
                 {previewDocType !== 'หนังสือรับ' ? (
-                  <label className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-blue-500/50 transition-colors">
+                  <label className="flex items-center gap-2.5 p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] cursor-pointer hover:border-[var(--border-medium)] transition-colors">
                     <input
                       type="checkbox"
                       id="previewCirc"
                       checked={previewIsCircular}
                       onChange={(e) => setPreviewIsCircular(e.target.checked)}
-                      className="w-4 h-4 rounded text-blue-900 focus:ring-blue-600 cursor-pointer"
+                      className="w-4 h-4 rounded accent-[var(--primary-color)] cursor-pointer"
                     />
                     <div className="text-xs">
-                      <span className="font-semibold text-slate-900 dark:text-white">หนังสือเวียน (เติม "ว")</span>
-                      <p className="text-[10px] text-slate-500 dark:text-slate-400">แทรกอักษร ว หน้าลำดับเลข</p>
+                      <span className="font-semibold text-[var(--text-primary)]">หนังสือเวียน (เติม "ว")</span>
+                      <p className="text-[10px] text-[var(--text-muted)]">แทรกอักษร ว หน้าลำดับเลข</p>
                     </div>
                   </label>
                 ) : (
-                  <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-[11px] flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>ทะเบียนหนังสือรับ รันแยกระหว่างส่วนกลางและฝ่ายงานเด็ดขาด</span>
                   </div>
                 )}
@@ -1133,27 +1132,27 @@ export default function CustomNumberingSettings() {
             </div>
 
             {/* Official Result Screen */}
-            <div className="p-4 rounded-xl bg-blue-950 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 border border-blue-900/70 shadow-xs">
+            <div className="p-4 rounded-[10px] bg-[var(--bg-secondary)] text-[var(--text-primary)] flex flex-col md:flex-row md:items-center justify-between gap-4 border border-[var(--border-medium)]">
               <div className="space-y-1">
-                <span className="text-[11px] font-mono tracking-wider text-blue-200 font-semibold uppercase flex items-center gap-1.5">
-                  <Activity className="w-3.5 h-3.5 text-blue-300" />
+                <span className="text-[11px] font-mono text-[var(--text-secondary)] font-semibold flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   {previewDocType === 'หนังสือรับ' 
                     ? `เลขทะเบียนรับ${previewDept === 'ทุกฝ่ายงาน' ? 'สารบรรณกลาง' : ` (${previewDept})`}ถัดไป:` 
                     : 'เลขหนังสือที่จะออกถัดไป:'}
                 </span>
                 <div className="flex items-center gap-3">
-                  <span className="text-xl md:text-2xl font-bold font-mono tracking-wider text-amber-300">
+                  <span className="text-xl md:text-2xl font-bold font-mono tabular-nums tracking-wider text-[var(--text-primary)]">
                     {getDemoGeneratedNumber()}
                   </span>
                   <button
                     onClick={handleCopyDemo}
-                    className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition-colors border border-white/20 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] text-xs font-semibold flex items-center gap-1 transition-colors border border-[var(--border-light)] cursor-pointer"
                     title="คัดลอกเลขตัวอย่างนี้"
                   >
                     {copiedDemo ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-emerald-400">คัดลอกแล้ว</span>
+                        <Check className="w-3.5 h-3.5 text-emerald-500" />
+                        <span className="text-emerald-600 dark:text-emerald-400">คัดลอกแล้ว</span>
                       </>
                     ) : (
                       <>
@@ -1166,13 +1165,13 @@ export default function CustomNumberingSettings() {
               </div>
 
               <div className="flex items-center gap-2 flex-wrap text-right text-xs">
-                <div className="p-2 rounded-xl bg-white/5 border border-white/10 space-y-0.5 text-left font-mono">
-                  <span className="text-[10px] text-slate-300 block">ปี พ.ศ. ปัจจุบัน</span>
-                  <span className="font-bold text-amber-300">{systemCurrentYear}</span>
+                <div className="p-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] space-y-0.5 text-left font-mono">
+                  <span className="text-[10px] text-[var(--text-muted)] block">ปี พ.ศ. ปัจจุบัน</span>
+                  <span className="font-semibold tabular-nums text-[var(--text-primary)]">{systemCurrentYear}</span>
                 </div>
-                <div className="p-2 rounded-xl bg-white/5 border border-white/10 space-y-0.5 text-left font-mono">
-                  <span className="text-[10px] text-slate-300 block">ระบบทะเบียน</span>
-                  <span className="font-bold text-emerald-300">
+                <div className="p-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] space-y-0.5 text-left font-mono">
+                  <span className="text-[10px] text-[var(--text-muted)] block">ระบบทะเบียน</span>
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                     {previewDocType === 'หนังสือรับ' ? 'ทะเบียนรับอิสระ' : 'ทะเบียนส่งออก'}
                   </span>
                 </div>
@@ -1181,9 +1180,8 @@ export default function CustomNumberingSettings() {
           </div>
 
           {/* Rules Search & Filter Toolbar */}
-          <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-light)] flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm">
+          <div className="p-3.5 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 flex-wrap flex-1">
-              {/* Search */}
               <div className="relative min-w-[200px] flex-1">
                 <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -1191,12 +1189,11 @@ export default function CustomNumberingSettings() {
                   placeholder="ค้นหากฎออกเลข, คำนำหน้า, ฝ่ายงาน..."
                   value={rulesSearch}
                   onChange={(e) => setRulesSearch(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl text-xs outline-none focus:border-cyan-500 text-[var(--text-primary)]"
+                  className="w-full pl-8 pr-3 py-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs outline-none focus:border-[var(--primary-color)] text-[var(--text-primary)]"
                 />
               </div>
 
-              {/* Department Filter */}
-              <div className="flex items-center gap-1.5 bg-[var(--bg-overlay)] border border-[var(--border-light)] px-2.5 py-1 rounded-xl text-xs">
+              <div className="flex items-center gap-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] px-2.5 py-1.5 rounded-lg text-xs">
                 <Building2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                 <span className="text-[var(--text-muted)]">ฝ่าย:</span>
                 <select
@@ -1212,8 +1209,7 @@ export default function CustomNumberingSettings() {
                 </select>
               </div>
 
-              {/* DocType Filter */}
-              <div className="flex items-center gap-1.5 bg-[var(--bg-overlay)] border border-[var(--border-light)] px-2.5 py-1 rounded-xl text-xs">
+              <div className="flex items-center gap-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] px-2.5 py-1.5 rounded-lg text-xs">
                 <Tag className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                 <span className="text-[var(--text-muted)]">ประเภท:</span>
                 <select
@@ -1238,18 +1234,18 @@ export default function CustomNumberingSettings() {
                     setRulesFilterDept('ALL');
                     setRulesFilterDocType('ALL');
                   }}
-                  className="text-xs text-rose-500 hover:underline px-2 py-1"
+                  className="text-xs text-rose-500 hover:underline px-2 py-1 cursor-pointer"
                 >
                   ล้างตัวกรอง
                 </button>
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+            <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] font-mono tabular-nums">
               <span>แสดง {filteredRules.length} จาก {rules.length} กฎ</span>
               <button 
                 onClick={fetchRules}
-                className="p-1.5 rounded-lg hover:bg-[var(--border-lighter)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+                className="p-1.5 rounded-lg hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                 title="รีเฟรชข้อมูลกฎ"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -1257,11 +1253,11 @@ export default function CustomNumberingSettings() {
             </div>
           </div>
 
-          {/* Futuristic Rules Table */}
-          <div className="border border-[var(--border-light)] rounded-2xl overflow-hidden bg-[var(--bg-surface)] shadow-sm">
+          {/* Rules Table */}
+          <div className="border border-[var(--border-light)] rounded-[10px] overflow-hidden bg-[var(--bg-card)]">
             {loadingRules ? (
               <div className="p-12 text-center text-xs text-[var(--text-muted)] flex items-center justify-center gap-2">
-                <RefreshCw className="w-4 h-4 animate-spin text-cyan-600" /> กำลังโหลดกฎออกเลข...
+                <RefreshCw className="w-4 h-4 animate-spin text-[var(--text-primary)]" /> กำลังโหลดกฎออกเลข...
               </div>
             ) : filteredRules.length === 0 ? (
               <div className="p-12 text-center text-xs text-[var(--text-muted)] space-y-2">
@@ -1272,7 +1268,7 @@ export default function CustomNumberingSettings() {
                     setRulesFilterDept('ALL');
                     setRulesFilterDocType('ALL');
                   }}
-                  className="text-xs text-cyan-600 font-semibold hover:underline"
+                  className="text-xs text-[var(--text-primary)] font-semibold hover:underline cursor-pointer"
                 >
                   ล้างคำค้นหาและแสดงทั้งหมด
                 </button>
@@ -1280,62 +1276,59 @@ export default function CustomNumberingSettings() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[var(--bg-canvas)] text-[var(--text-muted)] border-b border-[var(--border-light)] uppercase tracking-wider font-semibold">
+                  <thead className="bg-[var(--bg-secondary)] text-[var(--text-muted)] border-b border-[var(--border-light)] font-semibold">
                     <tr>
-                      <th className="px-4 py-3.5">ชื่อกฎออกเลข & รายละเอียด</th>
-                      <th className="px-4 py-3.5">ฝ่าย / กอง</th>
-                      <th className="px-4 py-3.5">ประเภทเอกสาร</th>
-                      <th className="px-4 py-3.5">รหัสคำนำหน้า</th>
-                      <th className="px-4 py-3.5 text-center">ลำดับปัจจุบัน</th>
-                      <th className="px-4 py-3.5 text-center">สถานะ</th>
-                      <th className="px-4 py-3.5 text-right">จัดการ</th>
+                      <th className="px-4 py-3">ชื่อกฎออกเลข & รายละเอียด</th>
+                      <th className="px-4 py-3">ฝ่าย / กอง</th>
+                      <th className="px-4 py-3">ประเภทเอกสาร</th>
+                      <th className="px-4 py-3">รหัสคำนำหน้า</th>
+                      <th className="px-4 py-3 text-right">ลำดับปัจจุบัน</th>
+                      <th className="px-4 py-3 text-center">สถานะ</th>
+                      <th className="px-4 py-3 text-right">จัดการ</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--border-light)]">
                     {filteredRules.map((rule) => (
-                      <tr key={rule.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors group">
-                        <td className="px-4 py-3.5 font-medium text-[var(--text-primary)]">
-                          <div className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)] opacity-60 group-hover:opacity-100 transition-opacity"></span>
-                            <span className="font-bold">{rule.ruleName}</span>
-                          </div>
+                      <tr key={rule.id} className="hover:bg-[var(--bg-elevated)] transition-colors group">
+                        <td className="px-4 py-3 font-medium text-[var(--text-primary)]">
+                          <div className="font-semibold">{rule.ruleName}</div>
                           {rule.description && (
-                            <p className="text-[11px] text-[var(--text-muted)] font-normal pl-3.5 mt-0.5">
+                            <p className="text-[11px] text-[var(--text-muted)] font-normal mt-0.5">
                               {rule.description}
                             </p>
                           )}
                         </td>
-                        <td className="px-4 py-3.5 text-[var(--text-secondary)]">
-                          <span className="inline-flex items-center gap-1.5 bg-[var(--bg-canvas)] px-2.5 py-1 rounded-lg border border-[var(--border-light)] text-[11px] font-medium">
-                            <Building2 className="w-3 h-3 text-[var(--primary-color)]" />
+                        <td className="px-4 py-3 text-[var(--text-secondary)]">
+                          <span className="inline-flex items-center gap-1.5 bg-[var(--bg-secondary)] px-2.5 py-1 rounded-md border border-[var(--border-light)] text-[11px] font-medium">
+                            <Building2 className="w-3 h-3 text-[var(--text-muted)]" />
                             {rule.department}
                           </span>
                         </td>
-                        <td className="px-4 py-3.5 text-[var(--text-secondary)] font-medium">
-                          <span className="px-2 py-0.5 rounded-md bg-[var(--bg-overlay)] border border-[var(--border-light)] text-[11px]">
+                        <td className="px-4 py-3 text-[var(--text-secondary)] font-medium">
+                          <span className="px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[11px]">
                             {rule.docType === 'หนังสือภายนอก' ? 'หนังสือส่ง' : rule.docType}
                           </span>
                         </td>
-                        <td className="px-4 py-3.5 font-mono text-[var(--primary-color)] font-bold text-sm">
+                        <td className="px-4 py-3 font-mono text-[var(--text-primary)] font-semibold text-sm">
                           {rule.prefixPattern}
                         </td>
-                        <td className="px-4 py-3.5 text-center font-mono font-bold text-[var(--text-primary)]">
-                          <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20 text-xs">
+                        <td className="px-4 py-3 text-right font-mono tabular-nums font-semibold text-[var(--text-primary)]">
+                          <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs">
                             #{rule.currentSeq}
                           </span>
                         </td>
-                        <td className="px-4 py-3.5 text-center">
+                        <td className="px-4 py-3 text-center">
                           {rule.isActive ? (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
                               <CheckCircle2 className="w-3 h-3" /> เปิดใช้งาน
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-gray-500 bg-gray-100 dark:bg-gray-800 px-2.5 py-1 rounded-full border border-gray-300 dark:border-gray-700">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--text-muted)] bg-[var(--bg-secondary)] px-2 py-0.5 rounded-md border border-[var(--border-light)]">
                               <XCircle className="w-3 h-3" /> ปิดใช้งาน
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-3.5 text-right">
+                        <td className="px-4 py-3 text-right">
                           <div className="flex items-center justify-end gap-1">
                             <button
                               onClick={() => {
@@ -1343,14 +1336,14 @@ export default function CustomNumberingSettings() {
                                 setRuleFormData({ ...rule });
                                 setShowRuleModal(true);
                               }}
-                              className="p-1.5 rounded-lg hover:bg-amber-500/10 text-amber-600 transition-colors"
+                              className="p-1.5 rounded-lg hover:bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                               title="แก้ไขกฎ"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleDeleteRule(rule.id)}
-                              className="p-1.5 rounded-lg hover:bg-rose-500/10 text-rose-600 transition-colors"
+                              className="p-1.5 rounded-lg hover:bg-rose-500/10 text-rose-600 transition-colors cursor-pointer"
                               title="ลบกฎ"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1371,9 +1364,8 @@ export default function CustomNumberingSettings() {
       {activeSubTab === 'fileCodes' && (
         <div className="space-y-6">
           {/* File Codes Filter & Actions */}
-          <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-light)] flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-sm">
+          <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 flex-wrap flex-1">
-              {/* Search */}
               <div className="relative min-w-[200px] flex-1">
                 <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -1381,12 +1373,11 @@ export default function CustomNumberingSettings() {
                   placeholder="ค้นหารหัสแฟ้ม, ชื่อแฟ้ม, หมวดหมู่..."
                   value={fileCodesSearch}
                   onChange={(e) => setFileCodesSearch(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl text-xs outline-none focus:border-emerald-500 text-[var(--text-primary)]"
+                  className="w-full pl-8 pr-3 py-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs outline-none focus:border-[var(--primary-color)] text-[var(--text-primary)]"
                 />
               </div>
 
-              {/* Department Filter */}
-              <div className="flex items-center gap-1.5 bg-[var(--bg-overlay)] border border-[var(--border-light)] px-2.5 py-1 rounded-xl text-xs">
+              <div className="flex items-center gap-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] px-2.5 py-1.5 rounded-lg text-xs">
                 <Building2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                 <span className="text-[var(--text-muted)]">ฝ่าย:</span>
                 <select
@@ -1408,7 +1399,7 @@ export default function CustomNumberingSettings() {
                     setFileCodesSearch('');
                     setFileCodesFilterDept('ALL');
                   }}
-                  className="text-xs text-rose-500 hover:underline px-2 py-1"
+                  className="text-xs text-rose-500 hover:underline px-2 py-1 cursor-pointer"
                 >
                   ล้างตัวกรอง
                 </button>
@@ -1419,7 +1410,7 @@ export default function CustomNumberingSettings() {
               {fileCodes.length > 0 && (
                 <button
                   onClick={handleClearFileCodes}
-                  className="px-3 py-1.5 bg-rose-500/10 text-rose-600 border border-rose-500/20 rounded-xl hover:bg-rose-500 hover:text-white flex items-center gap-1.5 transition-all text-xs font-semibold"
+                  className="px-3 py-1.5 bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-lg hover:bg-rose-600 hover:text-white flex items-center gap-1.5 transition-colors text-xs font-semibold cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> ล้างทั้งหมด
                 </button>
@@ -1427,14 +1418,14 @@ export default function CustomNumberingSettings() {
               {selectedFileCodeIds.length > 0 && (
                 <button
                   onClick={handleBatchDeleteFileCodes}
-                  className="px-3 py-1.5 bg-rose-600 text-white rounded-xl hover:opacity-90 flex items-center gap-1.5 transition-all text-xs font-bold shadow-sm"
+                  className="px-3 py-1.5 bg-rose-600 text-white rounded-lg hover:opacity-90 flex items-center gap-1.5 transition-opacity text-xs font-semibold cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> ลบที่เลือก ({selectedFileCodeIds.length})
                 </button>
               )}
               <button
                 onClick={fetchFileCodes}
-                className="p-1.5 rounded-lg hover:bg-[var(--border-lighter)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+                className="p-1.5 rounded-lg hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                 title="รีเฟรชข้อมูลรหัสแฟ้ม"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -1442,18 +1433,18 @@ export default function CustomNumberingSettings() {
             </div>
           </div>
 
-          <div className="border border-[var(--border-light)] rounded-2xl overflow-hidden bg-[var(--bg-surface)] shadow-sm">
+          <div className="border border-[var(--border-light)] rounded-[10px] overflow-hidden bg-[var(--bg-card)]">
             {loadingFileCodes ? (
               <div className="p-12 text-center text-xs text-[var(--text-muted)] flex items-center justify-center gap-2">
-                <RefreshCw className="w-4 h-4 animate-spin text-emerald-600" /> กำลังโหลดรหัสหมวดแฟ้ม...
+                <RefreshCw className="w-4 h-4 animate-spin text-[var(--text-primary)]" /> กำลังโหลดรหัสหมวดแฟ้ม...
               </div>
             ) : filteredFileCodes.length === 0 ? (
               <div className="p-12 text-center text-xs text-[var(--text-muted)] space-y-3">
-                <FolderOpen className="w-10 h-10 mx-auto opacity-30 text-emerald-500" />
+                <FolderOpen className="w-10 h-10 mx-auto opacity-30 text-[var(--text-muted)]" />
                 <p>ไม่พบรหัสหมวดแฟ้มตามเงื่อนไขที่เลือก</p>
                 <button
                   onClick={() => setShowFileCodeModal(true)}
-                  className="px-4 py-2 bg-emerald-600 text-white rounded-xl font-bold text-xs"
+                  className="px-4 py-2 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] rounded-lg font-semibold text-xs cursor-pointer"
                 >
                   เพิ่มรหัสหมวดแฟ้มใหม่
                 </button>
@@ -1461,44 +1452,44 @@ export default function CustomNumberingSettings() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[var(--bg-canvas)] text-[var(--text-muted)] border-b border-[var(--border-light)] uppercase tracking-wider font-semibold">
+                  <thead className="bg-[var(--bg-secondary)] text-[var(--text-muted)] border-b border-[var(--border-light)] font-semibold">
                     <tr>
-                      <th className="px-4 py-3.5 w-10">
+                      <th className="px-4 py-3 w-10">
                         <input
                           type="checkbox"
                           checked={filteredFileCodes.length > 0 && selectedFileCodeIds.length === filteredFileCodes.length}
                           onChange={toggleAllFileCodeSelection}
-                          className="w-4 h-4 rounded accent-emerald-600 cursor-pointer mt-1"
+                          className="w-4 h-4 rounded accent-[var(--primary-color)] cursor-pointer mt-1"
                         />
                       </th>
-                      <th className="px-4 py-3.5">รหัสแฟ้ม (Code)</th>
-                      <th className="px-4 py-3.5">ชื่อหมวดแฟ้มเอกสาร</th>
-                      <th className="px-4 py-3.5">ฝ่าย / กองที่รับผิดชอบ</th>
-                      <th className="px-4 py-3.5 text-right">จัดการ</th>
+                      <th className="px-4 py-3">รหัสแฟ้ม (Code)</th>
+                      <th className="px-4 py-3">ชื่อหมวดแฟ้มเอกสาร</th>
+                      <th className="px-4 py-3">ฝ่าย / กองที่รับผิดชอบ</th>
+                      <th className="px-4 py-3 text-right">จัดการ</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--border-light)]">
                     {filteredFileCodes.map((code) => (
                       <tr 
                         key={code.id} 
-                        className={`hover:bg-emerald-500/[0.03] transition-colors ${
-                          selectedFileCodeIds.includes(code.id) ? 'bg-emerald-500/10' : ''
+                        className={`hover:bg-[var(--bg-elevated)] transition-colors ${
+                          selectedFileCodeIds.includes(code.id) ? 'bg-[var(--bg-secondary)]' : ''
                         }`}
                       >
-                        <td className="px-4 py-3.5 text-center">
+                        <td className="px-4 py-3 text-center">
                           <input
                             type="checkbox"
                             checked={selectedFileCodeIds.includes(code.id)}
                             onChange={() => toggleFileCodeSelection(code.id)}
-                            className="w-4 h-4 rounded accent-emerald-600 cursor-pointer"
+                            className="w-4 h-4 rounded accent-[var(--primary-color)] cursor-pointer"
                           />
                         </td>
-                        <td className="px-4 py-3.5 font-mono font-bold text-emerald-600 dark:text-emerald-400 text-sm">
+                        <td className="px-4 py-3 font-mono font-semibold text-emerald-600 dark:text-emerald-400 text-sm tabular-nums">
                           <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20">
                             {code.code}
                           </span>
                         </td>
-                        <td className="px-4 py-3.5 font-semibold text-[var(--text-primary)]">
+                        <td className="px-4 py-3 font-semibold text-[var(--text-primary)]">
                           {code.name}
                           {code.description && (
                             <p className="text-[11px] text-[var(--text-muted)] font-normal mt-0.5">
@@ -1506,16 +1497,16 @@ export default function CustomNumberingSettings() {
                             </p>
                           )}
                         </td>
-                        <td className="px-4 py-3.5 text-[var(--text-secondary)]">
-                          <span className="inline-flex items-center gap-1.5 bg-[var(--bg-canvas)] px-2 py-0.5 rounded-lg border border-[var(--border-light)] text-[11px]">
-                            <Building2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                        <td className="px-4 py-3 text-[var(--text-secondary)]">
+                          <span className="inline-flex items-center gap-1.5 bg-[var(--bg-secondary)] px-2 py-0.5 rounded-md border border-[var(--border-light)] text-[11px]">
+                            <Building2 className="w-3 h-3 text-[var(--text-muted)]" />
                             {code.department}
                           </span>
                         </td>
-                        <td className="px-4 py-3.5 text-right">
+                        <td className="px-4 py-3 text-right">
                           <button
                             onClick={() => handleDeleteFileCode(code.id)}
-                            className="p-1.5 rounded-lg hover:bg-rose-500/10 text-rose-600 transition-colors"
+                            className="p-1.5 rounded-lg hover:bg-rose-500/10 text-rose-600 transition-colors cursor-pointer"
                             title="ลบรหัสแฟ้ม"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1536,14 +1527,14 @@ export default function CustomNumberingSettings() {
         <div className="space-y-6">
           {/* Cyber Telemetry Summary Badges */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-2xl border border-amber-500/20 bg-gradient-to-br from-amber-500/5 via-[var(--bg-surface)] to-[var(--bg-canvas)] flex items-center gap-3.5 shadow-sm">
-              <span className="p-3 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+            <div className="p-4 rounded-[10px] border border-[var(--border-light)] bg-[var(--bg-card)] flex items-center gap-3.5">
+              <span className="p-2.5 rounded-lg bg-[var(--bg-secondary)] text-amber-600 dark:text-amber-400 border border-[var(--border-light)]">
                 <Bookmark className="w-5 h-5" />
               </span>
               <div>
                 <p className="text-[11px] text-[var(--text-muted)] font-medium">เลขจอง / เลขสำรองพร้อมใช้งาน</p>
                 <div className="flex items-baseline gap-1.5 mt-0.5">
-                  <span className="text-2xl font-black font-mono text-amber-600 dark:text-amber-400">
+                  <span className="text-2xl font-bold font-mono tabular-nums text-amber-600 dark:text-amber-400">
                     {reservedNumbers.filter(r => r.status === 'available').length}
                   </span>
                   <span className="text-xs text-[var(--text-muted)] font-medium">รายการ</span>
@@ -1551,14 +1542,14 @@ export default function CustomNumberingSettings() {
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/5 via-[var(--bg-surface)] to-[var(--bg-canvas)] flex items-center gap-3.5 shadow-sm">
-              <span className="p-3 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+            <div className="p-4 rounded-[10px] border border-[var(--border-light)] bg-[var(--bg-card)] flex items-center gap-3.5">
+              <span className="p-2.5 rounded-lg bg-[var(--bg-secondary)] text-emerald-600 dark:text-emerald-400 border border-[var(--border-light)]">
                 <CheckCircle2 className="w-5 h-5" />
               </span>
               <div>
                 <p className="text-[11px] text-[var(--text-muted)] font-medium">นำไปออกหนังสือเรียบร้อยแล้ว</p>
                 <div className="flex items-baseline gap-1.5 mt-0.5">
-                  <span className="text-2xl font-black font-mono text-blue-600 dark:text-blue-400">
+                  <span className="text-2xl font-bold font-mono tabular-nums text-[var(--text-primary)]">
                     {reservedNumbers.filter(r => r.status === 'used').length}
                   </span>
                   <span className="text-xs text-[var(--text-muted)] font-medium">รายการ</span>
@@ -1566,14 +1557,14 @@ export default function CustomNumberingSettings() {
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-500/5 via-[var(--bg-surface)] to-[var(--bg-canvas)] flex items-center gap-3.5 shadow-sm">
-              <span className="p-3 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+            <div className="p-4 rounded-[10px] border border-[var(--border-light)] bg-[var(--bg-card)] flex items-center gap-3.5">
+              <span className="p-2.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-light)]">
                 <RotateCcw className="w-5 h-5" />
               </span>
               <div>
                 <p className="text-[11px] text-[var(--text-muted)] font-medium">เลขคืนอัตโนมัติจากเอกสารยกเลิก</p>
                 <div className="flex items-baseline gap-1.5 mt-0.5">
-                  <span className="text-2xl font-black font-mono text-purple-600 dark:text-purple-400">
+                  <span className="text-2xl font-bold font-mono tabular-nums text-[var(--text-primary)]">
                     {reservedNumbers.filter(r => r.type === 'reclaimed' && r.status === 'available').length}
                   </span>
                   <span className="text-xs text-[var(--text-muted)] font-medium">รายการ</span>
@@ -1582,11 +1573,10 @@ export default function CustomNumberingSettings() {
             </div>
           </div>
 
-          {/* Futuristic Multi-Criteria Filter Bar */}
-          <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-light)] space-y-3 shadow-sm">
+          {/* Multi-Criteria Filter Bar */}
+          <div className="p-4 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <div className="flex items-center gap-2 flex-wrap flex-1">
-                {/* Search */}
                 <div className="relative min-w-[170px] flex-1">
                   <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
@@ -1594,12 +1584,11 @@ export default function CustomNumberingSettings() {
                     placeholder="ค้นหาเลขที่, ผู้จอง..."
                     value={reservedSearchTerm}
                     onChange={(e) => setReservedSearchTerm(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl text-xs outline-none focus:border-amber-500 text-[var(--text-primary)]"
+                    className="w-full pl-8 pr-3 py-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs outline-none focus:border-[var(--primary-color)] text-[var(--text-primary)]"
                   />
                 </div>
 
-                {/* DocType filter */}
-                <div className="flex items-center gap-1.5 bg-[var(--bg-overlay)] border border-[var(--border-light)] px-2.5 py-1.5 rounded-xl text-xs">
+                <div className="flex items-center gap-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] px-2.5 py-1.5 rounded-lg text-xs">
                   <Tag className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span className="text-[var(--text-muted)]">ประเภท:</span>
                   <select
@@ -1617,8 +1606,7 @@ export default function CustomNumberingSettings() {
                   </select>
                 </div>
 
-                {/* Dept Filter */}
-                <div className="flex items-center gap-1.5 bg-[var(--bg-overlay)] border border-[var(--border-light)] px-2.5 py-1.5 rounded-xl text-xs">
+                <div className="flex items-center gap-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] px-2.5 py-1.5 rounded-lg text-xs">
                   <Building2 className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span className="text-[var(--text-muted)]">ฝ่าย:</span>
                   <select
@@ -1634,8 +1622,7 @@ export default function CustomNumberingSettings() {
                   </select>
                 </div>
 
-                {/* Status Filter */}
-                <div className="flex items-center gap-1.5 bg-[var(--bg-overlay)] border border-[var(--border-light)] px-2.5 py-1.5 rounded-xl text-xs">
+                <div className="flex items-center gap-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] px-2.5 py-1.5 rounded-lg text-xs">
                   <span className="text-[var(--text-muted)]">สถานะ:</span>
                   <select
                     value={reservedFilterStatus}
@@ -1648,9 +1635,8 @@ export default function CustomNumberingSettings() {
                   </select>
                 </div>
 
-                {/* Date Filter */}
-                <div className="flex items-center gap-1.5 bg-[var(--bg-overlay)] border border-[var(--border-light)] px-2.5 py-1.5 rounded-xl text-xs">
-                  <Calendar className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                <div className="flex items-center gap-1.5 bg-[var(--bg-secondary)] border border-[var(--border-light)] px-2.5 py-1.5 rounded-lg text-xs">
+                  <Calendar className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                   <span className="text-[var(--text-muted)]">วันที่:</span>
                   <input
                     type="date"
@@ -1661,7 +1647,7 @@ export default function CustomNumberingSettings() {
                   {reservedFilterDate && (
                     <button
                       onClick={() => setReservedFilterDate('')}
-                      className="text-[10px] text-rose-500 hover:underline ml-1"
+                      className="text-[10px] text-rose-500 hover:underline ml-1 cursor-pointer"
                     >
                       ล้าง
                     </button>
@@ -1677,7 +1663,7 @@ export default function CustomNumberingSettings() {
                       setReservedFilterStatus('ALL');
                       setReservedSearchTerm('');
                     }}
-                    className="text-xs text-rose-500 hover:underline px-2 py-1"
+                    className="text-xs text-rose-500 hover:underline px-2 py-1 cursor-pointer"
                   >
                     ล้างตัวกรอง
                   </button>
@@ -1687,7 +1673,7 @@ export default function CustomNumberingSettings() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={fetchReservedNumbers}
-                  className="p-1.5 rounded-lg hover:bg-[var(--border-lighter)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+                  className="p-1.5 rounded-lg hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                   title="รีเฟรชข้อมูลคลังเลข"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
@@ -1695,7 +1681,7 @@ export default function CustomNumberingSettings() {
                 {reservedNumbers.length > 0 && (
                   <button
                     onClick={handleClearReservedNumbers}
-                    className="px-3 py-1.5 bg-rose-500/10 text-rose-600 border border-rose-500/20 rounded-xl hover:bg-rose-500 hover:text-white flex items-center gap-1.5 transition-all text-xs font-semibold"
+                    className="px-3 py-1.5 bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-lg hover:bg-rose-600 hover:text-white flex items-center gap-1.5 transition-colors text-xs font-semibold cursor-pointer"
                     title="ล้างเลขจอง/เลขสำรองทั้งหมดในคลัง"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> ล้างคลังทั้งหมด
@@ -1704,7 +1690,7 @@ export default function CustomNumberingSettings() {
                 {selectedReservedIds.length > 0 && (
                   <button
                     onClick={handleBatchDeleteReserved}
-                    className="px-3 py-1.5 bg-rose-600 text-white rounded-xl hover:opacity-90 flex items-center gap-1.5 shadow-sm font-bold text-xs"
+                    className="px-3 py-1.5 bg-rose-600 text-white rounded-lg hover:opacity-90 flex items-center gap-1.5 font-semibold text-xs cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> ลบที่เลือก ({selectedReservedIds.length})
                   </button>
@@ -1714,107 +1700,107 @@ export default function CustomNumberingSettings() {
           </div>
 
           {/* Reserved Table */}
-          <div className="border border-[var(--border-light)] rounded-2xl overflow-hidden bg-[var(--bg-surface)] shadow-sm">
+          <div className="border border-[var(--border-light)] rounded-[10px] overflow-hidden bg-[var(--bg-card)]">
             {loadingReserved ? (
               <div className="p-12 text-center text-xs text-[var(--text-muted)] flex items-center justify-center gap-2">
-                <RefreshCw className="w-4 h-4 animate-spin text-amber-600" /> กำลังโหลดคลังเลขสำรอง...
+                <RefreshCw className="w-4 h-4 animate-spin text-[var(--text-primary)]" /> กำลังโหลดคลังเลขสำรอง...
               </div>
             ) : filteredReserved.length === 0 ? (
               <div className="p-12 text-center text-xs text-[var(--text-muted)] space-y-2">
-                <Bookmark className="w-10 h-10 mx-auto opacity-30 text-amber-500" />
+                <Bookmark className="w-10 h-10 mx-auto opacity-30 text-[var(--text-muted)]" />
                 <p>ไม่พบเลขจองหรือเลขสำรองตามเงื่อนไขที่เลือก</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[var(--bg-canvas)] text-[var(--text-muted)] border-b border-[var(--border-light)] uppercase tracking-wider font-semibold">
+                  <thead className="bg-[var(--bg-secondary)] text-[var(--text-muted)] border-b border-[var(--border-light)] font-semibold">
                     <tr>
-                      <th className="px-4 py-3.5 w-10">
+                      <th className="px-4 py-3 w-10">
                         <input
                           type="checkbox"
                           checked={filteredReserved.length > 0 && selectedReservedIds.length === filteredReserved.length}
                           onChange={toggleAllReservedSelection}
-                          className="w-4 h-4 rounded accent-amber-600 cursor-pointer mt-1"
+                          className="w-4 h-4 rounded accent-[var(--primary-color)] cursor-pointer mt-1"
                         />
                       </th>
-                      <th className="px-4 py-3.5">เลขหนังสือ (Code)</th>
-                      <th className="px-4 py-3.5">ประเภทการจอง</th>
-                      <th className="px-4 py-3.5">วันที่จอง</th>
-                      <th className="px-4 py-3.5">ฝ่าย / กอง & ประเภท</th>
-                      <th className="px-4 py-3.5">ผู้จอง & วัตถุประสงค์</th>
-                      <th className="px-4 py-3.5 text-center">วันหมดอายุ</th>
-                      <th className="px-4 py-3.5 text-center">สถานะ</th>
-                      <th className="px-4 py-3.5 text-right">จัดการ</th>
+                      <th className="px-4 py-3">เลขหนังสือ (Code)</th>
+                      <th className="px-4 py-3">ประเภทการจอง</th>
+                      <th className="px-4 py-3">วันที่จอง</th>
+                      <th className="px-4 py-3">ฝ่าย / กอง & ประเภท</th>
+                      <th className="px-4 py-3">ผู้จอง & วัตถุประสงค์</th>
+                      <th className="px-4 py-3 text-center">วันหมดอายุ</th>
+                      <th className="px-4 py-3 text-center">สถานะ</th>
+                      <th className="px-4 py-3 text-right">จัดการ</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--border-light)]">
                     {filteredReserved.map((item) => (
                       <tr 
                         key={item.id} 
-                        className={`hover:bg-amber-500/[0.03] transition-colors ${
-                          selectedReservedIds.includes(item.id) ? 'bg-amber-500/10' : ''
+                        className={`hover:bg-[var(--bg-elevated)] transition-colors ${
+                          selectedReservedIds.includes(item.id) ? 'bg-[var(--bg-secondary)]' : ''
                         }`}
                       >
-                        <td className="px-4 py-3.5 text-center">
+                        <td className="px-4 py-3 text-center">
                           <input
                             type="checkbox"
                             checked={selectedReservedIds.includes(item.id)}
                             onChange={() => toggleReservedSelection(item.id)}
-                            className="w-4 h-4 rounded accent-amber-600 cursor-pointer"
+                            className="w-4 h-4 rounded accent-[var(--primary-color)] cursor-pointer"
                           />
                         </td>
-                        <td className="px-4 py-3.5 font-mono font-bold text-amber-600 dark:text-amber-400 text-sm">
+                        <td className="px-4 py-3 font-mono tabular-nums font-semibold text-amber-600 dark:text-amber-400 text-sm">
                           <span className="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20">
                             {item.numberString}
                           </span>
                         </td>
-                        <td className="px-4 py-3.5">
+                        <td className="px-4 py-3">
                           {item.type === 'reclaimed' ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-light)]">
                               <RotateCcw className="w-3 h-3" /> เลขคืนจากลบ
                             </span>
                           ) : item.type === 'auto_scheduled' ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-light)]">
                               <Clock className="w-3 h-3" /> จองอัตโนมัติ
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
                               <Bookmark className="w-3 h-3" /> จองล่วงหน้า
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-3.5">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-light)] font-medium text-[var(--text-primary)] text-[11px]">
-                            <Calendar className="w-3 h-3 text-purple-600 dark:text-purple-400 shrink-0" />
+                        <td className="px-4 py-3">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] font-mono tabular-nums font-medium text-[var(--text-primary)] text-[11px]">
+                            <Calendar className="w-3 h-3 text-[var(--text-muted)] shrink-0" />
                             {formatThaiDateString(item.reservedDate || item.createdAt)}
                           </span>
                         </td>
-                        <td className="px-4 py-3.5">
+                        <td className="px-4 py-3">
                           <p className="font-semibold text-[var(--text-primary)]">{item.department}</p>
                           <p className="text-[11px] text-[var(--text-muted)]">{item.docType === 'หนังสือภายนอก' ? 'หนังสือส่ง' : item.docType}</p>
                         </td>
-                        <td className="px-4 py-3.5">
+                        <td className="px-4 py-3">
                           <p className="font-semibold text-[var(--text-primary)]">{item.reservedBy}</p>
                           <p className="text-[11px] text-[var(--text-muted)]">{item.reservedFor}</p>
                         </td>
-                        <td className="px-4 py-3.5 text-center text-[var(--text-muted)] font-mono text-[11px]">
+                        <td className="px-4 py-3 text-center text-[var(--text-muted)] font-mono tabular-nums text-[11px]">
                           {item.expiresAt || 'ไม่มีกำหนด'}
                         </td>
-                        <td className="px-4 py-3.5 text-center">
+                        <td className="px-4 py-3 text-center">
                           {item.status === 'available' ? (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full border border-emerald-300 dark:border-emerald-800">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
                               <CheckCircle2 className="w-3 h-3" /> พร้อมใช้งาน
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-600 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 rounded-full border border-blue-300 dark:border-blue-800">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--text-secondary)] bg-[var(--bg-secondary)] px-2 py-0.5 rounded-md border border-[var(--border-light)]">
                               <FileText className="w-3 h-3" /> ออกเอกสารแล้ว
                             </span>
                           )}
                         </td>
-                        <td className="px-4 py-3.5 text-right">
+                        <td className="px-4 py-3 text-right">
                           <button
                             onClick={() => handleDeleteReservedNumber(item.id, item.numberString)}
-                            className="p-1.5 rounded-lg hover:bg-rose-500/10 text-rose-600 transition-colors"
+                            className="p-1.5 rounded-lg hover:bg-rose-500/10 text-rose-600 transition-colors cursor-pointer"
                             title="ลบเลขจองนี้"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1834,10 +1820,10 @@ export default function CustomNumberingSettings() {
       {activeSubTab === 'scheduled' && (
         <div className="space-y-6">
           {/* Top Banner & Info */}
-          <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-500/10 via-indigo-500/5 to-transparent border border-purple-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="p-5 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="p-3 rounded-2xl bg-purple-500/20 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5 border border-purple-500/30">
-                <Clock className="w-6 h-6" />
+              <div className="p-2.5 rounded-lg bg-[var(--bg-secondary)] text-[var(--text-primary)] shrink-0 mt-0.5 border border-[var(--border-light)]">
+                <Clock className="w-5 h-5" />
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -2042,7 +2028,7 @@ export default function CustomNumberingSettings() {
                           });
                           setShowScheduleModal(true);
                         }}
-                        className="p-1.5 rounded-xl border border-[var(--border-light)] hover:bg-[var(--border-lighter)] text-[var(--text-secondary)]"
+                        className="p-1.5 rounded-lg border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] cursor-pointer"
                         title="แก้ไขการตั้งเวลา"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -2050,7 +2036,7 @@ export default function CustomNumberingSettings() {
 
                       <button
                         onClick={() => handleDeleteSchedule(sch.id, sch.name)}
-                        className="p-1.5 rounded-xl border border-rose-200 dark:border-rose-900/50 hover:bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                        className="p-1.5 rounded-lg border border-rose-500/25 hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 cursor-pointer"
                         title="ลบการตั้งเวลา"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -2067,15 +2053,15 @@ export default function CustomNumberingSettings() {
       {/* MODAL: ADD/EDIT NUMBERING RULE */}
       {showRuleModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-scale-up">
-            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-canvas)]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-lg overflow-hidden animate-scale-up">
+            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
               <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-                <Hash className="w-4 h-4 text-[var(--primary-color)]" />
+                <Hash className="w-4 h-4 text-[var(--text-secondary)]" />
                 {editingRule ? 'แก้ไขกฎการออกเลข' : 'เพิ่มกฎการออกเลขหนังสือใหม่'}
               </h3>
               <button
                 onClick={() => setShowRuleModal(false)}
-                className="p-1 rounded-lg hover:bg-[var(--border-lighter)] text-[var(--text-muted)]"
+                className="p-1 rounded-md hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] cursor-pointer"
               >
                 <XCircle className="w-5 h-5" />
               </button>
@@ -2092,7 +2078,7 @@ export default function CustomNumberingSettings() {
                   value={ruleFormData.ruleName}
                   onChange={(e) => setRuleFormData({ ...ruleFormData, ruleName: e.target.value })}
                   placeholder="เช่น หนังสือส่งออก-ฝ่ายยุทธศาสตร์และการจัดการ (รย 0021)"
-                  className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none focus:border-[var(--primary-color)]"
+                  className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                 />
               </div>
 
@@ -2102,7 +2088,7 @@ export default function CustomNumberingSettings() {
                   <select
                     value={ruleFormData.department}
                     onChange={(e) => setRuleFormData({ ...ruleFormData, department: e.target.value })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   >
                     <option value="ฝ่ายยุทธศาสตร์และการจัดการ">ฝ่ายยุทธศาสตร์และการจัดการ</option>
                     <option value="ฝ่ายสงเคราะห์ผู้ประสบภัย">ฝ่ายสงเคราะห์ผู้ประสบภัย</option>
@@ -2116,7 +2102,7 @@ export default function CustomNumberingSettings() {
                   <select
                     value={ruleFormData.docType}
                     onChange={(e) => setRuleFormData({ ...ruleFormData, docType: e.target.value })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   >
                     <option value="หนังสือรับ">หนังสือรับ</option>
                     <option value="หนังสือส่ง">หนังสือส่ง</option>
@@ -2139,7 +2125,7 @@ export default function CustomNumberingSettings() {
                     value={ruleFormData.prefixPattern}
                     onChange={(e) => setRuleFormData({ ...ruleFormData, prefixPattern: e.target.value })}
                     placeholder="เช่น รย 0021, คำสั่ง, ประกาศ"
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none font-mono font-bold text-[var(--primary-color)]"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] outline-none focus:border-[var(--primary-color)] font-mono font-bold text-[var(--text-primary)]"
                   />
                 </div>
 
@@ -2153,7 +2139,7 @@ export default function CustomNumberingSettings() {
                     min="0"
                     value={ruleFormData.currentSeq}
                     onChange={(e) => setRuleFormData({ ...ruleFormData, currentSeq: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none font-mono"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)] font-mono tabular-nums"
                   />
                 </div>
               </div>
@@ -2165,7 +2151,7 @@ export default function CustomNumberingSettings() {
                   value={ruleFormData.description}
                   onChange={(e) => setRuleFormData({ ...ruleFormData, description: e.target.value })}
                   placeholder="เช่น รหัสออกเลขหนังสือของฝ่ายยุทธศาสตร์และการจัดการ..."
-                  className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                  className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                 />
               </div>
 
@@ -2186,13 +2172,13 @@ export default function CustomNumberingSettings() {
                 <button
                   type="button"
                   onClick={() => setShowRuleModal(false)}
-                  className="px-4 py-2 rounded-xl border border-[var(--border-light)] hover:bg-[var(--border-lighter)] text-[var(--text-secondary)]"
+                  className="px-4 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] cursor-pointer"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-[var(--primary-foreground)] font-semibold transition-colors cursor-pointer"
+                  className="px-5 py-2 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] font-semibold transition-opacity cursor-pointer"
                 >
                   บันทึกข้อมูล
                 </button>
@@ -2207,15 +2193,15 @@ export default function CustomNumberingSettings() {
       {/* MODAL: CREATE FILE CODE */}
       {showFileCodeModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-scale-up">
-            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-canvas)]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-md overflow-hidden animate-scale-up">
+            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
               <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-                <FolderOpen className="w-4 h-4 text-emerald-600" />
+                <FolderOpen className="w-4 h-4 text-[var(--text-secondary)]" />
                 เพิ่มรหัสหมวดแฟ้มเอกสารใหม่
               </h3>
               <button
                 onClick={() => setShowFileCodeModal(false)}
-                className="p-1 rounded-lg hover:bg-[var(--border-lighter)] text-[var(--text-muted)]"
+                className="p-1 rounded-md hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] cursor-pointer"
               >
                 <XCircle className="w-5 h-5" />
               </button>
@@ -2230,7 +2216,7 @@ export default function CustomNumberingSettings() {
                   value={fileCodeFormData.code}
                   onChange={(e) => setFileCodeFormData({ ...fileCodeFormData, code: e.target.value })}
                   placeholder="เช่น 0021 หรือ 1.1"
-                  className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] font-mono font-bold text-emerald-700 outline-none"
+                  className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] font-mono font-bold text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                 />
               </div>
 
@@ -2242,7 +2228,7 @@ export default function CustomNumberingSettings() {
                   value={fileCodeFormData.name}
                   onChange={(e) => setFileCodeFormData({ ...fileCodeFormData, name: e.target.value })}
                   placeholder="เช่น หมวดงานธุรการ, หมวดงานการเงิน"
-                  className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                  className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                 />
               </div>
 
@@ -2251,7 +2237,7 @@ export default function CustomNumberingSettings() {
                 <select
                   value={fileCodeFormData.department}
                   onChange={(e) => setFileCodeFormData({ ...fileCodeFormData, department: e.target.value })}
-                  className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                  className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                 >
                   <option value="ฝ่ายยุทธศาสตร์และการจัดการ">ฝ่ายยุทธศาสตร์และการจัดการ</option>
                   <option value="ฝ่ายสงเคราะห์ผู้ประสบภัย">ฝ่ายสงเคราะห์ผู้ประสบภัย</option>
@@ -2267,7 +2253,7 @@ export default function CustomNumberingSettings() {
                   value={fileCodeFormData.description}
                   onChange={(e) => setFileCodeFormData({ ...fileCodeFormData, description: e.target.value })}
                   placeholder="รายละเอียดเพิ่มเติมเกี่ยวกับหมวดแฟ้มนี้..."
-                  className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                  className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                 />
               </div>
 
@@ -2275,13 +2261,13 @@ export default function CustomNumberingSettings() {
                 <button
                   type="button"
                   onClick={() => setShowFileCodeModal(false)}
-                  className="px-4 py-2 rounded-xl border border-[var(--border-light)] hover:bg-[var(--border-lighter)] text-[var(--text-secondary)]"
+                  className="px-4 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] cursor-pointer"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-emerald-600 text-white font-semibold shadow-sm hover:opacity-90"
+                  className="px-5 py-2 rounded-lg bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   บันทึกรหัสแฟ้ม
                 </button>
@@ -2294,15 +2280,15 @@ export default function CustomNumberingSettings() {
       {/* MODAL: RESERVE NUMBERS */}
       {showReserveModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-scale-up">
-            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-canvas)]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-lg overflow-hidden animate-scale-up">
+            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
               <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-                <Bookmark className="w-4 h-4 text-amber-600" />
+                <Bookmark className="w-4 h-4 text-[var(--text-secondary)]" />
                 สำรอง / จองเลขหนังสือล่วงหน้า
               </h3>
               <button
                 onClick={() => setShowReserveModal(false)}
-                className="p-1 rounded-lg hover:bg-[var(--border-lighter)] text-[var(--text-muted)]"
+                className="p-1 rounded-md hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] cursor-pointer"
               >
                 <XCircle className="w-5 h-5" />
               </button>
@@ -2315,7 +2301,7 @@ export default function CustomNumberingSettings() {
                   <select
                     value={reserveFormData.department}
                     onChange={(e) => setReserveFormData({ ...reserveFormData, department: e.target.value })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   >
                     <option value="ฝ่ายยุทธศาสตร์และการจัดการ">ฝ่ายยุทธศาสตร์และการจัดการ</option>
                     <option value="ฝ่ายสงเคราะห์ผู้ประสบภัย">ฝ่ายสงเคราะห์ผู้ประสบภัย</option>
@@ -2328,7 +2314,7 @@ export default function CustomNumberingSettings() {
                   <select
                     value={reserveFormData.docType}
                     onChange={(e) => setReserveFormData({ ...reserveFormData, docType: e.target.value })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   >
                     <option value="หนังสือรับ">หนังสือรับ</option>
                     <option value="หนังสือส่ง">หนังสือส่ง</option>
@@ -2347,7 +2333,7 @@ export default function CustomNumberingSettings() {
                     value={reserveFormData.prefix}
                     onChange={(e) => setReserveFormData({ ...reserveFormData, prefix: e.target.value })}
                     placeholder="รย 0021"
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] font-mono font-bold text-amber-700 outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] font-mono font-bold text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   />
                 </div>
 
@@ -2358,7 +2344,7 @@ export default function CustomNumberingSettings() {
                     min="1"
                     value={reserveFormData.startSeq}
                     onChange={(e) => setReserveFormData({ ...reserveFormData, startSeq: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] font-mono outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] font-mono tabular-nums outline-none focus:border-[var(--primary-color)]"
                   />
                 </div>
 
@@ -2370,7 +2356,7 @@ export default function CustomNumberingSettings() {
                     max="50"
                     value={reserveFormData.count}
                     onChange={(e) => setReserveFormData({ ...reserveFormData, count: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] font-mono font-bold text-[var(--primary-color)] outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] font-mono tabular-nums font-bold text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   />
                 </div>
               </div>
@@ -2381,7 +2367,7 @@ export default function CustomNumberingSettings() {
                   id="reserveCirc"
                   checked={reserveFormData.isCircular}
                   onChange={(e) => setReserveFormData({ ...reserveFormData, isCircular: e.target.checked })}
-                  className="w-4 h-4 accent-amber-600 cursor-pointer"
+                  className="w-4 h-4 accent-[var(--primary-color)] cursor-pointer"
                 />
                 <label htmlFor="reserveCirc" className="font-semibold text-[var(--text-primary)] cursor-pointer">
                   เป็นหนังสือเวียน (ใส่ "ว" นำหน้าเลข)
@@ -2398,7 +2384,7 @@ export default function CustomNumberingSettings() {
                     required
                     value={reserveFormData.reservedDate}
                     onChange={(e) => setReserveFormData({ ...reserveFormData, reservedDate: e.target.value })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] font-medium text-[var(--text-primary)] outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] font-medium text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   />
                   <p className="text-[11px] text-[var(--text-muted)] mt-0.5">ระบุวันที่ที่จะประทับลงในเลขจองนี้</p>
                 </div>
@@ -2409,7 +2395,7 @@ export default function CustomNumberingSettings() {
                     type="date"
                     value={reserveFormData.expiresAt}
                     onChange={(e) => setReserveFormData({ ...reserveFormData, expiresAt: e.target.value })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   />
                 </div>
               </div>
@@ -2421,7 +2407,7 @@ export default function CustomNumberingSettings() {
                   value={reserveFormData.reservedBy}
                   onChange={(e) => setReserveFormData({ ...reserveFormData, reservedBy: e.target.value })}
                   placeholder="ชื่อ-นามสกุล หรือชื่อโครงการ"
-                  className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                  className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                 />
               </div>
 
@@ -2432,7 +2418,7 @@ export default function CustomNumberingSettings() {
                   value={reserveFormData.reservedFor}
                   onChange={(e) => setReserveFormData({ ...reserveFormData, reservedFor: e.target.value })}
                   placeholder="ระบุเหตุผลการจองเลข..."
-                  className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                  className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                 />
               </div>
 
@@ -2440,13 +2426,13 @@ export default function CustomNumberingSettings() {
                 <button
                   type="button"
                   onClick={() => setShowReserveModal(false)}
-                  className="px-4 py-2 rounded-xl border border-[var(--border-light)] hover:bg-[var(--border-lighter)] text-[var(--text-secondary)]"
+                  className="px-4 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] cursor-pointer"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-amber-600 text-white font-semibold shadow-sm hover:opacity-90"
+                  className="px-5 py-2 rounded-lg bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition-opacity cursor-pointer"
                 >
                   ยืนยันการจองเลข
                 </button>
@@ -2459,15 +2445,15 @@ export default function CustomNumberingSettings() {
       {/* MODAL: CREATE / EDIT SCHEDULED RESERVATION */}
       {showScheduleModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-[var(--bg-canvas)] border border-[var(--border-light)] rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-up">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] w-full max-w-lg p-6 space-y-4 animate-scale-up">
             <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-3">
               <h3 className="font-bold text-base text-[var(--text-primary)] flex items-center gap-2">
-                <Clock className="w-5 h-5 text-purple-600" />
+                <Clock className="w-5 h-5 text-[var(--text-secondary)]" />
                 {editingSchedule ? 'แก้ไขการตั้งเวลาจองเลขอัตโนมัติ' : 'เพิ่มการตั้งเวลาจองเลขอัตโนมัติใหม่'}
               </h3>
               <button
                 onClick={() => setShowScheduleModal(false)}
-                className="p-1 rounded-lg hover:bg-[var(--border-lighter)] text-[var(--text-muted)]"
+                className="p-1 rounded-md hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] cursor-pointer"
               >
                 <XCircle className="w-5 h-5" />
               </button>
@@ -2482,7 +2468,7 @@ export default function CustomNumberingSettings() {
                   value={scheduleFormData.name}
                   onChange={(e) => setScheduleFormData({ ...scheduleFormData, name: e.target.value })}
                   placeholder="เช่น จองเลขหนังสือส่งประจำวัน รอบ 18.00 น."
-                  className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none focus:border-purple-500"
+                  className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                 />
               </div>
 
@@ -2492,7 +2478,7 @@ export default function CustomNumberingSettings() {
                   <select
                     value={scheduleFormData.scheduleType}
                     onChange={(e) => setScheduleFormData({ ...scheduleFormData, scheduleType: e.target.value })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   >
                     <option value="daily">ทุกวัน (Daily)</option>
                     <option value="workdays">วันทำการ (จันทร์ - ศุกร์)</option>
@@ -2507,7 +2493,7 @@ export default function CustomNumberingSettings() {
                     required
                     value={scheduleFormData.scheduledTime}
                     onChange={(e) => setScheduleFormData({ ...scheduleFormData, scheduledTime: e.target.value })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] font-bold text-purple-600 outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] font-mono font-bold text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   />
                 </div>
               </div>
@@ -2518,7 +2504,7 @@ export default function CustomNumberingSettings() {
                   <select
                     value={scheduleFormData.department}
                     onChange={(e) => setScheduleFormData({ ...scheduleFormData, department: e.target.value })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   >
                     <option value="ฝ่ายยุทธศาสตร์และการจัดการ">ฝ่ายยุทธศาสตร์และการจัดการ</option>
                     <option value="ฝ่ายสงเคราะห์ผู้ประสบภัย">ฝ่ายสงเคราะห์ผู้ประสบภัย</option>
@@ -2539,7 +2525,7 @@ export default function CustomNumberingSettings() {
                       else if (dt === 'หนังสือรับรอง') defaultPrefix = 'หนังสือรับรอง';
                       setScheduleFormData({ ...scheduleFormData, docType: dt, prefix: defaultPrefix });
                     }}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   >
                     <option value="หนังสือรับ">หนังสือรับ</option>
                     <option value="หนังสือส่ง">หนังสือส่ง</option>
@@ -2560,7 +2546,7 @@ export default function CustomNumberingSettings() {
                     value={scheduleFormData.prefix}
                     onChange={(e) => setScheduleFormData({ ...scheduleFormData, prefix: e.target.value })}
                     placeholder="เช่น รย 0021 หรือ คำสั่ง"
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] font-mono outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] font-mono outline-none focus:border-[var(--primary-color)]"
                   />
                 </div>
 
@@ -2573,15 +2559,15 @@ export default function CustomNumberingSettings() {
                     required
                     value={scheduleFormData.count}
                     onChange={(e) => setScheduleFormData({ ...scheduleFormData, count: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] font-bold text-amber-600 outline-none"
+                    className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] font-mono tabular-nums font-bold text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                   />
                 </div>
               </div>
 
               {/* Reservation Date Option in Scheduled Form */}
-              <div className="p-3.5 rounded-xl bg-purple-500/5 border border-purple-500/20 space-y-2.5">
+              <div className="p-3.5 rounded-[10px] bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-2.5">
                 <label className="font-bold text-sm text-[var(--text-primary)] flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                  <Calendar className="w-4 h-4 text-[var(--text-secondary)]" />
                   การระบุวันที่จองสำหรับเลขที่จองอัตโนมัติ (Reservation Date):
                 </label>
                 <p className="text-[11px] text-[var(--text-muted)]">
@@ -2589,10 +2575,10 @@ export default function CustomNumberingSettings() {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                  <label className={`p-2.5 rounded-lg border cursor-pointer flex items-center gap-2 transition-all ${
+                  <label className={`p-2.5 rounded-lg border cursor-pointer flex items-center gap-2 transition-colors ${
                     scheduleFormData.dateOption === 'current_date' 
-                      ? 'bg-purple-600/10 border-purple-500 text-purple-900 dark:text-purple-200 font-semibold'
-                      : 'bg-[var(--bg-overlay)] border-[var(--border-light)] text-[var(--text-secondary)]'
+                      ? 'bg-[var(--bg-card)] border-[var(--primary-color)] text-[var(--text-primary)] font-semibold'
+                      : 'bg-[var(--bg-card)] border-[var(--border-light)] text-[var(--text-secondary)]'
                   }`}>
                     <input
                       type="radio"
@@ -2600,15 +2586,15 @@ export default function CustomNumberingSettings() {
                       value="current_date"
                       checked={scheduleFormData.dateOption === 'current_date' || !scheduleFormData.dateOption}
                       onChange={() => setScheduleFormData({ ...scheduleFormData, dateOption: 'current_date' })}
-                      className="accent-purple-600"
+                      className="accent-[var(--primary-color)]"
                     />
                     <span className="text-xs">วันปัจจุบันที่ระบบทำงาน</span>
                   </label>
 
-                  <label className={`p-2.5 rounded-lg border cursor-pointer flex items-center gap-2 transition-all ${
+                  <label className={`p-2.5 rounded-lg border cursor-pointer flex items-center gap-2 transition-colors ${
                     scheduleFormData.dateOption === 'next_workday' 
-                      ? 'bg-purple-600/10 border-purple-500 text-purple-900 dark:text-purple-200 font-semibold'
-                      : 'bg-[var(--bg-overlay)] border-[var(--border-light)] text-[var(--text-secondary)]'
+                      ? 'bg-[var(--bg-card)] border-[var(--primary-color)] text-[var(--text-primary)] font-semibold'
+                      : 'bg-[var(--bg-card)] border-[var(--border-light)] text-[var(--text-secondary)]'
                   }`}>
                     <input
                       type="radio"
@@ -2616,15 +2602,15 @@ export default function CustomNumberingSettings() {
                       value="next_workday"
                       checked={scheduleFormData.dateOption === 'next_workday'}
                       onChange={() => setScheduleFormData({ ...scheduleFormData, dateOption: 'next_workday' })}
-                      className="accent-purple-600"
+                      className="accent-[var(--primary-color)]"
                     />
                     <span className="text-xs">วันทำการถัดไป (จันทร์-ศุกร์)</span>
                   </label>
 
-                  <label className={`p-2.5 rounded-lg border cursor-pointer flex items-center gap-2 transition-all ${
+                  <label className={`p-2.5 rounded-lg border cursor-pointer flex items-center gap-2 transition-colors ${
                     scheduleFormData.dateOption === 'next_day' 
-                      ? 'bg-purple-600/10 border-purple-500 text-purple-900 dark:text-purple-200 font-semibold'
-                      : 'bg-[var(--bg-overlay)] border-[var(--border-light)] text-[var(--text-secondary)]'
+                      ? 'bg-[var(--bg-card)] border-[var(--primary-color)] text-[var(--text-primary)] font-semibold'
+                      : 'bg-[var(--bg-card)] border-[var(--border-light)] text-[var(--text-secondary)]'
                   }`}>
                     <input
                       type="radio"
@@ -2632,15 +2618,15 @@ export default function CustomNumberingSettings() {
                       value="next_day"
                       checked={scheduleFormData.dateOption === 'next_day'}
                       onChange={() => setScheduleFormData({ ...scheduleFormData, dateOption: 'next_day' })}
-                      className="accent-purple-600"
+                      className="accent-[var(--primary-color)]"
                     />
                     <span className="text-xs">วันถัดไป (วันพรุ่งนี้)</span>
                   </label>
 
-                  <label className={`p-2.5 rounded-lg border cursor-pointer flex items-center gap-2 transition-all ${
+                  <label className={`p-2.5 rounded-lg border cursor-pointer flex items-center gap-2 transition-colors ${
                     scheduleFormData.dateOption === 'specific_date' 
-                      ? 'bg-purple-600/10 border-purple-500 text-purple-900 dark:text-purple-200 font-semibold'
-                      : 'bg-[var(--bg-overlay)] border-[var(--border-light)] text-[var(--text-secondary)]'
+                      ? 'bg-[var(--bg-card)] border-[var(--primary-color)] text-[var(--text-primary)] font-semibold'
+                      : 'bg-[var(--bg-card)] border-[var(--border-light)] text-[var(--text-secondary)]'
                   }`}>
                     <input
                       type="radio"
@@ -2648,7 +2634,7 @@ export default function CustomNumberingSettings() {
                       value="specific_date"
                       checked={scheduleFormData.dateOption === 'specific_date'}
                       onChange={() => setScheduleFormData({ ...scheduleFormData, dateOption: 'specific_date' })}
-                      className="accent-purple-600"
+                      className="accent-[var(--primary-color)]"
                     />
                     <span className="text-xs">ระบุวันที่เจาะจง</span>
                   </label>
@@ -2664,7 +2650,7 @@ export default function CustomNumberingSettings() {
                       required
                       value={scheduleFormData.specificDate || ''}
                       onChange={(e) => setScheduleFormData({ ...scheduleFormData, specificDate: e.target.value })}
-                      className="w-full p-2.5 rounded-lg bg-[var(--bg-surface)] border border-purple-300 dark:border-purple-800 text-xs font-semibold outline-none"
+                      className="w-full p-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-medium)] text-xs font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                     />
                   </div>
                 )}
@@ -2677,7 +2663,7 @@ export default function CustomNumberingSettings() {
                   value={scheduleFormData.reservedBy}
                   onChange={(e) => setScheduleFormData({ ...scheduleFormData, reservedBy: e.target.value })}
                   placeholder="เช่น ระบบอัตโนมัติ (Schedule 18:00)"
-                  className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                  className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                 />
               </div>
 
@@ -2688,7 +2674,7 @@ export default function CustomNumberingSettings() {
                   value={scheduleFormData.reservedFor}
                   onChange={(e) => setScheduleFormData({ ...scheduleFormData, reservedFor: e.target.value })}
                   placeholder="เช่น จองเลขอัตโนมัติรอบเย็นประจำวัน เวลา 18:00 น."
-                  className="w-full p-2.5 rounded-lg bg-[var(--bg-overlay)] border border-[var(--border-light)] outline-none"
+                  className="w-full p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)]"
                 />
               </div>
 
@@ -2698,7 +2684,7 @@ export default function CustomNumberingSettings() {
                   id="schIsActive"
                   checked={scheduleFormData.isActive}
                   onChange={(e) => setScheduleFormData({ ...scheduleFormData, isActive: e.target.checked })}
-                  className="w-4 h-4 accent-purple-600 cursor-pointer"
+                  className="w-4 h-4 accent-[var(--primary-color)] cursor-pointer"
                 />
                 <label htmlFor="schIsActive" className="font-semibold text-[var(--text-primary)] cursor-pointer">
                   เปิดใช้งานการตั้งเวลานี้ทันที
@@ -2709,13 +2695,13 @@ export default function CustomNumberingSettings() {
                 <button
                   type="button"
                   onClick={() => setShowScheduleModal(false)}
-                  className="px-4 py-2 rounded-xl border border-[var(--border-light)] hover:bg-[var(--border-lighter)] text-[var(--text-secondary)]"
+                  className="px-4 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] cursor-pointer"
                 >
                   ยกเลิก
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-purple-600 text-white font-semibold shadow-sm hover:opacity-90 flex items-center gap-1.5"
+                  className="px-5 py-2 rounded-lg bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 flex items-center gap-1.5 transition-opacity cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   บันทึกการตั้งเวลา

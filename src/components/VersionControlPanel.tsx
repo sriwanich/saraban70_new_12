@@ -309,7 +309,7 @@ export default function VersionControlPanel({ doc, user, onClose, onDocumentRest
 
   const containerClass = isEmbedded 
     ? "w-full space-y-5" 
-    : "bg-[var(--bg-card)] rounded-xl shadow-2xl border border-[var(--border-medium)] max-w-5xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto";
+    : "bg-[var(--bg-card)] rounded-[10px] border border-[var(--border-light)] max-w-5xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto";
 
   return (
     <div className={containerClass}>
@@ -398,16 +398,16 @@ export default function VersionControlPanel({ doc, user, onClose, onDocumentRest
         <div className="space-y-6">
           {/* COMPARE DIFF MODE VIEW */}
           {compareMode ? (
-            <div className="space-y-5 bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div className="space-y-5 bg-[var(--bg-secondary)] p-4 rounded-[10px] border border-[var(--border-light)]">
               {/* Diff Controls Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--bg-card)] p-3 rounded-lg border border-[var(--border-light)]">
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex items-center space-x-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    <span className="text-rose-600 font-bold">เวอร์ชันต้นทาง (Base):</span>
+                  <div className="flex items-center space-x-2 text-xs font-semibold text-[var(--text-primary)]">
+                    <span className="text-rose-600 dark:text-rose-400 font-semibold">เวอร์ชันต้นทาง (Base):</span>
                     <select
                       value={verAId}
                       onChange={(e) => setVerAId(e.target.value)}
-                      className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-xs font-medium"
+                      className="px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs font-medium font-mono tabular-nums text-[var(--text-primary)]"
                     >
                       {versions.map((v, idx) => (
                         <option key={`${v.id}-${idx}`} value={v.id}>
@@ -417,14 +417,14 @@ export default function VersionControlPanel({ doc, user, onClose, onDocumentRest
                     </select>
                   </div>
 
-                  <ArrowLeftRight className="w-4 h-4 text-slate-400" />
+                  <ArrowLeftRight className="w-4 h-4 text-[var(--text-muted)]" />
 
-                  <div className="flex items-center space-x-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    <span className="text-emerald-600 font-bold">เวอร์ชันเป้าหมาย (Target):</span>
+                  <div className="flex items-center space-x-2 text-xs font-semibold text-[var(--text-primary)]">
+                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">เวอร์ชันเป้าหมาย (Target):</span>
                     <select
                       value={verBId}
                       onChange={(e) => setVerBId(e.target.value)}
-                      className="px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-xs font-medium"
+                      className="px-2.5 py-1 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs font-medium font-mono tabular-nums text-[var(--text-primary)]"
                     >
                       {versions.map((v, idx) => (
                         <option key={`${v.id}-${idx}`} value={v.id}>
@@ -436,23 +436,23 @@ export default function VersionControlPanel({ doc, user, onClose, onDocumentRest
                 </div>
 
                 {/* Split vs Unified toggle */}
-                <div className="flex items-center space-x-1 bg-slate-100 dark:bg-slate-700 p-1 rounded-lg">
+                <div className="flex items-center space-x-1 bg-[var(--bg-secondary)] border border-[var(--border-light)] p-1 rounded-lg">
                   <button
                     onClick={() => setDiffViewType('split')}
-                    className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                       diffViewType === 'split'
-                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-800'
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     Side-by-Side (เคียงข้างกัน)
                   </button>
                   <button
                     onClick={() => setDiffViewType('unified')}
-                    className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                       diffViewType === 'unified'
-                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-800'
+                        ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     Inline (รวมกัน)
@@ -577,7 +577,7 @@ export default function VersionControlPanel({ doc, user, onClose, onDocumentRest
                         {!isCurrent && (
                           <button
                             onClick={() => setRestoringVersion(ver)}
-                            className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-medium flex items-center gap-1 transition-opacity cursor-pointer"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                             <span>กู้คืนเวอร์ชันนี้</span>
@@ -596,7 +596,7 @@ export default function VersionControlPanel({ doc, user, onClose, onDocumentRest
       {/* RESTORE VERSION CONFIRMATION MODAL */}
       {restoringVersion && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-card)] rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-[var(--border-medium)] animate-scale-in">
+          <div className="bg-[var(--bg-card)] rounded-[10px] max-w-md w-full p-5 space-y-4 border border-[var(--border-light)] animate-scale-in">
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-lg">
                 <RotateCcw className="w-5 h-5" />
@@ -644,7 +644,7 @@ export default function VersionControlPanel({ doc, user, onClose, onDocumentRest
               <button
                 onClick={handleRestore}
                 disabled={isRestoring}
-                className="px-4 py-2 rounded-lg text-xs font-medium text-white bg-amber-600 hover:bg-amber-500 flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-lg text-xs font-medium text-[var(--primary-foreground)] bg-[var(--primary-color)] hover:opacity-90 flex items-center gap-1.5 transition-opacity cursor-pointer"
               >
                 {isRestoring ? (
                   <>
@@ -666,7 +666,7 @@ export default function VersionControlPanel({ doc, user, onClose, onDocumentRest
       {/* CREATE NEW MANUAL VERSION SNAPSHOT MODAL */}
       {showNewVersionModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-card)] rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl border border-[var(--border-medium)] animate-scale-in">
+          <div className="bg-[var(--bg-card)] rounded-[10px] max-w-md w-full p-5 space-y-4 border border-[var(--border-light)] animate-scale-in">
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] rounded-lg">
                 <PlusCircle className="w-5 h-5" />

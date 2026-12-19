@@ -490,13 +490,13 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-120px)] min-h-[650px] bg-[var(--bg-canvas)] rounded-2xl border border-[var(--border-lighter)] overflow-hidden shadow-xl animate-fade-in text-left">
+    <div className="flex flex-col h-[calc(100vh-120px)] min-h-[650px] bg-[var(--bg-base)] rounded-[10px] border border-[var(--border-light)] overflow-hidden animate-fade-in text-left">
       {/* Top Action Header Bar */}
-      <div className="p-4 bg-[var(--bg-surface)] border-b border-[var(--border-lighter)] flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div className="p-4 bg-[var(--bg-card)] border-b border-[var(--border-light)] flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3">
           <button
             onClick={handleCancelBuilder}
-            className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-canvas)] transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] border border-transparent hover:border-[var(--border-light)] transition-colors cursor-pointer"
             title="ย้อนกลับไปหน้ารายการแบบสำรวจ"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -507,13 +507,13 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                 type="text"
                 value={survey.title}
                 onChange={(e) => setSurvey(prev => ({ ...prev, title: e.target.value }))}
-                className="font-bold text-sm sm:text-base text-[var(--text-primary)] bg-transparent hover:bg-[var(--bg-canvas)] focus:bg-[var(--bg-canvas)] px-2 py-1 rounded-lg border border-transparent hover:border-[var(--border-lighter)] focus:border-blue-500 outline-none w-64 sm:w-96 transition-all"
+                className="font-semibold text-sm sm:text-base text-[var(--text-primary)] bg-transparent hover:bg-[var(--bg-secondary)] focus:bg-[var(--bg-secondary)] px-2 py-1 rounded-lg border border-transparent hover:border-[var(--border-light)] focus:border-[var(--border-strong)] outline-none w-64 sm:w-96 transition-colors"
                 placeholder="ชื่อแบบสำรวจ..."
               />
-              <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+              <span className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border whitespace-nowrap shrink-0 ${
                 survey.settings.status === 'published' 
-                  ? 'bg-emerald-500/15 text-emerald-600 border border-emerald-500/30'
-                  : 'bg-slate-500/15 text-slate-600 border border-slate-500/30'
+                  ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+                  : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-[var(--border-light)]'
               }`}>
                 {survey.settings.status === 'published' ? 'เผยแพร่แล้ว' : 'ร่างแบบสำรวจ'}
               </span>
@@ -522,12 +522,12 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
         </div>
 
         {/* Center Tab Switcher */}
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)]">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
           <button
             onClick={() => setActivePanelTab('questions')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               activePanelTab === 'questions'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -536,31 +536,31 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
           </button>
           <button
             onClick={() => setActivePanelTab('logic')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               activePanelTab === 'logic'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
-            <GitBranch className="w-3.5 h-3.5 text-indigo-400" />
+            <GitBranch className="w-3.5 h-3.5" />
             <span>แผนผังตรรกะ ({totalLogicRules})</span>
           </button>
           <button
             onClick={() => setActivePanelTab('theme')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               activePanelTab === 'theme'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
-            <Palette className="w-3.5 h-3.5 text-amber-400" />
+            <Palette className="w-3.5 h-3.5" />
             <span>ธีม & แบบตอบรับ</span>
           </button>
           <button
             onClick={() => setActivePanelTab('settings')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               activePanelTab === 'settings'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[var(--primary-color)] text-[var(--primary-foreground)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
@@ -574,7 +574,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
           <button
             type="button"
             onClick={() => setShowPreviewModal(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-bold transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-light)] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
             title="ดูตัวอย่างแบบสำรวจก่อนใช้งานจริง"
           >
             <Eye className="w-4 h-4" />
@@ -583,7 +583,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
           <button
             onClick={handleSaveDraft}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--bg-canvas)] hover:bg-[var(--border-lighter)] border border-[var(--border-lighter)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Save className="w-4 h-4" />
             <span>บันทึกแบบร่าง</span>
@@ -591,7 +591,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
           <button
             onClick={handlePublish}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold transition-opacity cursor-pointer whitespace-nowrap shrink-0"
           >
             <Send className="w-4 h-4" />
             <span>บันทึก & เผยแพร่ทันที</span>
@@ -602,10 +602,10 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
       {/* Main Studio Body: 3-Column Layout */}
       <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
         {/* Left Palette: Question Types Library */}
-        <div className="w-full lg:w-72 bg-[var(--bg-surface)] border-r border-[var(--border-lighter)] p-4 flex flex-col overflow-y-auto custom-scrollbar shrink-0">
+        <div className="w-full lg:w-72 bg-[var(--bg-card)] border-r border-[var(--border-light)] p-4 flex flex-col overflow-y-auto custom-scrollbar shrink-0">
           <div className="space-y-1 mb-3">
-            <h4 className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-              <PlusCircle className="w-4 h-4 text-blue-500" />
+            <h4 className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+              <PlusCircle className="w-4 h-4 text-[var(--text-secondary)]" />
               <span>คลังประเภทคำถาม (Question Palette)</span>
             </h4>
             <p className="text-[10px] text-[var(--text-muted)]">
@@ -616,7 +616,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
           <div className="space-y-4">
             {/* Category: Choice */}
             <div className="space-y-1.5">
-              <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider block">
+              <span className="text-[10px] font-semibold text-[var(--text-muted)] uppercase tracking-wider block">
                 คำถามแบบเลือกตอบ (Choice)
               </span>
               <div className="grid grid-cols-1 gap-1.5">
@@ -626,13 +626,13 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                     <button
                       key={item.type}
                       onClick={() => handleAddQuestion(item.type)}
-                      className="p-2.5 rounded-xl bg-[var(--bg-canvas)] hover:bg-blue-500/10 border border-[var(--border-lighter)] hover:border-blue-500/30 text-left transition-all flex items-center gap-2.5 group cursor-pointer"
+                      className="p-2.5 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] hover:border-[var(--border-medium)] text-left transition-colors flex items-center gap-2.5 group cursor-pointer"
                     >
-                      <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform shrink-0">
+                      <div className="p-1.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-xs font-bold text-[var(--text-primary)] group-hover:text-blue-600 block truncate">
+                        <span className="text-xs font-semibold text-[var(--text-primary)] block truncate">
                           {item.label}
                         </span>
                         <span className="text-[10px] text-[var(--text-muted)] block truncate">
@@ -647,7 +647,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
             {/* Category: Rating & Scales */}
             <div className="space-y-1.5">
-              <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider block">
+              <span className="text-[10px] font-semibold text-[var(--text-muted)] uppercase tracking-wider block">
                 ให้คะแนน & สเกลวัด (Rating & Matrix)
               </span>
               <div className="grid grid-cols-1 gap-1.5">
@@ -657,13 +657,13 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                     <button
                       key={item.type}
                       onClick={() => handleAddQuestion(item.type)}
-                      className="p-2.5 rounded-xl bg-[var(--bg-canvas)] hover:bg-amber-500/10 border border-[var(--border-lighter)] hover:border-amber-500/30 text-left transition-all flex items-center gap-2.5 group cursor-pointer"
+                      className="p-2.5 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] hover:border-[var(--border-medium)] text-left transition-colors flex items-center gap-2.5 group cursor-pointer"
                     >
-                      <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform shrink-0">
+                      <div className="p-1.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-xs font-bold text-[var(--text-primary)] group-hover:text-amber-600 block truncate">
+                        <span className="text-xs font-semibold text-[var(--text-primary)] block truncate">
                           {item.label}
                         </span>
                         <span className="text-[10px] text-[var(--text-muted)] block truncate">
@@ -678,7 +678,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
             {/* Category: Text & Advanced */}
             <div className="space-y-1.5">
-              <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider block">
+              <span className="text-[10px] font-semibold text-[var(--text-muted)] uppercase tracking-wider block">
                 ข้อความ & ขั้นสูง (Text & Advanced)
               </span>
               <div className="grid grid-cols-1 gap-1.5">
@@ -688,13 +688,13 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                     <button
                       key={item.type}
                       onClick={() => handleAddQuestion(item.type)}
-                      className="p-2.5 rounded-xl bg-[var(--bg-canvas)] hover:bg-emerald-500/10 border border-[var(--border-lighter)] hover:border-emerald-500/30 text-left transition-all flex items-center gap-2.5 group cursor-pointer"
+                      className="p-2.5 rounded-lg bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-light)] hover:border-[var(--border-medium)] text-left transition-colors flex items-center gap-2.5 group cursor-pointer"
                     >
-                      <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform shrink-0">
+                      <div className="p-1.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="text-xs font-bold text-[var(--text-primary)] group-hover:text-emerald-600 block truncate">
+                        <span className="text-xs font-semibold text-[var(--text-primary)] block truncate">
                           {item.label}
                         </span>
                         <span className="text-[10px] text-[var(--text-muted)] block truncate">
@@ -710,12 +710,12 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
         </div>
 
         {/* Center Canvas: Interactive Survey Editor */}
-        <div className="flex-1 bg-[var(--bg-canvas)] p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-4">
+        <div className="flex-1 bg-[var(--bg-base)] p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-4">
           {activePanelTab === 'questions' && (
             <div className="max-w-3xl mx-auto space-y-4 pb-20">
               {/* Survey Header Banner Card */}
               <div 
-                className="p-6 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-lighter)] space-y-3 relative overflow-hidden"
+                className="p-6 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-3 relative overflow-hidden"
                 style={{ borderTopWidth: '4px', borderTopColor: survey.settings.themeColor || '#2563eb' }}
               >
                 <div className="flex items-center gap-3">
@@ -727,14 +727,14 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                     />
                   )}
                   <div className="flex-1">
-                    <span className="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-wider block">
+                    <span className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wider block">
                       {survey.department || 'สำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง'}
                     </span>
                     <input
                       type="text"
                       value={survey.title}
                       onChange={(e) => setSurvey(prev => ({ ...prev, title: e.target.value }))}
-                      className="text-lg sm:text-xl font-bold text-[var(--text-primary)] bg-transparent w-full outline-none focus:border-b-2 focus:border-blue-500 pb-0.5"
+                      className="text-lg sm:text-xl font-semibold text-[var(--text-primary)] bg-transparent w-full outline-none focus:border-b focus:border-[var(--border-strong)] pb-0.5"
                       placeholder="ระบุชื่อแบบสำรวจ..."
                     />
                   </div>
@@ -744,7 +744,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                   rows={2}
                   value={survey.description}
                   onChange={(e) => setSurvey(prev => ({ ...prev, description: e.target.value }))}
-                  className="w-full text-xs sm:text-sm text-[var(--text-secondary)] bg-transparent outline-none focus:bg-[var(--bg-canvas)] p-2 rounded-xl border border-transparent focus:border-[var(--border-lighter)] resize-none"
+                  className="w-full text-xs sm:text-sm text-[var(--text-secondary)] bg-transparent outline-none focus:bg-[var(--bg-secondary)] p-2 rounded-lg border border-transparent focus:border-[var(--border-light)] resize-none"
                   placeholder="พิมพ์คำชี้แจง วัตถุประสงค์ หรือคำแนะนำในการตอบแบบสำรวจ..."
                 />
               </div>
@@ -759,17 +759,17 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                     onClick={() => setActiveQuestionId(q.id)}
                     className={`p-5 rounded-[10px] transition-colors duration-150 border cursor-pointer ${
                       isActive
-                        ? 'bg-[var(--bg-surface)] border-blue-500 ring-1 ring-blue-500/20'
-                        : 'bg-[var(--bg-surface)] hover:bg-[var(--bg-elevated)] border-[var(--border-lighter)]'
+                        ? 'bg-[var(--bg-card)] border-[var(--border-strong)]'
+                        : 'bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] border-[var(--border-light)]'
                     }`}
                   >
                     {/* Question Toolbar */}
-                    <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border-lighter)]">
+                    <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border-light)]">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-full bg-blue-500/10 text-blue-600 font-bold text-xs flex items-center justify-center">
+                        <span className="w-6 h-6 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] font-mono tabular-nums font-semibold text-xs flex items-center justify-center">
                           {index + 1}
                         </span>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-[var(--text-secondary)]">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)]">
                           {QUESTION_PALETTE_ITEMS.find(i => i.type === q.type)?.label || q.type}
                         </span>
                         {q.required && (
@@ -780,10 +780,10 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                       <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
                         <button
                           onClick={() => setLogicModalQuestion(q)}
-                          className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+                          className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                             q.logicRules && q.logicRules.length > 0
-                              ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/30'
-                              : 'text-[var(--text-muted)] hover:text-blue-600 hover:bg-blue-500/10'
+                              ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)]'
+                              : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]'
                           }`}
                           title="ตั้งค่าตรรกะเงื่อนไข (Conditional Logic)"
                         >
@@ -836,7 +836,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                         type="text"
                         value={q.title}
                         onChange={(e) => handleUpdateQuestion(q.id, { title: e.target.value })}
-                        className="w-full text-sm font-bold text-[var(--text-primary)] bg-transparent outline-none focus:bg-[var(--bg-canvas)] p-2 rounded-xl border border-transparent focus:border-blue-500"
+                        className="w-full text-sm font-semibold text-[var(--text-primary)] bg-transparent outline-none focus:bg-[var(--bg-secondary)] p-2 rounded-lg border border-transparent focus:border-[var(--border-medium)]"
                         placeholder="พิมพ์หัวข้อคำถาม..."
                       />
 
@@ -844,7 +844,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                         type="text"
                         value={q.description || ''}
                         onChange={(e) => handleUpdateQuestion(q.id, { description: e.target.value })}
-                        className="w-full text-xs text-[var(--text-secondary)] bg-transparent outline-none focus:bg-[var(--bg-canvas)] px-2 py-1 rounded-lg border border-transparent focus:border-[var(--border-lighter)]"
+                        className="w-full text-xs text-[var(--text-secondary)] bg-transparent outline-none focus:bg-[var(--bg-secondary)] px-2 py-1 rounded-lg border border-transparent focus:border-[var(--border-light)]"
                         placeholder="คำอธิบายเพิ่มเติม (ถ้ามี)..."
                       />
                     </div>
@@ -855,9 +855,9 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                       {(q.type === 'single_choice' || q.type === 'multiple_choice' || q.type === 'dropdown') && (
                         <div className="space-y-2 pl-2">
                           {survey.settings.isExamMode && (
-                            <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-between text-xs text-purple-700 dark:text-purple-300 mb-2">
-                              <span className="font-bold flex items-center gap-1.5">
-                                <Award className="w-4 h-4 text-purple-600" />
+                            <div className="p-2.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] flex items-center justify-between text-xs text-[var(--text-primary)] mb-2">
+                              <span className="font-semibold flex items-center gap-1.5">
+                                <Award className="w-4 h-4 text-[var(--text-secondary)]" />
                                 <span>กำหนดข้อสอบ: ติ๊กเลือกคำตอบที่ถูกต้อง</span>
                               </span>
                               <div className="flex items-center gap-1.5">
@@ -867,7 +867,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                                   min={1}
                                   value={q.points ?? 10}
                                   onChange={(e) => handleUpdateQuestion(q.id, { points: Number(e.target.value) })}
-                                  className="w-14 px-2 py-0.5 rounded bg-[var(--bg-canvas)] border border-purple-300 dark:border-purple-700 text-center font-bold text-xs"
+                                  className="w-14 px-2 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] text-center font-mono font-semibold text-xs"
                                 />
                               </div>
                             </div>
@@ -882,37 +882,37 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                                     type="button"
                                     onClick={() => handleUpdateQuestion(q.id, { correctOptionId: opt.id })}
                                     title={isCorrect ? 'คำตอบที่ถูกต้อง (คลิกเพื่อเปลี่ยน)' : 'คลิกเพื่อกำหนดให้เป็นคำตอบที่ถูกต้อง'}
-                                    className={`p-1 rounded-lg border transition-all cursor-pointer ${
+                                    className={`p-1 rounded-md border transition-colors cursor-pointer ${
                                       isCorrect 
-                                        ? 'bg-emerald-500 text-white border-emerald-600 font-bold' 
-                                        : 'bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-300 dark:border-slate-700 hover:border-emerald-400'
+                                        ? 'bg-emerald-600 text-white border-emerald-600 font-semibold' 
+                                        : 'bg-[var(--bg-secondary)] text-[var(--text-muted)] border-[var(--border-light)] hover:border-emerald-500'
                                     }`}
                                   >
                                     <CheckCircle2 className="w-3.5 h-3.5" />
                                   </button>
                                 ) : q.type === 'single_choice' ? (
-                                  <CircleDot className="w-4 h-4 text-slate-400 shrink-0" />
+                                  <CircleDot className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
                                 ) : q.type === 'multiple_choice' ? (
-                                  <CheckSquare className="w-4 h-4 text-slate-400 shrink-0" />
+                                  <CheckSquare className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
                                 ) : (
-                                  <span className="text-xs font-mono text-slate-400">{optIdx + 1}.</span>
+                                  <span className="text-xs font-mono text-[var(--text-muted)]">{optIdx + 1}.</span>
                                 )}
                                 <input
                                   type="text"
                                   value={opt.text}
                                   onChange={(e) => handleUpdateOption(q.id, opt.id, e.target.value)}
-                                  className={`flex-1 text-xs bg-[var(--bg-canvas)] border rounded-xl px-3 py-1.5 text-[var(--text-primary)] outline-none focus:border-blue-500 ${
-                                    isCorrect ? 'border-emerald-500 ring-1 ring-emerald-500/30' : 'border-[var(--border-lighter)]'
+                                  className={`flex-1 text-xs bg-[var(--bg-secondary)] border rounded-lg px-3 py-1.5 text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)] ${
+                                    isCorrect ? 'border-emerald-500' : 'border-[var(--border-light)]'
                                   }`}
                                 />
                                 {isCorrect && (
-                                  <span className="text-[10px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full shrink-0">
+                                  <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md shrink-0">
                                     ✓ ข้อที่ถูกต้อง
                                   </span>
                                 )}
                                 <button
                                   onClick={() => handleRemoveOption(q.id, opt.id)}
-                                  className="p-1 text-slate-400 hover:text-red-500 rounded-lg"
+                                  className="p-1 text-[var(--text-muted)] hover:text-rose-500 rounded-md cursor-pointer"
                                   title="ลบตัวเลือก"
                                 >
                                   <X className="w-3.5 h-3.5" />
@@ -923,15 +923,15 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
                           <button
                             onClick={() => handleAddOption(q.id)}
-                            className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1 pt-1"
+                            className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1 pt-1 cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             <span>เพิ่มตัวเลือก</span>
                           </button>
 
                           {survey.settings.isExamMode && (
-                            <div className="pt-2 border-t border-[var(--border-lighter)]/50">
-                              <label className="text-[10px] font-bold text-[var(--text-secondary)] block mb-1">
+                            <div className="pt-2 border-t border-[var(--border-light)]">
+                              <label className="text-[10px] font-semibold text-[var(--text-secondary)] block mb-1">
                                 เฉลยและคำอธิบายสำหรับข้อนี้ (Explanation):
                               </label>
                               <input
@@ -939,7 +939,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                                 value={q.explanation || ''}
                                 onChange={(e) => handleUpdateQuestion(q.id, { explanation: e.target.value })}
                                 placeholder="พิมพ์เหตุผลหรือเฉลยที่จะแสดงให้ผู้สอบทราบ..."
-                                className="w-full text-xs bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3 py-1.5 text-[var(--text-primary)] outline-none focus:border-purple-500"
+                                className="w-full text-xs bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-1.5 text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                               />
                             </div>
                           )}
@@ -948,34 +948,34 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
                       {/* NPS Net Promoter Score Preview / Editor */}
                       {q.type === 'nps' && (
-                        <div className="space-y-2 p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)]">
+                        <div className="space-y-2 p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)]">
                           <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
                             <input
                               type="text"
                               value={q.npsMinLabel || 'ไม่แนะนำแน่นอน (0)'}
                               onChange={(e) => handleUpdateQuestion(q.id, { npsMinLabel: e.target.value })}
-                              className="bg-transparent border-b border-dashed border-slate-300 dark:border-slate-700 outline-none text-[11px] text-rose-500 font-medium"
+                              className="bg-transparent border-b border-dashed border-[var(--border-medium)] outline-none text-[11px] text-rose-500 font-medium"
                             />
                             <input
                               type="text"
                               value={q.npsMaxLabel || 'แนะนำอย่างยิ่ง (10)'}
                               onChange={(e) => handleUpdateQuestion(q.id, { npsMaxLabel: e.target.value })}
-                              className="bg-transparent border-b border-dashed border-slate-300 dark:border-slate-700 outline-none text-[11px] text-emerald-600 font-medium text-right"
+                              className="bg-transparent border-b border-dashed border-[var(--border-medium)] outline-none text-[11px] text-emerald-600 font-medium text-right"
                             />
                           </div>
-                          <div className="grid grid-cols-11 gap-1">
+                          <div className="grid grid-cols-11 gap-1 font-mono tabular-nums">
                             {Array.from({ length: 11 }).map((_, npsScore) => {
                               const isDetractor = npsScore <= 6;
                               const isPassive = npsScore === 7 || npsScore === 8;
                               return (
                                 <div
                                   key={npsScore}
-                                  className={`py-2 rounded-lg text-center text-xs font-bold border ${
+                                  className={`py-2 rounded-md text-center text-xs font-semibold border ${
                                     isDetractor
-                                      ? 'bg-rose-500/10 text-rose-600 border-rose-300 dark:border-rose-800'
+                                      ? 'bg-rose-500/10 text-rose-600 border-rose-500/30'
                                       : isPassive
-                                      ? 'bg-amber-500/10 text-amber-600 border-amber-300 dark:border-amber-800'
-                                      : 'bg-emerald-500/10 text-emerald-600 border-emerald-300 dark:border-emerald-800'
+                                      ? 'bg-amber-500/10 text-amber-600 border-amber-500/30'
+                                      : 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30'
                                   }`}
                                 >
                                   {npsScore}
@@ -999,18 +999,18 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           </div>
                           {q.rankingItems?.map((item, rkIdx) => (
                             <div key={item.id} className="flex items-center gap-2">
-                              <span className="w-6 h-6 rounded-lg bg-blue-500/10 text-blue-600 text-xs font-bold flex items-center justify-center shrink-0">
+                              <span className="w-6 h-6 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] font-mono tabular-nums text-xs font-semibold flex items-center justify-center shrink-0">
                                 {rkIdx + 1}
                               </span>
                               <input
                                 type="text"
                                 value={item.text}
                                 onChange={(e) => handleUpdateRankingItem(q.id, item.id, e.target.value)}
-                                className="flex-1 text-xs bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3 py-1.5 text-[var(--text-primary)] outline-none focus:border-blue-500"
+                                className="flex-1 text-xs bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-1.5 text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                               />
                               <button
                                 onClick={() => handleRemoveRankingItem(q.id, item.id)}
-                                className="p-1 text-slate-400 hover:text-red-500 rounded-lg"
+                                className="p-1 text-[var(--text-muted)] hover:text-rose-500 rounded-md cursor-pointer"
                                 title="ลบรายการ"
                               >
                                 <X className="w-3.5 h-3.5" />
@@ -1019,7 +1019,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           ))}
                           <button
                             onClick={() => handleAddRankingItem(q.id)}
-                            className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1 pt-1"
+                            className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1 pt-1 cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             <span>เพิ่มรายการจัดอันดับ</span>
@@ -1029,17 +1029,17 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
                       {/* Cascading Dropdown Preview */}
                       {q.type === 'cascading_dropdown' && (
-                        <div className="p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] space-y-2">
+                        <div className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-2">
                           <div className="text-[11px] text-[var(--text-secondary)] font-medium">
                             ดรอปดาวน์เชื่อมโยง 2 ลำดับขั้น:
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <div className="p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs text-[var(--text-secondary)]">
-                              <div className="font-bold text-[10px] text-[var(--text-muted)] uppercase mb-1">ระดับที่ 1: อำเภอ</div>
+                            <div className="p-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-xs text-[var(--text-secondary)]">
+                              <div className="font-semibold text-[10px] text-[var(--text-muted)] uppercase mb-1">ระดับที่ 1: อำเภอ</div>
                               <span>อำเภอเมืองระยอง, แกลง, บ้านฉาง, ปลวกแดง...</span>
                             </div>
-                            <div className="p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs text-[var(--text-secondary)]">
-                              <div className="font-bold text-[10px] text-[var(--text-muted)] uppercase mb-1">ระดับที่ 2: ตำบล</div>
+                            <div className="p-2.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-xs text-[var(--text-secondary)]">
+                              <div className="font-semibold text-[10px] text-[var(--text-muted)] uppercase mb-1">ระดับที่ 2: ตำบล</div>
                               <span>กรองตามอำเภอที่ผู้ตอบเลือกโดยอัตโนมัติ</span>
                             </div>
                           </div>
@@ -1051,10 +1051,10 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                         <div className="space-y-3 overflow-x-auto">
                           <table className="w-full text-xs text-left border-collapse">
                             <thead>
-                              <tr className="border-b border-[var(--border-lighter)]">
-                                <th className="p-2 font-bold text-[var(--text-secondary)]">ประเด็นการประเมิน</th>
+                              <tr className="border-b border-[var(--border-light)]">
+                                <th className="p-2 font-semibold text-[var(--text-secondary)]">ประเด็นการประเมิน</th>
                                 {q.matrixCols?.map(col => (
-                                  <th key={col.id} className="p-2 font-bold text-center text-[var(--text-muted)] text-[10px]">
+                                  <th key={col.id} className="p-2 font-semibold text-center text-[var(--text-muted)] text-[10px]">
                                     {col.text}
                                   </th>
                                 ))}
@@ -1063,24 +1063,24 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                             </thead>
                             <tbody>
                               {q.matrixRows?.map((row, rIdx) => (
-                                <tr key={row.id} className="border-b border-[var(--border-lighter)]/50">
+                                <tr key={row.id} className="border-b border-[var(--border-light)]">
                                   <td className="p-2">
                                     <input
                                       type="text"
                                       value={row.text}
                                       onChange={(e) => handleUpdateMatrixRow(q.id, row.id, e.target.value)}
-                                      className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-lg px-2 py-1 text-xs text-[var(--text-primary)]"
+                                      className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-2 py-1 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                                     />
                                   </td>
                                   {q.matrixCols?.map(col => (
                                     <td key={col.id} className="p-2 text-center">
-                                      <input type="radio" disabled className="text-blue-600" />
+                                      <input type="radio" disabled className="accent-[var(--primary-color)]" />
                                     </td>
                                   ))}
                                   <td className="p-1">
                                     <button
                                       onClick={() => handleRemoveMatrixRow(q.id, row.id)}
-                                      className="text-slate-400 hover:text-red-500 p-1"
+                                      className="text-[var(--text-muted)] hover:text-rose-500 p-1 cursor-pointer"
                                     >
                                       <X className="w-3 h-3" />
                                     </button>
@@ -1092,7 +1092,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
                           <button
                             onClick={() => handleAddMatrixRow(q.id)}
-                            className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1 pt-1"
+                            className="text-xs font-semibold text-[var(--text-primary)] hover:underline flex items-center gap-1 pt-1 cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             <span>เพิ่มประเด็นแถวประเมิน</span>
@@ -1114,15 +1114,15 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
                       {/* Text Input Preview */}
                       {(q.type === 'text_short' || q.type === 'text_long') && (
-                        <div className="p-3 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] text-xs text-slate-400 italic">
+                        <div className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs text-[var(--text-muted)] italic">
                           {q.type === 'text_short' ? 'ช่องกรอกข้อความสั้น 1 บรรทัด...' : 'ช่องกรอกข้อความขนาดยาว/บรรยาย...'}
                         </div>
                       )}
 
                       {/* Signature Preview */}
                       {q.type === 'signature' && (
-                        <div className="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-400">
-                          <PenTool className="w-5 h-5 mx-auto mb-1 text-slate-400" />
+                        <div className="p-4 rounded-lg border border-dashed border-[var(--border-medium)] text-center text-xs text-[var(--text-muted)]">
+                          <PenTool className="w-5 h-5 mx-auto mb-1 text-[var(--text-muted)]" />
                           <span>พื้นที่วาดลายมือชื่อดิจิทัล (Digital Signature Pad)</span>
                         </div>
                       )}
@@ -1134,18 +1134,18 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                             e.stopPropagation();
                             setLogicModalQuestion(q);
                           }}
-                          className="mt-3 pt-2.5 border-t border-[var(--border-lighter)] flex items-center justify-between text-xs bg-blue-500/5 hover:bg-blue-500/10 p-2.5 rounded-2xl border border-blue-500/20 transition-all cursor-pointer"
+                          className="mt-3 flex items-center justify-between text-xs bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] p-2.5 rounded-lg border border-[var(--border-light)] transition-colors cursor-pointer"
                         >
-                          <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
-                            <GitBranch className="w-4 h-4 shrink-0" />
-                            <span className="font-bold text-[11px]">
+                          <div className="flex items-center gap-2 text-[var(--text-primary)]">
+                            <GitBranch className="w-4 h-4 shrink-0 text-[var(--text-secondary)]" />
+                            <span className="font-semibold text-[11px]">
                               มีตรรกะเงื่อนไข ({q.logicRules.length} กฎ):
                             </span>
                             <span className="text-[11px] text-[var(--text-secondary)] truncate max-w-md">
                               {getReadableRuleDescription(q.logicRules[0], survey.questions)}
                             </span>
                           </div>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-600">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] shrink-0">
                             แก้ไขตรรกะ
                           </span>
                         </div>
@@ -1171,17 +1171,17 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
           {/* Settings Tab */}
           {activePanelTab === 'settings' && (
-            <div className="max-w-2xl mx-auto bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-[10px] p-6 space-y-6">
-              <div className="border-b border-[var(--border-lighter)] pb-3">
-                <h3 className="text-base font-bold text-[var(--text-primary)] flex items-center gap-2">
-                  <Palette className="w-5 h-5 text-blue-500" />
+            <div className="max-w-2xl mx-auto bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 space-y-6">
+              <div className="border-b border-[var(--border-light)] pb-3">
+                <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)] flex items-center gap-2">
+                  <Palette className="w-5 h-5 text-[var(--text-secondary)]" />
                   <span>การตั้งค่าธีมและเอกลักษณ์องค์กร (Theme & Branding)</span>
                 </h3>
               </div>
 
               {/* Color Theme Selector */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[var(--text-primary)] block">
+                <label className="text-xs font-semibold text-[var(--text-primary)] block">
                   โทนสีหลักของแบบสำรวจ (Theme Color)
                 </label>
                 <div className="flex items-center gap-3">
@@ -1189,8 +1189,8 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                     <button
                       key={c}
                       onClick={() => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, themeColor: c } }))}
-                      className={`w-8 h-8 rounded-full transition-transform cursor-pointer ${
-                        survey.settings.themeColor === c ? 'scale-125 ring-2 ring-offset-2 ring-blue-500' : 'hover:scale-110'
+                      className={`w-8 h-8 rounded-lg transition-transform cursor-pointer ${
+                        survey.settings.themeColor === c ? 'scale-110 ring-2 ring-offset-2 ring-[var(--border-strong)]' : 'hover:scale-105'
                       }`}
                       style={{ backgroundColor: c }}
                     />
@@ -1201,13 +1201,13 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
               {/* Logo Select */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-[var(--text-primary)] block">
+                  <label className="text-xs font-semibold text-[var(--text-primary)] block">
                     ตราสัญลักษณ์หัวแบบสำรวจ (Official Crest & System Branding)
                   </label>
                   <button
                     type="button"
                     onClick={() => setActivePanelTab('theme')}
-                    className="text-[11px] font-bold text-blue-600 hover:underline"
+                    className="text-[11px] font-semibold text-[var(--text-primary)] hover:underline cursor-pointer"
                   >
                     ปรับแต่งธีม & อัปโหลดโลโก้ →
                   </button>
@@ -1216,10 +1216,10 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                   <button
                     type="button"
                     onClick={() => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, headerLogoType: 'garuda' } }))}
-                    className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    className={`p-2.5 rounded-lg border text-center transition-colors cursor-pointer ${
                       survey.settings.headerLogoType === 'garuda'
-                        ? 'border-blue-500 bg-blue-500/10 font-bold'
-                        : 'border-[var(--border-lighter)] bg-[var(--bg-canvas)]'
+                        ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)] font-semibold text-[var(--text-primary)]'
+                        : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                     }`}
                   >
                     <img src={getSystemBrandingInfo().garudaLogoUrl} alt="Garuda" className="w-7 h-7 mx-auto mb-1 object-contain" />
@@ -1229,10 +1229,10 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                   <button
                     type="button"
                     onClick={() => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, headerLogoType: 'ddpm' } }))}
-                    className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    className={`p-2.5 rounded-lg border text-center transition-colors cursor-pointer ${
                       survey.settings.headerLogoType === 'ddpm'
-                        ? 'border-blue-500 bg-blue-500/10 font-bold'
-                        : 'border-[var(--border-lighter)] bg-[var(--bg-canvas)]'
+                        ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)] font-semibold text-[var(--text-primary)]'
+                        : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                     }`}
                   >
                     <img src={getSystemBrandingInfo().ddpmLogoUrl} alt="DDPM" className="w-7 h-7 mx-auto mb-1 object-contain" />
@@ -1242,10 +1242,10 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                   <button
                     type="button"
                     onClick={() => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, headerLogoType: 'rayong' } }))}
-                    className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    className={`p-2.5 rounded-lg border text-center transition-colors cursor-pointer ${
                       survey.settings.headerLogoType === 'rayong'
-                        ? 'border-blue-500 bg-blue-500/10 font-bold'
-                        : 'border-[var(--border-lighter)] bg-[var(--bg-canvas)]'
+                        ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)] font-semibold text-[var(--text-primary)]'
+                        : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                     }`}
                   >
                     <img src={getSystemBrandingInfo().rayongLogoUrl} alt="Rayong" className="w-7 h-7 mx-auto mb-1 object-contain" />
@@ -1255,10 +1255,10 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                   <button
                     type="button"
                     onClick={() => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, headerLogoType: 'custom' } }))}
-                    className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    className={`p-2.5 rounded-lg border text-center transition-colors cursor-pointer ${
                       survey.settings.headerLogoType === 'custom'
-                        ? 'border-blue-500 bg-blue-500/10 font-bold'
-                        : 'border-[var(--border-lighter)] bg-[var(--bg-canvas)]'
+                        ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)] font-semibold text-[var(--text-primary)]'
+                        : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                     }`}
                   >
                     <img src={survey.settings.customLogoUrl || getSystemBrandingInfo().systemOrgLogoUrl} alt="Custom Logo" className="w-7 h-7 mx-auto mb-1 object-contain" />
@@ -1268,25 +1268,25 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                   <button
                     type="button"
                     onClick={() => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, headerLogoType: 'none' } }))}
-                    className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    className={`p-2.5 rounded-lg border text-center transition-colors cursor-pointer ${
                       survey.settings.headerLogoType === 'none'
-                        ? 'border-blue-500 bg-blue-500/10 font-bold'
-                        : 'border-[var(--border-lighter)] bg-[var(--bg-canvas)]'
+                        ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)] font-semibold text-[var(--text-primary)]'
+                        : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                     }`}
                   >
-                    <div className="w-7 h-7 mx-auto mb-1 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold">✕</div>
+                    <div className="w-7 h-7 mx-auto mb-1 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] flex items-center justify-center text-xs font-bold">✕</div>
                     <span className="text-[11px] block truncate">ไม่แสดงตรา</span>
                   </button>
                 </div>
 
                 {/* Custom Logo Upload / Input inside Settings tab */}
                 {survey.settings.headerLogoType === 'custom' && (
-                  <div className="p-3 rounded-xl bg-blue-500/5 border border-blue-500/20 space-y-2 mt-2">
-                    <label className="text-[11px] font-bold text-[var(--text-primary)] block">
+                  <div className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-2 mt-2">
+                    <label className="text-[11px] font-semibold text-[var(--text-primary)] block">
                       รูปภาพตราสัญลักษณ์ / โลโก้เฉพาะฟอร์มนี้:
                     </label>
                     <div className="flex flex-col sm:flex-row gap-2 items-center">
-                      <label className="w-full sm:w-auto px-3 py-1.5 rounded-lg border border-dashed border-blue-400 bg-[var(--bg-surface)] hover:bg-blue-500/10 cursor-pointer font-bold text-blue-600 text-xs flex items-center justify-center gap-1.5">
+                      <label className="w-full sm:w-auto px-3 py-1.5 rounded-lg border border-dashed border-[var(--border-medium)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] cursor-pointer font-semibold text-[var(--text-primary)] text-xs flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
                         <Upload className="w-3.5 h-3.5" />
                         <span>อัปโหลดรูปภาพ</span>
                         <input
@@ -1308,7 +1308,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           }}
                         />
                       </label>
-                      <div className="flex-1 w-full flex items-center gap-1.5 bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-lg px-2.5 py-1">
+                      <div className="flex-1 w-full flex items-center gap-1.5 bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-2.5 py-1">
                         <Link2 className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
                         <input
                           type="text"
@@ -1327,9 +1327,9 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
               </div>
 
               {/* Link with EDMS Document */}
-              <div className="space-y-2 pt-2 border-t border-[var(--border-lighter)]">
-                <label className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-                  <FileText className="w-4 h-4 text-blue-500" />
+              <div className="space-y-2 pt-2 border-t border-[var(--border-light)]">
+                <label className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                  <FileText className="w-4 h-4 text-[var(--text-secondary)]" />
                   <span>เชื่อมโยงกับหนังสือราชการ EDMS (Linked Document)</span>
                 </label>
                 <select
@@ -1346,7 +1346,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                       }
                     }));
                   }}
-                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
+                  className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                 >
                   <option value="">-- ไม่เชื่อมโยงหนังสือราชการ --</option>
                   {allDocuments.map(d => (
@@ -1358,47 +1358,47 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
               </div>
 
               {/* Security & Access Toggles */}
-              <div className="space-y-3 pt-2 border-t border-[var(--border-lighter)]">
-                <label className="text-xs font-bold text-[var(--text-primary)] block">
+              <div className="space-y-3 pt-2 border-t border-[var(--border-light)]">
+                <label className="text-xs font-semibold text-[var(--text-primary)] block">
                   ความปลอดภัยและการกำหนดสิทธิ์ผู้ตอบ (Access Control & Privacy)
                 </label>
 
                 <div className="space-y-2.5">
-                  <label className="flex items-start gap-2.5 p-2.5 rounded-xl border border-blue-500/30 bg-blue-500/10 cursor-pointer text-xs text-[var(--text-secondary)]">
+                  <label className="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--border-medium)] bg-[var(--bg-secondary)] cursor-pointer text-xs text-[var(--text-secondary)]">
                     <input
                       type="checkbox"
                       checked={survey.settings.isOpen ?? true}
                       onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, isOpen: e.target.checked } }))}
-                      className="mt-0.5 rounded text-blue-600 focus:ring-0 cursor-pointer"
+                      className="mt-0.5 rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                     />
                     <div>
-                      <span className="font-bold text-[var(--text-primary)] block">เปิดรับคำตอบแบบสำรวจ (Open for Responses)</span>
+                      <span className="font-semibold text-[var(--text-primary)] block">เปิดรับคำตอบแบบสำรวจ (Open for Responses)</span>
                       <span className="text-[11px] text-[var(--text-muted)]">หากปิดสวิตช์นี้ ผู้ตอบจะเห็นข้อความแจ้งว่าแบบสำรวจปิดรับคำตอบแล้ว ไม่สามารถส่งข้อมูลเพิ่มได้</span>
                     </div>
                   </label>
 
-                  <label className="flex items-start gap-2.5 p-2.5 rounded-xl border border-[var(--border-lighter)] bg-[var(--bg-canvas)] cursor-pointer text-xs text-[var(--text-secondary)]">
+                  <label className="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] cursor-pointer text-xs text-[var(--text-secondary)]">
                     <input
                       type="checkbox"
                       checked={survey.settings.allowAnonymous ?? true}
                       onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, allowAnonymous: e.target.checked } }))}
-                      className="mt-0.5 rounded text-blue-600 focus:ring-0 cursor-pointer"
+                      className="mt-0.5 rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                     />
                     <div>
-                      <span className="font-bold text-[var(--text-primary)] block">อนุญาตให้ตอบแบบนิรนาม / ไม่ระบุตัวตน (Anonymous Responses)</span>
+                      <span className="font-semibold text-[var(--text-primary)] block">อนุญาตให้ตอบแบบนิรนาม / ไม่ระบุตัวตน (Anonymous Responses)</span>
                       <span className="text-[11px] text-[var(--text-muted)]">ประชาชนหรือบุคคลภายนอกสามารถตอบได้โดยตรง ไม่ต้องระบุชื่อหรือเบอร์โทรศัพท์</span>
                     </div>
                   </label>
 
-                  <label className="flex items-start gap-2.5 p-2.5 rounded-xl border border-[var(--border-lighter)] bg-[var(--bg-canvas)] cursor-pointer text-xs text-[var(--text-secondary)]">
+                  <label className="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-secondary)] cursor-pointer text-xs text-[var(--text-secondary)]">
                     <input
                       type="checkbox"
                       checked={survey.settings.requireLogin ?? false}
                       onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, requireLogin: e.target.checked } }))}
-                      className="mt-0.5 rounded text-blue-600 focus:ring-0 cursor-pointer"
+                      className="mt-0.5 rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                     />
                     <div>
-                      <span className="font-bold text-[var(--text-primary)] block">บังคับยืนยันตัวตน/รหัสผ่านก่อนตอบ (Require Login / Password)</span>
+                      <span className="font-semibold text-[var(--text-primary)] block">บังคับยืนยันตัวตน/รหัสผ่านก่อนตอบ (Require Login / Password)</span>
                       <span className="text-[11px] text-[var(--text-muted)]">ใช้สำหรับแบบประเมินเฉพาะเจ้าหน้าที่ภายใน (หากเปิดสาธารณะให้ปิดตัวเลือกนี้)</span>
                     </div>
                   </label>
@@ -1408,7 +1408,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                       type="checkbox"
                       checked={survey.settings.showProgressBar}
                       onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, showProgressBar: e.target.checked } }))}
-                      className="rounded text-blue-600 focus:ring-0 cursor-pointer"
+                      className="rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                     />
                     <span>แสดงแถบความคืบหน้าการตอบ (Progress Bar)</span>
                   </label>
@@ -1418,7 +1418,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                       type="checkbox"
                       checked={survey.settings.limitOneResponsePerDevice}
                       onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, limitOneResponsePerDevice: e.target.checked } }))}
-                      className="rounded text-blue-600 focus:ring-0 cursor-pointer"
+                      className="rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                     />
                     <span>จำกัด 1 อุปกรณ์ตอบได้ 1 ครั้ง (ป้องกันการตอบซ้ำซ้อน)</span>
                   </label>
@@ -1428,7 +1428,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                       type="checkbox"
                       checked={survey.settings.showSummaryToRespondents}
                       onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, showSummaryToRespondents: e.target.checked } }))}
-                      className="rounded text-blue-600 focus:ring-0 cursor-pointer"
+                      className="rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                     />
                     <span>อนุญาตให้ผู้ตอบดูผลสรุปคะแนนภาพรวมหลังจากส่งแบบสำรวจ</span>
                   </label>
@@ -1436,8 +1436,8 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
               </div>
 
               {/* SurveyKing Project Archetype Selector */}
-              <div className="space-y-2 pt-3 border-t border-[var(--border-lighter)]">
-                <label className="text-xs font-bold text-[var(--text-primary)] block">
+              <div className="space-y-2 pt-3 border-t border-[var(--border-light)]">
+                <label className="text-xs font-semibold text-[var(--text-primary)] block">
                   ประเภทโครงการตามมาตรฐาน SurveyKing (Project Archetype)
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1463,14 +1463,14 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                             }
                           }));
                         }}
-                        className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
                           isSelected 
-                            ? 'bg-blue-600/10 border-blue-600 text-blue-700 dark:text-blue-300 ring-1 ring-blue-500/30' 
-                            : 'bg-[var(--bg-canvas)] border-[var(--border-lighter)] text-[var(--text-secondary)] hover:border-blue-500/30'
+                            ? 'bg-[var(--bg-elevated)] border-[var(--border-strong)] text-[var(--text-primary)]' 
+                            : 'bg-[var(--bg-secondary)] border-[var(--border-light)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                         }`}
                       >
-                        <ArchIcon className={`w-4 h-4 mb-1 ${isSelected ? 'text-blue-600' : 'text-[var(--text-muted)]'}`} />
-                        <span className="text-xs font-bold block">{arch.label}</span>
+                        <ArchIcon className={`w-4 h-4 mb-1 ${isSelected ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)]'}`} />
+                        <span className="text-xs font-semibold block">{arch.label}</span>
                         <span className="text-[10px] text-[var(--text-muted)] block">{arch.desc}</span>
                       </button>
                     );
@@ -1479,14 +1479,14 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
               </div>
 
               {/* SurveyKing Enterprise: Exam & Assessment Mode */}
-              <div className="space-y-4 pt-3 border-t border-[var(--border-lighter)]">
+              <div className="space-y-4 pt-3 border-t border-[var(--border-light)]">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-600">
+                    <div className="p-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)]">
                       <Award className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-[var(--text-primary)]">
+                      <h4 className="text-xs font-semibold text-[var(--text-primary)]">
                         โหมดข้อสอบและการประเมินผล (SurveyKing Exam Mode)
                       </h4>
                       <p className="text-[10px] text-[var(--text-muted)]">
@@ -1512,16 +1512,16 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                       }))}
                       className="sr-only peer"
                     />
-                    <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-purple-600"></div>
+                    <div className="w-9 h-5 bg-[var(--bg-elevated)] border border-[var(--border-light)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[var(--border-light)] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[var(--primary-color)]"></div>
                   </label>
                 </div>
 
                 {survey.settings.isExamMode && (
-                  <div className="p-4 rounded-2xl bg-purple-500/5 border border-purple-500/20 space-y-3">
+                  <div className="p-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="text-[11px] font-bold text-[var(--text-primary)] flex items-center gap-1 mb-1">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-purple-600" />
+                        <label className="text-[11px] font-semibold text-[var(--text-primary)] flex items-center gap-1 mb-1">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                           <span>เกณฑ์คะแนนสอบผ่าน (%)</span>
                         </label>
                         <input
@@ -1530,13 +1530,13 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           max={100}
                           value={survey.settings.passingScore ?? 70}
                           onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, passingScore: Number(e.target.value) } }))}
-                          className="w-full bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-xl px-3 py-2 text-xs font-bold text-[var(--text-primary)] outline-none focus:border-purple-500"
+                          className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs font-mono tabular-nums font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                         />
                       </div>
 
                       <div>
-                        <label className="text-[11px] font-bold text-[var(--text-primary)] flex items-center gap-1 mb-1">
-                          <Timer className="w-3.5 h-3.5 text-purple-600" />
+                        <label className="text-[11px] font-semibold text-[var(--text-primary)] flex items-center gap-1 mb-1">
+                          <Timer className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                           <span>จำกัดเวลาทำข้อสอบ (นาที, 0=ไม่จำกัด)</span>
                         </label>
                         <input
@@ -1545,18 +1545,18 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           max={180}
                           value={survey.settings.timeLimitMinutes ?? 15}
                           onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, timeLimitMinutes: Number(e.target.value) } }))}
-                          className="w-full bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-xl px-3 py-2 text-xs font-bold text-[var(--text-primary)] outline-none focus:border-purple-500"
+                          className="w-full bg-[var(--bg-card)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs font-mono tabular-nums font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                         />
                       </div>
                     </div>
 
-                    <div className="space-y-2 pt-1 border-t border-purple-500/10">
+                    <div className="space-y-2 pt-2 border-t border-[var(--border-light)]">
                       <label className="flex items-center gap-2 cursor-pointer text-xs text-[var(--text-secondary)]">
                         <input
                           type="checkbox"
                           checked={survey.settings.showScoreAfterSubmit ?? true}
                           onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, showScoreAfterSubmit: e.target.checked } }))}
-                          className="rounded text-purple-600 focus:ring-0 cursor-pointer"
+                          className="rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                         />
                         <span>แสดงคะแนนและเปอร์เซ็นต์ผลสอบทันทีเมื่อส่งข้อสอบ</span>
                       </label>
@@ -1566,7 +1566,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           type="checkbox"
                           checked={survey.settings.showCorrectAnswers ?? true}
                           onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, showCorrectAnswers: e.target.checked } }))}
-                          className="rounded text-purple-600 focus:ring-0 cursor-pointer"
+                          className="rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                         />
                         <span>แสดงเฉลยข้อที่ถูกต้องและคำอธิบายหลังส่งข้อสอบ</span>
                       </label>
@@ -1576,7 +1576,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           type="checkbox"
                           checked={survey.settings.certificateOnPass ?? true}
                           onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, certificateOnPass: e.target.checked } }))}
-                          className="rounded text-purple-600 focus:ring-0 cursor-pointer"
+                          className="rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                         />
                         <span>ออกใบรับรอง / เกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate) เมื่อสอบผ่านเกณฑ์</span>
                       </label>
@@ -1586,14 +1586,14 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
               </div>
 
               {/* SurveyKing Anti-Cheating & Integrity Proctoring */}
-              <div className="space-y-3 pt-3 border-t border-[var(--border-lighter)]">
+              <div className="space-y-3 pt-3 border-t border-[var(--border-light)]">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="p-1.5 rounded-lg bg-rose-500/10 text-rose-600">
                       <ShieldAlert className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-[var(--text-primary)]">
+                      <h4 className="text-xs font-semibold text-[var(--text-primary)]">
                         ระบบป้องกันการทุจริตเรียลไทม์ (Anti-Cheating Proctoring)
                       </h4>
                       <p className="text-[10px] text-[var(--text-muted)]">
@@ -1618,15 +1618,15 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                       }))}
                       className="sr-only peer"
                     />
-                    <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-rose-600"></div>
+                    <div className="w-9 h-5 bg-[var(--bg-elevated)] border border-[var(--border-light)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[var(--border-light)] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-rose-600"></div>
                   </label>
                 </div>
 
                 {survey.settings.antiCheatingEnabled && (
-                  <div className="p-3.5 rounded-2xl bg-rose-500/5 border border-rose-500/20 space-y-2.5">
+                  <div className="p-3.5 rounded-lg bg-rose-500/5 border border-rose-500/20 space-y-2.5">
                     <div className="flex items-center justify-between">
                       <div>
-                        <span className="text-xs font-bold text-[var(--text-primary)] block">
+                        <span className="text-xs font-semibold text-[var(--text-primary)] block">
                           จำนวนครั้งสูงสุดที่อนุญาตให้สลับหน้าจอ (Max Tab Switches):
                         </span>
                         <span className="text-[10px] text-[var(--text-muted)]">
@@ -1642,7 +1642,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           ...prev,
                           settings: { ...prev.settings, maxScreenSwitches: Number(e.target.value) }
                         }))}
-                        className="w-16 px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-center font-bold text-xs outline-none"
+                        className="w-16 px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-center font-mono tabular-nums font-semibold text-xs outline-none focus:border-[var(--border-strong)]"
                       />
                     </div>
 
@@ -1652,7 +1652,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           type="checkbox"
                           checked={survey.settings.disableCopyPaste ?? true}
                           onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, disableCopyPaste: e.target.checked } }))}
-                          className="rounded text-rose-600 focus:ring-0 cursor-pointer"
+                          className="rounded accent-rose-600 focus:ring-0 cursor-pointer"
                         />
                         <span>ห้ามคัดลอก/วาง และห้ามคลิกขวา</span>
                       </label>
@@ -1662,7 +1662,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           type="checkbox"
                           checked={survey.settings.shuffleQuestions ?? true}
                           onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, shuffleQuestions: e.target.checked } }))}
-                          className="rounded text-rose-600 focus:ring-0 cursor-pointer"
+                          className="rounded accent-rose-600 focus:ring-0 cursor-pointer"
                         />
                         <span>สุ่มสลับลำดับข้อสอบ (Shuffle Questions)</span>
                       </label>
@@ -1672,7 +1672,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           type="checkbox"
                           checked={survey.settings.shuffleOptions ?? true}
                           onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, shuffleOptions: e.target.checked } }))}
-                          className="rounded text-rose-600 focus:ring-0 cursor-pointer"
+                          className="rounded accent-rose-600 focus:ring-0 cursor-pointer"
                         />
                         <span>สุ่มสลับตัวเลือกคำตอบ (Shuffle Options)</span>
                       </label>
@@ -1682,7 +1682,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           type="checkbox"
                           checked={survey.settings.requireApprovalWorkflow ?? false}
                           onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, requireApprovalWorkflow: e.target.checked } }))}
-                          className="rounded text-rose-600 focus:ring-0 cursor-pointer"
+                          className="rounded accent-rose-600 focus:ring-0 cursor-pointer"
                         />
                         <span>กำหนดให้ต้องผ่านการตรวจทานและอนุมัติผล</span>
                       </label>
@@ -1692,13 +1692,13 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
               </div>
 
               {/* SurveyKing Enterprise: Paging & Quota Control */}
-              <div className="space-y-3 pt-3 border-t border-[var(--border-lighter)]">
+              <div className="space-y-3 pt-3 border-t border-[var(--border-light)]">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-600">
+                  <div className="p-1.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)]">
                     <Layers className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-[var(--text-primary)]">
+                    <h4 className="text-xs font-semibold text-[var(--text-primary)]">
                       การควบคุมโควตาและการแบ่งหน้า (SurveyKing Controls)
                     </h4>
                     <p className="text-[10px] text-[var(--text-muted)]">
@@ -1707,10 +1707,10 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] space-y-3">
+                <div className="p-3.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-xs font-bold text-[var(--text-primary)] block">
+                      <span className="text-xs font-semibold text-[var(--text-primary)] block">
                         เปิดใช้งานระบบแบ่งหน้า (Multi-page Paging Wizard)
                       </span>
                       <span className="text-[10px] text-[var(--text-muted)]">
@@ -1721,12 +1721,12 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                       type="checkbox"
                       checked={survey.settings.enablePaging ?? false}
                       onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, enablePaging: e.target.checked } }))}
-                      className="w-4 h-4 rounded text-blue-600 focus:ring-0 cursor-pointer"
+                      className="w-4 h-4 rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                     />
                   </div>
 
                   {survey.settings.enablePaging && (
-                    <div className="pt-2 border-t border-[var(--border-lighter)] flex items-center justify-between">
+                    <div className="pt-2 border-t border-[var(--border-light)] flex items-center justify-between">
                       <span className="text-xs text-[var(--text-secondary)]">จำนวนคำถามต่อหน้า:</span>
                       <input
                         type="number"
@@ -1734,14 +1734,14 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                         max={20}
                         value={survey.settings.questionsPerPage ?? 3}
                         onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, questionsPerPage: Number(e.target.value) } }))}
-                        className="w-16 px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-center font-bold text-xs outline-none"
+                        className="w-16 px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-center font-mono tabular-nums font-semibold text-xs outline-none focus:border-[var(--border-strong)]"
                       />
                     </div>
                   )}
 
-                  <div className="pt-2 border-t border-[var(--border-lighter)] space-y-1.5">
+                  <div className="pt-2 border-t border-[var(--border-light)] space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[var(--text-primary)]">
+                      <span className="text-xs font-semibold text-[var(--text-primary)]">
                         จำกัดจำนวนคำตอบสูงสุด (Response Quota):
                       </span>
                       <input
@@ -1753,7 +1753,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                           ...prev,
                           settings: { ...prev.settings, maxResponses: e.target.value ? Number(e.target.value) : undefined }
                         }))}
-                        className="w-24 px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-center font-bold text-xs outline-none"
+                        className="w-24 px-2 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-center font-mono tabular-nums font-semibold text-xs outline-none focus:border-[var(--border-strong)]"
                       />
                     </div>
                     {survey.settings.maxResponses && survey.settings.maxResponses > 0 && (
@@ -1762,7 +1762,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                         value={survey.settings.quotaReachedMessage || ''}
                         onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, quotaReachedMessage: e.target.value } }))}
                         placeholder="ข้อความเมื่อเต็มโควตา เช่น ขออภัย ฟอร์มนี้ได้รับคำตอบครบตามจำนวนแล้ว"
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs text-[var(--text-primary)] outline-none"
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                       />
                     )}
                   </div>
@@ -1770,22 +1770,22 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
               </div>
 
               {/* Thank You Screen Customizer */}
-              <div className="space-y-3 pt-2 border-t border-[var(--border-lighter)]">
-                <label className="text-xs font-bold text-[var(--text-primary)] block">
+              <div className="space-y-3 pt-2 border-t border-[var(--border-light)]">
+                <label className="text-xs font-semibold text-[var(--text-primary)] block">
                   ข้อความขอบคุณหลังส่งแบบสำรวจ (Thank You Page)
                 </label>
                 <input
                   type="text"
                   value={survey.settings.thankYouTitle}
                   onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, thankYouTitle: e.target.value } }))}
-                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3 py-2 text-xs font-bold text-[var(--text-primary)] outline-none"
+                  className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                   placeholder="หัวข้อขอบคุณ..."
                 />
                 <textarea
                   rows={2}
                   value={survey.settings.thankYouMessage}
                   onChange={(e) => setSurvey(prev => ({ ...prev, settings: { ...prev.settings, thankYouMessage: e.target.value } }))}
-                  className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl p-3 text-xs text-[var(--text-secondary)] outline-none resize-none"
+                  className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-3 text-xs text-[var(--text-secondary)] outline-none resize-none focus:border-[var(--border-strong)]"
                   placeholder="ข้อความชี้แจงเพิ่มเติม..."
                 />
               </div>
@@ -1809,23 +1809,23 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
         {/* Right Inspector: Question Properties */}
         {activeQuestion && activePanelTab === 'questions' && (
-          <div className="w-full lg:w-72 bg-[var(--bg-surface)] border-l border-[var(--border-lighter)] p-4 flex flex-col overflow-y-auto custom-scrollbar shrink-0">
-            <div className="border-b border-[var(--border-lighter)] pb-2 mb-3">
-              <h4 className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-                <Settings className="w-4 h-4 text-blue-500" />
+          <div className="w-full lg:w-72 bg-[var(--bg-card)] border-l border-[var(--border-light)] p-4 flex flex-col overflow-y-auto custom-scrollbar shrink-0">
+            <div className="border-b border-[var(--border-light)] pb-2 mb-3">
+              <h4 className="text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                <Settings className="w-4 h-4 text-[var(--text-secondary)]" />
                 <span>คุณสมบัติคำถามข้อนี้</span>
               </h4>
             </div>
 
             <div className="space-y-4 text-xs">
               {/* Conditional Logic Inspector Box */}
-              <div className="p-3.5 rounded-2xl bg-gradient-to-br from-blue-500/10 via-indigo-500/5 to-purple-500/10 border border-blue-500/20 space-y-2.5">
+              <div className="p-3.5 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-                    <GitBranch className="w-4 h-4 text-blue-500" />
+                  <span className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                    <GitBranch className="w-4 h-4 text-[var(--text-secondary)]" />
                     <span>ตรรกะเงื่อนไข (Logic)</span>
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-600 text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-md bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-[10px] font-mono tabular-nums font-semibold">
                     {activeQuestion.logicRules?.length || 0} กฎ
                   </span>
                 </div>
@@ -1839,7 +1839,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                 <button
                   type="button"
                   onClick={() => setLogicModalQuestion(activeQuestion)}
-                  className="w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  className="w-full py-2 px-3 rounded-lg bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] font-semibold text-xs flex items-center justify-center gap-1.5 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <GitBranch className="w-3.5 h-3.5" />
                   <span>{activeQuestion.logicRules && activeQuestion.logicRules.length > 0 ? 'จัดการกฎตรรกะข้อนี้' : '+ เพิ่มตรรกะเงื่อนไข'}</span>
@@ -1847,31 +1847,31 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
               </div>
 
               {/* Required Toggle */}
-              <div className="p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] flex items-center justify-between">
+              <div className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-[var(--text-primary)] block">จำเป็นต้องตอบ</span>
+                  <span className="font-semibold text-[var(--text-primary)] block">จำเป็นต้องตอบ</span>
                   <span className="text-[10px] text-[var(--text-muted)] block">บังคับกรอกก่อนส่ง</span>
                 </div>
                 <input
                   type="checkbox"
                   checked={activeQuestion.required}
                   onChange={(e) => handleUpdateQuestion(activeQuestion.id, { required: e.target.checked })}
-                  className="w-4 h-4 rounded text-blue-600 focus:ring-0 cursor-pointer"
+                  className="w-4 h-4 rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                 />
               </div>
 
               {/* Allow other option */}
               {(activeQuestion.type === 'single_choice' || activeQuestion.type === 'multiple_choice') && (
-                <div className="p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] flex items-center justify-between">
+                <div className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] flex items-center justify-between">
                   <div>
-                    <span className="font-bold text-[var(--text-primary)] block">ตัวเลือก "อื่นๆ"</span>
+                    <span className="font-semibold text-[var(--text-primary)] block">ตัวเลือก "อื่นๆ"</span>
                     <span className="text-[10px] text-[var(--text-muted)] block">ให้ผู้ตอบพิมพ์ระบุเอง</span>
                   </div>
                   <input
                     type="checkbox"
                     checked={activeQuestion.allowOther || false}
                     onChange={(e) => handleUpdateQuestion(activeQuestion.id, { allowOther: e.target.checked })}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-0 cursor-pointer"
+                    className="w-4 h-4 rounded accent-[var(--primary-color)] focus:ring-0 cursor-pointer"
                   />
                 </div>
               )}
@@ -1879,11 +1879,11 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
               {/* Star Rating scale */}
               {activeQuestion.type === 'rating_stars' && (
                 <div className="space-y-1.5">
-                  <label className="font-bold text-[var(--text-primary)] block">ระดับคะแนนดาวสูงสุด</label>
+                  <label className="font-semibold text-[var(--text-primary)] block">ระดับคะแนนดาวสูงสุด</label>
                   <select
                     value={activeQuestion.maxScore || 5}
                     onChange={(e) => handleUpdateQuestion(activeQuestion.id, { maxScore: Number(e.target.value) })}
-                    className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
+                    className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                   >
                     <option value={5}>5 ดาว (มาตรฐาน)</option>
                     <option value={10}>10 ดาว (ละเอียด)</option>
@@ -1901,7 +1901,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                         type="number"
                         value={activeQuestion.minScore || 0}
                         onChange={(e) => handleUpdateQuestion(activeQuestion.id, { minScore: Number(e.target.value) })}
-                        className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-lg p-1.5 text-xs text-[var(--text-primary)]"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-1.5 text-xs font-mono tabular-nums text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                       />
                     </div>
                     <div>
@@ -1910,7 +1910,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
                         type="number"
                         value={activeQuestion.maxScore || 10}
                         onChange={(e) => handleUpdateQuestion(activeQuestion.id, { maxScore: Number(e.target.value) })}
-                        className="w-full bg-[var(--bg-canvas)] border border-[var(--border-lighter)] rounded-lg p-1.5 text-xs text-[var(--text-primary)]"
+                        className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg p-1.5 text-xs font-mono tabular-nums text-[var(--text-primary)] outline-none focus:border-[var(--border-strong)]"
                       />
                     </div>
                   </div>
@@ -1923,8 +1923,8 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
 
       {/* Toast feedback when saved to question bank */}
       {savedToBankToast && (
-        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white shadow-2xl border border-slate-700 flex items-center gap-2.5 text-xs font-bold animate-in fade-in slide-in-from-bottom-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-lg bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-medium)] flex items-center gap-2.5 text-xs font-semibold animate-in fade-in slide-in-from-bottom-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
           <span>{savedToBankToast}</span>
         </div>
       )}
@@ -1945,14 +1945,14 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
       {/* Respondent Preview Modal */}
       {showPreviewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
-          <div className="relative w-full max-w-4xl max-h-[92vh] bg-[var(--bg-canvas)] rounded-[10px] overflow-hidden shadow-2xl flex flex-col border border-[var(--border-lighter)]">
-            <div className="p-4 bg-[var(--bg-surface)] border-b border-[var(--border-lighter)] flex items-center justify-between shrink-0">
+          <div className="relative w-full max-w-4xl max-h-[92vh] bg-[var(--bg-base)] rounded-[10px] overflow-hidden flex flex-col border border-[var(--border-medium)]">
+            <div className="p-4 bg-[var(--bg-card)] border-b border-[var(--border-light)] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <div className="p-2 rounded-xl bg-blue-500/10 text-blue-600">
+                <div className="p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)]">
                   <Eye className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-[var(--text-primary)]">
+                  <h3 className="font-semibold text-sm text-[var(--text-primary)]">
                     ตัวอย่างแบบสำรวจสำหรับผู้ตอบ (Respondent Preview)
                   </h3>
                   <p className="text-[11px] text-[var(--text-muted)]">
@@ -1963,7 +1963,7 @@ export const SurveyFormBuilder: React.FC<SurveyFormBuilderProps> = ({
               <button
                 type="button"
                 onClick={() => setShowPreviewModal(false)}
-                className="p-2 text-slate-400 hover:text-[var(--text-primary)] rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)] transition cursor-pointer"
+                className="p-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

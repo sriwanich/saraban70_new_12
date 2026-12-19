@@ -196,8 +196,8 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
       {/* 1. Theme Presets Gallery */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-            <Palette className="w-4 h-4 text-blue-500" />
+          <h3 className="text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
+            <Palette className="w-4 h-4 text-[var(--text-secondary)]" />
             <span>ตัวอย่างแม่แบบ Theme สำเร็จรูป (Theme Presets)</span>
           </h3>
           <span className="text-xs text-[var(--text-muted)]">
@@ -215,20 +215,20 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                 key={preset.id}
                 type="button"
                 onClick={() => handleSelectPreset(preset.id)}
-                className={`group relative p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between h-full ${
+                className={`group relative p-3.5 rounded-[10px] border text-left transition-colors cursor-pointer flex flex-col justify-between h-full ${
                   isSelected
-                    ? 'border-blue-500 ring-2 ring-blue-500/30 bg-blue-500/5 shadow-md'
-                    : 'border-[var(--border-lighter)] bg-[var(--bg-canvas)] hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'border-[var(--border-strong)] bg-[var(--bg-secondary)]'
+                    : 'border-[var(--border-light)] bg-[var(--bg-card)] hover:border-[var(--border-medium)]'
                 }`}
               >
                 {/* Header Preview Bar */}
-                <div className={`h-12 w-full rounded-xl bg-gradient-to-r ${preset.previewGradient} p-2 flex items-center justify-between text-white shadow-xs relative overflow-hidden mb-3`}>
+                <div className={`h-12 w-full rounded-lg bg-gradient-to-r ${preset.previewGradient} p-2 flex items-center justify-between text-white relative overflow-hidden mb-3`}>
                   <div className="flex items-center gap-1.5 relative z-10">
                     <IconComp className="w-4 h-4" />
                     <span className="text-[11px] font-bold truncate">{preset.badgeText}</span>
                   </div>
                   {isSelected && (
-                    <div className="w-5 h-5 rounded-full bg-white text-blue-600 flex items-center justify-center shrink-0 shadow-xs relative z-10">
+                    <div className="w-5 h-5 rounded-md bg-white text-slate-900 flex items-center justify-center shrink-0 relative z-10">
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </div>
                   )}
@@ -236,7 +236,7 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
 
                 {/* Preset Info */}
                 <div>
-                  <h4 className="text-xs font-bold text-[var(--text-primary)] group-hover:text-blue-600 transition-colors">
+                  <h4 className="text-xs font-semibold text-[var(--text-primary)]">
                     {preset.name}
                   </h4>
                   <p className="text-[11px] text-[var(--text-secondary)] mt-1 line-clamp-2 leading-relaxed">
@@ -254,28 +254,28 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
         <div className="lg:col-span-2 space-y-6">
           
           {/* Section 1: Organization Crest & Branding (ตราสัญลักษณ์ & เอกลักษณ์องค์กร) */}
-          <div className="p-5 rounded-[10px] bg-[var(--bg-canvas)] border border-[var(--border-light)] space-y-5">
-            <div className="flex items-center justify-between pb-2 border-b border-[var(--border-lighter)]">
-              <h3 className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+          <div className="p-5 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-5">
+            <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border-light)]">
+              <h3 className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[var(--text-secondary)]" />
                 <span>1. ตราสัญลักษณ์ & เอกลักษณ์องค์กร (Theme & Organization Branding)</span>
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-secondary)] text-[10px] font-semibold whitespace-nowrap shrink-0">
                 ดึงรูปจากระบบผู้ดูแลองค์กร
               </span>
             </div>
 
             {/* Department / Org Name Field */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[var(--text-primary)] block">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-semibold text-[var(--text-primary)] block">
                   ชื่อหน่วยงานบนหัวแบบสำรวจ (Organization / Department Name):
                 </label>
                 {onChangeDepartment && (
                   <button
                     type="button"
                     onClick={() => onChangeDepartment(brandingInfo.orgName)}
-                    className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+                    className="text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     <RefreshCw className="w-3 h-3" />
                     <span>ใช้ชื่อระบบ ({brandingInfo.orgName.slice(0, 25)}...)</span>
@@ -287,13 +287,13 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                 value={department || ''}
                 onChange={(e) => onChangeDepartment?.(e.target.value)}
                 placeholder="เช่น สำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs font-bold focus:ring-2 focus:ring-blue-500/30"
+                className="w-full px-3.5 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] focus:border-[var(--border-strong)] text-xs font-semibold text-[var(--text-primary)] outline-none transition-colors"
               />
             </div>
 
             {/* Header Logo Type Selection Grid */}
             <div className="space-y-3">
-              <label className="text-xs font-bold text-[var(--text-primary)] block">
+              <label className="text-xs font-semibold text-[var(--text-primary)] block">
                 เลือกตราสัญลักษณ์หัวแบบสำรวจ (Official Crest / Agency Logo):
               </label>
 
@@ -302,10 +302,10 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                 <button
                   type="button"
                   onClick={() => onChangeSettings({ ...settings, headerLogoType: 'garuda' })}
-                  className={`p-3 rounded-2xl border text-center transition-all cursor-pointer relative flex flex-col items-center justify-between h-28 ${
+                  className={`p-3 rounded-lg border text-center transition-colors cursor-pointer relative flex flex-col items-center justify-between h-28 ${
                     settings.headerLogoType === 'garuda'
-                      ? 'border-blue-500 ring-2 ring-blue-500/30 bg-blue-500/10'
-                      : 'border-[var(--border-lighter)] bg-[var(--bg-surface)] hover:border-slate-300'
+                      ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)]'
+                      : 'border-[var(--border-light)] bg-[var(--bg-secondary)] hover:border-[var(--border-medium)]'
                   }`}
                 >
                   <img 
@@ -314,13 +314,13 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                     className="w-10 h-10 object-contain mx-auto" 
                   />
                   <div>
-                    <span className="text-xs font-bold block text-[var(--text-primary)]">ตราครุฑระบบ</span>
+                    <span className="text-xs font-semibold block text-[var(--text-primary)]">ตราครุฑระบบ</span>
                     <span className="text-[10px] text-[var(--text-muted)] block">
                       {brandingInfo.hasCustomGaruda ? 'ไฟล์จากตั้งค่าระบบ' : 'มาตรฐานราชการ'}
                     </span>
                   </div>
                   {settings.headerLogoType === 'garuda' && (
-                    <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">✓</div>
+                    <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-md bg-[var(--primary-color)] text-[var(--primary-foreground)] flex items-center justify-center text-[10px]">✓</div>
                   )}
                 </button>
 
@@ -328,10 +328,10 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                 <button
                   type="button"
                   onClick={() => onChangeSettings({ ...settings, headerLogoType: 'ddpm' })}
-                  className={`p-3 rounded-2xl border text-center transition-all cursor-pointer relative flex flex-col items-center justify-between h-28 ${
+                  className={`p-3 rounded-lg border text-center transition-colors cursor-pointer relative flex flex-col items-center justify-between h-28 ${
                     settings.headerLogoType === 'ddpm'
-                      ? 'border-blue-500 ring-2 ring-blue-500/30 bg-blue-500/10'
-                      : 'border-[var(--border-lighter)] bg-[var(--bg-surface)] hover:border-slate-300'
+                      ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)]'
+                      : 'border-[var(--border-light)] bg-[var(--bg-secondary)] hover:border-[var(--border-medium)]'
                   }`}
                 >
                   <img 
@@ -340,11 +340,11 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                     className="w-10 h-10 object-contain mx-auto" 
                   />
                   <div>
-                    <span className="text-xs font-bold block text-[var(--text-primary)]">ตรา กรม ปภ.</span>
+                    <span className="text-xs font-semibold block text-[var(--text-primary)]">ตรา กรม ปภ.</span>
                     <span className="text-[10px] text-[var(--text-muted)] block">โลโก้ทางการ ปภ.</span>
                   </div>
                   {settings.headerLogoType === 'ddpm' && (
-                    <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">✓</div>
+                    <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-md bg-[var(--primary-color)] text-[var(--primary-foreground)] flex items-center justify-center text-[10px]">✓</div>
                   )}
                 </button>
 
@@ -352,10 +352,10 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                 <button
                   type="button"
                   onClick={() => onChangeSettings({ ...settings, headerLogoType: 'rayong' })}
-                  className={`p-3 rounded-2xl border text-center transition-all cursor-pointer relative flex flex-col items-center justify-between h-28 ${
+                  className={`p-3 rounded-lg border text-center transition-colors cursor-pointer relative flex flex-col items-center justify-between h-28 ${
                     settings.headerLogoType === 'rayong'
-                      ? 'border-blue-500 ring-2 ring-blue-500/30 bg-blue-500/10'
-                      : 'border-[var(--border-lighter)] bg-[var(--bg-surface)] hover:border-slate-300'
+                      ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)]'
+                      : 'border-[var(--border-light)] bg-[var(--bg-secondary)] hover:border-[var(--border-medium)]'
                   }`}
                 >
                   <img 
@@ -364,11 +364,11 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                     className="w-10 h-10 object-contain mx-auto" 
                   />
                   <div>
-                    <span className="text-xs font-bold block text-[var(--text-primary)]">ตราประจำจังหวัด</span>
+                    <span className="text-xs font-semibold block text-[var(--text-primary)]">ตราประจำจังหวัด</span>
                     <span className="text-[10px] text-[var(--text-muted)] block">ตราจังหวัดระยอง</span>
                   </div>
                   {settings.headerLogoType === 'rayong' && (
-                    <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">✓</div>
+                    <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-md bg-[var(--primary-color)] text-[var(--primary-foreground)] flex items-center justify-center text-[10px]">✓</div>
                   )}
                 </button>
 
@@ -376,10 +376,10 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                 <button
                   type="button"
                   onClick={() => onChangeSettings({ ...settings, headerLogoType: 'custom' })}
-                  className={`p-3 rounded-2xl border text-center transition-all cursor-pointer relative flex flex-col items-center justify-between h-28 ${
+                  className={`p-3 rounded-lg border text-center transition-colors cursor-pointer relative flex flex-col items-center justify-between h-28 ${
                     settings.headerLogoType === 'custom'
-                      ? 'border-blue-500 ring-2 ring-blue-500/30 bg-blue-500/10'
-                      : 'border-[var(--border-lighter)] bg-[var(--bg-surface)] hover:border-slate-300'
+                      ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)]'
+                      : 'border-[var(--border-light)] bg-[var(--bg-secondary)] hover:border-[var(--border-medium)]'
                   }`}
                 >
                   <img 
@@ -388,13 +388,13 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                     className="w-10 h-10 object-contain mx-auto" 
                   />
                   <div>
-                    <span className="text-xs font-bold block text-[var(--text-primary)]">ตราสัญลักษณ์หน่วยงาน</span>
+                    <span className="text-xs font-semibold block text-[var(--text-primary)]">ตราสัญลักษณ์หน่วยงาน</span>
                     <span className="text-[10px] text-[var(--text-muted)] block truncate max-w-[100px]">
                       {settings.customLogoUrl ? 'ไฟล์อัปโหลดเฉพาะ' : 'โลโก้จากตั้งค่าระบบ'}
                     </span>
                   </div>
                   {settings.headerLogoType === 'custom' && (
-                    <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">✓</div>
+                    <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-md bg-[var(--primary-color)] text-[var(--primary-foreground)] flex items-center justify-center text-[10px]">✓</div>
                   )}
                 </button>
 
@@ -402,21 +402,21 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                 <button
                   type="button"
                   onClick={() => onChangeSettings({ ...settings, headerLogoType: 'none' })}
-                  className={`p-3 rounded-2xl border text-center transition-all cursor-pointer relative flex flex-col items-center justify-between h-28 ${
+                  className={`p-3 rounded-lg border text-center transition-colors cursor-pointer relative flex flex-col items-center justify-between h-28 ${
                     settings.headerLogoType === 'none'
-                      ? 'border-blue-500 ring-2 ring-blue-500/30 bg-blue-500/10'
-                      : 'border-[var(--border-lighter)] bg-[var(--bg-surface)] hover:border-slate-300'
+                      ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)]'
+                      : 'border-[var(--border-light)] bg-[var(--bg-secondary)] hover:border-[var(--border-medium)]'
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold text-[var(--text-muted)] my-auto">
+                  <div className="w-10 h-10 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] flex items-center justify-center text-xs font-bold text-[var(--text-muted)] my-auto">
                     ✕
                   </div>
                   <div>
-                    <span className="text-xs font-bold block text-[var(--text-primary)]">ไม่แสดงตรา</span>
+                    <span className="text-xs font-semibold block text-[var(--text-primary)]">ไม่แสดงตรา</span>
                     <span className="text-[10px] text-[var(--text-muted)] block">เน้นชื่ออย่างเดียว</span>
                   </div>
                   {settings.headerLogoType === 'none' && (
-                    <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">✓</div>
+                    <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-md bg-[var(--primary-color)] text-[var(--primary-foreground)] flex items-center justify-center text-[10px]">✓</div>
                   )}
                 </button>
               </div>
@@ -424,17 +424,17 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
 
             {/* Custom Logo Upload & URL Box (if custom is active or user wants to specify custom) */}
             {settings.headerLogoType === 'custom' && (
-              <div className="p-4 rounded-2xl bg-blue-500/5 border border-blue-500/20 space-y-3 text-xs">
+              <div className="p-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] space-y-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-                    <ImageIcon className="w-4 h-4 text-blue-600" />
+                  <span className="font-semibold text-[var(--text-primary)] flex items-center gap-1.5">
+                    <ImageIcon className="w-4 h-4 text-[var(--text-secondary)]" />
                     <span>อัปโหลดหรือระบุลิงก์ตราสัญลักษณ์เฉพาะฟอร์มนี้:</span>
                   </span>
                   {settings.customLogoUrl && (
                     <button
                       type="button"
                       onClick={() => onChangeSettings({ ...settings, customLogoUrl: undefined })}
-                      className="text-[11px] font-bold text-amber-600 hover:underline flex items-center gap-1"
+                      className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <RefreshCw className="w-3 h-3" />
                       <span>คืนค่าเป็นโลโก้ระบบ</span>
@@ -444,7 +444,7 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
                   {/* File Upload Button */}
-                  <label className="flex items-center justify-center gap-2 p-3 rounded-xl border border-dashed border-blue-400 bg-[var(--bg-surface)] hover:bg-blue-500/10 cursor-pointer transition-all font-bold text-blue-600">
+                  <label className="flex items-center justify-center gap-2 p-2.5 rounded-lg border border-dashed border-[var(--border-medium)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] cursor-pointer transition-colors font-semibold text-[var(--text-primary)]">
                     <Upload className="w-4 h-4" />
                     <span>{isUploadingLogo ? 'กำลังอ่านไฟล์...' : 'เลือกไฟล์รูปภาพ (PNG/JPG/SVG)'}</span>
                     <input 
@@ -463,7 +463,7 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                       value={settings.customLogoUrl || ''}
                       onChange={(e) => onChangeSettings({ ...settings, customLogoUrl: e.target.value })}
                       placeholder="https://example.com/logo.png"
-                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs font-mono"
+                      className="w-full px-3 py-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border-light)] focus:border-[var(--border-strong)] text-xs font-mono text-[var(--text-primary)] outline-none"
                     />
                   </div>
                 </div>
@@ -472,9 +472,9 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
           </div>
 
           {/* Section 2: Color Palette Customization */}
-          <div className="p-5 rounded-[10px] bg-[var(--bg-canvas)] border border-[var(--border-lighter)] space-y-4">
-            <h3 className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider flex items-center gap-2">
-              <Palette className="w-4 h-4 text-indigo-500" />
+          <div className="p-5 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4">
+            <h3 className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider flex items-center gap-2">
+              <Palette className="w-4 h-4 text-[var(--text-secondary)]" />
               <span>2. สีและโทนเน้นหลัก (Color Palette)</span>
             </h3>
 
@@ -487,10 +487,10 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                     key={s.hex}
                     type="button"
                     onClick={() => updateTheme({ primaryColor: s.hex })}
-                    className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                       currentTheme.primaryColor === s.hex
-                        ? 'border-blue-500 bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold'
-                        : 'border-[var(--border-lighter)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                        ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] font-semibold'
+                        : 'border-[var(--border-light)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     <span className="w-3 h-3 rounded-full border border-black/10 shrink-0" style={{ backgroundColor: s.hex }} />
@@ -503,37 +503,37 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
             {/* Custom Pickers */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
-                <label className="text-xs font-bold text-[var(--text-primary)] mb-1.5 block">สีหลัก (Primary Color):</label>
+                <label className="text-xs font-semibold text-[var(--text-primary)] mb-1.5 block">สีหลัก (Primary Color):</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="color"
                     value={currentTheme.primaryColor}
                     onChange={(e) => updateTheme({ primaryColor: e.target.value })}
-                    className="w-10 h-10 rounded-xl cursor-pointer border border-[var(--border-lighter)] p-1 bg-transparent"
+                    className="w-10 h-10 rounded-lg cursor-pointer border border-[var(--border-light)] p-1 bg-transparent"
                   />
                   <input
                     type="text"
                     value={currentTheme.primaryColor}
                     onChange={(e) => updateTheme({ primaryColor: e.target.value })}
-                    className="flex-1 px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs font-mono uppercase"
+                    className="flex-1 px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs font-mono uppercase text-[var(--text-primary)] outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[var(--text-primary)] mb-1.5 block">สีพื้นหลังแคนวาส (Canvas Background):</label>
+                <label className="text-xs font-semibold text-[var(--text-primary)] mb-1.5 block">สีพื้นหลังแคนวาส (Canvas Background):</label>
                 <div className="flex items-center gap-2">
                   <input
                     type="color"
                     value={currentTheme.bgColor}
                     onChange={(e) => updateTheme({ bgColor: e.target.value })}
-                    className="w-10 h-10 rounded-xl cursor-pointer border border-[var(--border-lighter)] p-1 bg-transparent"
+                    className="w-10 h-10 rounded-lg cursor-pointer border border-[var(--border-light)] p-1 bg-transparent"
                   />
                   <input
                     type="text"
                     value={currentTheme.bgColor}
                     onChange={(e) => updateTheme({ bgColor: e.target.value })}
-                    className="flex-1 px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs font-mono uppercase"
+                    className="flex-1 px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs font-mono uppercase text-[var(--text-primary)] outline-none"
                   />
                 </div>
               </div>
@@ -541,20 +541,20 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
           </div>
 
           {/* Section 3: Typography & Shape Styling */}
-          <div className="p-5 rounded-[10px] bg-[var(--bg-canvas)] border border-[var(--border-lighter)] space-y-4">
-            <h3 className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider flex items-center gap-2">
-              <Type className="w-4 h-4 text-emerald-500" />
+          <div className="p-5 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4">
+            <h3 className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider flex items-center gap-2">
+              <Type className="w-4 h-4 text-[var(--text-secondary)]" />
               <span>3. รูปแบบอักษรและความโค้งมน (Typography & Shapes)</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Font Selection */}
               <div>
-                <label className="text-xs font-bold text-[var(--text-primary)] mb-1.5 block">แบบอักษร (Font Family):</label>
+                <label className="text-xs font-semibold text-[var(--text-primary)] mb-1.5 block">แบบอักษร (Font Family):</label>
                 <select
                   value={currentTheme.fontFamily}
                   onChange={(e) => updateTheme({ fontFamily: e.target.value as any })}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs font-bold cursor-pointer"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer outline-none"
                 >
                   <option value="sarabun">Sarabun (สารบรรณ - มาตรฐานราชการ)</option>
                   <option value="prompt">Prompt (พร้อม - สโมสรโมเดิร์น)</option>
@@ -566,11 +566,11 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
 
               {/* Border Radius */}
               <div>
-                <label className="text-xs font-bold text-[var(--text-primary)] mb-1.5 block">ความโค้งมนของกล่อง (Border Radius):</label>
+                <label className="text-xs font-semibold text-[var(--text-primary)] mb-1.5 block">ความโค้งมนของกล่อง (Border Radius):</label>
                 <select
                   value={currentTheme.borderRadius}
                   onChange={(e) => updateTheme({ borderRadius: e.target.value as any })}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs font-bold cursor-pointer"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer outline-none"
                 >
                   <option value="none">เหลี่ยมตรงคมชัด (0px - Cyber/Formal)</option>
                   <option value="sm">มนเล็กน้อย (8px - Soft Compact)</option>
@@ -584,11 +584,11 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
             {/* Header Style & Pattern */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
-                <label className="text-xs font-bold text-[var(--text-primary)] mb-1.5 block">สไตล์สีแบนเนอร์ส่วนหัว (Header Style):</label>
+                <label className="text-xs font-semibold text-[var(--text-primary)] mb-1.5 block">สไตล์สีแบนเนอร์ส่วนหัว (Header Style):</label>
                 <select
                   value={currentTheme.headerStyle}
                   onChange={(e) => updateTheme({ headerStyle: e.target.value as any })}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs font-bold cursor-pointer"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer outline-none"
                 >
                   <option value="gradient">ไล่เฉดสีทูโทน (Linear Gradient)</option>
                   <option value="solid">สีทึบเรียบหรู (Solid Color)</option>
@@ -597,11 +597,11 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[var(--text-primary)] mb-1.5 block">ลวดลายพื้นหลังแบนเนอร์ (Header Pattern):</label>
+                <label className="text-xs font-semibold text-[var(--text-primary)] mb-1.5 block">ลวดลายพื้นหลังแบนเนอร์ (Header Pattern):</label>
                 <select
                   value={currentTheme.headerPattern}
                   onChange={(e) => updateTheme({ headerPattern: e.target.value as any })}
-                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-lighter)] text-xs font-bold cursor-pointer"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer outline-none"
                 >
                   <option value="thai_motif">ลายไทยประยุกต์ / ตราครุฑ (Thai Elegance)</option>
                   <option value="waves">ลายคลื่นน้ำเตือนภัย (Disaster Waves)</option>
@@ -614,10 +614,10 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
           </div>
 
           {/* Section 4: RSVP & Attendance Form Settings */}
-          <div className="p-5 rounded-[10px] bg-[var(--bg-canvas)] border border-[var(--border-light)] space-y-4">
+          <div className="p-5 rounded-[10px] bg-[var(--bg-card)] border border-[var(--border-light)] space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider flex items-center gap-2">
-                <FileCheck className="w-4 h-4 text-indigo-600" />
+              <h3 className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider flex items-center gap-2">
+                <FileCheck className="w-4 h-4 text-[var(--text-secondary)]" />
                 <span>4. ตั้งค่าแบบตอบรับเข้าร่วมงาน / รับทราบคำสั่ง (RSVP & Acknowledgment)</span>
               </h3>
               <label className="relative inline-flex items-center cursor-pointer">
@@ -631,7 +631,7 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
                   })}
                   className="sr-only peer"
                 />
-                <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                <div className="w-9 h-5 bg-[var(--border-medium)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[var(--border-light)] after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[var(--primary-color)]"></div>
               </label>
             </div>
 
@@ -639,60 +639,60 @@ export const SurveyThemeCustomizer: React.FC<SurveyThemeCustomizerProps> = ({
               <div className="space-y-3 pt-2 text-xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="font-bold text-[var(--text-primary)] mb-1 block">ชื่อกิจกรรม / ประกาศคำสั่ง:</label>
+                    <label className="font-semibold text-[var(--text-primary)] mb-1 block">ชื่อกิจกรรม / ประกาศคำสั่ง:</label>
                     <input
                       type="text"
                       value={settings.rsvpEventTitle || ''}
                       onChange={(e) => onChangeSettings({ ...settings, rsvpEventTitle: e.target.value })}
                       placeholder="เช่น การประชุมสัมมนาจัดทำแผน ปภ. ระยอง"
-                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)]"
+                      className="w-full px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="font-bold text-[var(--text-primary)] mb-1 block">กำหนดการ / วันเวลากิจกรรม:</label>
+                    <label className="font-semibold text-[var(--text-primary)] mb-1 block">กำหนดการ / วันเวลากิจกรรม:</label>
                     <input
                       type="text"
                       value={settings.rsvpEventDate || ''}
                       onChange={(e) => onChangeSettings({ ...settings, rsvpEventDate: e.target.value })}
                       placeholder="เช่น 28 กันยายน 2026 (08:30 - 16:30 น.)"
-                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)]"
+                      className="w-full px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="font-bold text-[var(--text-primary)] mb-1 block">สถานที่จัดงาน / เป้าหมาย:</label>
+                    <label className="font-semibold text-[var(--text-primary)] mb-1 block">สถานที่จัดงาน / เป้าหมาย:</label>
                     <input
                       type="text"
                       value={settings.rsvpEventLocation || ''}
                       onChange={(e) => onChangeSettings({ ...settings, rsvpEventLocation: e.target.value })}
                       placeholder="เช่น ห้องประชุมศาลากลางจังหวัดระยอง"
-                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)]"
+                      className="w-full px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="font-bold text-[var(--text-primary)] mb-1 block">เบอร์โทรศัพท์ประสานงาน:</label>
+                    <label className="font-semibold text-[var(--text-primary)] mb-1 block">เบอร์โทรศัพท์ประสานงาน:</label>
                     <input
                       type="text"
                       value={settings.rsvpContactPhone || ''}
                       onChange={(e) => onChangeSettings({ ...settings, rsvpContactPhone: e.target.value })}
                       placeholder="เช่น 038-694000 ต่อ 102"
-                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-lighter)]"
+                      className="w-full px-3 py-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] outline-none"
                     />
                   </div>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-between">
+                <div className="p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-light)] flex items-center justify-between gap-3">
                   <div>
-                    <span className="font-bold text-indigo-900 dark:text-indigo-200 block">เปิดระบบออกบัตรตอบรับ (E-RSVP Ticket Receipt):</span>
+                    <span className="font-semibold text-[var(--text-primary)] block">เปิดระบบออกบัตรตอบรับ (E-RSVP Ticket Receipt):</span>
                     <span className="text-[11px] text-[var(--text-secondary)]">ผู้ตอบแบบสำรวจจะได้รับบัตรตอบรับอิเล็กทรอนิกส์พร้อม QR Code หลังกดส่ง</span>
                   </div>
                   <input
                     type="checkbox"
                     checked={settings.showRsvpReceipt !== false}
                     onChange={(e) => onChangeSettings({ ...settings, showRsvpReceipt: e.target.checked })}
-                    className="w-4 h-4 rounded text-indigo-600 cursor-pointer"
+                    className="w-4 h-4 rounded accent-[var(--primary-color)] cursor-pointer shrink-0"
                   />
                 </div>
               </div>

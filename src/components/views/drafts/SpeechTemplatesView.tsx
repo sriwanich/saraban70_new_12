@@ -259,7 +259,7 @@ ${extraText ? `<div style="margin-top:12pt;text-indent:3em;text-align:justify;">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Sidebar Filter & Categories */}
         <div className="lg:col-span-4 space-y-4">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-2xl p-4 shadow-sm space-y-4">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-4 space-y-4">
             {/* Search Bar */}
             <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-2.5 text-[var(--text-muted)]" />
@@ -268,7 +268,7 @@ ${extraText ? `<div style="margin-top:12pt;text-indent:3em;text-align:justify;">
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 placeholder="ค้นหาชื่อคำกล่าว / ประเภทงาน..."
-                className="w-full pl-9 pr-8 py-2 bg-[var(--bg-overlay)] border border-[var(--border-light)] rounded-xl text-xs text-[var(--text-primary)] outline-none focus:border-[var(--primary-color)] transition-all"
+                className="w-full pl-9 pr-8 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-lg text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-medium)] transition-colors"
               />
               {searchTerm && (
                 <button 
@@ -381,18 +381,18 @@ ${extraText ? `<div style="margin-top:12pt;text-indent:3em;text-align:justify;">
                         setSelectedSpeechId(item.id);
                         setAiGeneratedResult(null); // Clear custom AI generated override when picking template
                       }}
-                      className={`w-full text-left p-2.5 rounded-xl text-xs transition-all cursor-pointer border flex items-start gap-2 ${
+                      className={`w-full text-left p-2.5 rounded-lg text-xs transition-colors cursor-pointer border flex items-start gap-2 ${
                         selectedSpeechId === item.id
-                          ? 'border-[var(--primary-color)] bg-[var(--primary-color)]/10 text-[var(--primary-color)] font-bold shadow-xs'
-                          : 'border-[var(--border-light)] bg-[var(--bg-overlay)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                          ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-primary)] font-semibold'
+                          : 'border-[var(--border-light)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                       }`}
                     >
-                      <ChevronRight className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${selectedSpeechId === item.id ? 'text-[var(--primary-color)]' : 'text-[var(--text-muted)]'}`} />
+                      <ChevronRight className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${selectedSpeechId === item.id ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)]'}`} />
                       <div className="flex-1">
                         <div className="line-clamp-2 leading-snug">{item.title}</div>
                         <div className="text-[10px] text-[var(--text-muted)] font-normal mt-0.5 flex items-center gap-1">
                           <span>{item.categoryGroup.split(' ')[0]}</span>
-                          <span>•</span>
+                          <span>·</span>
                           <span className="capitalize">{item.type || 'พิธีการ'}</span>
                         </div>
                       </div>
@@ -406,21 +406,21 @@ ${extraText ? `<div style="margin-top:12pt;text-indent:3em;text-align:justify;">
 
         {/* Editor Form & Document Customization */}
         <div className="lg:col-span-8 space-y-5">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-lighter)] rounded-2xl p-6 shadow-sm space-y-5">
-            <div className="border-b border-[var(--border-lighter)] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-light)] rounded-[10px] p-6 space-y-5">
+            <div className="border-b border-[var(--border-light)] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-extrabold text-amber-600 dark:text-amber-400 block uppercase tracking-wider">
+                <span className="text-xs font-semibold text-[var(--text-secondary)] block uppercase tracking-wider">
                   {getSelectedSpeech()?.categoryGroup || 'หมวดหมู่คำกล่าว'}
                 </span>
                 <h3 className="text-lg font-bold text-[var(--text-primary)] mt-0.5 flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-[var(--primary-color)]" />
+                  <FileText className="w-5 h-5 text-[var(--text-secondary)]" />
                   {getSelectedSpeech()?.title}
                 </h3>
               </div>
 
               <button
                 onClick={() => { setSpeechNotice(null); setIsAiModalOpen(true); }}
-                className="px-3.5 py-2 bg-[var(--bg-elevated)] border border-[var(--border-light)] text-[var(--text-primary)] hover:bg-[var(--bg-overlay)] font-bold text-xs rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+                className="px-3.5 py-2 bg-[var(--bg-secondary)] border border-[var(--border-light)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] font-semibold text-xs rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
               >
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" /> AI ยกร่างคำกล่าว
               </button>
@@ -548,16 +548,16 @@ ${extraText ? `<div style="margin-top:12pt;text-indent:3em;text-align:justify;">
             )}
 
             {/* Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border-lighter)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border-light)]">
               <button
                 onClick={() => setPreviewHtml(buildSpeechHTML())}
-                className="px-5 py-2.5 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-bold rounded-lg hover:opacity-90 transition-opacity flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity flex items-center gap-2 cursor-pointer"
               >
                 <Eye className="w-4 h-4" /> แสดงตัวอย่างคำกล่าว (A4 Preview)
               </button>
               <button
                 onClick={() => downloadAsDoc(buildSpeechHTML(), `คำกล่าว_${getSelectedSpeech()?.title}`)}
-                className="px-5 py-2.5 bg-emerald-600 text-white text-xs font-bold rounded-lg hover:bg-emerald-500 flex items-center gap-2 cursor-pointer transition-colors"
+                className="px-5 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-semibold rounded-lg hover:bg-[var(--bg-elevated)] flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <FileDown className="w-4 h-4" /> ส่งออกไฟล์ Word (.docx)
               </button>
@@ -569,7 +569,7 @@ ${extraText ? `<div style="margin-top:12pt;text-indent:3em;text-align:justify;">
       {/* AI Speech Generator Modal */}
       {isAiModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fade-in">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-[10px] max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden">
             <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-amber-500" />
@@ -673,17 +673,17 @@ ${extraText ? `<div style="margin-top:12pt;text-indent:3em;text-align:justify;">
               </div>
             </div>
 
-            <div className="p-4 border-t border-[var(--border-light)] flex items-center justify-end gap-2 bg-[var(--bg-elevated)]">
+            <div className="p-4 border-t border-[var(--border-light)] flex items-center justify-end gap-2 bg-[var(--bg-secondary)]">
               <button
                 onClick={() => setIsAiModalOpen(false)}
-                className="px-4 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] font-medium rounded-xl hover:bg-[var(--border-lighter)] cursor-pointer text-xs"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] font-medium rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer text-xs"
               >
                 ยกเลิก
               </button>
               <button
                 onClick={handleAiGenerateSpeech}
                 disabled={isAiGenerating}
-                className="px-5 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] font-bold rounded-lg hover:opacity-90 flex items-center gap-1.5 cursor-pointer text-xs disabled:opacity-50"
+                className="px-5 py-2 bg-[var(--primary-color)] text-[var(--primary-foreground)] font-semibold rounded-lg hover:opacity-90 flex items-center gap-1.5 cursor-pointer text-xs disabled:opacity-50"
               >
                 {isAiGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                 สร้างคำกล่าวด้วย AI
@@ -696,16 +696,16 @@ ${extraText ? `<div style="margin-top:12pt;text-indent:3em;text-align:justify;">
       {/* Preview Modal */}
       {previewHtml && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 animate-fade-in">
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] rounded-2xl max-w-5xl w-full max-h-[95vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-elevated)]">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-medium)] rounded-[10px] max-w-5xl w-full max-h-[95vh] flex flex-col overflow-hidden">
+            <div className="p-4 border-b border-[var(--border-light)] flex items-center justify-between bg-[var(--bg-secondary)]">
               <h3 className="font-bold text-sm text-[var(--text-primary)] flex items-center gap-2">
-                <Eye className="w-4 h-4 text-amber-500" /> ตัวอย่างคำกล่าวขนาดมาตรฐาน (A4 Official Preview)
+                <Eye className="w-4 h-4 text-[var(--text-primary)]" /> ตัวอย่างคำกล่าวขนาดมาตรฐาน (A4 Official Preview)
               </h3>
-              <button onClick={() => setPreviewHtml(null)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 rounded-lg">
+              <button onClick={() => setPreviewHtml(null)} className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 rounded-lg cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-3 sm:p-6 overflow-y-auto flex-1 bg-slate-100 dark:bg-slate-900/60 custom-scrollbar">
+            <div className="p-3 sm:p-6 overflow-y-auto flex-1 bg-[var(--bg-secondary)] custom-scrollbar">
               <A4PaperPreview
                 title={`ตัวอย่างคำกล่าว: ${getSelectedSpeech()?.title || 'คำกล่าว'}`}
                 subtitle="แบบจัดพิมพ์ขนาดกระดาษมาตรฐาน A4 (210 x 297 มม.)"
@@ -713,17 +713,17 @@ ${extraText ? `<div style="margin-top:12pt;text-indent:3em;text-align:justify;">
                 extraActions={
                   <button
                     onClick={() => downloadAsDoc(previewHtml, `คำกล่าว_${getSelectedSpeech()?.title}`)}
-                    className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                    className="px-3.5 py-1.5 bg-[var(--primary-color)] hover:opacity-90 text-[var(--primary-foreground)] text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-opacity cursor-pointer"
                   >
                     <FileDown className="w-3.5 h-3.5" /> ส่งออกไฟล์ Word (.docx)
                   </button>
                 }
               />
             </div>
-            <div className="p-3 border-t border-[var(--border-light)] flex justify-end gap-2 bg-[var(--bg-elevated)]">
+            <div className="p-3 border-t border-[var(--border-light)] flex justify-end gap-2 bg-[var(--bg-secondary)]">
               <button
                 onClick={() => setPreviewHtml(null)}
-                className="px-4 py-2 bg-[var(--bg-surface)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-xl hover:bg-[var(--border-lighter)] cursor-pointer"
+                className="px-4 py-2 bg-[var(--bg-card)] border border-[var(--border-light)] text-[var(--text-primary)] text-xs font-medium rounded-lg hover:bg-[var(--bg-elevated)] cursor-pointer"
               >
                 ปิดหน้าต่าง
               </button>

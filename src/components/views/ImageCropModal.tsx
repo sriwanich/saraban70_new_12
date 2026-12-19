@@ -90,7 +90,7 @@ export function ImageCropModal({ imageUrl, onClose, onCropComplete }: ImageCropM
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]">
-      <div className="bg-[var(--bg-card)] w-full max-w-5xl rounded-[10px] shadow-2xl border border-[var(--border-light)] flex flex-col overflow-hidden max-h-[95vh]">
+      <div className="bg-[var(--bg-card)] w-full max-w-5xl rounded-[10px] border border-[var(--border-medium)] flex flex-col overflow-hidden max-h-[95vh]">
         {/* Header */}
         <div className="px-5 py-4 border-b border-[var(--border-light)] flex justify-between items-center bg-[var(--bg-secondary)]">
           <div className="flex items-center gap-2.5">
