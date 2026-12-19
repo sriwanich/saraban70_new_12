@@ -51,14 +51,74 @@ function safeJsonParse<T = any>(value: any, fallback: T): T {
 }
 
 // ==========================================
-// AI MULTI-TIER FALLBACK & EXPONENTIAL BACKOFF INFRASTRUCTURE
-// Standard Tier Sequence: gemini-3.8-flash -> gemini-flash-latest -> gemini-3.1-flash-lite
+// AI HIGH-SPEED ENGINE, CLIENT POOL & SMART FAILOVER INFRASTRUCTURE
+// Ultra-fast Valid Models: gemini-helium (MINIMAL thinking) -> gemini-3.5-flash-lite -> gemini-4-hydrogen
 // ==========================================
 export const DEFAULT_GEMINI_FALLBACK_MODELS = [
-  'gemini-3.8-flash',
-  'gemini-flash-latest',
-  'gemini-3.1-flash-lite'
+  'gemini-helium',
+  'gemini-3.5-flash-lite',
+  'gemini-4-hydrogen'
 ];
+
+export const ULTRA_FAST_GEMINI_MODELS = [
+  'gemini-3.5-flash-lite',
+  'gemini-helium',
+  'gemini-4-hydrogen'
+];
+
+const geminiClientPool = new Map<string, GoogleGenAI>();
+let stickyHealthyTextModel: { model: string; expiresAt: number } | null = null;
+const brokenModelCooldown = new Map<string, number>();
+
+// Short-TTL bounded in-memory cache for identical deterministic AI requests (e.g. repeated checks/autocompletes)
+const aiResponseCache = new Map<string, { value: any; expiresAt: number }>();
+export function getCachedAiResult<T = any>(cacheKey: string): T | null {
+  const entry = aiResponseCache.get(cacheKey);
+  if (!entry) return null;
+  if (entry.expiresAt <= Date.now()) {
+    aiResponseCache.delete(cacheKey);
+    return null;
+  }
+  return entry.value as T;
+}
+export function setCachedAiResult(cacheKey: string, value: any, ttlMs = 120000): void {
+  if (aiResponseCache.size >= 80) {
+    const firstKey = aiResponseCache.keys().next().value;
+    if (firstKey) aiResponseCache.delete(firstKey);
+  }
+  aiResponseCache.set(cacheKey, { value, expiresAt: Date.now() + ttlMs });
+}
+
+export function parseAiJsonResponse<T = any>(rawText: string | undefined | null, fallback: T): T {
+  if (!rawText || typeof rawText !== 'string') return fallback;
+  const cleaned = rawText.replace(/^\s*```(?:json)?\s*/i, '').replace(/\s*```\s*$/i, '').trim();
+  if (!cleaned) return fallback;
+  try {
+    return JSON.parse(cleaned) as T;
+  } catch {
+    const objMatch = cleaned.match(/\{[\s\S]*\}/);
+    if (objMatch) {
+      try {
+        return JSON.parse(objMatch[0]) as T;
+      } catch {}
+    }
+    return fallback;
+  }
+}
+
+export function scoreRelevanceForPrompt(queryText: string, itemText: string): number {
+  const q = (queryText || '').toLowerCase().trim();
+  const item = (itemText || '').toLowerCase();
+  if (!q || !item) return 0;
+  let score = 0;
+  const tokens = q.split(/[\s,./()[\]{}"'|:;!?-]+/).filter((t) => t.length >= 2).slice(0, 14);
+  for (const tok of tokens) {
+    if (item.includes(tok)) {
+      score += tok.length >= 4 ? 3 : 1;
+    }
+  }
+  return score;
+}
 
 export function formatGeminiErrorMessage(err: any): string {
   if (!err) return 'เกิดข้อผิดพลาดในการประมวลผลด้วย AI กรุณาลองใหม่อีกครั้ง';
@@ -114,21 +174,53 @@ export function formatGeminiErrorMessage(err: any): string {
   return cleaned || 'การเชื่อมต่อกับระบบ AI ขัดข้องชั่วคราว กรุณากดลองใหม่อีกครั้ง';
 }
 
-export function getGeminiClient(apiKey: string, req?: express.Request): GoogleGenAI {
+export function getGeminiClient(apiKey: string, _req?: express.Request): GoogleGenAI {
   if (!apiKey || apiKey === 'undefined' || apiKey === 'null') {
     throw new Error('GEMINI_API_KEY is missing or invalid. Please configure it in Settings > Secrets.');
   }
 
-  const headers: Record<string, string> = {
-    'User-Agent': 'aistudio-build'
-  };
+  const cleanKey = apiKey.trim();
+  const cached = geminiClientPool.get(cleanKey);
+  if (cached) {
+    return cached;
+  }
 
-  return new GoogleGenAI({
-    apiKey: apiKey.trim(),
+  const client = new GoogleGenAI({
+    apiKey: cleanKey,
     httpOptions: {
-      headers
+      timeout: 28000,
+      headers: {
+        'User-Agent': 'aistudio-build'
+      }
     }
   });
+  if (geminiClientPool.size > 20) {
+    geminiClientPool.clear();
+  }
+  geminiClientPool.set(cleanKey, client);
+  return client;
+}
+
+function buildOptimizedConfigForModel(
+  modelName: string,
+  baseConfig: any,
+  speedMode: 'ultra-fast' | 'fast' | 'balanced',
+  skipThinkingTune: boolean
+): any {
+  const cfg = baseConfig ? { ...baseConfig } : {};
+  if (skipThinkingTune || cfg.thinkingConfig !== undefined) {
+    return cfg;
+  }
+
+  if (modelName.includes('gemini-4-')) {
+    // gemini-4-* text models support LOW / MEDIUM / HIGH (MINIMAL returns 400)
+    cfg.thinkingConfig = { thinkingLevel: 'LOW' };
+  } else if (modelName.includes('gemini-helium') || modelName.includes('gemini-3.5-flash-lite')) {
+    cfg.thinkingConfig = { thinkingLevel: speedMode === 'balanced' ? 'LOW' : 'MINIMAL' };
+  } else if (modelName.includes('flash-latest') || modelName.includes('gemini-2.5')) {
+    cfg.thinkingConfig = { thinkingBudget: speedMode === 'balanced' ? 512 : 0 };
+  }
+  return cfg;
 }
 
 export async function callGeminiWithFallback(options: {
@@ -138,53 +230,133 @@ export async function callGeminiWithFallback(options: {
   models?: string[];
   maxRetriesPerModel?: number;
   initialDelayMs?: number;
+  speedMode?: 'ultra-fast' | 'fast' | 'balanced';
+  includeDefaultTextFallbacks?: boolean;
 }): Promise<{ response: any; usedModel: string }> {
+  const speedMode = options.speedMode || 'fast';
+  const includeTextFallbacks = options.includeDefaultTextFallbacks !== false;
+  const defaultList = speedMode === 'ultra-fast' ? ULTRA_FAST_GEMINI_MODELS : DEFAULT_GEMINI_FALLBACK_MODELS;
   const inputModels = options.models && options.models.length > 0 ? options.models : [];
-  const modelCandidateSet = new Set([...inputModels, ...DEFAULT_GEMINI_FALLBACK_MODELS]);
-  const models = Array.from(modelCandidateSet);
 
-  const maxRetries = options.maxRetriesPerModel ?? 1;
-  const baseDelay = options.initialDelayMs ?? 800;
+  const rawCandidates = includeTextFallbacks
+    ? [...inputModels, ...defaultList]
+    : [...inputModels];
+
+  // Prioritize recently verified healthy model for instant zero-fallback execution
+  const now = Date.now();
+  if (
+    includeTextFallbacks &&
+    stickyHealthyTextModel &&
+    stickyHealthyTextModel.expiresAt > now &&
+    rawCandidates.includes(stickyHealthyTextModel.model)
+  ) {
+    rawCandidates.unshift(stickyHealthyTextModel.model);
+  }
+
+  const deduped = Array.from(new Set(rawCandidates));
+  const activeCandidates = deduped.filter((m) => (brokenModelCooldown.get(m) || 0) <= now);
+  const models = activeCandidates.length > 0 ? activeCandidates : deduped;
+
   let lastError: any = null;
+  const transientCandidates: string[] = [];
 
   for (let m = 0; m < models.length; m++) {
     const modelName = models[m];
-    for (let attempt = 0; attempt <= maxRetries; attempt++) {
-      try {
-        const response = await options.client.models.generateContent({
-          model: modelName,
-          contents: options.contents,
-          config: options.config
-        });
-        if (response && (response.text !== undefined || response.candidates?.length)) {
-          return { response, usedModel: modelName };
-        }
-      } catch (err: any) {
-        lastError = err;
-        const errText = String(err?.message || '') + ' ' + String(err?.status || '') + ' ' + (typeof err === 'object' ? JSON.stringify(err) : '');
-        const isTransient = errText.includes('503') ||
-                            errText.includes('429') ||
-                            errText.includes('overloaded') ||
-                            errText.includes('UNAVAILABLE') ||
-                            errText.includes('RESOURCE_EXHAUSTED') ||
-                            errText.includes('quota') ||
-                            errText.includes('rate limit') ||
-                            errText.includes('high traffic') ||
-                            err?.status === 503 ||
-                            err?.status === 429;
+    try {
+      const tunedConfig = includeTextFallbacks
+        ? buildOptimizedConfigForModel(modelName, options.config, speedMode, false)
+        : options.config;
 
-        if (isTransient && attempt < maxRetries) {
-          const delay = baseDelay * Math.pow(2, attempt) + Math.floor(Math.random() * 300);
-          await new Promise(r => setTimeout(r, delay));
-          continue;
+      const response = await options.client.models.generateContent({
+        model: modelName,
+        contents: options.contents,
+        config: tunedConfig
+      });
+      if (response && (response.text !== undefined || response.candidates?.length)) {
+        if (includeTextFallbacks) {
+          stickyHealthyTextModel = { model: modelName, expiresAt: Date.now() + 10 * 60 * 1000 };
         }
-
-        // When switching to the next candidate model after a rate limit/quota hit, pause briefly
-        if (m < models.length - 1) {
-          await new Promise(r => setTimeout(r, 600));
-        }
-        break;
+        return { response, usedModel: modelName };
       }
+    } catch (err: any) {
+      lastError = err;
+      const errText = (
+        String(err?.message || '') + ' ' + String(err?.status || '') + ' ' +
+        (typeof err === 'object' ? JSON.stringify(err) : '')
+      ).toLowerCase();
+
+      // If thinkingConfig isn't supported by a custom model, retry once immediately without it
+      if (
+        includeTextFallbacks &&
+        errText.includes('400') &&
+        (errText.includes('thinking') || errText.includes('invalid_argument'))
+      ) {
+        try {
+          const response = await options.client.models.generateContent({
+            model: modelName,
+            contents: options.contents,
+            config: options.config
+          });
+          if (response && (response.text !== undefined || response.candidates?.length)) {
+            stickyHealthyTextModel = { model: modelName, expiresAt: Date.now() + 10 * 60 * 1000 };
+            return { response, usedModel: modelName };
+          }
+        } catch (retryErr: any) {
+          lastError = retryErr;
+        }
+      }
+
+      // If model doesn't exist (404), put on 15-min cooldown and fail over IMMEDIATELY (0ms)
+      if (errText.includes('404') || errText.includes('not_found') || (errText.includes('not found') && errText.includes('model'))) {
+        brokenModelCooldown.set(modelName, Date.now() + 15 * 60 * 1000);
+        if (stickyHealthyTextModel?.model === modelName) stickyHealthyTextModel = null;
+        continue;
+      }
+
+      const isTransient =
+        errText.includes('503') ||
+        errText.includes('429') ||
+        errText.includes('overloaded') ||
+        errText.includes('unavailable') ||
+        errText.includes('resource_exhausted') ||
+        errText.includes('quota') ||
+        errText.includes('rate limit') ||
+        errText.includes('high traffic') ||
+        errText.includes('timeout') ||
+        err?.status === 503 ||
+        err?.status === 429;
+
+      if (isTransient) {
+        transientCandidates.push(modelName);
+        if (stickyHealthyTextModel?.model === modelName) stickyHealthyTextModel = null;
+      }
+      // Fail over to the next model immediately without wasting 600ms
+    }
+  }
+
+  // Only if all models experienced transient 429/503, do one quick retry on the first transient candidate
+  const extraRetries = options.maxRetriesPerModel ?? 1;
+  if (extraRetries > 0 && transientCandidates.length > 0) {
+    const retryDelay = Math.min(options.initialDelayMs ?? 350, 500);
+    await new Promise((r) => setTimeout(r, retryDelay));
+    const retryModel = transientCandidates[0];
+    try {
+      const tunedConfig = includeTextFallbacks
+        ? buildOptimizedConfigForModel(retryModel, options.config, speedMode, false)
+        : options.config;
+      const response = await options.client.models.generateContent({
+        model: retryModel,
+        contents: options.contents,
+        config: tunedConfig
+      });
+      if (response && (response.text !== undefined || response.candidates?.length)) {
+        if (includeTextFallbacks) {
+          stickyHealthyTextModel = { model: retryModel, expiresAt: Date.now() + 10 * 60 * 1000 };
+        }
+        return { response, usedModel: retryModel };
+      }
+    } catch (retryErr: any) {
+      lastError = retryErr;
     }
   }
 
@@ -1717,7 +1889,7 @@ app.post('/api/ai/remove-background', async (req, res) => {
 
     const ai = getGeminiClient(apiKey, req);
 
-    const modelsToTry = ['gemini-3.1-flash-lite-image', 'gemini-3.1-flash-image'];
+    const modelsToTry = ['gemini-3.1-flash-lite-image', 'gemini-nano-banana-3'];
 
     const { response } = await callGeminiWithFallback({
       client: ai,
@@ -1735,6 +1907,8 @@ app.post('/api/ai/remove-background', async (req, res) => {
         ],
       },
       models: modelsToTry,
+      includeDefaultTextFallbacks: false,
+      maxRetriesPerModel: 0
     });
     
     let resultImageBase64: string | null = null;
@@ -9934,6 +10108,7 @@ app.post("/api/digital-signatures/verify-file", upload.single('file'), async (re
 
           const { response: result } = await callGeminiWithFallback({
             client,
+            speedMode: 'fast',
             contents: [
               {
                 inlineData: {
@@ -9958,8 +10133,7 @@ app.post("/api/digital-signatures/verify-file", upload.single('file'), async (re
             config: { responseMimeType: 'application/json' }
           });
           
-          const aiText = result.text || '';
-          aiAnalysis = JSON.parse(aiText);
+          aiAnalysis = parseAiJsonResponse<any>(result.text, null);
         }
       } catch (e: any) {
         console.warn('AI validation skipped or failed:', e.message);
@@ -10701,9 +10875,9 @@ app.get("/api/system/health", async (req, res) => {
         counts
       },
       aiEngine: {
-        sdk: '@google/genai (v0.1.1+)',
-        primaryModel: 'gemini-3.1-flash-lite',
-        fallbackModels: ['gemini-flash-latest', 'gemini-3.8-flash'],
+        sdk: '@google/genai',
+        primaryModel: DEFAULT_GEMINI_FALLBACK_MODELS[0],
+        fallbackModels: DEFAULT_GEMINI_FALLBACK_MODELS.slice(1),
         apiKeyConfigured: geminiApiKeyActive
       },
       security: {
@@ -10776,10 +10950,10 @@ app.post("/api/system/test-ai", async (req, res) => {
     const client = getGeminiClient(keyInfo.apiKey, req);
     const { response, usedModel } = await callGeminiWithFallback({
       client,
+      speedMode: 'ultra-fast',
       contents: [{ text: 'สวัสดี! ช่วยตอบสั้นๆ 1-3 คำว่า "ระบบพร้อมใช้งาน"' }],
-      models: ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.1-flash-lite'],
       maxRetriesPerModel: 1,
-      initialDelayMs: 600
+      initialDelayMs: 300
     });
 
     const latencyMs = Date.now() - start;
@@ -15039,16 +15213,16 @@ app.post('/api/documents/:id/ai-stamp-layout', async (req, res) => {
 
         const { response } = await callGeminiWithFallback({
           client,
+          speedMode: 'fast',
           contents: contentsPayload,
           config: {
             responseMimeType: 'application/json'
-          },
-          models: ['gemini-3.1-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash']
+          }
         });
 
         if (response && response.text) {
-          try {
-            const parsed = JSON.parse(response.text.trim());
+          const parsed = parseAiJsonResponse<any>(response.text, null);
+          if (parsed) {
             if (parsed.recommendedSpotId) recommendedSpotId = parsed.recommendedSpotId;
             if (parsed.density) density = parsed.density;
             if (parsed.optimalSize && !qrSizePreference) baseOptimalSize = Number(parsed.optimalSize);
@@ -15069,7 +15243,7 @@ app.post('/api/documents/:id/ai-stamp-layout', async (req, res) => {
                 pdfX: Number(z.left) || 0
               }));
             }
-          } catch (jsonErr) {
+          } else {
             console.warn('Could not parse Gemini JSON response, using text fallback:', response.text);
           }
         }
@@ -17544,9 +17718,9 @@ ${hint ? 'คำแนะนำเพิ่มเติมจากผู้ใ�
 
     const client = getGeminiClient(apiKey, req);
 
-    // Multi-tier Fallback: gemini-3.1-flash-lite -> gemini-flash-latest -> gemini-3.8-flash with Exponential Backoff
     const { response, usedModel } = await callGeminiWithFallback({
       client,
+      speedMode: 'fast',
       contents: [
         {
           inlineData: {
@@ -17608,12 +17782,7 @@ ${hint ? 'คำแนะนำเพิ่มเติมจากผู้ใ�
     });
 
     const text = response.text || '';
-    let parsedJson: any = {};
-    try {
-      parsedJson = JSON.parse(text);
-    } catch {
-      parsedJson = { rawText: text, subject: 'เอกสารจากการสแกน' };
-    }
+    const parsedJson = parseAiJsonResponse<any>(text, { rawText: text, subject: 'เอกสารจากการสแกน' });
 
     return res.json({ success: true, result: parsedJson, usedModel });
   } catch (err: any) {
@@ -17633,30 +17802,34 @@ app.post('/api/ai/detect-cross-references', async (req, res) => {
 
     const apiKey = await getAppGeminiApiKey(req.body.apiKey);
 
-    // Fetch existing documents from database for historical comparison
+    // Reuse cached documents when fresh, or query bounded recent documents per table
     let allDocs: any[] = [];
-    try {
-      const query = `
-        SELECT id, 'inbox' AS type, docNumber, receiveNumber, year, date, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content FROM inbox_documents
-        UNION ALL
-        SELECT id, 'outbox' AS type, docNumber, receiveNumber, year, date, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content FROM outbox_documents
-        UNION ALL
-        SELECT id, 'outbox' AS type, docNumber, receiveNumber, year, date, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content FROM circular_documents
-        UNION ALL
-        SELECT id, 'internal' AS type, docNumber, receiveNumber, year, date, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content FROM internal_documents
-        UNION ALL
-        SELECT id, 'admin' AS type, docNumber, NULL AS receiveNumber, year, date, title, 'สำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง' AS \`from\`, 'ทุกฝ่ายงาน / ประชาชน' AS \`to\`, department, assignee, note, content FROM admin_documents
-      `;
-      const [rows]: any = await pool.query(query);
-      allDocs = rows || [];
-    } catch (e) {
-      allDocs = [
-        ...(localDb.inbox_documents || []),
-        ...(localDb.outbox_documents || []),
-        ...(localDb.circular_documents || []),
-        ...(localDb.internal_documents || []),
-        ...(localDb.admin_documents || [])
-      ];
+    if (rawDocumentsCache && rawDocumentsCache.expiry > Date.now() && Array.isArray(rawDocumentsCache.rows)) {
+      allDocs = rawDocumentsCache.rows;
+    } else {
+      try {
+        const query = `
+          (SELECT id, 'inbox' AS type, docNumber, receiveNumber, year, date, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note FROM inbox_documents ORDER BY id DESC LIMIT 40)
+          UNION ALL
+          (SELECT id, 'outbox' AS type, docNumber, receiveNumber, year, date, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note FROM outbox_documents ORDER BY id DESC LIMIT 40)
+          UNION ALL
+          (SELECT id, 'outbox' AS type, docNumber, receiveNumber, year, date, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note FROM circular_documents ORDER BY id DESC LIMIT 40)
+          UNION ALL
+          (SELECT id, 'internal' AS type, docNumber, receiveNumber, year, date, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note FROM internal_documents ORDER BY id DESC LIMIT 40)
+          UNION ALL
+          (SELECT id, 'admin' AS type, docNumber, NULL AS receiveNumber, year, date, title, 'สำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง' AS \`from\`, 'ทุกฝ่ายงาน / ประชาชน' AS \`to\`, department, assignee, note FROM admin_documents ORDER BY id DESC LIMIT 40)
+        `;
+        const [rows]: any = await pool.query(query);
+        allDocs = rows || [];
+      } catch (e) {
+        allDocs = [
+          ...(localDb.inbox_documents || []).slice(-40),
+          ...(localDb.outbox_documents || []).slice(-40),
+          ...(localDb.circular_documents || []).slice(-40),
+          ...(localDb.internal_documents || []).slice(-40),
+          ...(localDb.admin_documents || []).slice(-40)
+        ];
+      }
     }
 
     // Filter out current document if editing
@@ -17678,21 +17851,38 @@ app.post('/api/ai/detect-cross-references', async (req, res) => {
       });
     }
 
-    // Prepare clean candidate entries for Gemini prompt context
-    const candidates = allDocs.slice(0, 60).map((d: any) => ({
+    const querySignature = `${doc.docNumber || ''} ${doc.title || doc.subject || ''} ${doc.ref || ''} ${doc.from || ''}`;
+    // Rank and limit to top 20 most relevant compact candidates to keep AI latency under 1-2s
+    const scoredCandidates = allDocs
+      .map((d: any) => {
+        const cNum = d.docNumber || d.receiveNumber || '';
+        const textBlob = `${cNum} ${d.title || ''} ${d.from || d.fromDept || ''} ${d.note || ''}`;
+        const rel = scoreRelevanceForPrompt(querySignature, textBlob);
+        return { d, rel };
+      })
+      .sort((a, b) => b.rel - a.rel);
+
+    const hasAnyOverlap = scoredCandidates.some((x) => x.rel > 0) || Boolean(doc.ref && String(doc.ref).trim().length > 2);
+    const candidates = scoredCandidates.slice(0, 20).map(({ d }) => ({
       id: d.id,
       type: d.type || 'inbox',
       docNumber: d.docNumber || d.receiveNumber || '',
       year: d.year || '',
       date: d.date || '',
-      title: d.title || '',
+      title: (d.title || '').substring(0, 140),
       from: d.from || d.fromDept || '',
       to: d.to || d.toDept || '',
-      note: (d.note || d.content || '').substring(0, 250)
+      note: (d.note || d.content || '').substring(0, 120)
     }));
 
-    if (!apiKey) {
-      // Fallback smart algorithmic search if no API Key
+    const xrefCacheKey = `xref:${excludeId || ''}:${doc.docNumber || ''}:${(doc.title || doc.subject || '').slice(0, 80)}:${doc.ref || ''}:${candidates.length}`;
+    const cachedXref = getCachedAiResult(xrefCacheKey);
+    if (cachedXref) {
+      return res.json({ success: true, result: cachedXref, cached: true });
+    }
+
+    if (!apiKey || !hasAnyOverlap) {
+      // Fast algorithmic check when no API key or zero keyword overlap
       const targetTitle = (doc.title || doc.subject || '').toLowerCase();
       const targetDocNum = (doc.docNumber || '').toLowerCase();
       const targetRef = (doc.ref || '').toLowerCase();
@@ -17744,121 +17934,77 @@ app.post('/api/ai/detect-cross-references', async (req, res) => {
         }
       }
 
-      return res.json({
-        success: true,
-        result: {
-          hasDuplicates: isDup,
-          duplicateSummary: isDup ? 'พบหนังสือที่มีเลขที่หรือเรื่องซ้ำกับในระบบ' : 'ไม่พบหนังสือซ้ำ',
-          hasReferences: matched.length > 0,
-          referenceSummary: matched.length > 0 ? `พบหนังสือเดิมที่เกี่ยวข้อง ${matched.length} ฉบับ` : 'ไม่พบหนังสือเดิมที่เกี่ยวข้อง',
-          detectedItems: matched
-        }
-      });
+      const fastResult = {
+        hasDuplicates: isDup,
+        duplicateSummary: isDup ? 'พบหนังสือที่มีเลขที่หรือเรื่องซ้ำกับในระบบ' : 'ไม่พบหนังสือซ้ำ',
+        hasReferences: matched.length > 0,
+        referenceSummary: matched.length > 0 ? `พบหนังสือเดิมที่เกี่ยวข้อง ${matched.length} ฉบับ` : 'ไม่พบหนังสือเดิมที่เกี่ยวข้อง',
+        detectedItems: matched
+      };
+      setCachedAiResult(xrefCacheKey, fastResult, 60000);
+      return res.json({ success: true, result: fastResult });
     }
 
-    const systemPrompt = `คุณคือระบบปัญญาประดิษฐ์ตรวจจับหนังสือซ้ำและเชื่อมโยงบริบทสำหรับระบบสารบรรณอิเล็กทรอนิกส์ (EDMS AI Duplicate & Cross-Reference Detector)
-วิเคราะห์หนังสือฉบับใหม่/กำหนด เปรียบเทียบกับรายการหนังสือย้อนหลังในอดีตทั้งหมดในระบบเพื่อ:
-1. ตรวจหาหนังสือซ้ำ (Duplicate) (เช่น เลขหนังสือซ้ำ, เรื่องและผู้ส่งเดียวกัน)
-2. ตรวจการเชื่อมโยงบริบท/หนังสือเดิมที่เกี่ยวข้อง (Cross-References):
-   - มีการระบุ 'อ้างถึง' เลขหนังสือเดิมฉบับใดในอดีต
-   - เป็นเรื่องติดตาม/สืบเนื่อง เช่น ติดตามรายงาน, หนังสือตอบรับ, รายงานผลโครงการเดิม
-   - เป็นโครงการ/เรื่อง/งานเดียวกันกับปีก่อนๆ หรือรอบเวลาที่แล้ว (เช่น โครงการอบรมประจำปี)
-3. ให้คำอธิบายเหตุผลเป็นภาษาไทยอย่างชัดเจน เข้าใจง่าย มีประโยชน์ต่อเจ้าหน้าที่สารบรรณ`;
+    const systemPrompt = `คุณคือระบบตรวจจับหนังสือซ้ำและเชื่อมโยงบริบทสารบรรณ (EDMS AI Duplicate & Cross-Reference Detector)
+วิเคราะห์หนังสือที่กำลังตรวจสอบ เปรียบเทียบกับรายการหนังสือย้อนหลังเพื่อหา:
+1. หนังสือซ้ำ (Duplicate: เลขหนังสือซ้ำ, เรื่องและผู้ส่งเดียวกัน)
+2. หนังสืออ้างถึง/เรื่องสืบเนื่อง/โครงการเดียวกัน (Cross-References)
+ให้คำอธิบายเหตุผลภาษาไทยกระชับ ชัดเจน`;
 
-    const userPrompt = `
-หนังสือฉบับที่กำลังสแกน/ตรวจสอบ:
-- ID: ${doc.id || 'new'}
-- เลขที่หนังสือ: ${doc.docNumber || '-'}
-- เรื่อง: ${doc.title || doc.subject || '-'}
-- จาก (ผู้ส่ง): ${doc.from || '-'}
-- ถึง (ผู้รับ): ${doc.to || '-'}
-- ลงวันที่: ${doc.date || '-'}
-- อ้างถึง: ${doc.ref || '-'}
-- เนื้อหา/สรุป: ${doc.body || doc.content || doc.rawText || doc.note || '-'}
+    const userPrompt = `หนังสือที่ตรวจสอบ:
+ID: ${doc.id || 'new'} | เลขที่: ${doc.docNumber || '-'} | เรื่อง: ${doc.title || doc.subject || '-'} | จาก: ${doc.from || '-'} | ถึง: ${doc.to || '-'} | วันที่: ${doc.date || '-'} | อ้างถึง: ${doc.ref || '-'} | เนื้อหา: ${(doc.body || doc.content || doc.rawText || doc.note || '-').substring(0, 500)}
 
-รายการประวัติหนังสือในระบบ (${candidates.length} รายการ):
-${JSON.stringify(candidates, null, 2)}
+ประวัติหนังสือที่เกี่ยวข้อง (${candidates.length} รายการ):
+${JSON.stringify(candidates)}`;
 
-ให้ตอบในรูปแบบ JSON ตาม Schema นี้เท่านั้น:
-{
-  "hasDuplicates": true/false,
-  "duplicateSummary": "ข้อความสรุปการตรวจพบหนังสือซ้ำ หรือ ''",
-  "hasReferences": true/false,
-  "referenceSummary": "ข้อความสรุปหนังสือเดิม/บริบทเชื่อมโยงที่พบ หรือ ''",
-  "detectedItems": [
-    {
-      "docId": "ID ของเอกสารเดิมในระบบที่สแกนพบ",
-      "docNumber": "เลขที่หนังสือเดิม",
-      "title": "เรื่องหนังสือเดิม",
-      "date": "วันที่หนังสือเดิม",
-      "from": "ผู้ส่งเดิม",
-      "type": "ประเภทหนังสือเดิม",
-      "relationType": "duplicate | direct_ref | followup | same_project | related",
-      "relationLabel": "หนังสือซ้ำ | อ้างถึงตรงๆ | เรื่องสืบเนื่อง/ติดตาม | โครงการ/เรื่องเดียวกัน | บริบทเกี่ยวข้อง",
-      "similarityScore": 95,
-      "reason": "เหตุผลเป็นภาษาไทย เช่น 'หนังสือฉบับนี้อ้างถึงการขออนุมัติจัดโครงการอบรมเมื่อปี 2568'",
-      "actionSuggestion": "คลิกดูเอกสารเดิมเพื่อแนบเสนอคู่กัน"
-    }
-  ]
-}`;
-
-    const modelsToTry = DEFAULT_GEMINI_FALLBACK_MODELS;
-    let response: any = null;
-
-    if (apiKey) {
+    try {
       const client = getGeminiClient(apiKey, req);
-      for (const modelName of modelsToTry) {
-        try {
-          response = await client.models.generateContent({
-            model: modelName,
-            contents: [{ text: userPrompt }],
-            config: {
-              systemInstruction: systemPrompt,
-              responseMimeType: 'application/json',
-              responseSchema: {
-                type: Type.OBJECT,
-                properties: {
-                  hasDuplicates: { type: Type.BOOLEAN },
-                  duplicateSummary: { type: Type.STRING },
-                  hasReferences: { type: Type.BOOLEAN },
-                  referenceSummary: { type: Type.STRING },
-                  detectedItems: {
-                    type: Type.ARRAY,
-                    items: {
-                      type: Type.OBJECT,
-                      properties: {
-                        docId: { type: Type.STRING },
-                        docNumber: { type: Type.STRING },
-                        title: { type: Type.STRING },
-                        date: { type: Type.STRING },
-                        from: { type: Type.STRING },
-                        type: { type: Type.STRING },
-                        relationType: { type: Type.STRING },
-                        relationLabel: { type: Type.STRING },
-                        similarityScore: { type: Type.INTEGER },
-                        reason: { type: Type.STRING },
-                        actionSuggestion: { type: Type.STRING }
-                      }
-                    }
+      const { response } = await callGeminiWithFallback({
+        client,
+        speedMode: 'ultra-fast',
+        maxRetriesPerModel: 0,
+        contents: [{ text: userPrompt }],
+        config: {
+          systemInstruction: systemPrompt,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              hasDuplicates: { type: Type.BOOLEAN },
+              duplicateSummary: { type: Type.STRING },
+              hasReferences: { type: Type.BOOLEAN },
+              referenceSummary: { type: Type.STRING },
+              detectedItems: {
+                type: Type.ARRAY,
+                items: {
+                  type: Type.OBJECT,
+                  properties: {
+                    docId: { type: Type.STRING },
+                    docNumber: { type: Type.STRING },
+                    title: { type: Type.STRING },
+                    date: { type: Type.STRING },
+                    from: { type: Type.STRING },
+                    type: { type: Type.STRING },
+                    relationType: { type: Type.STRING },
+                    relationLabel: { type: Type.STRING },
+                    similarityScore: { type: Type.INTEGER },
+                    reason: { type: Type.STRING },
+                    actionSuggestion: { type: Type.STRING }
                   }
                 }
               }
             }
-          });
-          if (response) break;
-        } catch (err: any) {
-          // silently continue to next model or fallback
+          }
         }
-      }
-    }
+      });
 
-    if (response && response.text) {
-      try {
-        const parsedJson = JSON.parse(response.text);
+      const parsedJson = parseAiJsonResponse<any>(response?.text, null);
+      if (parsedJson) {
+        setCachedAiResult(xrefCacheKey, parsedJson, 90000);
         return res.json({ success: true, result: parsedJson });
-      } catch (e) {
-        // Fallback if JSON parse fails
       }
+    } catch {
+      // Fall back to algorithmic detection below
     }
 
     // Fallback algorithmic detection if Gemini API fails or key is missing
@@ -17982,112 +18128,98 @@ ${body || '-'}
 - ผู้ลงนาม: ${signer || '-'}
 - ตำแหน่งผู้ลงนาม: ${signerPos || '-'}`;
 
-    const modelsToTry = DEFAULT_GEMINI_FALLBACK_MODELS;
-    let auditResponse: any = null;
+    const auditCacheKey = `audit:${docType || ''}:${docNum || ''}:${subject || ''}:${(body || '').slice(0, 400)}:${(body || '').length}`;
+    const cachedAudit = getCachedAiResult(auditCacheKey);
+    if (cachedAudit) {
+      return res.json({ success: true, result: cachedAudit, cached: true });
+    }
 
-    try {
-      const client = getGeminiClient(apiKey, req);
-      for (const modelName of modelsToTry) {
-        try {
-          const resp = await client.models.generateContent({
-            model: modelName,
-            contents: [{ text: userPrompt }],
-            config: {
-              systemInstruction: systemPrompt,
-              responseMimeType: 'application/json',
-              responseSchema: {
+    const client = getGeminiClient(apiKey, req);
+    const { response } = await callGeminiWithFallback({
+      client,
+      speedMode: 'ultra-fast',
+      contents: [{ text: userPrompt }],
+      config: {
+        systemInstruction: systemPrompt,
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            overallScore: { type: Type.INTEGER },
+            spellingIssues: {
+              type: Type.ARRAY,
+              items: {
                 type: Type.OBJECT,
                 properties: {
-                  overallScore: { type: Type.INTEGER },
-                  spellingIssues: {
-                    type: Type.ARRAY,
-                    items: {
-                      type: Type.OBJECT,
-                      properties: {
-                        word: { type: Type.STRING },
-                        suggested: { type: Type.STRING },
-                        context: { type: Type.STRING },
-                        reason: { type: Type.STRING }
-                      },
-                      required: ['word', 'suggested', 'reason']
-                    }
-                  },
-                  formatIssues: {
-                    type: Type.ARRAY,
-                    items: {
-                      type: Type.OBJECT,
-                      properties: {
-                        issue: { type: Type.STRING },
-                        suggestion: { type: Type.STRING },
-                        severity: { type: Type.STRING } // 'warning', 'error', 'info'
-                      },
-                      required: ['issue', 'suggestion', 'severity']
-                    }
-                  },
-                  royalVocabularyIssues: {
-                    type: Type.ARRAY,
-                    items: {
-                      type: Type.OBJECT,
-                      properties: {
-                        issue: { type: Type.STRING },
-                        suggestion: { type: Type.STRING },
-                        reason: { type: Type.STRING }
-                      },
-                      required: ['issue', 'suggestion', 'reason']
-                    }
-                  },
-                  completenessIssues: {
-                    type: Type.ARRAY,
-                    items: {
-                      type: Type.OBJECT,
-                      properties: {
-                        component: { type: Type.STRING },
-                        status: { type: Type.STRING }, // 'missing', 'incomplete', 'ok'
-                        description: { type: Type.STRING },
-                        suggestion: { type: Type.STRING }
-                      },
-                      required: ['component', 'status', 'description']
-                    }
-                  },
-                  closingSuggestion: {
-                    type: Type.OBJECT,
-                    properties: {
-                      found: { type: Type.BOOLEAN },
-                      currentPhrase: { type: Type.STRING },
-                      suggestedPhrase: { type: Type.STRING },
-                      explanation: { type: Type.STRING }
-                    },
-                    required: ['found', 'explanation']
-                  },
-                  summary: { type: Type.STRING },
-                  improvedContent: { type: Type.STRING } // HTML body with spelling and closing phrase issues corrected or highlighted
+                  word: { type: Type.STRING },
+                  suggested: { type: Type.STRING },
+                  context: { type: Type.STRING },
+                  reason: { type: Type.STRING }
                 },
-                required: ['overallScore', 'spellingIssues', 'formatIssues', 'royalVocabularyIssues', 'completenessIssues', 'closingSuggestion', 'summary']
+                required: ['word', 'suggested', 'reason']
               }
-            }
-          });
-          if (resp && resp.text) {
-            auditResponse = resp.text;
-            break;
-          }
-        } catch (modelErr) {
-          // Try next model
+            },
+            formatIssues: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  issue: { type: Type.STRING },
+                  suggestion: { type: Type.STRING },
+                  severity: { type: Type.STRING }
+                },
+                required: ['issue', 'suggestion', 'severity']
+              }
+            },
+            royalVocabularyIssues: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  issue: { type: Type.STRING },
+                  suggestion: { type: Type.STRING },
+                  reason: { type: Type.STRING }
+                },
+                required: ['issue', 'suggestion', 'reason']
+              }
+            },
+            completenessIssues: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  component: { type: Type.STRING },
+                  status: { type: Type.STRING },
+                  description: { type: Type.STRING },
+                  suggestion: { type: Type.STRING }
+                },
+                required: ['component', 'status', 'description']
+              }
+            },
+            closingSuggestion: {
+              type: Type.OBJECT,
+              properties: {
+                found: { type: Type.BOOLEAN },
+                currentPhrase: { type: Type.STRING },
+                suggestedPhrase: { type: Type.STRING },
+                explanation: { type: Type.STRING }
+              },
+              required: ['found', 'explanation']
+            },
+            summary: { type: Type.STRING },
+            improvedContent: { type: Type.STRING }
+          },
+          required: ['overallScore', 'spellingIssues', 'formatIssues', 'royalVocabularyIssues', 'completenessIssues', 'closingSuggestion', 'summary']
         }
       }
-    } catch (e) {
-      // client error
-    }
+    });
 
-    if (auditResponse) {
-      try {
-        const parsedJson = JSON.parse(auditResponse);
-        return res.json({ success: true, result: parsedJson });
-      } catch (jsonErr) {
-        return res.status(500).json({ success: false, error: 'ไม่สามารถประมวลผลคำตอบ JSON จาก AI ได้' });
-      }
-    } else {
-      return res.status(500).json({ success: false, error: 'ไม่ได้รับผลลัพธ์การตรวจสอบจาก AI' });
+    const parsedJson = parseAiJsonResponse<any>(response?.text, null);
+    if (parsedJson) {
+      setCachedAiResult(auditCacheKey, parsedJson, 120000);
+      return res.json({ success: true, result: parsedJson });
     }
+    return res.status(500).json({ success: false, error: 'ไม่สามารถประมวลผลคำตอบ JSON จาก AI ได้' });
 
   } catch (err: any) {
     console.error('Error in AI document audit:', err);
@@ -18143,51 +18275,34 @@ app.post('/api/ai/draft-generate', async (req, res) => {
 - ข้อมูลเพิ่มเติม/รายละเอียด: ${details || '-'}
 - ระดับความเร่งด่วน: ${tone || 'ปกติ'}`;
 
-    const modelsToTry = DEFAULT_GEMINI_FALLBACK_MODELS;
-    let draftResponse: any = null;
-
     try {
       const client = getGeminiClient(apiKey, req);
-      for (const modelName of modelsToTry) {
-        try {
-          const resp = await client.models.generateContent({
-            model: modelName,
-            contents: [{ text: userPrompt }],
-            config: {
-              systemInstruction: systemPrompt,
-              responseMimeType: 'application/json',
-              responseSchema: {
-                type: Type.OBJECT,
-                properties: {
-                  subject: { type: Type.STRING },
-                  to: { type: Type.STRING },
-                  bodyHtml: { type: Type.STRING },
-                  closingWord: { type: Type.STRING },
-                  urgency: { type: Type.STRING },
-                  suggestedSignerPos: { type: Type.STRING }
-                },
-                required: ['subject', 'to', 'bodyHtml', 'closingWord']
-              }
-            }
-          });
-          if (resp && resp.text) {
-            draftResponse = resp.text;
-            break;
+      const { response } = await callGeminiWithFallback({
+        client,
+        speedMode: 'fast',
+        contents: [{ text: userPrompt }],
+        config: {
+          systemInstruction: systemPrompt,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              subject: { type: Type.STRING },
+              to: { type: Type.STRING },
+              bodyHtml: { type: Type.STRING },
+              closingWord: { type: Type.STRING },
+              urgency: { type: Type.STRING },
+              suggestedSignerPos: { type: Type.STRING }
+            },
+            required: ['subject', 'to', 'bodyHtml', 'closingWord']
           }
-        } catch (modelErr) {
-          // try next model
         }
-      }
-    } catch (e) {}
-
-    if (draftResponse) {
-      try {
-        const parsedJson = JSON.parse(draftResponse);
+      });
+      const parsedJson = parseAiJsonResponse<any>(response?.text, null);
+      if (parsedJson) {
         return res.json({ success: true, result: parsedJson });
-      } catch (jsonErr) {
-        return res.status(500).json({ success: false, error: 'ไม่สามารถประมวลผลคำตอบ JSON จาก AI ได้' });
       }
-    }
+    } catch {}
 
     const fallbackSubject = topic || 'ขอความอนุเคราะห์ประสานการปฏิบัติราชการ';
     return res.json({
@@ -18256,50 +18371,33 @@ app.post('/api/ai/order-generate', async (req, res) => {
 - คณะกรรมการ/บุคลากรที่เกี่ยวข้อง: ${personnelInfo || '-'}
 - อำนาจหน้าที่ที่ต้องการเน้น: ${customDuties || '-'}`;
 
-    const modelsToTry = DEFAULT_GEMINI_FALLBACK_MODELS;
-    let draftResponse: any = null;
-
     try {
       const client = getGeminiClient(apiKey, req);
-      for (const modelName of modelsToTry) {
-        try {
-          const resp = await client.models.generateContent({
-            model: modelName,
-            contents: [{ text: userPrompt }],
-            config: {
-              systemInstruction: systemPrompt,
-              responseMimeType: 'application/json',
-              responseSchema: {
-                type: Type.OBJECT,
-                properties: {
-                  subject: { type: Type.STRING },
-                  authority: { type: Type.STRING },
-                  background: { type: Type.STRING },
-                  duties: { type: Type.STRING },
-                  suggestedSignerPos: { type: Type.STRING }
-                },
-                required: ['subject', 'authority', 'background', 'duties']
-              }
-            }
-          });
-          if (resp && resp.text) {
-            draftResponse = resp.text;
-            break;
+      const { response } = await callGeminiWithFallback({
+        client,
+        speedMode: 'fast',
+        contents: [{ text: userPrompt }],
+        config: {
+          systemInstruction: systemPrompt,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              subject: { type: Type.STRING },
+              authority: { type: Type.STRING },
+              background: { type: Type.STRING },
+              duties: { type: Type.STRING },
+              suggestedSignerPos: { type: Type.STRING }
+            },
+            required: ['subject', 'authority', 'background', 'duties']
           }
-        } catch (modelErr) {
-          // try next model
         }
-      }
-    } catch (e) {}
-
-    if (draftResponse) {
-      try {
-        const parsedJson = JSON.parse(draftResponse);
+      });
+      const parsedJson = parseAiJsonResponse<any>(response?.text, null);
+      if (parsedJson) {
         return res.json({ success: true, result: parsedJson });
-      } catch (jsonErr) {
-        return res.status(500).json({ success: false, error: 'ไม่สามารถประมวลผลคำตอบ JSON จาก AI ได้' });
       }
-    }
+    } catch {}
 
     // Fallback if AI response empty
     return res.json({
@@ -18377,50 +18475,33 @@ app.post('/api/ai/speech-generate', async (req, res) => {
 - จำนวนผู้เข้าร่วม: ${participantsCount || '๑๐๐'} คน
 - สาระสำคัญ/วัตถุประสงค์ที่ต้องการเน้นย้ำ: ${keyPoints || 'บูรณาการความร่วมมือเพื่อความปลอดภัยของประชาชน'}`;
 
-    const modelsToTry = DEFAULT_GEMINI_FALLBACK_MODELS;
-    let draftResponse: any = null;
-
     try {
       const client = getGeminiClient(apiKey, req);
-      for (const modelName of modelsToTry) {
-        try {
-          const resp = await client.models.generateContent({
-            model: modelName,
-            contents: [{ text: userPrompt }],
-            config: {
-              systemInstruction: systemPrompt,
-              responseMimeType: 'application/json',
-              responseSchema: {
-                type: Type.OBJECT,
-                properties: {
-                  title: { type: Type.STRING },
-                  speechReportHtml: { type: Type.STRING },
-                  speechOpeningHtml: { type: Type.STRING },
-                  keyHighlights: { type: Type.STRING },
-                  closingRemark: { type: Type.STRING }
-                },
-                required: ['title', 'speechReportHtml', 'speechOpeningHtml']
-              }
-            }
-          });
-          if (resp && resp.text) {
-            draftResponse = resp.text;
-            break;
+      const { response } = await callGeminiWithFallback({
+        client,
+        speedMode: 'fast',
+        contents: [{ text: userPrompt }],
+        config: {
+          systemInstruction: systemPrompt,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              title: { type: Type.STRING },
+              speechReportHtml: { type: Type.STRING },
+              speechOpeningHtml: { type: Type.STRING },
+              keyHighlights: { type: Type.STRING },
+              closingRemark: { type: Type.STRING }
+            },
+            required: ['title', 'speechReportHtml', 'speechOpeningHtml']
           }
-        } catch (modelErr) {
-          // try next model
         }
-      }
-    } catch (e) {}
-
-    if (draftResponse) {
-      try {
-        const parsedJson = JSON.parse(draftResponse);
+      });
+      const parsedJson = parseAiJsonResponse<any>(response?.text, null);
+      if (parsedJson) {
         return res.json({ success: true, result: parsedJson });
-      } catch (jsonErr) {
-        return res.status(500).json({ success: false, error: 'ไม่สามารถประมวลผลคำตอบ JSON จาก AI ได้' });
       }
-    }
+    } catch {}
 
     // Fallback if AI response empty
     return res.json({
@@ -18538,6 +18619,7 @@ ${details}
     try {
       const { response } = await callGeminiWithFallback({
         client,
+        speedMode: 'fast',
         contents: userPrompt,
       });
       if (response && response.text) {
@@ -18594,45 +18676,40 @@ app.post('/api/ai/autocomplete', async (req, res) => {
 - ชื่อเรื่อง (Title): ${title || '-'}
 - รายละเอียด (Content): ${content || '-'}`;
 
+    const autoCacheKey = `autocomplete:${(title || '').slice(0, 120)}:${(content || '').slice(0, 200)}`;
+    const cachedAuto = getCachedAiResult(autoCacheKey);
+    if (cachedAuto) {
+      return res.json({ success: true, result: cachedAuto, cached: true });
+    }
+
     const client = getGeminiClient(apiKey, req);
-    const modelsToTry = DEFAULT_GEMINI_FALLBACK_MODELS;
-    let rawText = '';
-
-    for (const modelName of modelsToTry) {
-      try {
-        const resp = await client.models.generateContent({
-          model: modelName,
-          contents: [{ text: userPrompt }],
-          config: {
-            systemInstruction: systemPrompt,
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: Type.OBJECT,
-              properties: {
-                type: { type: Type.STRING, enum: ['inbox', 'outbox', 'admin'] },
-                category: { type: Type.STRING, enum: ['order', 'announcement', 'circular', 'general'] },
-                summary: { type: Type.STRING },
-                suggestedTo: { type: Type.STRING },
-                priority: { type: Type.STRING, enum: ['ปกติ', 'ด่วน', 'ด่วนมาก', 'ด่วนที่สุด'] }
-              },
-              required: ['type', 'category', 'summary', 'suggestedTo', 'priority']
-            }
-          }
-        });
-        if (resp && resp.text) {
-          rawText = resp.text;
-          break;
+    const { response } = await callGeminiWithFallback({
+      client,
+      speedMode: 'ultra-fast',
+      contents: [{ text: userPrompt }],
+      config: {
+        systemInstruction: systemPrompt,
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            type: { type: Type.STRING, enum: ['inbox', 'outbox', 'admin'] },
+            category: { type: Type.STRING, enum: ['order', 'announcement', 'circular', 'general'] },
+            summary: { type: Type.STRING },
+            suggestedTo: { type: Type.STRING },
+            priority: { type: Type.STRING, enum: ['ปกติ', 'ด่วน', 'ด่วนมาก', 'ด่วนที่สุด'] }
+          },
+          required: ['type', 'category', 'summary', 'suggestedTo', 'priority']
         }
-      } catch (mErr) {
-        console.warn(`Model ${modelName} failed for autocomplete, trying fallback...`);
       }
+    });
+
+    const parsed = parseAiJsonResponse<any>(response?.text, null);
+    if (!parsed) {
+      throw new Error('AI ไม่สามารถประมวลผลคำขอได้');
     }
 
-    if (!rawText) {
-      throw new Error('AI ทุกโมเดลไม่สามารถประมวลผลคำขอได้');
-    }
-
-    const parsed = JSON.parse(rawText);
+    setCachedAiResult(autoCacheKey, parsed, 120000);
     return res.json({
       success: true,
       result: parsed
@@ -18811,6 +18888,12 @@ app.post('/api/ai/auto-format-saraban', async (req, res) => {
 - เนื้อความเดิมที่ต้องการให้จัดหน้า:
 ${body || '-'}`;
 
+      const formatCacheKey = `saraban:${convertDigits}:${enforceThreeParts}:${fixSpacing}:${docNum || ''}:${(subject || '').slice(0, 80)}:${(body || '').slice(0, 300)}:${(body || '').length}`;
+      const cachedFormat = getCachedAiResult(formatCacheKey);
+      if (cachedFormat) {
+        return res.json({ success: true, result: cachedFormat, cached: true });
+      }
+
       let aiResult: any = null;
 
       try {
@@ -18818,6 +18901,8 @@ ${body || '-'}`;
         const generateTask = async () => {
           const { response } = await callGeminiWithFallback({
             client,
+            speedMode: 'ultra-fast',
+            maxRetriesPerModel: 0,
             contents: [{ text: userPrompt }],
             config: {
               systemInstruction: systemPrompt,
@@ -18846,19 +18931,17 @@ ${body || '-'}`;
             }
           });
 
-          if (response && response.text) {
-            return JSON.parse(response.text);
-          }
-          return null;
+          return parseAiJsonResponse<any>(response?.text, null);
         };
 
-        const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 12000));
+        const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 10000));
         aiResult = await Promise.race([generateTask(), timeoutPromise]);
       } catch (err) {
         console.error('Gemini auto-format execution failed, using local fallback:', err);
       }
 
       if (aiResult) {
+        setCachedAiResult(formatCacheKey, aiResult, 120000);
         return res.json({ success: true, result: aiResult });
       }
     }
@@ -19394,24 +19477,13 @@ ${d.resultQl}
 - ตอบเฉพาะโค้ด HTML เท่านั้น โดยไม่ต้องมีคำอธิบาย หรือ Markdown code fence (\`\`\`html) หุ้ม`;
 
     const client = getGeminiClient(apiKey, req);
-    const modelsToTry = DEFAULT_GEMINI_FALLBACK_MODELS;
-    let responseText = '';
+    const { response } = await callGeminiWithFallback({
+      client,
+      speedMode: 'fast',
+      contents: prompt
+    });
 
-    for (const modelName of modelsToTry) {
-      try {
-        const resp = await client.models.generateContent({
-          model: modelName,
-          contents: prompt
-        });
-        if (resp && resp.text) {
-          responseText = resp.text;
-          break;
-        }
-      } catch (err: any) {
-        console.warn(`Model ${modelName} failed:`, err.message);
-      }
-    }
-
+    const responseText = response?.text || '';
     if (!responseText) {
       throw new Error('ไม่สามารถสร้างสรุปโครงการผ่าน Gemini API ได้');
     }
@@ -20026,35 +20098,38 @@ app.post('/api/ai-assistant', async (req, res) => {
 
     const cleanPrompt = prompt.trim();
     
-    // 1. Fetch all active documents from DB for current context (if MySQL is online)
+    // 1. Reuse cached documents when fresh or fetch bounded recent documents (eliminates full-table scan)
     let documents: any[] = [];
     let urgentIncidents: any[] = [];
     if (typeof pool !== 'undefined' && isMysqlOnline) {
-      try {
-        const query = `
-          SELECT id, 'inbox' AS type, docNumber, receiveNumber, year, date, priority, secrecy, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content, registerDate, status FROM inbox_documents
-          UNION ALL
-          SELECT id, 'outbox' AS type, docNumber, receiveNumber, year, date, priority, secrecy, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content, registerDate, status FROM outbox_documents
-          UNION ALL
-          SELECT id, 'outbox' AS type, docNumber, receiveNumber, year, date, priority, secrecy, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content, registerDate, status FROM circular_documents
-          UNION ALL
-          SELECT id, 'internal' AS type, docNumber, receiveNumber, year, date, priority, secrecy, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content, registerDate, status FROM internal_documents
-          UNION ALL
-          SELECT id, 'admin' AS type, docNumber, NULL AS receiveNumber, year, date, 'ปกติ' AS priority, 'ปกติ' AS secrecy, title, 'สำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง' AS \`from\`, 'ทุกฝ่ายงาน / ประชาชน' AS \`to\`, department, assignee, note, content, registerDate, status FROM admin_documents
-        `;
-        const [rows]: any = await pool.query(query);
-        documents = rows || [];
-      } catch (dbErr) {
-        console.warn('AI Assistant DB query fallback:', dbErr);
+      if (rawDocumentsCache && rawDocumentsCache.expiry > Date.now() && Array.isArray(rawDocumentsCache.rows)) {
+        documents = rawDocumentsCache.rows;
+      } else {
+        try {
+          const query = `
+            (SELECT id, 'inbox' AS type, docNumber, receiveNumber, year, date, priority, secrecy, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content, registerDate, status FROM inbox_documents ORDER BY id DESC LIMIT 40)
+            UNION ALL
+            (SELECT id, 'outbox' AS type, docNumber, receiveNumber, year, date, priority, secrecy, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content, registerDate, status FROM outbox_documents ORDER BY id DESC LIMIT 40)
+            UNION ALL
+            (SELECT id, 'outbox' AS type, docNumber, receiveNumber, year, date, priority, secrecy, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content, registerDate, status FROM circular_documents ORDER BY id DESC LIMIT 40)
+            UNION ALL
+            (SELECT id, 'internal' AS type, docNumber, receiveNumber, year, date, priority, secrecy, title, fromDept AS \`from\`, toDept AS \`to\`, department, assignee, note, content, registerDate, status FROM internal_documents ORDER BY id DESC LIMIT 40)
+            UNION ALL
+            (SELECT id, 'admin' AS type, docNumber, NULL AS receiveNumber, year, date, 'ปกติ' AS priority, 'ปกติ' AS secrecy, title, 'สำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง' AS \`from\`, 'ทุกฝ่ายงาน / ประชาชน' AS \`to\`, department, assignee, note, content, registerDate, status FROM admin_documents ORDER BY id DESC LIMIT 40)
+          `;
+          const [rows]: any = await pool.query(query);
+          documents = rows || [];
+        } catch (dbErr) {
+          console.warn('AI Assistant DB query fallback:', dbErr);
+        }
       }
 
       try {
-        const [incRows]: any = await pool.query('SELECT * FROM urgent_incidents ORDER BY createdAt DESC LIMIT 50');
+        const [incRows]: any = await pool.query('SELECT id, docNumber, docDate, fromPerson, toPerson, incidentTypes, incidentTypeOther, severity, location, amphoe, tambon, startDate, startTime, affectedPeople, affectedHouseholds, injured, dead, missing, totalDamageCost, mitigation, proposals, reporterName, reporterPosition FROM urgent_incidents ORDER BY createdAt DESC LIMIT 25');
         urgentIncidents = (incRows || []).map((row: any) => ({
           ...row,
           incidentTypes: safeJsonParse(row.incidentTypes, []),
-          proposals: safeJsonParse(row.proposals, []),
-          damageImages: safeJsonParse(row.damageImages, [])
+          proposals: safeJsonParse(row.proposals, [])
         }));
       } catch (incDbErr) {
         console.warn('AI Assistant Urgent Incidents DB query fallback:', incDbErr);
@@ -20064,48 +20139,58 @@ app.post('/api/ai-assistant', async (req, res) => {
     // 2. Fetch Gemini API Key
     const apiKey = await getAppGeminiApiKey(req.body.apiKey);
 
-    const docsSummaryContext = documents.slice(0, 50).map(d => ({
+    // Rank docs & incidents by prompt relevance and serialize compactly (saves ~70% prompt tokens)
+    const rankedDocs = documents
+      .map((d) => ({
+        d,
+        score: scoreRelevanceForPrompt(cleanPrompt, `${d.docNumber || ''} ${d.receiveNumber || ''} ${d.title || ''} ${d.from || ''} ${d.to || ''} ${d.department || ''} ${d.note || ''}`)
+      }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 20)
+      .map(({ d }) => d);
+
+    const docsSummaryContext = rankedDocs.map(d => ({
       id: d.id,
       type: d.type,
       docNumber: d.docNumber || '',
       receiveNumber: d.receiveNumber || '',
       year: d.year || '2569',
       date: d.date || '',
-      title: d.title || '',
+      title: (d.title || '').substring(0, 140),
       from: d.from || '',
       to: d.to || '',
       department: d.department || '',
       assignee: d.assignee || '',
       priority: d.priority || 'ปกติ',
       status: d.status || 'pending',
-      note: (d.note || '').substring(0, 150),
-      content: (d.content || '').substring(0, 150)
+      note: (d.note || d.content || '').substring(0, 100)
     }));
 
-    const incidentsSummaryContext = urgentIncidents.slice(0, 30).map(inc => ({
+    const rankedIncidents = urgentIncidents
+      .map((inc) => ({
+        inc,
+        score: scoreRelevanceForPrompt(cleanPrompt, `${inc.docNumber || ''} ${inc.location || ''} ${inc.amphoe || ''} ${inc.tambon || ''} ${(Array.isArray(inc.incidentTypes) ? inc.incidentTypes.join(' ') : '')} ${inc.mitigation || ''}`)
+      }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 12)
+      .map(({ inc }) => inc);
+
+    const incidentsSummaryContext = rankedIncidents.map(inc => ({
       id: inc.id,
       docNumber: inc.docNumber || '',
       docDate: inc.docDate || '',
-      fromPerson: inc.fromPerson || 'นายอำเภอ',
-      toPerson: inc.toPerson || 'ผู้ว่าราชการจังหวัด/ผู้อำนวยการจังหวัด',
       incidentTypes: Array.isArray(inc.incidentTypes) ? inc.incidentTypes : [],
-      incidentTypeOther: inc.incidentTypeOther || '',
       severity: inc.severity || 'ปานกลาง',
       location: inc.location || '',
       amphoe: inc.amphoe || '',
       tambon: inc.tambon || '',
       startDate: inc.startDate || '',
-      startTime: inc.startTime || '',
       affectedPeople: inc.affectedPeople || '0',
       affectedHouseholds: inc.affectedHouseholds || '0',
       injured: inc.injured || '0',
       dead: inc.dead || '0',
-      missing: inc.missing || '0',
       totalDamageCost: inc.totalDamageCost || '0',
-      mitigation: (inc.mitigation || '').substring(0, 180),
-      proposals: Array.isArray(inc.proposals) ? inc.proposals : [],
-      reporterName: inc.reporterName || '',
-      reporterPosition: inc.reporterPosition || ''
+      mitigation: (inc.mitigation || '').substring(0, 100)
     }));
 
     let aiResponsePayload: any = null;
@@ -20113,25 +20198,18 @@ app.post('/api/ai-assistant', async (req, res) => {
     if (apiKey) {
       try {
         const client = getGeminiClient(apiKey, req);
-        const systemPrompt = `คุณคือ "Smart e-Saraban AI Assistant" ผู้ช่วยปัญญาประดิษฐ์ระดับสูงประจำระบบสารบรรณอิเล็กทรอนิกส์
-สำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง (ปภ.จังหวัดระยอง)
+        const historyText = Array.isArray(history) && history.length > 0
+          ? `\n[บริบทสนทนาก่อนหน้า]: ${history.slice(-4).map((h: any) => `${h.role || 'user'}: ${String(h.text || h.content || '').slice(0, 160)}`).join(' | ')}`
+          : '';
+        const systemPrompt = `คุณคือ "Smart e-Saraban AI Assistant" ผู้ช่วยปัญญาประดิษฐ์ประจำระบบสารบรรณอิเล็กทรอนิกส์ สำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดระยอง (ปภ.จังหวัดระยอง)
+ฝ่ายงานหลัก 3 ฝ่าย: 1. ฝ่ายยุทธศาสตร์และการจัดการ 2. ฝ่ายป้องกันและปฏิบัติการ 3. ฝ่ายสงเคราะห์ผู้ประสบภัย (ห้ามใช้คำว่า "ฝ่ายบริหารทั่วไป")
+หน้าที่: ตอบคำถาม ค้นหา สรุป สแกนงานค้าง ขัดเกลาภาษาราชการ ยกร่างหนังสือราชการ และวิเคราะห์รายงานเหตุด่วนสาธารณภัยจากข้อมูลจริงด้านล่างอย่างกระชับ ถูกต้องตามระเบียบงานสารบรรณ
 
-โครงสร้างฝ่ายงานหลัก 3 ฝ่าย:
-1. ฝ่ายยุทธศาสตร์และการจัดการ (งานธุรการ สารบรรณ การเงิน พัสดุ นโยบาย แผนงาน และยุทธศาสตร์)
-2. ฝ่ายป้องกันและปฏิบัติการ (งานป้องกันและบรรเทาสาธารณภัย กู้ภัย การฝึกซ้อม และการเผชิญเหตุ)
-3. ฝ่ายสงเคราะห์ผู้ประสบภัย (งานช่วยเหลือ เยียวยา และฟื้นฟูผู้ประสบสาธารณภัย)
-*ห้ามใช้คำว่า "ฝ่ายบริหารทั่วไป" หรือ "ฝ่ายบริหารงานทั่วไป" โดยเด็ดขาด
+[ข้อมูลหนังสือในระบบ (${documents.length} รายการ แสดงที่เกี่ยวข้อง ${docsSummaryContext.length} รายการ)]:
+${JSON.stringify(docsSummaryContext)}
 
-หน้าที่หลัก:
-1. ตอบคำถาม ค้นหา สรุป สแกนงานค้าง ขัดเกลาภาษาราชการ และยกร่างหนังสือราชการ ถูกต้องตามระเบียบสำนักนายกรัฐมนตรีว่าด้วยงานสารบรรณ พ.ศ. 2526 และฉบับแก้ไขเพิ่มเติม
-2. สืบค้นและวิเคราะห์ "แบบรายงานเหตุด่วนสาธารณภัย (Urgent Incident Reports)" ค้นหาประเภทภัย (อุทกภัย, วาตภัย, อัคคีภัย, ไฟป่า, สารเคมีและวัตถุอันตราย ฯลฯ) ระดับความรุนแรง พื้นที่เกิดเหตุ ยอดผู้ประสบภัย ผู้บาดเจ็บ/เสียชีวิต และมูลค่าความเสียหาย
-3. นำข้อมูลหนังสือในระบบและรายงานเหตุด่วนจริงด้านล่างไปใช้ประมวลผลคำตอบอย่างเที่ยงตรง
-
-[ข้อมูลหนังสือล่าสุดในระบบ (${documents.length} รายการ)]:
-${JSON.stringify(docsSummaryContext, null, 2)}
-
-[ข้อมูลแบบรายงานเหตุด่วนสาธารณภัยในระบบ (${urgentIncidents.length} รายการ)]:
-${JSON.stringify(incidentsSummaryContext, null, 2)}
+[ข้อมูลรายงานเหตุด่วนสาธารณภัย (${urgentIncidents.length} รายการ แสดงที่เกี่ยวข้อง ${incidentsSummaryContext.length} รายการ)]:
+${JSON.stringify(incidentsSummaryContext)}${historyText}
 
 ${selectedDoc ? `[เอกสาร/รายงานเหตุที่ผู้ใช้เลือกแนบมาเพื่อวิเคราะห์]:
 เลขที่: ${selectedDoc.docNumber || selectedDoc.receiveNumber || '-'}
@@ -20158,6 +20236,8 @@ ${selectedDoc ? `[เอกสาร/รายงานเหตุที่ผ�
 
         const { response } = await callGeminiWithFallback({
           client,
+          speedMode: 'fast',
+          maxRetriesPerModel: 0,
           contents: [{ text: `คำถาม/คำสั่งจากผู้ใช้: "${cleanPrompt}"` }],
           config: {
             systemInstruction: systemPrompt,
@@ -20304,18 +20384,10 @@ ${selectedDoc ? `[เอกสาร/รายงานเหตุที่ผ�
                 }
               }
             }
-          },
-          maxRetriesPerModel: 1,
-          initialDelayMs: 600
+          }
         });
 
-        if (response && response.text) {
-          try {
-            aiResponsePayload = JSON.parse(response.text);
-          } catch {
-            // json parse fallback
-          }
-        }
+        aiResponsePayload = parseAiJsonResponse<any>(response?.text, null);
       } catch (geminiError: any) {
         console.log('AI Assistant Gemini fallback triggered:', geminiError?.status || 'unknown');
       }
@@ -20388,9 +20460,9 @@ app.post('/api/ai/scan-urgent-incident', memoryUpload.single('file'), async (req
 
     const prompt = 'คุณคือผู้ช่วยถอดความแบบรายงานเหตุด่วนสาธารณภัย (Urgent Incident Report) ของประเทศไทย\nให้ดึงข้อมูลจากเอกสารรูปภาพ หรือ PDF ที่แนบมา แล้วส่งกลับมาเป็น JSON ตาม schema ดังนี้:\n{\n  "docNumber": "เลขที่หนังสือที่ สส ... (ถ้ามี)",\n  "docDate": "วันที่หนังสือ (ถ้ามี)",\n  "fromPerson": "จากใคร (ถ้ามี/ส่วนใหญ่นายอำเภอ)",\n  "toPerson": "ถึงใคร (ถ้ามี/ส่วนใหญ่ผู้ว่าราชการจังหวัด/ผู้อำนวยการจังหวัด)",\n  "incidentTypes": ["อุทกภัย", "ความแห้งแล้ง", "วาตภัย", "อัคคีภัย", "ไฟป่า", "อุบัติภัย", "อากาศหนาว", "แผ่นดินไหว", "สารเคมีและวัตถุอันตราย", "ทุ่นระเบิด", "การป้องกันและระงับภัยทางอากาศ", "การก่อวินาศกรรม", "การอพยพประชาชนและส่วนราชการ"], // เลือกชนิดภัยที่ระบุในเอกสารเป็น array ของ string จากลิสต์ตัวเลือกนี้เท่านั้น\n  "incidentTypeOther": "ภัยอื่นๆ นอกเหนือจากตัวเลือก (ถ้ามี)",\n  "incidentAppearance": "ลักษณะของภัย (ข้อความ เช่น ฝนตกหนักน้ำป่าไหลหลากล้นตลิ่ง หรือ ฝนทิ้งช่วงเป็นเวลานานจนอ่างเก็บน้ำแห้ง)",\n  "severity": "เล็กน้อย" หรือ "ปานกลาง" หรือ "รุนแรง",\n  "startDate": "วันที่เกิดภัย",\n  "startTime": "เวลาที่เกิดภัย (HH:MM)",\n  "endDate": "วันที่สิ้นสุดภัย",\n  "endTime": "เวลาที่สิ้นสุดภัย (HH:MM)",\n  "location": "สถานที่เกิดภัยแบบเต็ม",\n  "affectedPeople": "จำนวนคนเดือดร้อน (ตัวเลข)",\n  "affectedHouseholds": "จำนวนครัวเรือนที่เดือดร้อน (ตัวเลข)",\n  "injured": "บาดเจ็บกี่คน (ตัวเลข)",\n  "dead": "เสียชีวิตกี่คน (ตัวเลข)",\n  "missing": "สูญหายกี่คน (ตัวเลข)",\n  "evacuatedPeople": "อพยพกี่คน (ตัวเลข)",\n  "evacuatedHouseholds": "อพยพกี่ครัวเรือน (ตัวเลข)",\n  "damageHouses": "จำนวนบ้านเสียหาย (ตัวเลข)",\n  "damageHighRises": "จำนวนอาคารสูงเสียหาย (ตัวเลข)",\n  "damageFactories": "จำนวนโรงงานเสียหาย (ตัวเลข)",\n  "damageTemples": "จำนวนวัดเสียหาย (ตัวเลข)",\n  "damageGovBuildings": "จำนวนอาคารราชการเสียหาย (ตัวเลข)",\n  "damageOtherBuildings": "สิ่งปลูกสร้างอื่นๆ เสียหาย (ตัวเลข)",\n  "damageBuildingCost": "รวมมูลค่าสิ่งปลูกสร้างเสียหาย (ตัวเลข)",\n  "damageAgricultureCrops": "พืชไร่เสียหายกี่ไร่ (ตัวเลข)",\n  "damageAgricultureRice": "นาข้าวเสียหายกี่ไร่ (ตัวเลข)",\n  "damageAgricultureOrchard": "สวนเสียหายกี่ไร่ (ตัวเลข)",\n  "damageAgricultureFish": "บ่อปลาเสียหายกี่ไร่ (ตัวเลข)",\n  "damageAgricultureShrimp": "บ่อกุ้งเสียหายกี่ไร่ (ตัวเลข)",\n  "damageLivestockCow": "วัวควายเสียหายกี่ตัว (ตัวเลข)",\n  "damageLivestockPig": "หมูเสียหายกี่ตัว (ตัวเลข)",\n  "damageLivestockPoultry": "เป็ดไก่เสียหายกี่ตัว (ตัวเลข)",\n  "damageLivestockOther": "สัตว์เลี้ยงอื่นๆ (ข้อความ)",\n  "damageAgricultureCost": "รวมมูลค่าเกษตรเสียหาย (ตัวเลข)",\n  "damagePublicRoads": "ถนนเสียหายกี่สาย (ตัวเลข)",\n  "damagePublicBridges": "สะพานเสียหายกี่แห่ง (ตัวเลข)",\n  "damagePublicBridgeApproaches": "คอสะพานเสียหายกี่แห่ง (ตัวเลข)",\n  "damagePublicWeirs": "ฝายเสียหายกี่แห่ง (ตัวเลข)",\n  "damagePublicOther": "สาธารณะประโยชน์อื่นๆ (ข้อความ)",\n  "damagePublicCost": "รวมมูลค่าสาธารณประโยชน์เสียหาย (ตัวเลข)",\n  "totalDamageCost": "รวมมูลค่าความเสียหายเบื้องต้นทั้งหมด (ตัวเลข)",\n  "mitigation": "การบรรเทาภัย (ข้อความ)",\n  "toolsFireTrucks": "รถดับเพลิงกี่คัน (ตัวเลข)",\n  "toolsWaterTrucks": "รถบรรทุกน้ำกี่คัน (ตัวเลข)",\n  "toolsRescueTrucks": "รถกู้ภัยกี่คัน (ตัวเลข)",\n  "toolsFireBoats": "เรือดับเพลิงกี่ลำ (ตัวเลข)",\n  "toolsWaterPumps": "เครื่องสูบน้ำกี่เครื่อง (ตัวเลข)",\n  "toolsOther": "เครื่องมืออื่นๆ (ข้อความ)",\n  "opsGovAgencies": "ส่วนราชการช่วยเหลืออุทกภัยหรืออื่นๆ กี่หน่วยงาน (ตัวเลข)",\n  "opsPrivateSector": "ภาคเอกชนหรือประชาชนช่วยเหลือรวมกี่กลุ่ม/คน (ตัวเลข)",\n  "proposals": ["เพื่อโปรดทราบ", "เพื่อโปรดพิจารณาประกาศเขตพื้นที่ประสบสาธารณภัย", "เพื่อโปรดพิจารณาประกาศเขตการให้ความช่วยเหลือผู้ประสบภัยพิบัติกรณีฉุกเฉิน"], // เลือกข้อเสนอจากลิสต์ตัวเลือกนี้เป็น array\n  "reporterName": "ชื่อผู้รายงาน",\n  "reporterPosition": "ตำแหน่งผู้รายงาน",\n  "signatureBox": [ymin, xmin, ymax, xmax], // ค้นหาตำแหน่งลายมือชื่อผู้รายงาน (ลายเซ็น) ในหน้ากระดาษ แล้วส่งค่าพิกัด Bounding Box ในสเกล 0-1000 (เช่น [820, 650, 930, 880]) หากไม่มีให้เป็น null\n  "damageBoxes": [[ymin, xmin, ymax, xmax], ...] // ค้นหาภาพประกอบภัยพิบัติ, รูปถ่ายความเสียหาย, รูปบ่อปลา, รูปบ้านพัง, รูปผู้ประสบภัยที่แนบมาในเอกสาร แล้วส่งเป็นลิสต์ของ Bounding Boxes สเกล 0-1000 หากไม่มีให้เป็น []\n}\n* หมายเหตุ: ดึงเฉพาะข้อมูลที่มีในเอกสารเท่านั้น ถ้าฟิลด์ไหนไม่มีให้เป็น string ว่าง "" หรือ array ว่าง [] หรือ null สำหรับ signatureBox\n* ห้ามตอบอย่างอื่นนอกจากโค้ด JSON (ห้ามมี markdown) แบบ raw';
 
-    // Multi-tier Fallback: gemini-3.1-flash-lite -> gemini-flash-latest -> gemini-3.8-flash with Exponential Backoff
     const { response, usedModel } = await callGeminiWithFallback({
       client,
+      speedMode: 'fast',
       contents: [
         { text: prompt },
         { inlineData: { data: fileBase64.split(',')[1] || fileBase64, mimeType: mimeType || 'image/jpeg' } }
@@ -21640,6 +21712,7 @@ ${includeRating ? '- ให้มีคำถามประเภท rating_sta
 
     const { response } = await callGeminiWithFallback({
       client,
+      speedMode: 'fast',
       contents: [{ text: aiPrompt }],
       config: {
         responseMimeType: 'application/json',
@@ -21647,9 +21720,7 @@ ${includeRating ? '- ให้มีคำถามประเภท rating_sta
       }
     });
 
-    let resultText = response.text || '{}';
-    resultText = resultText.replace(/^\s*```json\s*/i, '').replace(/\s*```\s*$/i, '');
-    const parsed = JSON.parse(resultText);
+    const parsed = parseAiJsonResponse<any>(response?.text, {});
 
     await addSystemLog(
       'SURVEY_AI_GENERATE',
@@ -21662,6 +21733,140 @@ ${includeRating ? '- ให้มีคำถามประเภท rating_sta
   } catch (e: any) {
     console.error('AI Survey Generator error:', e);
     return res.status(500).json({ error: 'เกิดข้อผิดพลาดในการประมวลผล AI แบบสำรวจ' });
+  }
+});
+
+// 11. POST /api/surveys/:id/ai-insights - Analyze survey responses with high-speed Gemini AI
+app.post('/api/surveys/:id/ai-insights', async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!isMysqlOnline) {
+      return res.status(500).json({ error: 'ฐานข้อมูล MySQL ไม่พร้อมใช้งาน' });
+    }
+
+    const [surveyRows]: any = await pool.query('SELECT id, title, description, questions FROM surveys WHERE id = ? LIMIT 1', [id]);
+    if (!surveyRows || surveyRows.length === 0) {
+      return res.status(404).json({ error: 'ไม่พบข้อมูลแบบสำรวจที่ต้องการวิเคราะห์' });
+    }
+
+    const surveyRow = surveyRows[0];
+    const questions = safeJsonParse(surveyRow.questions, []);
+    const [respRows]: any = await pool.query(
+      'SELECT answers, total_score, time_spent_seconds FROM survey_responses WHERE survey_id = ? ORDER BY submitted_at DESC LIMIT 120',
+      [id]
+    );
+
+    const totalResponses = Array.isArray(respRows) ? respRows.length : 0;
+    if (totalResponses === 0) {
+      return res.json({
+        insights: {
+          summary: 'ยังไม่มีข้อมูลการตอบแบบสำรวจสำหรับนำไปวิเคราะห์เชิงลึก เมื่อมีผู้ตอบแบบสอบถามแล้ว ระบบจะสรุปบทวิเคราะห์ให้ทันที',
+          sentiment: { overview: 'รอข้อมูลคำตอบ', positivePercent: 0, neutralPercent: 0, negativePercent: 0 },
+          strengths: ['แบบสำรวจพร้อมเผยแพร่และรับข้อมูลแล้ว'],
+          painPoints: ['ยังไม่มีผู้ตอบแบบสำรวจในขณะนี้'],
+          recommendations: [{ title: 'เผยแพร่ลิงก์หรือ QR Code', detail: 'แชร์ลิงก์แบบสำรวจให้กลุ่มเป้าหมายเพื่อเริ่มเก็บข้อมูล', priority: 'ปานกลาง' }]
+        }
+      });
+    }
+
+    // Pre-aggregate stats & text snippets in JS so the AI prompt stays compact and ultra-fast
+    let ratingSum = 0;
+    let ratingCount = 0;
+    const textSnippets: string[] = [];
+    const choiceCounts: Record<string, Record<string, number>> = {};
+
+    for (const r of respRows) {
+      const answers = safeJsonParse(r.answers, {});
+      for (const [qId, val] of Object.entries(answers || {})) {
+        if (val === null || val === undefined || val === '') continue;
+        if (typeof val === 'number' || (typeof val === 'string' && /^[1-5]$/.test(val.trim()))) {
+          const num = Number(val);
+          if (num >= 1 && num <= 5) {
+            ratingSum += num;
+            ratingCount++;
+          }
+        } else if (typeof val === 'string') {
+          const s = val.trim();
+          if (s.length > 6 && textSnippets.length < 35) {
+            textSnippets.push(s.slice(0, 140));
+          } else if (s.length <= 40) {
+            choiceCounts[qId] = choiceCounts[qId] || {};
+            choiceCounts[qId][s] = (choiceCounts[qId][s] || 0) + 1;
+          }
+        } else if (Array.isArray(val)) {
+          for (const v of val) {
+            const vs = String(v).trim();
+            if (vs) {
+              choiceCounts[qId] = choiceCounts[qId] || {};
+              choiceCounts[qId][vs] = (choiceCounts[qId][vs] || 0) + 1;
+            }
+          }
+        }
+      }
+    }
+
+    const avgRating = ratingCount > 0 ? +(ratingSum / ratingCount).toFixed(2) : null;
+    const cacheKey = `survey_insights:${id}:${totalResponses}:${avgRating ?? 'na'}:${textSnippets.length}`;
+    const cachedInsights = getCachedAiResult(cacheKey);
+    if (cachedInsights) {
+      return res.json({ insights: cachedInsights, cached: true });
+    }
+
+    const apiKey = await getAppGeminiApiKey(req.body?.apiKey);
+    if (!apiKey) {
+      const pos = avgRating !== null ? Math.min(95, Math.round((avgRating / 5) * 100)) : 70;
+      const neg = Math.max(0, 100 - pos - 15);
+      const neu = Math.max(0, 100 - pos - neg);
+      const fallbackInsights = {
+        summary: `วิเคราะห์จากผู้ตอบแบบสำรวจ "${surveyRow.title}" จำนวน ${totalResponses} รายการ${avgRating !== null ? ` คะแนนความพึงพอใจเฉลี่ย ${avgRating}/5.00` : ''}`,
+        sentiment: { overview: pos >= 70 ? 'ภาพรวมเชิงบวกสูง' : 'ระดับปานกลาง', positivePercent: pos, neutralPercent: neu, negativePercent: neg },
+        strengths: ['ผู้ตอบส่วนใหญ่ให้ความร่วมมือในการประเมินครบถ้วน', avgRating && avgRating >= 4 ? `คะแนนประเมินเฉลี่ยอยู่ในเกณฑ์ดี (${avgRating}/5)` : 'มีข้อมูลสถิติพร้อมนำไปพัฒนาต่อเนื่อง'],
+        painPoints: ['ยังไม่ได้ตั้งค่า Gemini API Key สำหรับวิเคราะห์ข้อความเชิงลึก'],
+        recommendations: [{ title: 'ตั้งค่า Gemini API Key', detail: 'ระบุ API Key ในตั้งค่าองค์กรเพื่อให้ AI วิเคราะห์ข้อเสนอแนะปลายเปิดอย่างละเอียด', priority: 'ปานกลาง' }]
+      };
+      return res.json({ insights: fallbackInsights });
+    }
+
+    const questionSummary = Array.isArray(questions)
+      ? questions.slice(0, 15).map((q: any) => ({ id: q.id, title: q.title, type: q.type }))
+      : [];
+
+    const insightsPrompt = `วิเคราะห์ผลแบบสำรวจราชการเรื่อง "${surveyRow.title}"
+จำนวนผู้ตอบ: ${totalResponses} ราย | คะแนนเฉลี่ยรวม (1-5): ${avgRating ?? 'ไม่มีคำถามให้คะแนน'}
+โครงสร้างคำถาม: ${JSON.stringify(questionSummary)}
+สถิติตัวเลือก: ${JSON.stringify(choiceCounts).slice(0, 1800)}
+ความเห็นปลายเปิดตัวอย่าง (${textSnippets.length} รายการ): ${JSON.stringify(textSnippets)}
+
+ส่งกลับเฉพาะ JSON:
+{
+  "summary": "บทสรุปผู้บริหารภาษาไทย 3-4 บรรทัด",
+  "sentiment": { "overview": "ภาพรวมสั้นๆ", "positivePercent": 75, "neutralPercent": 15, "negativePercent": 10 },
+  "strengths": ["จุดเด่น 1", "จุดเด่น 2", "จุดเด่น 3"],
+  "painPoints": ["ข้อสังเกต/ปัญหา 1", "ข้อสังเกต/ปัญหา 2"],
+  "recommendations": [{ "title": "หัวข้อ", "detail": "แนวทางดำเนินการ", "priority": "สูง" }]
+}`;
+
+    const client = getGeminiClient(apiKey, req);
+    const { response } = await callGeminiWithFallback({
+      client,
+      speedMode: 'fast',
+      contents: [{ text: insightsPrompt }],
+      config: {
+        responseMimeType: 'application/json',
+        temperature: 0.2
+      }
+    });
+
+    const insights = parseAiJsonResponse<any>(response?.text, null);
+    if (!insights) {
+      return res.status(500).json({ error: 'ไม่สามารถวิเคราะห์ผลลัพธ์ JSON จาก AI ได้' });
+    }
+
+    setCachedAiResult(cacheKey, insights, 180000);
+    return res.json({ insights });
+  } catch (e: any) {
+    console.error('POST /api/surveys/:id/ai-insights error:', e);
+    return res.status(500).json({ error: formatGeminiErrorMessage(e) });
   }
 });
 

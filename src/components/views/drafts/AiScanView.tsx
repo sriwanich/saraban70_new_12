@@ -110,18 +110,19 @@ export default function AiScanView({ user, onSendToDraft, onSaveToRegistry, onSe
     }
   };
 
-  const resizeImageBase64 = (base64Data: string, maxWidth: number = 1600, maxHeight: number = 1600): Promise<string> => {
+  const resizeImageBase64 = (base64Data: string, maxWidth: number = 1400, maxHeight: number = 1400): Promise<string> => {
     return new Promise((resolve) => {
       if (!base64Data || !base64Data.startsWith('data:image/')) {
         resolve(base64Data);
         return;
       }
+      const isCompactJpeg = base64Data.startsWith('data:image/jpeg') && base64Data.length <= 450000;
       const img = new Image();
       img.onload = () => {
         let width = img.width;
         let height = img.height;
 
-        if (width <= maxWidth && height <= maxHeight) {
+        if (width <= maxWidth && height <= maxHeight && isCompactJpeg) {
           resolve(base64Data);
           return;
         }
@@ -143,8 +144,10 @@ export default function AiScanView({ user, onSendToDraft, onSaveToRegistry, onSe
         canvas.height = height;
         const ctx = canvas.getContext('2d');
         if (ctx) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
           ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', 0.82));
+          resolve(canvas.toDataURL('image/jpeg', 0.80));
         } else {
           resolve(base64Data);
         }

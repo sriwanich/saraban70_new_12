@@ -482,18 +482,19 @@ export default function UrgentIncidentReportView({
     });
   };
 
-  const resizeImageBase64 = (base64Str: string, maxWidth: number = 1600, maxHeight: number = 1600): Promise<string> => {
+  const resizeImageBase64 = (base64Str: string, maxWidth: number = 1400, maxHeight: number = 1400): Promise<string> => {
     return new Promise((resolve) => {
       if (!base64Str || !base64Str.startsWith('data:image/')) {
         resolve(base64Str);
         return;
       }
+      const isCompactJpeg = base64Str.startsWith('data:image/jpeg') && base64Str.length <= 450000;
       const img = new Image();
       img.onload = () => {
         let width = img.width;
         let height = img.height;
 
-        if (width <= maxWidth && height <= maxHeight) {
+        if (width <= maxWidth && height <= maxHeight && isCompactJpeg) {
           resolve(base64Str);
           return;
         }
@@ -515,8 +516,10 @@ export default function UrgentIncidentReportView({
         canvas.height = height;
         const ctx = canvas.getContext('2d');
         if (ctx) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
           ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', 0.82));
+          resolve(canvas.toDataURL('image/jpeg', 0.80));
         } else {
           resolve(base64Str);
         }
